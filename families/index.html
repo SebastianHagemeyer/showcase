@@ -123,7 +123,7 @@
     </div>
   </div>
   <h3>Rigid, leaky or echoing</h3>
-  <p>To see how typical the 97s and 67s are, I swept 2,000 more families of the same two kinds and worked out each one's pattern nine places deep.</p>
+  <p>Do the 97s and 67s hold their pattern all the way down, for ever? Yes, and it's proved, not just measured. I also swept 2,000 more families of the same two kinds to see how typical they are.</p>
   <div class="tblwrap">
     <table class="cmp">
       <thead><tr><th>Kind of family</th><th>Tested</th><th>Flat after the last digit</th><th>Last two places only</th><th>Deeper</th></tr></thead>
@@ -133,32 +133,42 @@
       </tbody>
     </table>
   </div>
-  <p class="muted small">The 97s kind leaves out multiples of 5, which lock the last digit completely. Counts are from tools/depth_sweep.py.</p>
+  <p class="muted small">Nine places deep. The 97s kind leaves out multiples of 5, which lock the last digit completely. Counts are from tools/depth_sweep.py.</p>
   <div class="facts">
     <div class="fact">
-      <span class="kind">exact to nine places</span>
-      <h3>Rigid: the 97s and their whole kind</h3>
-      <p>All 800 stop dead after the last digit. The power-of-two part always ends in 2, 4, 6 or 8, and adding 1 to any of those never carries. Nothing can leak into the next place.</p>
+      <span class="kind">proved</span>
+      <h3>The endings of a power of two are perfectly level</h3>
+      <p>Take the last few digits of every power of two. They run through a fixed set of endings, and in that set each digit turns up equally often in every place except the last. I checked it by listing every ending up to eight places, and the counting argument behind it works for any number of places.</p>
     </div>
     <div class="fact">
-      <span class="kind">exact to nine places</span>
-      <h3>Leaky: the 67s</h3>
-      <p>Adding 3 to a number ending in 8 makes 11, and the carry tips the second place. A bigger number carries further. When a place does tip, the gap always comes from the same ladder: 25, 10, 2, 0.4, 0.08, each five times weaker.</p>
+      <span class="kind">proved</span>
+      <h3>The 97s are flat past the last digit, for ever</h3>
+      <p>A 97s number is three times a power of two, plus 1. Multiplying by 3 only shuffles the same set of endings. Adding 1 to something ending in 2, 4, 6 or 8 never carries. So every place past the last stays exactly as level as it was. The same goes for the 101s and all 800 families of this kind.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The 67s are flat past the second place, for ever</h3>
+      <p>Adding 3 only carries when the number ends in 8, and that tips the second place. For the carry to reach the third place the number would have to end in 98. But every power of two past 2 divides by 4, and nothing ending in 98 does. So the carry can never get further.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every cousin stops too</h3>
+      <p>For a power of two plus any number, a carry can only reach a place if the number added is at least as big as 2, 4, 8, 16 and so on for each place in turn. So the pattern can never go deeper than the number of binary digits in the number you add. Plus 3 is two bits, so two places. Plus 13 is four bits, so four places.</p>
     </div>
     <div class="fact">
       <span class="kind">measured</span>
-      <h3>The 67s are close to one of a kind</h3>
-      <p>Only 7 of their 1,000 cousins share the 67s' exact pattern: the ones where the number added is 3 away from a multiple of 640. Six places deep there were 50, the ones 3 away from a multiple of 80. The deeper I look the fewer are left, so it may be that only the 67s themselves hold it all the way down.</p>
+      <h3>And it reaches exactly that deep</h3>
+      <p>The proof gives a limit. For all 256 odd numbers under 512 I checked whether the pattern actually gets there, and it did every time: the deepest uneven place always equals the number of binary digits in the number added.</p>
     </div>
     <div class="fact">
-      <span class="kind">measured</span>
-      <h3>Most cousins leak a long way</h3>
-      <p>986 of the 1,000 are uneven past the second place, and 384 are still uneven at the ninth, which is as far as I looked. So the 67s being flat by the third place is the exception among their kind.</p>
+      <span class="kind">proved</span>
+      <h3>So the 67s really are one of a kind</h3>
+      <p>Only an added number two bits long can stop at the second place, and the only odd one is 3. The seven cousins that matched the 67s nine places deep, like plus 637, are ten bits long, and at the tenth place they do go uneven. I checked.</p>
     </div>
     <div class="fact">
       <span class="kind">exact to nine places</span>
       <h3>Echoing: two bits or more at a time</h3>
-      <p>The 0101 and 1010 families never reach zero. Their echo keeps going at a twenty-fifth of the size every two places.</p>
+      <p>The 0101 and 1010 families are different. Their echo keeps going at a twenty-fifth of the size every two places, and I haven't found where it stops, or proved that it doesn't.</p>
     </div>
   </div>
 </section>
