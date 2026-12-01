@@ -27,6 +27,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   a time and repeated, plus the mirror family from 357. Grows on the right, so it
   breaks three of the eight rules.
 
+- **Mixing the Families** (`mix/`): invert one family by another or subtract
+  them, row by row. A live mixer, the new families that come out (Jacobsthal,
+  Thabit, the sevenths...), and what can be proved about them.
+
 - **All the Families** (`families/`): all eight families in two tables, and the
   rules that hold for every one of them.
 

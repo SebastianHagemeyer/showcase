@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mixing the Families</title>
+<meta name="description" content="Invert one binary family by another, or subtract them, and see what comes out: new families, some famous old ones, and what can actually be proved about them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Mixing the Families</p>
+  <h1>Cross one family <em>with another</em></h1>
+  <p class="lede">Take two families, line them up row by row, and combine them. Invert one by the other, or subtract them. Some mixes fall straight back into a family I already had. Some make new ones. A few turn out to be sequences mathematicians have had names for, for centuries.</p>
+</header>
+
+<section aria-labelledby="h-mixer" id="mixer">
+  <h2 id="h-mixer">The mixer</h2>
+  <p>Pick two families and how to combine them. "Inverted by" means: flip a bit in the first family wherever the second family has a 1.</p>
+  <div class="tool">
+    <div class="row">
+      <label class="ctl" for="famA">Take</label>
+      <select class="pick" id="famA"></select>
+      <div class="seg" role="group" aria-label="How to combine them">
+        <button type="button" data-op="xor" aria-pressed="true">inverted by</button>
+        <button type="button" data-op="sub" aria-pressed="false">minus</button>
+        <button type="button" data-op="add" aria-pressed="false">plus</button>
+      </div>
+      <select class="pick" id="famB" aria-label="Second family"></select>
+    </div>
+    <div class="row">
+      <label for="width">Showing row <b id="widthN">8</b></label>
+      <input type="range" id="width" min="2" max="32" step="1" value="8" aria-label="Which row to draw">
+    </div>
+    <div class="mixbits"><div class="fbits" id="bits" role="img"></div></div>
+    <p id="verdict" aria-live="polite"></p>
+    <ul class="mixfacts" id="mixFacts"></ul>
+    <div class="tblwrap">
+      <table class="cmp rowsT">
+        <thead><tr><th>Row</th><th>First family</th><th>Second family</th><th>Result</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="muted small">Row n is n bits wide in both families, so the bits always line up. Primes are checked for certain up to row 64.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-new">
+  <h2 id="h-new">New families from mixing</h2>
+  <p>New to this site, that is. Several of them are famous.</p>
+  <div class="newfam">
+    <div class="nf">
+      <p class="recipe">1010 inverted by the 101s</p>
+      <h3>The in-between Holy numbers</h3>
+      <p class="seq">3, 11, 43, 171, 683, 2,731...</p>
+      <p>Flip the first and last bit of 10101010 and you get 00101011. These slot in between the 0101 numbers: 1, 3, 5, 11, 21, 43, 85, 171. Each one is the number before it, plus twice the one before that. Together they're called the Jacobsthal numbers, and 0101 minus 1010 gives the whole run in one go.</p>
+      <p class="muted small">In the mixer this one shows two threads taking turns: 3, 11, 43 on the even rows and 7, 27, 107 on the odd rows.</p>
+      <button type="button" class="btn sm" data-mix="1010,101s,xor,8">try it</button>
+    </div>
+    <div class="nf">
+      <p class="recipe">111000s inverted by 1010</p>
+      <h3>The sevenths</h3>
+      <p class="seq">2, 18, 146, 1,170...</p>
+      <p>Three on, three off, crossed with on, off, gives one on, two off: 010010010. As a fraction 1010 is two thirds and 111000 is eight ninths, and what comes out is two sevenths. Flip which wall you use and you get five sevenths: 101101101.</p>
+      <button type="button" class="btn sm" data-mix="111000s,1010,xor,9">try it</button>
+    </div>
+    <div class="nf">
+      <p class="recipe">97s inverted by the 010s</p>
+      <h3>The Thabit numbers</h3>
+      <p class="seq">5, 11, 23, 47, 95, 191, 383...</p>
+      <p>Three times a power of two, minus 1. In binary that's 10 followed by all ones: 95 is 1011111. They're named after Thabit ibn Qurra, who used them in the 800s.</p>
+      <button type="button" class="btn sm" data-mix="97s,010s,xor,7">try it</button>
+    </div>
+    <div class="nf">
+      <p class="recipe">67s inverted by the 010s</p>
+      <h3>A power of two, minus 3</h3>
+      <p class="seq">5, 13, 29, 61, 125, 253, 509...</p>
+      <p>All ones with a single 0 in the second-last place: 61 is 111101. The 67s are a power of two plus 3, and inverting by the 010s turns the plus into a minus.</p>
+      <button type="button" class="btn sm" data-mix="67s,010s,xor,6">try it</button>
+    </div>
+    <div class="nf">
+      <p class="recipe">97s inverted by the 101s</p>
+      <h3>One bit left</h3>
+      <p class="seq">2, 4, 8, 16, 32, 64...</p>
+      <p>The 97s are the weakest signal with one extra bit next to the front. Take the weakest signal back out and that bit is all that's left: a pure power of two.</p>
+      <button type="button" class="btn sm" data-mix="97s,101s,xor,8">try it</button>
+    </div>
+    <div class="nf">
+      <p class="recipe">any family inverted by its mirror</p>
+      <h3>All ones</h3>
+      <p class="seq">1, 3, 7, 15, 31, 63, 127...</p>
+      <p>0101 by 1010, the 101s by the 010s, the 000111s by the 111000s, the 666s by the 357s: every pair fills the row. These are the Mersenne numbers. The biggest prime anyone knows is one of them, 136,279,841 ones long.</p>
+      <button type="button" class="btn sm" data-mix="0101,1010,xor,8">try it</button>
+    </div>
+    <div class="nf">
+      <p class="recipe">666s minus the 357s</p>
+      <h3>One with no name</h3>
+      <p class="seq">1, 3, 5, 9, 19, 39, 77, 155, 309, 619...</p>
+      <p>Not one of the ten families and not one of the well-known sequences I check for. Most mixes are like this.</p>
+      <button type="button" class="btn sm" data-mix="666s,357s,sub,10">try it</button>
+    </div>
+    <div class="nf">
+      <p class="recipe">101s inverted by the 111000s, row 9</p>
+      <h3>313 falls out</h3>
+      <p class="seq">257 inverted by 56 = 313</p>
+      <p>Row 9 of the weakest signal is 257: 100000001. Row 9 of the 111000 wall is 56: 000111000. Invert one by the other and you get 100111001, which is 313, the happy prime. That's why 313 reads the same backwards in binary: it's the weakest signal with three ones dropped in the middle.</p>
+      <button type="button" class="btn sm" data-mix="101s,111000s,xor,9">try it</button>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-known">
+  <h2 id="h-known">What lands where</h2>
+  <p id="knownCount"></p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Mix</th><th>What comes out</th><th></th></tr></thead>
+      <tbody id="known"></tbody>
+    </table>
+  </div>
+  <p class="muted small">This table is worked out on the spot: every pair of the ten families, inverted and subtracted, compared row by row against the ten families and five well-known sequences. "Rows back" means the result matches that family a few rows earlier.</p>
+</section>
+
+<section aria-labelledby="h-wag">
+  <h2 id="h-wag">Primes in the in-between Holy numbers</h2>
+  <p>The 0101 family has exactly one prime, which is 5. Its in-between partner, made by inverting 1010 by the weakest signal, is full of them. The numbers are a power of two plus 1, divided by 3.</p>
+  <p id="wagLede"></p>
+  <p class="seq" id="wagList"></p>
+  <div class="facts">
+    <div class="fact">
+      <h3>313 is on the list</h3>
+      <p>2 to the power 313, plus 1, divided by 3, is prime. It has 94 digits. So the happy prime turns up twice on this page.</p>
+    </div>
+    <div class="fact">
+      <h3>Every power on the list is itself prime</h3>
+      <p>3, 5, 7, 11, 13, 17, 19, 23: the list starts with every odd prime in order, and it never contains a number that isn't prime. That part is proved, just below.</p>
+    </div>
+    <div class="fact">
+      <h3>It matches the published list</h3>
+      <p>These are known as Wagstaff primes. My search found the same powers as the published list, all the way up.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-proof">
+  <h2 id="h-proof">What can actually be proved</h2>
+  <p>The endings of these families clearly aren't random, so it's fair to ask whether that gives a proof of something. It does. Here's what can be proved, and where it stops.</p>
+  <div class="proofs">
+    <div class="proof">
+      <span class="kind">proved</span>
+      <h3>The last digit always runs in a loop</h3>
+      <p>The last digit of the next number depends only on the last digit of this one, and on where you are in the pattern. There are only ten digits and a handful of positions, so some combination has to come round again. From then on everything repeats. That holds for every family and every mix on this page.</p>
+    </div>
+    <div class="proof">
+      <span class="kind">proved</span>
+      <h3>Whole rows are ruled out for ever</h3>
+      <p>Once the last digit loops, any row that lands on 0, 2, 4, 5, 6 or 8 can never be prime, apart from 2 and 5 themselves. The same argument works for dividing by 3, 7, 11 or any other small prime, because those remainders loop too. In the 67s this proves that half of all rows are never prime.</p>
+    </div>
+    <div class="proof">
+      <span class="kind">proved</span>
+      <h3>The 0101 family has exactly one prime</h3>
+      <p>Every 0101 number is the number just below a power of two, times the number just above it, divided by 3. 85 is 15 &times; 17 &divide; 3. Past 5, both pieces are bigger than 3, so the number always splits. No search is needed.</p>
+    </div>
+    <div class="proof">
+      <span class="kind">proved</span>
+      <h3>The in-between numbers can only be prime on prime powers</h3>
+      <p>They are 2 to an odd power, plus 1, divided by 3. If the power splits as a &times; b, then 2 to the a, plus 1, divides the whole thing, and the number splits as well. So the power has to be prime. That's why the list above has 7 and 11 on it but never 9 or 15.</p>
+    </div>
+    <div class="proof">
+      <span class="kind">not proved</span>
+      <h3>Where it stops</h3>
+      <p>Every one of these proofs says where a prime can't be. None says where a prime must be. The rows that survive every rule are the ones that look random, and that's the part nobody has cracked. Even for all ones, the most studied family in mathematics, it isn't known whether the primes ever run out.</p>
+      <p>So the tidy endings and the random-looking primes don't clash. The endings are the sieve. The randomness is in what the sieve lets through.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The mixer and the "what lands where" table are worked out in your browser. The prime list for the in-between numbers was worked out ahead of time by tools/wagstaff_search.py in this site's code, and checked against entry A000978 in the On-Line Encyclopedia of Integer Sequences. The big primes passed the standard tests but aren't formally proved by me.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
