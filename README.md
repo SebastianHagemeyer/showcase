@@ -45,6 +45,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **The Formulas** (`formulas/`): a closed formula for every family and mix,
   each one checked in the browser against the pattern built bit by bit.
 
+- **The Counters** (`counters/`): mixed radix counters named by their lane tops (4 2 1,
+  9 6 3, 3 6 9, 8 4 2 1 repeating for ever, the primes for ever), with a lamp for
+  "lane not empty" and "lane full", and the primes tallied by lamp pattern. All worked
+  out in the browser.
+
 - **The Clock in Base 60** (`clock/`): every known prime in the 67s and 97s with its
   power in base 60, the prime's own base 60 ending, bigger clocks (3,600 and 216,000
   hours) and each live hour's share of future primes. Data from `tools/clock60.py`.

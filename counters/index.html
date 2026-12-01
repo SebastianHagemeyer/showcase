@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Counters</title>
+<meta name="description" content="Counters whose lanes each have their own size: 4 2 1, 3 6 9, and 8 4 2 1 repeating for ever. What each one shows about the primes, and what it can't see.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Counters</p>
+  <h1>Counters with <em>lanes of different sizes</em></h1>
+  <p class="lede">An ordinary counter gives every place the same size: ten in decimal, two in binary. These counters give each lane its own. The 4 2 1 counter has a lane that fills at 1, a lane that fills at 2 and a lane that fills at 4. This page runs them and checks what each one shows about the primes.</p>
+</header>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">How to read one</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The count</h3>
+      <p>The right-hand lane moves fastest. When a lane is full, the next step empties it and adds one to the lane on its left, like a car's mileage dial with wheels of different sizes. On 4 2 1 the count runs 0, 1, 10, 11, 20, 21, 100. Mathematicians call this a mixed radix count.</p>
+    </div>
+    <div class="fact">
+      <h3>The green lamps: anything in the lane?</h3>
+      <p>A lane's green lamp is lit when the lane isn't empty. In electronics that's a nonzero flag. 20 lights the left lamp only. 21 lights both.</p>
+    </div>
+    <div class="fact">
+      <h3>The orange lamps: is the lane full?</h3>
+      <p>A lane's orange lamp is lit only when the lane is at its top value. In electronics that's the terminal count, the signal a counter gives just before it carries. 21 lights both. 11 lights the right lamp only.</p>
+    </div>
+    <div class="fact">
+      <h3>Naming a counter</h3>
+      <p>A counter is named by the top value of each lane, written the way the count is read. So 4 2 1 has tops of 1, 2 and 4 going from right to left. "3 6 9 from the right" is written 9 6 3.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-run">
+  <h2 id="h-run">Run a counter</h2>
+  <div class="tool">
+    <div class="presets" id="presets" role="group" aria-label="Counter"></div>
+    <div class="row">
+      <label class="ctl" for="tops">Lane tops, as read</label>
+      <input class="inp" id="tops" type="text" value="4 2 1" autocomplete="off" spellcheck="false">
+      <label class="ctl" style="display:inline-flex;align-items:center;gap:.4rem"><input type="checkbox" id="forever"> repeat to the left for ever</label>
+    </div>
+    <p class="muted small">Type tops with spaces between them, like 10 6 4 2 1. A run of single digits works too, like 8421.</p>
+    <p id="cInfo" aria-live="polite"></p>
+  </div>
+  <p class="keyl"><span><i class="lamp g on"></i>lane isn't empty</span><span><i class="lamp o on"></i>lane is full</span><span><i class="lamp"></i>lamp off</span><span>shaded row: a prime</span></p>
+  <div class="tblwrap countbox">
+    <table class="cmp">
+      <thead><tr><th>No.</th><th>Count</th><th>Not empty</th><th>Full</th><th></th></tr></thead>
+      <tbody id="countRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="countNote"></p>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">The primes on this counter</h2>
+  <p id="pInfo"></p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Orange patterns the primes land on most</h3>
+      <div class="tblwrap">
+        <table class="cmp">
+          <thead><tr><th>Full lanes</th><th>Primes</th><th>Share of primes</th><th>Share of allowed numbers</th></tr></thead>
+          <tbody id="orRows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="fact">
+      <h3>Green patterns the primes land on most</h3>
+      <div class="tblwrap">
+        <table class="cmp">
+          <thead><tr><th>Lanes not empty</th><th>Primes</th><th>Share of primes</th><th>Share of allowed numbers</th></tr></thead>
+          <tbody id="grRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p id="pFit" aria-live="polite"></p>
+  <p class="muted small">"Allowed numbers" are all the numbers up to 100,000 that the counter can't rule out: the ones that don't divide by any prime it can see. If the lamps knew something extra about primes, the two share columns would disagree.</p>
+</section>
+
+<section aria-labelledby="h-three">
+  <h2 id="h-three">The counters asked for</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>4 2 1</h3>
+      <p>Its lanes hold 2, 3 and 5 values, the first three primes. That makes it a known system, the primorial count, and it's the most efficient counter there is for its size. <span id="s421"></span></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>3 6 9 from the right (written 9 6 3)</h3>
+      <p>Its lanes hold 4, 7 and 10 values. Those sizes divide by 2, 5 and 7 but never by 3, so this counter is blind to multiples of 3. <span id="s963"></span></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>3 6 9 as written</h3>
+      <p>Now the right-hand lane holds ten values, so it's just the ordinary last digit. Same lane sizes, same blindness to 3. <span id="s369"></span></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>...8 4 2 1 8 4 2 1, for ever</h3>
+      <p>The lanes hold 2, 3, 5 and 9 values, over and over. However many lanes are added, the sizes only ever divide by 2, 3 and 5. <span id="s8421"></span></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-cmp">
+  <h2 id="h-cmp">Which counter is best for primes?</h2>
+  <p>A counter rules a number out when one of its lanes shows it divides by a small prime. The fewer numbers left standing, the better the counter.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Counter</th><th>Lane sizes, from the right</th><th>Repeats after</th><th>Primes it can see</th><th>Numbers left standing</th></tr></thead>
+      <tbody id="cmpRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>A counter sees a prime only if a lane size divides by it</h3>
+      <p>Lanes of 4, 7 and 10 see 2, 5 and 7. Lanes of 2, 3, 5 and 9 see 2, 3 and 5, and the lane of 9 adds nothing new because 9 is 3 &times; 3. Repeating the same lane sizes for ever never adds a prime.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The best counter uses the primes themselves as lane sizes</h3>
+      <p>Lanes of 2, 3, 5, 7, 11 and so on: tops of 1, 2, 4, 6, 10. Every new lane sees a new prime and nothing is wasted. 4 2 1 is the start of it.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>All orange lit means one short of a full turn</h3>
+      <p>When every lane is full the next step empties them all. So the number is one less than a multiple of the counter's cycle: 29, 59 and 89 on 4 2 1.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The lamps don't know more than the lanes do</h3>
+      <p id="cmpSay"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What a counter gives, and what it doesn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>It gives</h3>
+      <p>A picture of the sieve. Each lane is one small prime's cycle, and the endings a prime can have are the ones no lane rules out.</p>
+    </div>
+    <div class="fact">
+      <h3>It doesn't give</h3>
+      <p>Which of the allowed numbers are prime. On every counter here, the primes are spread over the lamp patterns the same way all the allowed numbers are.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser, on the numbers up to 100,000. None of it has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
