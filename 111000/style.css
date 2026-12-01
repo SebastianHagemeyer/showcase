@@ -286,3 +286,9 @@ table.pl td{text-align:center;padding:.4rem .1rem;border-radius:4px;color:var(--
 table.pl.deep{min-width:36rem}
 table.pl.deep td{min-width:3.3rem}
 .deeph{margin:.75rem 0 0;font:600 1rem var(--body)}
+
+/* block families */
+.cmp.plainish td{font-family:var(--mono);font-size:.88rem}
+.cmp.plainish td.words{font-family:inherit;font-size:inherit}
+.cmp.plainish td.dead{color:var(--muted)}
+.kind{justify-self:start;font:400 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.1rem .55rem}

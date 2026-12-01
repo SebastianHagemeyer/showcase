@@ -88,13 +88,35 @@ function bars(box,rows,label){
 /* ---------- the full list ---------- */
 (function(){
   const box=$("#plist"),status=$("#plistStatus");if(!box)return;
-  let mode="all",base="dec";
+  let mode="all",base="dec",pick=null;
+  // Families to filter by: the eight above, then the later ones, each as the set of its primes up to 100,000.
+  const growRight=bit=>{const out=[];let x=0;for(let i=1;;i++){x=2*x+bit(i);if(x>LIMIT)break;out.push(x);}return out;};
+  const isFib=n=>{let a=1,b=2;while(a<n){const t=a+b;a=b;b=t;}return a===n;};
+  const flip=list=>list.map((v,i)=>Math.pow(2,i+1)-1-v);
+  const fibRows=growRight(i=>isFib(i)?1:0);
+  const block=k=>{const seeds=[];for(let a=1;a<=k;a++)seeds.push(Math.pow(2,a)-1);return membersUpTo({pre:[],seeds,mul:Math.pow(4,k),add:Math.pow(2,k)-1},LIMIT);};
+  const PICKS=FAMS.map(f=>[f.name,f.small]).concat([
+    ["666s",growRight(i=>Number("1010011010"[(i-1)%10]))],
+    ["357s",growRight(i=>Number("0101100101"[(i-1)%10]))],
+    ["Fibonacci family",fibRows],
+    ["Fibonacci mirror",flip(fibRows)],
+    ["Prime family",growRight(i=>isPrime(i)?1:0)],
+    ["0011s (blocks of two)",block(2)],
+    ["00001111s (blocks of four)",block(4)],
+    ["blocks of eight",block(8)]
+  ]).map(r=>({name:r[0],set:new Set(r[1].filter(isPrime))}));
+  const sel=$("#famPick");
+  if(sel){
+    PICKS.forEach((f,i)=>{const o=h("option",null,f.name+" ("+f.set.size+")",sel);o.value=String(i);});
+    sel.addEventListener("change",()=>{pick=sel.value===""?null:PICKS[Number(sel.value)];draw();});
+  }
   function draw(){
     box.textContent="";
     const frag=document.createDocumentFragment();let n=0;
     PRIMES.forEach(p=>{
       const fam=inFam.get(p),hp=happy(p);
-      if(mode==="fam"&&!fam)return;
+      if(pick&&!pick.set.has(p))return;
+      if(mode==="fam"&&!fam&&!pick)return;
       if(mode==="happy"&&!hp)return;
       n++;
       const s=h("span",fam?"pf":null,base==="bin"?p.toString(2):base==="b3"?p.toString(3):base==="b8"?p.toString(8):String(p),frag);
@@ -103,6 +125,7 @@ function bars(box,rows,label){
       frag.appendChild(document.createTextNode(" "));
     });
     box.appendChild(frag);box.scrollTop=0;
+    if(pick){status.textContent=(n?fmt(n):"No")+(mode==="happy"?" happy":"")+" prime"+(n===1?"":"s")+" up to 100,000 in the "+pick.name.replace(/ \(.*/,"")+(n?": "+PRIMES.filter(q=>pick.set.has(q)&&(mode!=="happy"||happy(q))).slice(0,40).map(fmt).join(", ")+".":".");return;}
     status.textContent=mode==="all"?"All "+fmt(n)+" primes up to 100,000. The highlighted ones are in a family. Scroll the box for more."
       :mode==="fam"?fmt(n)+" primes up to 100,000 that are in at least one family."
       :fmt(n)+" happy primes up to 100,000. The highlighted ones are in a family.";

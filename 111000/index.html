@@ -165,11 +165,56 @@
   </div>
 </section>
 
+<section aria-labelledby="h-blocks">
+  <h2 id="h-blocks">Other block sizes: 0011, 00001111 and the rest</h2>
+  <p>The 000111s are three on, three off. The same idea works with any block size: 0101 is blocks of one, 0011 is blocks of two, 00001111 is blocks of four. Each family has one thread for every number of 1s it can start with, so blocks of four have four threads. I searched every thread of every block size from 1 to 8, and 16, up to 20,000 bits.</p>
+  <h3>Block by block</h3>
+  <div class="tblwrap">
+    <table class="cmp plainish" id="blockTable">
+      <thead><tr><th>Block</th><th>Ends in</th><th>Threads alive</th><th>Primes expected</th><th>Primes found</th></tr></thead>
+      <tbody id="blockRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small">"Expected" and "found" count primes bigger than a trillion, where the estimate is reliable. A thread is alive if some of its numbers get past the small-prime sieve.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>No block size is magic</h3>
+      <p id="blockSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Lopsided threads turn up elsewhere too</h3>
+      <p>Blocks of three are still the most lopsided pair: 2 primes on one thread and 13 on the other, where about 6 and 8 were due. But blocks of five have a thread with 4 where 1 was due and another with none where 2 were due. Blocks of seven have one with 5 where 2 were due.</p>
+      <p id="spreadSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Some threads are dead from the start</h3>
+      <p>A thread that begins with a full block always splits into two factors, the same way a 0101 number does. That's why blocks of one give only 5. When the block size is even, every thread that starts with an even number of 1s divides by 3. So blocks of 4, 6, 8 and 16 lose half their threads or more before the search begins.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The mirrors have no primes at all</h3>
+      <p>1100, 11110000 and the other families that end in a block of zeros are the same numbers multiplied by a power of two. They're all even. Flipping every bit gives an even number too. So the split to look at is between the threads of one family, not between a family and its mirror.</p>
+    </div>
+  </div>
+  <h3>Thread by thread</h3>
+  <div class="tblwrap">
+    <table class="cmp plainish" id="threadTable">
+      <thead><tr><th>Block</th><th>1s at the front</th><th>Expected</th><th>Found</th><th>How many bits long the primes are</th><th>Small primes, in bits</th></tr></thead>
+      <tbody id="threadRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="threadNote"></p>
+</section>
+
 <footer>
   <p class="muted small">The endings are exact and never change: they follow from the rule that builds each family. The whole-number counts are exact up to 100,000 numbers of each family, about 3 billion digits a family. That they keep heading for 10% beyond that is what the counts suggest, not something anyone has proved.</p>
 </footer>
 
 </div>
+<script src="blocks.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

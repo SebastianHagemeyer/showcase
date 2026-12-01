@@ -44,6 +44,10 @@
       </div>
     </div>
     <div class="row">
+      <label class="ctl" for="famPick">Family</label>
+      <select class="pick" id="famPick"><option value="">any</option></select>
+    </div>
+    <div class="row">
       <span class="ctl">Write as</span>
       <div class="seg" role="group" aria-label="How to write the primes">
         <button type="button" data-shown="dec" aria-pressed="true">ordinary digits</button>
@@ -326,6 +330,7 @@
       <h3>One thread of the 000111s is oddly quiet</h3>
       <p>Past row 40 and up to row 30,000, the thread that starts at 3 has 14 primes and the thread that starts at 1 has just one, on row 469. The divisibility rules say they should have about 8 and 7.</p>
       <p>I checked it four ways. A second program built differently found the same primes. Sieving both threads with every prime under 20 million showed no hidden bias. No factoring trick splits the quiet thread's numbers. And sister sequences of the same shape had as many primes as expected. Nothing explains it.</p>
+      <p>Update: I ran the same search on every block size from 1 to 8, and 16. Across 29 threads the spread of primes is what chance gives, and a few other threads are lopsided too. That makes luck the likelier answer. The table is on the <a href="../111000/#h-blocks">000111s page</a>.</p>
       <p>On its own, a gap like the quiet thread's is about a 1 in 160 fluke. Allowing for the twenty or so sequences on this site, finding one this lopsided somewhere is nearer 1 in 9. So it could still be chance, but it's the most interesting open question here.</p>
     </div>
     <div class="fact">

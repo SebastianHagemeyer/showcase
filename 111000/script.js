@@ -276,4 +276,32 @@ draw();
     });
   });
 })();
+/* ---------- other block sizes ---------- */
+// Data from tools/block_search.py and tools/block_spread.py (blocks.js).
+(function(){
+  const B=window.BLOCKS,tb=$("#blockRows"),tt=$("#threadRows");if(!B||!tb||!tt)return;
+  const ending=k=>k<=8?"0".repeat(k)+"1".repeat(k):k+" zeros, then "+k+" ones";
+  const byBlock=new Map();
+  B.threads.forEach(t=>{if(!byBlock.has(t.block))byBlock.set(t.block,[]);byBlock.get(t.block).push(t);});
+  let best=null;
+  byBlock.forEach((ts,k)=>{
+    const live=k===1?[]:ts.filter(t=>t.tested>0);
+    const e=live.reduce((s,t)=>s+t.expected,0),f=live.reduce((s,t)=>s+t.primes.length,0);
+    const tr=h("tr",null,null,tb);h("th",null,String(k),tr);
+    h("td",null,ending(k),tr);h("td",null,live.length+" of "+ts.length,tr);
+    h("td",live.length?null:"dead",live.length?e.toFixed(1):"none",tr);
+    h("td",live.length?null:"dead",live.length?String(f):"none",tr);
+    if(live.length&&(!best||f>best.f))best={k,f,e};
+    live.forEach(t=>{
+      const r=h("tr",null,null,tt);h("th",null,String(k),r);
+      h("td",null,String(t.lead),r);h("td",null,t.expected.toFixed(1),r);h("td",null,String(t.primes.length),r);
+      h("td",null,t.primes.length?t.primes.map(fmt).join(", "):"none",r);
+      h("td",null,t.small_primes.length?t.small_primes.join(", "):"none",r);
+    });
+  });
+  const s=B.spread;
+  $("#blockSay").textContent="Every block size found about as many primes as it was due. Across all "+s.live+" live threads the search found "+s.found+" primes where "+s.expected.toFixed(1)+" were expected. Blocks of two and three have the most only because they pack the most numbers into 20,000 bits. Three, four and eight aren't special.";
+  $("#spreadSay").textContent="Taken together the spread is ordinary. In "+Math.round(s.share*100)+"% of random runs with the same odds, the threads come out at least this uneven. That makes the quiet thread of the 000111s look more like luck than a hidden rule.";
+  $("#threadNote").textContent="Only the live threads are listed. Every number up to "+fmt(B.max_bits)+" bits was sieved with the primes under "+fmt(B.sieve)+", and the survivors were tested. The primes found are probable primes. Each one has that many bits, so the biggest are about 5,400 digits long.";
+})();
 })();
