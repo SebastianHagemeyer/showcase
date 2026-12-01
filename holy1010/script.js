@@ -33,11 +33,34 @@ function need(n){
     }
   });
 }
-let dMode="all";
+let dMode="all",dView="diff";
+function setHead(l,r,c){const s=document.querySelectorAll(".dhead .mid span");s[0].textContent=l;s[1].textContent=r;$(".dhead .r").textContent=c;}
+// One family on its own: each digit's share of all the digits counted so far, against an even 10%.
+// The scale is fixed (3 percentage points fills a bar), so the bars visibly shrink as the counts even out.
+function drawShare(n){
+  const c=counts(dView,n),tot=Math.max(1,c.reduce((x,y)=>x+y,0)),rows=[];
+  for(let d=0;d<10;d++)rows.push({d:d,c:c[d],s:c[d]/tot*100});
+  rows.sort((p,q)=>q.s-p.s||p.d-q.d);
+  const box=$("#diff");box.textContent="";
+  setHead("← under 10%","over 10% →","count");
+  rows.forEach(r=>{
+    const row=h("div","drow",null,box);
+    h("span","d c-"+CAT[r.d],String(r.d),row);
+    const v=r.s-10,tr=h("div","track c-"+CAT[r.d],null,row),w=(Math.min(1,Math.abs(v)/3)*28).toFixed(2);
+    if(Math.abs(v)>0.004){const bar=h("div","bar "+(v>0?"pos":"neg"),null,tr);bar.style.width=w+"%";}
+    const val=h("span","val",r.s.toFixed(2)+"%",tr);
+    if(v>=0)val.style.left="calc(50% + "+w+"% + 7px)";else val.style.right="calc(50% + "+w+"% + 7px)";
+    h("span","cnt",String(r.c),row);
+    row.title="Digit "+r.d+": "+r.c+" of "+tot+" digits";
+  });
+  $("#diffSum").textContent="In the "+(dView==="a"?"0101":"1010")+" family, "+rows[0].d+" is the most common digit ("+rows[0].s.toFixed(2)+"%) and "+rows[9].d+" the least ("+rows[9].s.toFixed(2)+"%). An even split would be 10% each. The bars use a fixed scale, so they shrink as the counts even out.";
+}
 const sgn=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v);
 function counts(k,n){const A=FAM[k].A[n-1],L=FAM[k].L[n-1];return dMode==="all"?A:dMode==="last"?L:A.map((v,i)=>v-L[i]);}
 function drawDiff(){
   const n=STOPS[Number($("#terms").value)];need(n);$("#termsN").textContent=fmt(n);
+  if(dView!=="diff"){drawShare(n);return;}
+  setHead("← fewer","more →","0101 → 1010");
   const a=counts("a",n),b=counts("b",n),rows=[];
   for(let d=0;d<10;d++)rows.push({d:d,a:a[d],b:b[d],v:b[d]-a[d]});
   rows.sort((p,q)=>q.v-p.v||p.d-q.d);
@@ -59,6 +82,11 @@ function drawDiff(){
     "Counted "+fmt(ta)+" digits in the 0101 family and "+fmt(tb)+" in the 1010 family. The biggest gap is "+(sh>=0.1?sh.toFixed(2):sh.toFixed(3))+"% of the digits counted.";
 }
 $("#terms").addEventListener("input",drawDiff);
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
+  dView=b.dataset.view;
+  document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  drawDiff();
+}));
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
   dMode=b.dataset.mode;
   document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));

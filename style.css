@@ -43,4 +43,6 @@ h1 em{font-style:italic}
 .thumb text{fill:var(--on-cat);font:700 15px var(--display);text-anchor:middle}
 .t-evil circle{fill:var(--evil)} .t-good circle{fill:var(--good)} .t-best circle{fill:var(--best)}
 .t-neutral circle{fill:var(--neutral)} .t-gate circle{fill:var(--gate)}
+.t-wave{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.t-a{stroke:var(--good)} .t-b{stroke:var(--best)}
 @media (max-width:480px){.card{grid-template-columns:minmax(0,1fr)}.thumb{max-width:11rem}}

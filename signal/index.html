@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 101010 Signal</title>
+<meta name="description" content="42, 21 and 67 as square waves: why 101010 is the busiest signal a wire can carry, where 3 and 6 hide in it, and why 67 is lopsided.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 101010 Signal</p>
+  <h1>The strongest signal <em>in the universe</em></h1>
+  <p class="lede">That's my name for 101010. One, zero, one, zero: a wire that flips on every single tick. It also happens to be 42. Its shadow is 21. And 3 and 6 are all through it.</p>
+  <div class="scope" id="heroScope" role="img" aria-label="Two square waves scrolling past. The top one reads 101010 and is 42. The bottom one reads 010101 and is 21. It is the same wave, one tick behind."></div>
+</header>
+
+<section aria-labelledby="h-memes">
+  <h2 id="h-memes">Two memes, one wave</h2>
+  <div class="split">
+    <div class="sk">
+      <svg id="sketch" viewBox="0 0 470 290" role="img" aria-label="The bits of 42 and 21 lined up under the place values 32, 16, 8, 4, 2, 1, each with its square wave drawn above it."></svg>
+      <div class="row">
+        <button type="button" class="btn" id="slide" aria-pressed="false">Slide 21 one tick left</button>
+        <span class="muted small" id="slideNote">Top row of numbers: bit positions 6 to 1. Brackets: the three pairs.</span>
+      </div>
+    </div>
+    <div class="txt">
+      <p><b>42</b> is the answer to life, the universe and everything in <i>The Hitchhiker's Guide to the Galaxy</i>. In binary it's 101010.</p>
+      <p><b>21</b> is the answer to "what's 9 + 10?". In binary it's 010101.</p>
+      <p>They're the same wave, one tick apart. Doubling a number moves every bit one place to the left, and 21 doubled is 42. Press the button and watch one turn into the other.</p>
+      <p>Six bits, three pulses, three pairs. Keep an eye on those numbers.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Is 9 + 10 really 21?</h3>
+      <p>In tens, no. It's 19. But count in nines and 19 is written 21: two nines and a one. The meme is correct in base 9.</p>
+    </div>
+    <div class="fact">
+      <h3>And there's a 3 in it</h3>
+      <p>9 is 1001 and 10 is 1010. Keep only the places where they differ and you get 0011, which is 3.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-369">
+  <h2 id="h-369">3, 6 and 9 are built in</h2>
+  <p>Divide each wave by 7 and look what falls out.</p>
+  <div class="trip" id="trip"></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Add the waves and the gaps close</h3>
+      <p>21 fills exactly the slots that 42 leaves empty. Together they make 111111, which is 63. And 3 + 6 = 9.</p>
+    </div>
+    <div class="fact">
+      <h3>Pair the bits and count in fours</h3>
+      <p>My sketch groups the bits in twos. Each pair is one digit in base 4. That turns 21 into 111, 42 into 222 and 63 into 333.</p>
+    </div>
+    <div class="fact">
+      <h3>Why 3 does this</h3>
+      <p>In binary, 3 is 11: a number plus itself one tick later. Multiply 010101 by 3 and the wave gets added to its own shadow. Every gap is filled.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-busy">
+  <h2 id="h-busy">Why nothing can beat it</h2>
+  <p>Strongest isn't about volts. A wire can only do two things: sit high or sit low. The most it can ever do is change on every tick, and 1010 does exactly that. No pattern can be busier.</p>
+  <div class="scope" id="raceScope" role="img" aria-label="Three signals scrolling past: 101010 flipping on every tick, 67 repeating with long flat stretches, and 111111 as a flat line."></div>
+  <p class="muted small">Flips are counted over 42 ticks of each pattern on repeat.</p>
+  <p>That's why real hardware leans on it.</p>
+  <ul class="uses">
+    <li><b>Ethernet.</b> Every frame opens with 56 alternating bits, so the receiver can lock on to the sender's beat before the data arrives.</li>
+    <li><b>Memory tests.</b> Testers write 01010101 and then 10101010 across the bus (55 and AA in hex). Every wire is the opposite of its neighbour, so two wires that are shorted together show up at once.</li>
+    <li><b>Booting a PC.</b> A classic boot sector has to end with the bytes 55 AA, or the BIOS won't start from that disk.</li>
+    <li><b>Serial links.</b> The capital letter U is 01010101, which makes it the standard byte for working out the other end's speed.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-67">
+  <h2 id="h-67">Then there's 67</h2>
+  <p>The other meme number. In binary, 67 is 1000011: one pulse, four ticks of nothing, then a double pulse. It's lopsided.</p>
+  <div class="tool">
+    <form class="row" id="mform">
+      <label for="num" class="small muted">Any number</label>
+      <input class="inp" id="num" type="text" inputmode="numeric" autocomplete="off" value="67">
+      <button type="submit" class="btn">Show its wave</button>
+      <span class="row" id="presets" aria-label="Examples"></span>
+    </form>
+    <p id="mmsg"></p>
+    <svg id="mwave" class="mwave" viewBox="0 0 720 110" role="img" aria-label="The number as a square wave"></svg>
+    <dl class="stats" id="mstats"></dl>
+    <p class="muted small">For comparison, 42 is 101010: 3 ones to 3 zeros, 5 flips out of 5, no flat stretch longer than one tick.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Why flat stretches matter</h3>
+      <p>A receiver keeps time by watching for flips. Give it a long flat stretch and it loses the beat. Real links re-code their data so that can't happen, which is another way of saying they make everything look a bit more like 1010.</p>
+    </div>
+    <div class="fact">
+      <h3>6 and 3, again</h3>
+      <p>67 is 64 + 3, and 64 is 2 to the power of 6. Even the lopsided one is built from a 6 and a 3.</p>
+    </div>
+    <div class="fact">
+      <h3>Say it as six, seven</h3>
+      <p>Read it as two digits and it's worse. 6 is 110 and 7 is 111. Side by side that's 110111: five ones and a single zero.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">"Strongest signal in the universe" is my phrase, not physics. The parts about Ethernet, memory tests, boot sectors and the letter U are how the hardware really works.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

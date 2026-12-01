@@ -29,6 +29,11 @@
       <label for="terms">First <b id="termsN">50</b> numbers of each family</label>
       <input type="range" id="terms" min="0" max="22" step="1" value="4" aria-label="How many numbers of each family to count">
     </div>
+    <div class="seg" role="group" aria-label="What to show">
+      <button type="button" data-view="diff" aria-pressed="true">difference</button>
+      <button type="button" data-view="a" aria-pressed="false">0101 share</button>
+      <button type="button" data-view="b" aria-pressed="false">1010 share</button>
+    </div>
     <div class="seg" role="group" aria-label="Which digits to count">
       <button type="button" data-mode="all" aria-pressed="true">all digits</button>
       <button type="button" data-mode="last" aria-pressed="false">last digit only</button>
@@ -50,7 +55,7 @@
     </div>
     <div class="fact">
       <h3>Does it ever settle?</h3>
-      <p>As raw counts, no. Go out to 5,000 numbers and the gaps are in the thousands. As a share of all the digits counted, yes. The biggest gap is about 5% at 50 numbers, 0.4% at 400 and 0.03% at 5,000. The counts look like they're heading for an even split.</p>
+      <p>As raw counts, no. Go out to 5,000 numbers and the gaps are in the thousands. As a share of all the digits counted, yes. The biggest gap is about 5% at 50 numbers, 0.4% at 400 and 0.03% at 5,000. The counts look like they're heading for an even split. Switch to <b>0101 share</b> or <b>1010 share</b> and slide up to watch each family close in on 10% per digit.</p>
     </div>
     <div class="fact">
       <h3>How my groups land</h3>

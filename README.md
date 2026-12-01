@@ -7,6 +7,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **Holy 1010 Digit Families** (`holy1010/`): two families of binary numbers
   (0101... and 1010...), the decimal digits each one favours, and why 4 2 1,
   3 6 9 and 8 behave so differently.
+- **The 101010 Signal** (`signal/`): 42, 21 and 67 drawn as square waves. Why
+  101010 is the busiest signal a wire can carry, where 3 and 6 hide in it, and
+  why 67 is lopsided.
 
 ## Run it
 
