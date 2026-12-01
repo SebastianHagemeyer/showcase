@@ -332,3 +332,16 @@ table.pl.deep td{min-width:3.3rem}
 .cmp td.dim{color:var(--muted)}
 #b8last td,#b8pairs td{font-family:var(--mono);font-size:.88rem}
 .pick{font:500 .95rem var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;max-width:100%}
+
+/* the 60-hour clocks */
+.clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1.5rem 2.5rem}
+.clocks>div{display:grid;gap:.7rem;align-content:start}
+.hours{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:30rem}
+.hours span{display:grid;justify-items:center;align-content:center;aspect-ratio:1;border-radius:6px;border:1px solid var(--line);font:400 .62rem/1.15 var(--mono);color:var(--muted)}
+.hours span b{font:600 .9rem/1 var(--mono);color:inherit}
+.hours span.live{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.hours span.live.none{background:transparent;color:var(--fg);border:2px solid var(--fg)}
+.keyrow{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.86rem;color:var(--muted)}
+.keyrow span{display:inline-flex;align-items:center;gap:.45rem}
+.keyrow i{width:.85rem;height:.85rem;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.keyrow i.kk{background:var(--fg);border-color:var(--fg)}

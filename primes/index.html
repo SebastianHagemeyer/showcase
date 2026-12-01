@@ -62,6 +62,50 @@
   </div>
 </section>
 
+<section aria-labelledby="h-clock">
+  <h2 id="h-clock">A 60-hour clock for the 67s and 97s</h2>
+  <p>This is the strongest pattern in where these families' primes fall. A 67s number is a power of two plus 3. Count which power it is, and put that count on a clock with 60 hours. Most of the hours can never hold a prime, and every prime ever found sits on one of the others.</p>
+  <div class="clocks">
+    <div>
+      <h3>The 67s: 2 to some power, plus 3</h3>
+      <div class="hours" id="clock67" role="img"></div>
+    </div>
+    <div>
+      <h3>The 97s: 3 times 2 to some power, plus 1</h3>
+      <div class="hours" id="clock97" role="img"></div>
+    </div>
+  </div>
+  <p class="keyrow"><span><i class="kk"></i>live hour, with how many known primes land on it</span><span><i class="kd"></i>dead hour, with the small prime that divides everything on it</span></p>
+  <p class="muted small" id="clockNote"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>38 of the 60 hours are dead for ever</h3>
+      <p>On a dead hour, every number divides by the same small prime: 5, 7, 11, 13 or 61. Take the 67s. Whenever the power leaves 1 after dividing by 4, the number divides by 5. That alone removes a quarter of the clock. Each small prime removes its own slice, on its own short cycle.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Every known prime is on a live hour</h3>
+      <p id="clockAll"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Even powers beat odd ones</h3>
+      <p id="clockEven"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The forecast is about right</h3>
+      <p id="clockCast"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>What the clock can't do</h3>
+      <p>It says where a prime can't be, and how many to expect among the hours left. It doesn't say which live hour gets the next one. On the live hours the primes land with no pattern I can find: I tested counting, registers, groups of two, three and four, and mirrored blocks on the order of the two families, and each one failed on fresh data.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-b3">
   <h2 id="h-b3">The primes in base 3</h2>
   <p>Base 3 counts in threes, with only the digits 0, 1 and 2. The first primes read 2, 10, 12, 21, 102, 111, 122, 201, 212. Switch the list above to <b>base 3</b> to see them all. Three patterns show up.</p>
@@ -365,6 +409,7 @@
 </footer>
 
 </div>
+<script src="clock.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

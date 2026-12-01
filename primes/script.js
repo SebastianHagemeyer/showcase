@@ -312,4 +312,27 @@ const TOP=100000;
   PRIMES.forEach(p=>{const t=p.toString(8);if(t===t.split("").reverse().join(""))pal++;if(t.length>1&&/^(.)\1+$/.test(t))oneDigit.push(p);});
   $("#b8shapes").textContent="Checked on this list: the only prime up to 100,000 written with one digit repeated is "+oneDigit.map(p=>fmt(p)+" ("+p.toString(8)+")").join(", ")+". "+pal+" primes read the same backwards.";
 })();
+/* ---------- the 60-hour clocks ---------- */
+// Data from tools/family_clock.py (clock.js). An hour is the power of two, k, modulo 60.
+(function(){
+  const C=window.CLOCK;if(!C||!$("#clock67"))return;
+  const draw=(id,f,label)=>{
+    const box=$(id);let live=0;
+    for(let hr=0;hr<C.clock;hr++){
+      const dead=f.dead[String(hr)],n=f.known_by_hour[String(hr)]||0;
+      const s=h("span",dead?null:"live"+(n?"":" none"),null,box);
+      h("b",null,dead?"÷"+dead:String(n),s);h("i",null,String(hr),s).style.fontStyle="normal";
+      s.title=dead?"Hour "+hr+": every number here divides by "+dead:"Hour "+hr+": "+n+" known prime"+(n===1?"":"s");
+      if(!dead)live++;
+    }
+    box.setAttribute("aria-label",label+": "+live+" of "+C.clock+" hours can hold a prime. Live hours: "+f.alive.join(", ")+".");
+    return live;
+  };
+  const a=C.families["67s"],b=C.families["97s"];
+  const la=draw("#clock67",a,"The 67s clock"),lb=draw("#clock97",b,"The 97s clock");
+  $("#clockNote").textContent="The small number in each box is the hour: the power of two, divided by 60, remainder kept. For the 67s the row number is the power plus 1, and for the 97s it's the power plus 2. A few tiny primes sit on dead hours because they are the small prime itself: 5, 7, 11 and 13.";
+  $("#clockAll").textContent="All "+a.known+" known 67s primes and all "+b.known+" known 97s primes are on live hours, apart from the tiny ones that are a clock prime themselves. That includes the published ones far past my own search, up to numbers millions of digits long. It has to be so, but it's a good check that the clock is drawn right.";
+  $("#clockEven").textContent="Of the "+la+" live hours on each clock, 14 are even and 8 are odd. So primes should favour even powers about 64 to 36. They do: "+a.even+" of the "+a.known+" known 67s primes have an even power, and "+b.even+" of the "+b.known+" 97s primes.";
+  $("#clockCast").textContent="Sieving every power from 40 to "+fmt(C.limit)+" with all the primes under "+fmt(C.sieve)+" leaves "+(a.survivors/a.rows*100).toFixed(1)+"% of them standing. Those survivors should hold about "+a.expected+" primes for the 67s, and they hold "+a.found+". For the 97s it's "+b.expected+" expected and "+b.found+" found, which is on the low side: about a 1 in 20 shortfall.";
+})();
 })();
