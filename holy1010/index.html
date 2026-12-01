@@ -22,53 +22,62 @@
 
 <section aria-labelledby="h-count">
   <h2 id="h-count">The count that started it</h2>
-  <p>Take the numbers whose binary is nothing but alternating bits. One family ends in 1: <span class="mono">1, 5, 21, 85, 341</span> (binary 1, 101, 10101...). The other ends in 0: <span class="mono">2, 10, 42, 170, 682</span> (binary 10, 1010, 101010...). Each 1010 number is exactly double its 0101 twin.</p>
-  <p>Write both families out in ordinary decimal and count how often each digit shows up. Then subtract: the 1010 count minus the 0101 count. Bars to the right are digits the 1010 family has more of.</p>
+  <p>Take the succession from the signal wall: 1, 10, 101, 1010, 10101... Each step adds one more alternating bit. As ordinary numbers that's <span class="mono">1, 2, 5, 10, 21, 42, 85, 170, 341, 682</span> and on forever.</p>
+  <p>Write those numbers out and tally every digit you see. 170 adds one 1, one 7 and one 0. The chart is that tally: how often each digit from 0 to 9 has turned up so far.</p>
+  <p>The succession is two families woven together. Every second number ends in binary 1 (<span class="mono">1, 5, 21, 85</span>: the 0101 family). The ones in between end in binary 0 (<span class="mono">2, 10, 42, 170</span>: the 1010 family), and each is double the number before it. You can tally them all together, one family at a time, or see the difference between the two.</p>
   <div class="tool">
     <div class="row">
-      <label for="terms">First <b id="termsN">50</b> numbers of each family</label>
-      <input type="range" id="terms" min="0" max="27" step="1" value="4" aria-label="How many numbers of each family to count">
+      <label for="terms">First <b id="termsN">100</b> <span id="termsWhat">numbers of the succession</span></label>
+      <input type="range" id="terms" min="0" max="27" step="1" value="4" aria-label="How many numbers to count">
     </div>
-    <div class="seg" role="group" aria-label="What to show">
-      <button type="button" data-view="diff" aria-pressed="true">difference</button>
-      <button type="button" data-view="a" aria-pressed="false">0101 share</button>
-      <button type="button" data-view="b" aria-pressed="false">1010 share</button>
+    <div class="row">
+      <span class="ctl">Show</span>
+      <div class="seg" role="group" aria-label="Which numbers to tally">
+        <button type="button" data-view="both" aria-pressed="true">all together</button>
+        <button type="button" data-view="a" aria-pressed="false">0101 only</button>
+        <button type="button" data-view="b" aria-pressed="false">1010 only</button>
+        <button type="button" data-view="diff" aria-pressed="false">difference</button>
+      </div>
     </div>
-    <div class="seg" role="group" aria-label="Which digits to count">
-      <button type="button" data-mode="all" aria-pressed="true">all digits</button>
-      <button type="button" data-mode="first" aria-pressed="false">first digit</button>
-      <button type="button" data-mode="last" aria-pressed="false">last digit</button>
-      <button type="button" data-mode="mid" aria-pressed="false">the middle</button>
+    <div class="row">
+      <span class="ctl">Count</span>
+      <div class="seg" role="group" aria-label="Which part of each number to count">
+        <button type="button" data-mode="all" aria-pressed="true">whole numbers</button>
+        <button type="button" data-mode="first" aria-pressed="false">first digit only</button>
+        <button type="button" data-mode="last" aria-pressed="false">last digit only</button>
+        <button type="button" data-mode="mid" aria-pressed="false">middle digits only</button>
+      </div>
     </div>
-    <div class="dhead" aria-hidden="true"><span>digit</span><span class="mid"><span>&larr; fewer</span><span>more &rarr;</span></span><span class="r">0101 &rarr; 1010</span></div>
+    <label class="check" for="zoom"><input type="checkbox" id="zoom"> Zoom in on the gaps from an even 10%</label>
+    <div class="dhead" aria-hidden="true"><span>digit</span><span class="mid"><span></span><span></span></span><span class="r"></span></div>
     <div class="diff" id="diff"></div>
     <p id="diffSum"></p>
-    <p class="muted small">Bar colours are my groups. 0 has no label, so it's grey. The small numbers are the two counts: 0101 family first, then 1010. Sizes above 10,000 were counted ahead of time, because 100,000 numbers is three billion digits a family.</p>
+    <p class="muted small">Bar colours are my groups (0 has none, so it's grey). The number on the right is how many times that digit turned up. Sizes above 10,000 were counted ahead of time, because 100,000 numbers is three billion digits a family.</p>
   </div>
   <div class="facts">
     <div class="fact">
       <h3>2, 0, 5 and 1 get a built-in push</h3>
-      <p>Every 0101 number ends in 1 or 5. Every 1010 number ends in 2 or 0. So doubling takes away a 1 or a 5 and hands back a 2 or a 0, once per number. Switch to <b>last digit</b> and it's exact at every size: plus or minus half the count. In <b>all digits</b> it's only a push. The other digits wobble by about as much, so 2 and 1 sometimes land on the wrong side. At 1,000 numbers, 2 is slightly negative.</p>
+      <p>Every 0101 number ends in 1 or 5. Every 1010 number ends in 2 or 0. So doubling takes away a 1 or a 5 and hands back a 2 or a 0, once per number. Pick <b>difference</b> and <b>last digit only</b> and it's exact at every size: plus or minus half the count. With <b>whole numbers</b> it's only a push. The other digits wobble by about as much, so 2 and 1 sometimes land on the wrong side. At 1,000 numbers, 2 is slightly negative.</p>
     </div>
     <div class="fact">
       <h3>6 and 3 are the surprise</h3>
-      <p>At 50 numbers they're the two biggest movers, in opposite directions, and the last digit doesn't explain either. They're also the pair that swap under doubling on the dial below. Tempting. But drag the slider up. By 400 numbers 6 has flipped to a small plus and 3 is back near zero. By 1,000 it's 6 that is well up. Each digit takes a turn at the extremes, which is what a lucky streak looks like.</p>
+      <p>In the <b>difference</b> view, at 50 numbers of each family, they're the two biggest movers, in opposite directions, and the last digit doesn't explain either. They're also the pair that swap under doubling on the dial below. Tempting. But drag the slider up. By 400 numbers 6 has flipped to a small plus and 3 is back near zero. By 1,000 it's 6 that is well up. Each digit takes a turn at the extremes, which is what a lucky streak looks like.</p>
     </div>
     <div class="fact">
       <h3>The first digit holds too</h3>
-      <p>No number starts with 0, and about 30% of them start with 1. Then 17.6% with 2, 12.5% with 3, and down to 4.6% with 9. That's Benford's law. Switch to <b>first digit</b> and one family's share, and it looks the same at 1,000 numbers as at 100,000.</p>
+      <p>No number starts with 0, and about 30% of them start with 1. Then 17.6% with 2, 12.5% with 3, and down to 4.6% with 9. That's Benford's law. Switch to <b>first digit only</b> and it looks the same at 1,000 numbers as at 100,000.</p>
     </div>
     <div class="fact">
       <h3>The middle is where nothing holds</h3>
-      <p>Take off the first and last digit and look at <b>the middle</b>. I ran it out to 100,000 numbers. The order of the digits reshuffles at every size, and every digit ends up between 9.999% and 10.001%. It behaves like dice.</p>
+      <p>Take off the first and last digit and count <b>middle digits only</b>. I ran it out to 100,000 numbers. The order of the digits reshuffles at every size, and every digit ends up between 9.999% and 10.001%. It behaves like dice.</p>
     </div>
     <div class="fact">
       <h3>Does it ever settle?</h3>
-      <p>As raw counts, no. Go out to 5,000 numbers and the gaps are in the thousands. As a share of all the digits counted, yes. The biggest gap is about 5% at 50 numbers, 0.4% at 400 and 0.03% at 5,000. The counts look like they're heading for an even split. Switch to <b>0101 share</b> or <b>1010 share</b> and slide up to watch each family close in on 10% per digit.</p>
+      <p>The raw gaps between the two families don't: go out to 5,000 numbers and they're in the thousands. As a share of all the digits counted, it does. The biggest gap is about 5% at 50 numbers, 0.4% at 400 and 0.03% at 5,000. The counts look like they're heading for an even split. Slide up in any view and every digit closes in on 10%. Tick <b>Zoom in</b> to see the gaps that are left.</p>
     </div>
     <div class="fact">
       <h3>How my groups land</h3>
-      <p>At 50 numbers the groups don't split into plus and minus. Good holds both the biggest rise (3) and the biggest drop (6). Evil has 2 going up while 4 and 1 go down. Best (7) and the unplaced 8 both rise a little, and neutral 5 drops. The families further down come from a different place: what doubling does to digital roots.</p>
+      <p>In the <b>difference</b> view at 50 numbers, the groups don't split into plus and minus. Good holds both the biggest rise (3) and the biggest drop (6). Evil has 2 going up while 4 and 1 go down. Best (7) and the unplaced 8 both rise a little, and neutral 5 drops. The families further down come from a different place: what doubling does to digital roots.</p>
     </div>
   </div>
 </section>

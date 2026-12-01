@@ -40,7 +40,8 @@ function need(n){
     }
   });
 }
-let dMode="all",dView="diff";
+let dMode="all",dView="both",dZoom=false;
+const who=()=>dView==="both"?"the whole succession":"the "+(dView==="a"?"0101":"1010")+" family";
 function setHead(l,r,c){const s=document.querySelectorAll(".dhead .mid span");s[0].textContent=l;s[1].textContent=r;$(".dhead .r").textContent=c;}
 // One family on its own: each digit's share of all the digits counted so far, against an even 10%.
 // The scale is fixed (3 percentage points fills a bar), so the bars visibly shrink as the counts even out.
@@ -62,17 +63,40 @@ function drawShare(n){
     h("span","cnt",String(r.c),row);
     row.title="Digit "+r.d+": "+r.c+" of "+tot+" digits";
   });
-  $("#diffSum").textContent="In the "+(dView==="a"?"0101":"1010")+" family, "+rows[0].d+" is the most common digit ("+rows[0].s.toFixed(dp)+"%) and "+rows[9].d+" the least ("+rows[9].s.toFixed(dp)+"%). An even split would be 10% each. "+(ends?(dMode==="first"?"First digits never even out: this is Benford's law.":"Last digits never even out: the rule that builds the family fixes them."):"The bars use a fixed scale, so they shrink as the counts even out.");
+  $("#diffSum").textContent="In "+who()+", "+rows[0].d+" is the most common digit ("+rows[0].s.toFixed(dp)+"%) and "+rows[9].d+" the least ("+rows[9].s.toFixed(dp)+"%). An even split would be 10% each. "+(ends?(dMode==="first"?"First digits never even out: this is Benford's law.":"Last digits never even out: the rule that builds the family fixes them."):"The bars use a fixed scale, so they shrink as the counts even out.");
+}
+// The plain tally: digits 0 to 9 in order, bars from zero, share and count beside each.
+function drawFreq(n){
+  const c=counts(dView,n),tot=Math.max(1,c.reduce((x,y)=>x+y,0)),mx=Math.max(1,Math.max.apply(null,c));
+  const sh=c.map(v=>v/tot*100),hi=Math.max.apply(null,sh),lo=Math.min.apply(null,sh),dp=hi-lo<0.5?(hi-lo<0.02?4:3):2;
+  const box=$("#diff");box.textContent="";
+  setHead("share of all the digits counted","","count");
+  for(let d=0;d<10;d++){
+    const row=h("div","drow",null,box);
+    h("span","d c-"+CAT[d],String(d),row);
+    const tr=h("div","track zero c-"+CAT[d],null,row),w=(c[d]/mx*70).toFixed(2);
+    if(c[d]){const bar=h("div","bar from0",null,tr);bar.style.width=w+"%";}
+    h("span","val",sh[d].toFixed(dp)+"%",tr).style.left="calc("+w+"% + 7px)";
+    h("span","cnt",fmt(c[d]),row);
+    row.title="Digit "+d+": "+fmt(c[d])+" of "+fmt(tot)+" digits";
+  }
+  const pick=v=>sh.map((s,d)=>s===v?d:-1).filter(d=>d>=0).join(" and ");
+  $("#diffSum").textContent="Counted "+fmt(tot)+" digits across the first "+fmt(dView==="both"?2*n:n)+" numbers of "+who()+". Most common: "+pick(hi)+" ("+hi.toFixed(dp)+"%). Least common: "+pick(lo)+" ("+lo.toFixed(dp)+"%). An even split would be 10% each."+
+    (dMode==="first"?" First digits never even out: this is Benford's law.":dMode==="last"?" Last digits never even out: the rule that builds the succession fixes them.":"");
 }
 const sgn=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v);
 function counts(k,n){
+  if(k==="both"){const a=counts("a",n),b=counts("b",n);return a.map((v,i)=>v+b[i]);} // the whole succession is the two families together
   const p=PRE[n],A=p?p[k].all:FAM[k].A[n-1],F=p?p[k].first:FAM[k].F[n-1],L=p?p[k].last:FAM[k].L[n-1];
   if(dMode==="all")return A;if(dMode==="first")return F;if(dMode==="last")return L;
   const one=SINGLE[k](n);return A.map((v,i)=>v-F[i]-L[i]+one[i]); // the middle: everything between the first and last digit
 }
 function drawDiff(){
-  const n=STOPS[Number($("#terms").value)];need(n);$("#termsN").textContent=fmt(n);
-  if(dView!=="diff"){drawShare(n);return;}
+  const n=STOPS[Number($("#terms").value)];need(n);
+  $("#termsN").textContent=fmt(dView==="both"?2*n:n);
+  $("#termsWhat").textContent=dView==="both"?"numbers of the succession":dView==="diff"?"numbers of each family":"numbers of "+who();
+  $("#zoom").disabled=dView==="diff";
+  if(dView!=="diff"){(dZoom?drawShare:drawFreq)(n);return;}
   setHead("← fewer","more →","0101 → 1010");
   const a=counts("a",n),b=counts("b",n),rows=[];
   for(let d=0;d<10;d++)rows.push({d:d,a:a[d],b:b[d],v:b[d]-a[d]});
@@ -95,6 +119,7 @@ function drawDiff(){
     "Counted "+fmt(ta)+" digits in the 0101 family and "+fmt(tb)+" in the 1010 family. The biggest gap is "+(sh>=0.1?sh.toFixed(2):sh.toFixed(3))+"% of the digits counted.";
 }
 $("#terms").addEventListener("input",drawDiff);
+$("#zoom").addEventListener("change",e=>{dZoom=e.target.checked;drawDiff();});
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
   dView=b.dataset.view;
   document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));

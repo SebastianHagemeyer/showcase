@@ -75,6 +75,11 @@ input[type="range"]{accent-color:var(--fg);width:min(100%,18rem)}
 input[type="range"]:focus-visible{outline:2px solid var(--trail);outline-offset:4px}
 @media (max-width:520px){.dhead,.drow{grid-template-columns:1.9rem minmax(0,1fr);gap:0 .5rem}.dhead .r{display:none}.drow .d{grid-row:1 / span 2}.drow .cnt{grid-column:2;text-align:center;font-size:.66rem;line-height:1.1;margin-top:-.2rem}.diff{gap:.5rem}.dhead{font-size:.68rem}.seg button{font-size:.85rem;padding:.4rem .7rem}}
 
+.ctl{font:400 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:3.2rem}
+.track.zero{border-left:1px solid var(--edge)}
+.track.zero::before{display:none}
+.bar.from0{left:0;border-radius:0 4px 4px 0}
+
 /* dial */
 .dialsec{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2rem 2.5rem;align-items:center}
 .dialbox,.dialside{display:grid;gap:1rem;min-width:0}
