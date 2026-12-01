@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modulo</title>
+<meta name="description" content="What's left over after dividing: a 24-hour clock that shows where primes can live, a pattern that never repeats, and a pen that draws 4,232 pictures from one number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Modulo</p>
+  <h1>Round and round: <em>modulo</em></h1>
+  <p class="lede">Modulo means what's left over after dividing. 17 modulo 5 is 2. It sounds small, but every loop on this site is a modulo in disguise: a last digit is a number modulo 10, and a digital root is a number modulo 9. This page is about what happens when several of them run at once.</p>
+</header>
+
+<section aria-labelledby="h-clock">
+  <h2 id="h-clock">The 24-hour clock</h2>
+  <p>Take any number modulo 3 and modulo 8. Modulo 3 says which trio it's in. Modulo 8 is its last three bits. Put the two together and you get the number modulo 24, which is an hour on a 24-hour clock. Modulo 1 is always 0, because everything divides by 1.</p>
+  <div class="clockwrap">
+    <svg id="clock" class="clock" role="img"></svg>
+    <div>
+      <p id="clockNote" aria-live="polite"></p>
+      <div class="tblwrap">
+        <table class="cmp">
+          <thead><tr><th>Family</th><th>Modulo 3</th><th>Modulo 8</th><th>Hours</th><th>Rows on a prime hour</th></tr></thead>
+          <tbody id="clockRows"></tbody>
+        </table>
+      </div>
+      <p class="muted small">Tap a family to see its hours on the clock. Filled hours are the eight where a prime bigger than 3 can land.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Primes only live on eight of the hours</h3>
+      <p>1, 5, 7, 11, 13, 17, 19 and 23. Every other hour shares a factor with 24, so every number on it divides by 2 or by 3.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The 67s and 97s never leave the prime hours</h3>
+      <p>The 97s sit on hour 1 for ever. The 67s swap between 11 and 19. Every row of both is on an hour where a prime can live, and they're the two original families richest in primes.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The 101s lose half their rows</h3>
+      <p>They swap between hour 9 and hour 17. Nothing on hour 9 can be prime, so half the family is gone before any search starts. The even families lose everything.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every prime, squared, lands on hour 1</h3>
+      <p>25, 49, 121, 169, 289: all one more than a multiple of 24. Hour 1 is the 97s' hour, and the 97s contain 25 and 49.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-sieve">
+  <h2 id="h-sieve">Crossing out</h2>
+  <p>A modulo family is the simplest pattern there is: a mark on every 2nd number, or every 3rd, or every 5th. Tick the boxes to cross out one family at a time and watch what's left.</p>
+  <div class="tool">
+    <div class="checks" role="group" aria-label="Which multiples to cross out">
+      <span class="ctl">Cross out multiples of</span>
+      <label class="check"><input type="checkbox" data-cross="2" checked> 2</label>
+      <label class="check"><input type="checkbox" data-cross="3" checked> 3</label>
+      <label class="check"><input type="checkbox" data-cross="5"> 5</label>
+      <label class="check"><input type="checkbox" data-cross="7"> 7</label>
+      <label class="check"><input type="checkbox" data-cross="11"> 11</label>
+      <label class="check"><input type="checkbox" data-cross="13"> 13</label>
+    </div>
+    <div class="sievewrap"><div class="sieve" id="sieve" role="img" aria-label="The numbers 1 to 210 in rows of 30. Crossed-out numbers are faint, primes are filled, and numbers that are left but not prime are outlined."></div></div>
+    <p id="sieveSum" aria-live="polite"></p>
+    <p class="keyrow"><span><i class="kk"></i>left, and prime</span><span><i class="kw"></i>left, but not prime yet</span></p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>What's left is the primes</h3>
+      <p>Cross out the multiples of 2, 3, 5, 7, 11 and 13 and every number left under 210 is prime. This is the oldest way of finding primes there is. It's about 2,200 years old.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The long, not expected time</h3>
+      <p>One family repeats every 2 places. Two of them together repeat every 6. Then 30, then 210, then 2,310, then 30,030. Each new family multiplies the wait, because the patterns only line up when every one of them comes round at once.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Why primes never fall into a loop</h3>
+      <p>Every family on this site has a last-digit loop because it's built from one or two modulos. The primes are built from all of them at once, and that pattern's repeat keeps running away. So there's no loop to find.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pf">
+  <h2 id="h-pf">The prime family</h2>
+  <p>That gives one more family: a 1 on every prime row and a 0 on every other row, adding one bit on the right each time, the same way as the <a href="../fib/">Fibonacci family</a>.</p>
+  <div class="tool">
+    <div class="pfrows" id="pfRows"></div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>0, 1, 3, 6, 13, 26, 53, 106...</h3>
+      <p>It doubles on every row that isn't prime, and doubles and adds 1 on every row that is. Every row is about 41.47% of the power of two above it. That number is called the prime constant, and it isn't a fraction, because the pattern never repeats.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Its primes can only sit on prime rows</h3>
+      <p>On any other row the last bit is 0, so the number is even. Row 3 gives 3, row 5 gives 13 and row 7 gives 53: primes on prime rows, made of primes.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>How many it has</h3>
+      <p id="pfPrimes">Its first primes are on rows 3, 5 and 7.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Its digital roots are perfectly level</h3>
+      <p>Over the first 10,000 rows every digital root from 1 to 9 turns up about 11% of the time. The Fibonacci family spends nine rows in ten on the doubling loop. This one shows no favourite at all.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-add">
+  <h2 id="h-add">Adding instead of crossing out</h2>
+  <p>Stack every modulo family on top of the others and count how many marks land on each place. Place 12 gets six, one each from the families for 1, 2, 3, 4, 6 and 12.</p>
+  <div class="divs" id="divs" role="img" aria-label="How many modulo families mark each of the places 1 to 24. It is the number of ways each place number divides."></div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Each place counts its own divisors</h3>
+      <p>A place gets a mark from every number that divides it. The places with just two marks are the primes: only 1 and the number itself divide them.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Add them all up and you get 1.6067</h3>
+      <p>As a fraction, the family that marks every 2nd place is a third, every 3rd place is a seventh, and every 4th is a fifteenth. Add the whole lot and the total settles at 1.6067. It has a name, the Erd&#337;s&ndash;Borwein constant, and it was proved in 1948 that it isn't a fraction either.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pen">
+  <h2 id="h-pen">One number, 4,232 pictures</h2>
+  <p>This is an old program of mine, and it's the same idea drawn. A pen moves one step at a time inside a box and bounces off the walls. Every time the step count is a multiple of the chosen number, the pen turns 15 degrees and moves one notch round the colour wheel. That's all it does.</p>
+  <div class="tool">
+    <div class="penbox">
+      <canvas id="pen" width="400" height="400" role="img" aria-label="A coloured line drawing built up by a pen that turns and changes colour every so many steps."></canvas>
+      <div style="display:grid;gap:.9rem;align-content:start">
+        <form class="row" id="penForm">
+          <label class="ctl" for="penNum">Number</label>
+          <input class="inp" id="penNum" type="number" min="1" max="5000" value="67" inputmode="numeric">
+          <button type="submit" class="btn">Draw</button>
+        </form>
+        <div class="row" aria-label="Numbers to try">
+          <button type="button" class="btn sm" data-pen="21">21</button>
+          <button type="button" class="btn sm" data-pen="42">42</button>
+          <button type="button" class="btn sm" data-pen="67">67</button>
+          <button type="button" class="btn sm" data-pen="97">97</button>
+          <button type="button" class="btn sm" data-pen="313">313</button>
+          <button type="button" class="btn sm" data-pen="666">666</button>
+        </div>
+        <label class="check" for="penCreep"><input type="checkbox" id="penCreep" checked> Let the number creep up by 1 every 7,000 steps, as the original did</label>
+        <p class="muted small" id="penStatus" aria-live="off"></p>
+        <p id="penFacts"></p>
+      </div>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Three rhythms at once</h3>
+      <p>The turning comes round every 24 turns. The colour comes round every 360. The walls flip the pen on a beat of their own. The picture is what you get while all three drift in and out of step, and that takes far longer than any one of them.</p>
+    </div>
+    <div class="fact">
+      <h3>Why a tiny change makes a new picture</h3>
+      <p>Move the number by 1 and every turn happens slightly later, so the pen meets each wall at a different point. After a few bounces the path has nothing in common with the last one. That's how one rule gave 4,232 different pictures.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The clock, the crossing-out and the pen all run in your browser. The prime family's list of primes was worked out ahead of time by tools/prime_family_search.py in this site's code. The big ones passed the standard tests but aren't formally proved.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

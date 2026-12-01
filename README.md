@@ -34,6 +34,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   them, row by row. A live mixer, the new families that come out (Jacobsthal,
   Thabit, the sevenths...), and what can be proved about them.
 
+- **Modulo** (`modulo/`): the families on a 24-hour clock (modulo 3 and modulo 8
+  together), crossing out multiples to leave the primes, the prime family, and
+  an old pen-drawing program rebuilt for the browser.
+
 - **All the Families** (`families/`): all eight families in two tables, and the
   rules that hold for every one of them.
 

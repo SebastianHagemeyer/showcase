@@ -1,0 +1,1 @@
+{"max_row": 20000, "tested": 2262, "heavy": 190, "primes": [{"row": 3, "digits": 1, "value": "3"}, {"row": 5, "digits": 2, "value": "13"}, {"row": 7, "digits": 2, "value": "53"}, {"row": 29, "digits": 9, "value": "222630977"}, {"row": 73, "digits": 22, "value": null}, {"row": 2131, "digits": 642, "value": null}, {"row": 4211, "digits": 1268, "value": null}]}
