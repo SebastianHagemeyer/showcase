@@ -170,6 +170,57 @@
   </div>
 </section>
 
+<section aria-labelledby="h-shift">
+  <h2 id="h-shift">Shifting by Fibonacci</h2>
+  <p>The gaps between three of the families are 2, 3 and 5, which are Fibonacci numbers. So what happens if you keep going and shift a family by each Fibonacci number in turn? The 101s are a power of two plus 1 and the 67s are a power of two plus 3. The 97s are three times a power of two, plus 1. This table swaps that last number for each Fibonacci number and counts the primes in the first 3,000 rows.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Shift</th><th>Power of two, plus the shift</th><th>3 &times; a power of two, plus the shift</th></tr></thead>
+      <tbody>
+        <tr><th>+1</th><td>5 (the 101s)</td><td>21 (the 97s)</td></tr>
+        <tr><th>+2</th><td>0</td><td>0</td></tr>
+        <tr><th>+3</th><td>25 (the 67s)</td><td>0</td></tr>
+        <tr><th>+5</th><td>11</td><td>39</td></tr>
+        <tr><th>+8</th><td>0</td><td>0</td></tr>
+        <tr><th>+13</th><td>9</td><td>40</td></tr>
+        <tr><th>+21</th><td>26</td><td>0</td></tr>
+        <tr><th>+34</th><td>0</td><td>0</td></tr>
+        <tr><th>+55</th><td>14</td><td>54</td></tr>
+        <tr><th>+89</th><td>12</td><td>31</td></tr>
+        <tr><th>+144</th><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every third Fibonacci shift kills the family</h3>
+      <p>2, 8, 34 and 144 are even. Add an even number to a power of two and the answer is always even, so there are no primes at all. On the 97s side, 3 and 21 do the same job, because every number then divides by 3.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The 97s shifted by 55 beat everything</h3>
+      <p>54 primes in 3,000 rows, against 21 for the 97s themselves. On the other side the best shift is 21, with 26, just ahead of the 67s.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>A shift shields the family from its own factors</h3>
+      <p>If a prime divides the shift, it can never divide the shifted number, because it would have to divide the power of two as well. 55 is 5 &times; 11, so the 97s shifted by 55 are never hit by 5 or 11. 21 is 3 &times; 7, so a power of two plus 21 is never hit by 3 or 7.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>So it's the factors, not Fibonacci</h3>
+      <p>Build a shift on purpose out of small primes and you get rich families without Fibonacci. A power of two plus 105 (3 &times; 5 &times; 7) has 48 primes in 3,000 rows. Three times a power of two plus 85,085 (5 &times; 7 &times; 11 &times; 13 &times; 17) has 63, the most of anything I've tried. It isn't a perfect dial, though: some built shifts land in the 20s and 30s.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Fibonacci rows of the 67s start perfectly, then stop</h3>
+      <p>Rows 2, 3, 5, 8 and 13 of the 67s are all prime: 3, 7, 19, 131 and 4,099. Row 21 isn't, and neither is any of the next fifteen Fibonacci rows, up to row 17,711.</p>
+    </div>
+  </div>
+  <p class="muted small">Counts are from tools/shift_search.py in this site's code.</p>
+</section>
+
 <section aria-labelledby="h-proof">
   <h2 id="h-proof">What can actually be proved</h2>
   <p>The endings of these families clearly aren't random, so it's fair to ask whether that gives a proof of something. It does. Here's what can be proved, and where it stops.</p>
