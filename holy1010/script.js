@@ -15,18 +15,25 @@ const root=n=>{const r=Number(n%9n);return r===0?9:r;};
 // because the numbers get long: the 10,000th has about 6,000 digits.
 // Each number is kept as a list of 7-digit chunks (lowest first), so the next one
 // (4x + 1 or 4x + 2) and its digit count are plain arithmetic. BigInt-to-text was far too slow here.
-const STOPS=[10,20,30,40,50,60,70,80,90,100,150,200,250,300,400,500,750,1000,1500,2000,3000,4000,5000,7500,10000];
+const STOPS=[10,20,30,40,50,60,70,80,90,100,150,200,250,300,400,500,750,1000,1500,2000,3000,4000,5000,7500,10000,20000,50000,100000];
+// Past 10,000 the counting is too slow for a browser (100,000 numbers is three billion digits a family),
+// so those sizes were counted ahead of time with tools/count_families.js and are stored here.
+const LIVE_MAX=10000;
+const PRE={"20000":{"a":{"all":[12037246,12052759,12041408,12038331,12040894,12041215,12042273,12042668,12039292,12042390],"first":[0,6020,3522,2499,1937,1584,1339,1160,1024,915],"last":[0,10000,0,0,0,10000,0,0,0,0]},"b":{"all":[12043960,12040523,12048566,12046466,12041629,12042447,12041672,12035951,12040833,12042451],"first":[0,6022,3521,2499,1939,1583,1339,1160,1022,915],"last":[10000,0,10000,0,0,0,0,0,0,0]}},"50000":{"a":{"all":[75247657,75269551,75263397,75270392,75250249,75272357,75249330,75250610,75262667,75254973],"first":[0,15049,8805,6249,4843,3960,3346,2900,2559,2289],"last":[0,25000,0,0,0,25000,0,0,0,0]},"b":{"all":[75263620,75271448,75263861,75255020,75269414,75244593,75268428,75264631,75250977,75254245],"first":[0,15054,8803,6246,4848,3957,3349,2900,2556,2287],"last":[25000,0,25000,0,0,0,0,0,0,0]}},"100000":{"a":{"all":[301004932,301073750,301048756,301034620,301017526,301060319,301018028,301008913,301043019,301022485],"first":[0,30104,17610,12492,9692,7917,6695,5800,5115,4575],"last":[0,50000,0,0,0,50000,0,0,0,0]},"b":{"all":[301048134,301047219,301060534,301031244,301045099,301012570,301048294,301029345,301007625,301032386],"first":[0,30102,17609,12495,9690,7920,6694,5798,5116,4576],"last":[50000,0,50000,0,0,0,0,0,0,0]}}};
 const FAM={a:{add:1,q:[1]},b:{add:2,q:[2]}};
-["a","b"].forEach(k=>{const f=FAM[k];f.all=new Array(10).fill(0);f.last=new Array(10).fill(0);f.A=[];f.L=[];});
+["a","b"].forEach(k=>{const f=FAM[k];f.all=new Array(10).fill(0);f.first=new Array(10).fill(0);f.last=new Array(10).fill(0);f.A=[];f.F=[];f.L=[];});
+// The only one-digit numbers are 1 and 5 (0101) and 2 (1010). Their single digit is both first and last.
+const SINGLE={a:n=>[0,1,0,0,0,n>1?1:0,0,0,0,0],b:()=>[0,0,1,0,0,0,0,0,0,0]};
 function need(n){
+  n=Math.min(n,LIVE_MAX);
   ["a","b"].forEach(k=>{
     const f=FAM[k],q=f.q;
     while(f.A.length<n){
       const top=q.length-1;
       for(let i=0;i<top;i++){let v=q[i];for(let j=0;j<7;j++){f.all[v%10]++;v=(v/10)|0;}}
-      let v=q[top];do{f.all[v%10]++;v=(v/10)|0;}while(v>0);
-      f.last[q[0]%10]++;
-      f.A.push(f.all.slice());f.L.push(f.last.slice());
+      let v=q[top],lead=0;do{lead=v%10;f.all[lead]++;v=(v/10)|0;}while(v>0);
+      f.first[lead]++;f.last[q[0]%10]++;
+      f.A.push(f.all.slice());f.F.push(f.first.slice());f.L.push(f.last.slice());
       let c=f.add;
       for(let i=0;i<q.length;i++){const t=q[i]*4+c;q[i]=t%10000000;c=(t/10000000)|0;}
       if(c)q.push(c);
@@ -41,23 +48,28 @@ function drawShare(n){
   const c=counts(dView,n),tot=Math.max(1,c.reduce((x,y)=>x+y,0)),rows=[];
   for(let d=0;d<10;d++)rows.push({d:d,c:c[d],s:c[d]/tot*100});
   rows.sort((p,q)=>q.s-p.s||p.d-q.d);
-  const dp=rows[0].s-rows[9].s<0.5?3:2; // show a third decimal once the digits are this close
+  const dp=rows[0].s-rows[9].s<0.5?(rows[0].s-rows[9].s<0.02?4:3):2; // more decimals as the digits close in
+  const ends=dMode==="first"||dMode==="last",full=ends?45:3; // percentage points that fill a bar
   const box=$("#diff");box.textContent="";
   setHead("← under 10%","over 10% →","count");
   rows.forEach(r=>{
     const row=h("div","drow",null,box);
     h("span","d c-"+CAT[r.d],String(r.d),row);
-    const v=r.s-10,tr=h("div","track c-"+CAT[r.d],null,row),w=(Math.min(1,Math.abs(v)/3)*28).toFixed(2);
+    const v=r.s-10,tr=h("div","track c-"+CAT[r.d],null,row),w=(Math.min(1,Math.abs(v)/full)*28).toFixed(2);
     if(Math.abs(v)>0.004){const bar=h("div","bar "+(v>0?"pos":"neg"),null,tr);bar.style.width=w+"%";}
     const val=h("span","val",r.s.toFixed(dp)+"%",tr);
     if(v>=0)val.style.left="calc(50% + "+w+"% + 7px)";else val.style.right="calc(50% + "+w+"% + 7px)";
     h("span","cnt",String(r.c),row);
     row.title="Digit "+r.d+": "+r.c+" of "+tot+" digits";
   });
-  $("#diffSum").textContent="In the "+(dView==="a"?"0101":"1010")+" family, "+rows[0].d+" is the most common digit ("+rows[0].s.toFixed(dp)+"%) and "+rows[9].d+" the least ("+rows[9].s.toFixed(dp)+"%). An even split would be 10% each. The bars use a fixed scale, so they shrink as the counts even out.";
+  $("#diffSum").textContent="In the "+(dView==="a"?"0101":"1010")+" family, "+rows[0].d+" is the most common digit ("+rows[0].s.toFixed(dp)+"%) and "+rows[9].d+" the least ("+rows[9].s.toFixed(dp)+"%). An even split would be 10% each. "+(ends?(dMode==="first"?"First digits never even out: this is Benford's law.":"Last digits never even out: the rule that builds the family fixes them."):"The bars use a fixed scale, so they shrink as the counts even out.");
 }
 const sgn=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v);
-function counts(k,n){const A=FAM[k].A[n-1],L=FAM[k].L[n-1];return dMode==="all"?A:dMode==="last"?L:A.map((v,i)=>v-L[i]);}
+function counts(k,n){
+  const p=PRE[n],A=p?p[k].all:FAM[k].A[n-1],F=p?p[k].first:FAM[k].F[n-1],L=p?p[k].last:FAM[k].L[n-1];
+  if(dMode==="all")return A;if(dMode==="first")return F;if(dMode==="last")return L;
+  const one=SINGLE[k](n);return A.map((v,i)=>v-F[i]-L[i]+one[i]); // the middle: everything between the first and last digit
+}
 function drawDiff(){
   const n=STOPS[Number($("#terms").value)];need(n);$("#termsN").textContent=fmt(n);
   if(dView!=="diff"){drawShare(n);return;}

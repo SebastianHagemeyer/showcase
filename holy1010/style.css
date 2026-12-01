@@ -58,7 +58,7 @@ b,strong{font-weight:600}
 .c-neutral{--c:var(--neutral)} .c-gate{--c:var(--gate)} .c-none{--c:var(--none)}
 
 /* count chart */
-.dhead,.drow{display:grid;grid-template-columns:2rem minmax(0,1fr) 8.6rem;gap:.75rem;align-items:center}
+.dhead,.drow{display:grid;grid-template-columns:2rem minmax(0,1fr) 11.5rem;gap:.75rem;align-items:center}
 .dhead{font:400 .75rem var(--mono);color:var(--muted)}
 .dhead .mid{display:flex;justify-content:space-between;gap:.5rem}
 .dhead .r,.cnt{text-align:right}
