@@ -203,6 +203,45 @@
   </div>
 </section>
 
+<section aria-labelledby="h-67">
+  <h2 id="h-67">Base 6 and base 7, side by side</h2>
+  <p>Two plain counters, one with lanes of 6 and one with lanes of 7, each given one more step at a time. Think of both as having seven slots in a lane, with the last slot of the base 6 counter always switched off. There are two ways to read what they produce.</p>
+  <div class="tblwrap countbox">
+    <table class="cmp">
+      <thead><tr><th>Count</th><th>In base 6</th><th>In base 7</th><th>Green lamps, added</th><th>Orange lamps, added</th><th>Base 6 digits read as base 7</th></tr></thead>
+      <tbody id="b67Rows"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Shaded rows are prime counts. Lamp numbers are base 6 first, then base 7.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>They part company at 6</h3>
+      <p>From 1 to 5 the two counters show the same thing. At 6 the base 6 counter carries to 10, while the base 7 counter shows a 6: its lane is full, so its orange lamp lights. The right-hand lanes line up again every 42 steps.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Adding their lamps doesn't give the primes</h3>
+      <p>The green lamps added together run 2, 2, 2, 2, 2, 3, 5, 6, 6, 6, 6, 5. After 100,000 steps they've only reached 190, and 8.8% of the values are prime, about what small numbers that are odd a quarter of the time would give. The lamp-number tool above has both counters if you want to try other mixes.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 7 with the 6 switched off</h3>
+      <p>Write the count in base 6, then read those digits as base 7. That gives 0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 14: every number that has no 6 in base 7. This list is known (<a href="https://oeis.org/A037470">A037470</a>), and it has a real special property. It's the list you get by always taking the next smallest number that doesn't complete seven equally spaced numbers (<a href="https://oeis.org/A020657">A020657</a>).</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Primes in, primes out?</h3>
+      <p id="b67Say"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>What does matter is the count's remainder by 5</h3>
+      <p id="b67Five"></p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-cmp">
   <h2 id="h-cmp">Which counter is best for primes?</h2>
   <p>A counter rules a number out when one of its lanes shows it divides by a small prime. The fewer numbers left standing, the better the counter.</p>

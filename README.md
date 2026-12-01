@@ -50,7 +50,8 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   "lane not empty" and "lane full", and the primes tallied by lamp pattern. All worked
   out in the browser. Also: Fibonacci tops, the primes as tops, two counters added,
   the lamps read as a binary number against the nth prime, and how many steps it takes
-  to make each prime. Cross-checked by `tools/counter_mix.py`.
+  to make each prime. Cross-checked by `tools/counter_mix.py`. Base 6 and base 7 side
+  by side (and base 6 digits read as base 7) is checked by `tools/base67.py`.
 
 - **The Clock in Base 60** (`clock/`): every known prime in the 67s and 97s with its
   power in base 60, the prime's own base 60 ending, bigger clocks (3,600 and 216,000

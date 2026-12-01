@@ -32,7 +32,9 @@ const PRESETS=[
   {label:"...10 6 4 2 1 (primes, for ever)",primes:true,tops:[10,6,4,2,1]},
   {label:"...8 5 3 2 1 (Fibonacci tops)",rule:i=>FIB[i],tops:[8,5,3,2,1]},
   {label:"...7 5 3 2 (the primes as tops)",rule:i=>PR[i],tops:[7,5,3,2]},
-  {label:"...11 13 8 4 (8 4 2 1 plus 9 6 3)",rule:i=>[1,2,4,8][i%4]+[3,6,9][i%3],tops:[11,13,8,4]}
+  {label:"...11 13 8 4 (8 4 2 1 plus 9 6 3)",rule:i=>[1,2,4,8][i%4]+[3,6,9][i%3],tops:[11,13,8,4]},
+  {label:"...5 5 5 (base 6)",tops:[5],forever:true},
+  {label:"...6 6 6 (base 7)",tops:[6],forever:true}
 ];
 
 function lanesHTML(d){let lead=true,h='<span class="lanes">';for(let i=d.length-1;i>=0;i--){if(d[i]!==0||i===0)lead=false;h+='<span'+(lead?' class="z"':'')+'>'+d[i]+'</span>';}return h+'</span>';}
@@ -169,5 +171,26 @@ function mixDraw(){
   $("#stepSay").textContent="For "+PRESETS[+selA.value].label+", a 1 in each lane is worth "+pv.slice(0,7).map(fmt).join(", ")+" steps, reading from the right. To light the green lamps in the shape of a prime, add up the worth of the lanes where the prime has a 1 in binary.";
 }
 [selA,selB,lampA,lampB,how].forEach(e=>e.addEventListener("change",mixDraw));mixDraw();
+// ---- base 6 and base 7 side by side ----
+{
+  const B6=make(PRESETS.find(p=>p.label==="...5 5 5 (base 6)")),B7=make(PRESETS.find(p=>p.label==="...6 6 6 (base 7)"));
+  let h="";
+  for(let n=0;n<=48;n++){
+    const s6=n.toString(6),s7=n.toString(7),read=parseInt(s6,7);
+    const g=lampNumber(B6,n,"g")+lampNumber(B7,n,"g"),o=lampNumber(B6,n,"o")+lampNumber(B7,n,"o");
+    h+='<tr'+(isP(n)?' class="isp"':'')+'><th>'+n+'</th><td>'+s6+'</td><td>'+s7+'</td><td>'+lampNumber(B6,n,"g")+' + '+lampNumber(B7,n,"g")+' = '+g+'</td><td>'+lampNumber(B6,n,"o")+' + '+lampNumber(B7,n,"o")+' = '+o+'</td><td>'+read+(isP(read)?' <span class="pm">prime</span>':'')+'</td></tr>';
+  }
+  $("#b67Rows").innerHTML=h;
+  // primes in, primes out, against numbers with no small factor
+  let pin=0,pout=0,cin=0,cout=0;const by=[[0,0],[0,0],[0,0],[0,0],[0,0]];
+  for(let n=8;n<N;n++){
+    if(n%2===0||n%3===0)continue;
+    const r=parseInt(n.toString(6),7),rp=isP(r);
+    by[n%5][0]++;if(rp)by[n%5][1]++;
+    if(isP(n)){pin++;if(rp)pout++;}else if(n%5&&n%7){cin++;if(rp)cout++;}
+  }
+  $("#b67Say").textContent="Feed in the "+fmt(pin)+" primes from 11 up to 100,000 and "+(pout/pin*100).toFixed(1)+"% of the readings are prime. Feed in the non-primes that have no factor of 2, 3, 5 or 7 and it's "+(cout/cin*100).toFixed(1)+"%. So a prime going in doesn't make a prime coming out any likelier.";
+  $("#b67Five").textContent="Among counts with no factor of 2 or 3: a multiple of 5 gives a prime reading "+(by[0][1]/by[0][0]*100).toFixed(1)+"% of the time, but a count that's 2 or 3 more than a multiple of 5 gives one "+(by[2][1]/by[2][0]*100).toFixed(1)+"% of the time. The reason is the digit sum. Adding the base 6 digits gives the count's remainder by 5, and the same sum gives the reading's remainder by 6. At this size the digit sums bunch around 15, so the two are tied together. It should fade as numbers get longer, though I only ran it to 100,000.";
+}
 draw(PRESETS[0]);
 })();
