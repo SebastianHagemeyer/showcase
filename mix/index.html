@@ -218,6 +218,38 @@
       <p>Rows 2, 3, 5, 8 and 13 of the 67s are all prime: 3, 7, 19, 131 and 4,099. Row 21 isn't, and neither is any of the next fifteen Fibonacci rows, up to row 17,711.</p>
     </div>
   </div>
+  <h3>Sliding the bits sideways by Fibonacci amounts</h3>
+  <p>The other way to read "shift": keep the shape, and slide part of it left by 1, 2, 3, 5, 8, 13, 21... places. I tried every Fibonacci amount up to 17,711.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>What gets slid</th><th>Prime when the slide is</th><th>The primes</th></tr></thead>
+      <tbody>
+        <tr><th>67 shape, top bit slid that many places</th><td>1, 2, 3, 55</td><td>5, 7, 11 and a 17-digit one</td></tr>
+        <tr><th>67 shape, that many zeros in the gap</th><td>1, 2, 5, 13</td><td>11, 19, 131, 32,771</td></tr>
+        <tr><th>97 shape, front pair slid that many places</th><td>1, 2, 5, 8</td><td>7, 13, 97, 769</td></tr>
+        <tr><th>97 shape, that many zeros in the gap</th><td>1, 5</td><td>13, 193</td></tr>
+        <tr><th>101 shape, top bit slid that many places</th><td>1, 2, 8</td><td>3, 5, 257</td></tr>
+        <tr><th>A 1 bit at every Fibonacci place</th><td>after 2, 3 and 5 bits</td><td>3, 7, 47</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Every version starts well and then dies</h3>
+      <p>All six find primes in the first few slides and then almost nothing. The one late hit is the 67 shape slid 55 places.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Fibonacci numbers run away too fast</h3>
+      <p>Early slides give small numbers, and small numbers are often prime. After that the Fibonacci numbers get big so quickly that there are hardly any rows left to land on. Using the rule for the average from the primes page, past a slide of 13 you'd expect about half a prime in total, for ever. One late hit out of six tries fits that.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Spin the 67 and you get 97, and 7</h3>
+      <p>Rotate the bits of 67 round in a ring and it passes through 7, 14, 28, 56, 112 and 97. On every row, the only odd numbers a 67s number can spin into are itself, the 97s number on the same row, and 7. Spun by Fibonacci amounts it hops between them in a loop of 16.</p>
+    </div>
+  </div>
   <p class="muted small">Counts are from tools/shift_search.py in this site's code.</p>
 </section>
 
