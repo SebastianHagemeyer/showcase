@@ -146,7 +146,7 @@ const PUBLISHED={"97s":[20911,34352,42296,42667,44687,48152,54794,55184,59975,80
   "67s":[20725,22733,25928,31855,33029,35755,38245,39797,40348,55457,58313]};
 // How many primes there are in the first 100,000 numbers of each family, and how that is known.
 const FIRST100K={"0101":["1","proved"],"1010":["1","proved"],"97s":["35","published searches"],"67s":["45","published searches"],
-  "101s":["5","proved"],"010s":["1","proved"],"000111s":["not known","nobody has looked past my search"],"111000s":["0","proved"]};
+  "101s":["5","proved"],"010s":["1","proved"],"000111s":["not known","I found no published search"],"111000s":["0","proved"]};
 const TOP=100000;
 (function(){
   const tb=$("#deep"),chart=$("#strip");if(!tb||!chart)return;
