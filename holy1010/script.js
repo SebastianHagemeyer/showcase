@@ -333,6 +333,95 @@ $("#czform").addEventListener("submit",e=>{e.preventDefault();runCz();});
 });
 runCz();
 
+/* ---------- steps for every number ---------- */
+// One dot per number: how big it is (log scale) against how many steps it takes to reach 1.
+// Drawn on a canvas because there can be 100,000 dots.
+(function(){
+  const cv=$("#stepsChart");if(!cv)return;
+  const ctx=cv.getContext("2d"),read=$("#stepsRead"),sum=$("#stepsSum");
+  const pow2=n=>(n&(n-1))===0,holy=n=>n>1&&n%2===1&&pow2(3*n+1),twin=n=>n%2===0&&holy(n/2);
+  const kind=n=>pow2(n)?3:holy(n)?1:twin(n)?2:0;
+  const NAME=["","a Holy 0101 number","a Holy 1010 number","a power of two"];
+  let LIM=10000,S=null,maxS=0,special=[],geo=null,hov=0,defText="";
+  // Steps for 1..lim. Each number only walks until it drops below itself, then reuses that answer.
+  function compute(lim){
+    const s=new Uint16Array(lim+1);
+    for(let n=2;n<=lim;n++){let x=n,c=0;while(x>=n){x=x%2===0?x/2:3*x+1;c++;}s[n]=c+s[x];}
+    return s;
+  }
+  function setLim(lim){
+    LIM=lim;S=compute(lim);maxS=0;special=[];let worst=1,tot=0;
+    for(let n=1;n<=lim;n++){tot+=S[n];if(S[n]>maxS){maxS=S[n];worst=n;}if(kind(n))special.push(n);}
+    const hs=special.filter(n=>kind(n)===1);
+    defText="Slowest up to "+fmt(lim)+": "+fmt(worst)+", with "+maxS+" steps. Move over a dot to read it.";
+    sum.textContent="Up to "+fmt(lim)+", the average number takes "+Math.round(tot/lim)+" steps. The Holy 0101 numbers in that range ("+hs.map(fmt).join(", ")+") take "+hs.map(n=>S[n]).join(", ")+".";
+    hov=0;read.textContent=defText;draw();
+  }
+  function draw(){
+    const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1,W=r.width,H=r.height;
+    if(!W||!H||!S)return;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    const cs=getComputedStyle(document.documentElement),col=k=>cs.getPropertyValue(k).trim();
+    const line=col("--line"),muted=col("--muted"),edge=col("--edge"),fg=col("--fg"),bg=col("--bg");
+    const K=[edge,col("--best"),col("--good"),col("--gate")];
+    const L=40,R=14,T=14,B=28,yMax=Math.ceil(maxS/50)*50,lx=Math.log10(LIM);
+    const px=n=>L+(W-L-R)*Math.log10(n)/lx,py=s=>H-B-(H-T-B)*s/yMax;
+    geo={px:px,py:py};
+    ctx.clearRect(0,0,W,H);ctx.font='500 11px "IBM Plex Mono",ui-monospace,Consolas,monospace';ctx.textBaseline="middle";ctx.lineWidth=1;
+    for(let s=0;s<=yMax;s+=50){
+      const y=Math.round(py(s))+.5;
+      ctx.strokeStyle=line;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();
+      ctx.fillStyle=muted;ctx.textAlign="right";ctx.fillText(String(s),L-8,y);
+    }
+    const E=Math.round(lx);
+    for(let e=0;e<=E;e++){
+      ctx.fillStyle=muted;ctx.textAlign=e===0?"left":e===E?"right":"center";
+      ctx.fillText(fmt(Math.pow(10,e)),px(Math.pow(10,e)),H-B+15);
+    }
+    ctx.textAlign="left";ctx.fillText("steps",L+6,T+2);
+    // the floor: halving all the way
+    ctx.strokeStyle=edge;ctx.setLineDash([2,5]);ctx.beginPath();ctx.moveTo(px(1),py(0));ctx.lineTo(px(LIM),py(Math.log2(LIM)));ctx.stroke();ctx.setLineDash([]);
+    // every other number
+    const d=LIM>20000?1.6:LIM>2000?2.2:3;
+    ctx.fillStyle=edge;ctx.globalAlpha=LIM>20000?.6:.85;
+    for(let n=1;n<=LIM;n++)if(!kind(n))ctx.fillRect(px(n)-d/2,py(S[n])-d/2,d,d);
+    ctx.globalAlpha=1;
+    // the special kinds on top, each with a ring so overlapping dots stay separate
+    const rad=W<520?3.5:4.5;
+    [3,2,1].forEach(k=>special.forEach(n=>{
+      if(kind(n)!==k)return;
+      ctx.beginPath();ctx.arc(px(n),py(S[n]),rad,0,Math.PI*2);ctx.fillStyle=K[k];ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=bg;ctx.stroke();
+    }));
+    if(hov){ctx.beginPath();ctx.arc(px(hov),py(S[hov]),rad+3.5,0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle=fg;ctx.stroke();}
+  }
+  function pick(e){
+    if(!geo)return;
+    const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let best=0,bd=1e9;
+    special.forEach(n=>{const dx=geo.px(n)-mx,dy=geo.py(S[n])-my,q=dx*dx+dy*dy;if(q<bd){bd=q;best=n;}});
+    if(bd>144){
+      bd=400;best=0;
+      for(let n=1;n<=LIM;n++){const dx=geo.px(n)-mx;if(dx>20||dx<-20)continue;const dy=geo.py(S[n])-my,q=dx*dx+dy*dy;if(q<bd){bd=q;best=n;}}
+    }
+    if(best===hov)return;
+    hov=best;
+    read.textContent=best?fmt(best)+" takes "+S[best]+" step"+(S[best]===1?"":"s")+(kind(best)?". It's "+NAME[kind(best)]+".":"."):defText;
+    draw();
+  }
+  cv.addEventListener("pointermove",pick);cv.addEventListener("pointerdown",pick);
+  cv.addEventListener("pointerleave",()=>{if(hov){hov=0;read.textContent=defText;draw();}});
+  document.querySelectorAll("[data-lim]").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("[data-lim]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    setLim(Number(b.dataset.lim));
+  }));
+  // redraw when the size, the fonts or the colour theme change
+  let raf=0;const again=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);};
+  if("ResizeObserver" in window)new ResizeObserver(again).observe(cv);else window.addEventListener("resize",again);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
+  if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",again);
+  new MutationObserver(again).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  setLim(LIM);
+})();
+
 /* ---------- ways to sort ---------- */
 const SORTS=[
   ["The binary count","At 50 numbers: digits the 1010 family has more of, then fewer of. This one shifts as you count more.",[[3,2,0,8,7,9],[4,1,5,6]],"On the plus side, by 11."],

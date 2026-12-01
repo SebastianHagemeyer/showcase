@@ -177,6 +177,27 @@
       <p>And the last odd number on any path is always one of them. Most paths come in through 5.</p>
     </div>
   </div>
+  <div class="stepsbox">
+    <h3>How long each number takes</h3>
+    <p>Every dot is a number. The further right, the bigger the number. The higher up, the more steps it needs to reach 1. The Holy numbers run along the bottom: no odd number gets there faster.</p>
+    <div class="row">
+      <div class="seg" role="group" aria-label="How many numbers to plot">
+        <button type="button" data-lim="1000" aria-pressed="false">to 1,000</button>
+        <button type="button" data-lim="10000" aria-pressed="true">to 10,000</button>
+        <button type="button" data-lim="100000" aria-pressed="false">to 100,000</button>
+      </div>
+      <ul class="legend lg2">
+        <li><i class="kdot k-holy"></i> Holy 0101</li>
+        <li><i class="kdot k-twin"></i> Holy 1010</li>
+        <li><i class="kdot k-pow"></i> powers of two</li>
+        <li><i class="kdot k-rest"></i> every other number</li>
+      </ul>
+    </div>
+    <p class="readout" id="stepsRead"></p>
+    <div class="cvwrap"><canvas id="stepsChart" role="img" aria-label="Scatter plot of how many steps each number takes to reach 1. Most numbers are scattered high up. The Holy numbers and the powers of two sit in a line along the bottom."></canvas></div>
+    <p id="stepsSum"></p>
+    <p class="muted small">Numbers are spaced by size, so each mark along the bottom is ten times bigger than the last. The dotted line is the floor: halving all the way down, which only a power of two can do.</p>
+  </div>
 </section>
 
 <section aria-labelledby="h-eight">
