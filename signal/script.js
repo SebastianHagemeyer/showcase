@@ -147,6 +147,43 @@ const race=$("#raceScope");
   });
 })();
 
+/* ---------- repeat the block: digital roots ---------- */
+// Each number is the last one times 64 plus the block. 64 leaves a digital root alone (64 = 63 + 1,
+// and 63 is a multiple of 9), so the root of number i is just i times the block's root.
+(function(){
+  const rows=$("#rootRows"),bars=$("#rootBars");if(!rows||!bars)return;
+  const N=100000,fmtN=n=>n.toLocaleString("en-US"),group=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  function draw(w){
+    rows.textContent="";bars.textContent="";
+    let x=0n;
+    for(let k=1;k<=6;k++){
+      x=x*64n+BigInt(w);
+      const s=x.toString(),chain=[];let t=s;
+      while(t.length>1){t=String([...t].reduce((a,c)=>a+Number(c),0));chain.push(t);}
+      const row=h("div","rrow",null,rows),a=h("div","num",group(s),row);
+      h("span",null,k+(k===1?" block":" blocks"),a);
+      h("div","sum","digits add to "+chain.join(", then "),row);
+      h("span","d c-good",t,row);
+    }
+    const c=new Array(10).fill(0);
+    for(let i=1;i<=N;i++)c[(w%9*i)%9||9]++;
+    const mx=Math.max.apply(null,c);
+    for(let d=1;d<=9;d++){
+      const r=h("div","rbar",null,bars),on=c[d]>0;
+      h("span","d "+(on?"c-good":"off"),String(d),r);
+      const tr=h("div","track",null,r);
+      if(on)h("div","bar c-good",null,tr).style.width=(c[d]/mx*100).toFixed(1)+"%";
+      const cnt=h("span","cnt",null,r);h("b",null,(c[d]/N*100).toFixed(2)+"%",cnt);h("i",null,"  "+fmtN(c[d]),cnt).style.fontStyle="normal";
+    }
+    const name=w===21?"010101":"101010";
+    bars.setAttribute("aria-label","Digital roots of the first "+fmtN(N)+" numbers made by repeating "+name+": 3, 6 and 9 take a third each and no other digit appears.");
+    $("#rootSum").textContent="Repeat "+name+" up to "+fmtN(N)+" times. The digital root is 3 for "+fmtN(c[3])+" of the numbers, 6 for "+fmtN(c[6])+" and 9 for "+fmtN(c[9])+". No other digit ever shows up. The order is "+(w===21?"3, 6, 9":"6, 3, 9")+", round and round.";
+    document.querySelectorAll("[data-wave]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.wave)===w)));
+  }
+  document.querySelectorAll("[data-wave]").forEach(b=>b.addEventListener("click",()=>draw(Number(b.dataset.wave))));
+  draw(21);
+})();
+
 /* ---------- any number as a wave ---------- */
 function stats(n){
   const b=n.toString(2);let ones=0,flips=0,run=1,best=1;

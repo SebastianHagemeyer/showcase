@@ -4,11 +4,11 @@ const $=s=>document.querySelector(s);
 function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
 const fmt=n=>n.toLocaleString("en-US");
 // digit colours: the groups from the digit families page (4 2 1, 3 6 9, 7, 5, 8; 0 has none)
-const CAT={0:"none n0",1:"evil n1",2:"evil n2",4:"evil n4",3:"good n3",6:"good n6",9:"good n9",7:"best n7",5:"neutral n5",8:"gate n8"};
+const CAT={0:"none n0",1:"god n1",2:"evil n2",4:"evil n4",3:"good n3",6:"good n6",9:"good n9",7:"best n7",5:"neutral n5",8:"gate n8"};
 // Colour modes. Each digit chip and bar carries a class for its digit (n0 to n9, set in CAT above
 // and added to the chips already in the page below). The stylesheet repaints them from <html data-hue>.
 const HUEKEY={
-  groups:[["c-evil","evil 4 2 1"],["c-good","good 3 6 9"],["c-best","best 7"],["c-neutral","neutral 5"],["c-gate","the gate 8"],["c-none","0 has none"]],
+  groups:[["c-god","god 1"],["c-evil","evil 4 2"],["c-good","good 3 6 9"],["c-best","best 7"],["c-neutral","neutral 5"],["c-gate","the gate 8"],["c-none","0 has none"]],
   parity:[["n1","odd"],["n0","even"]],
   balance:[["n1","divides 10: 1, 2, 5 and 0"],["n3","the rest"]],
   doubling:[["n1","the doubling loop 1 2 4 8 7 5"],["n3","3 and 6 swap"],["n9","9 and 0 stay put"]]

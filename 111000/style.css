@@ -4,7 +4,7 @@
   --bg:#13111e; --panel:#1b1829; --line:#322e47; --fg:#ece9f6; --muted:#a8a3bd;
   --edge:#575173; --trail:#ffffff;
   --evil:#e2506a; --good:#3b9fd8; --best:#c4951c; --neutral:#45a583; --gate:#a07ae8;
-  --on-cat:#100e1a; --none:#8a85a3; --m-gold:#b88a14; --m-red:#ea5f78;
+  --on-cat:#100e1a; --none:#8a85a3; --m-gold:#b88a14; --m-red:#ea5f78; --god:#ffffff;
   --display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
   --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
@@ -15,14 +15,14 @@
     --bg:#f2f0f7; --panel:#ffffff; --line:#d8d4e6; --fg:#1b1830; --muted:#5b5672;
     --edge:#aea8c6; --trail:#1b1830;
     --evil:#c5283f; --good:#1a78b8; --best:#9a6d00; --neutral:#1f8a63; --gate:#7446cf;
-    --on-cat:#ffffff; --none:#8580a0; --m-gold:#9a6d00; --m-red:#a3122b; color-scheme:light;
+    --on-cat:#ffffff; --none:#8580a0; --m-gold:#9a6d00; --m-red:#a3122b; --god:#1b1830; color-scheme:light;
   }
 }
 :root[data-theme="light"]{
   --bg:#f2f0f7; --panel:#ffffff; --line:#d8d4e6; --fg:#1b1830; --muted:#5b5672;
   --edge:#aea8c6; --trail:#1b1830;
   --evil:#c5283f; --good:#1a78b8; --best:#9a6d00; --neutral:#1f8a63; --gate:#7446cf;
-  --on-cat:#ffffff; --none:#8580a0; --m-gold:#9a6d00; --m-red:#a3122b; color-scheme:light;
+  --on-cat:#ffffff; --none:#8580a0; --m-gold:#9a6d00; --m-red:#a3122b; --god:#1b1830; color-scheme:light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -55,7 +55,7 @@ b,strong{font-weight:600}
 .d{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;flex:none;
   background:var(--c);color:var(--on-cat);font:700 1.05rem/1 var(--display)}
 .c-evil{--c:var(--evil)} .c-good{--c:var(--good)} .c-best{--c:var(--best)}
-.c-neutral{--c:var(--neutral)} .c-gate{--c:var(--gate)} .c-none{--c:var(--none)}
+.c-neutral{--c:var(--neutral)} .c-gate{--c:var(--gate)} .c-none{--c:var(--none)} .c-god{--c:var(--god)}
 /* Colour modes. Every digit chip and bar also carries n0 to n9, and <html data-hue> repaints them.
    Gold and red here are their own steps, checked for colour-blind separation on both themes. */
 :root[data-hue="parity"] :is(.n1,.n3,.n5,.n7,.n9){--c:var(--m-gold)}
@@ -165,11 +165,11 @@ svg.cz{display:block;width:100%;height:auto;touch-action:pan-y}
 .cz text{fill:var(--muted);font:400 12px var(--mono)}
 .cz .cross{stroke:var(--muted);stroke-width:1}
 .cz .dot{fill:var(--fg);stroke:var(--panel);stroke-width:2}
-.cz .end{fill:var(--evil);stroke:var(--panel);stroke-width:2}
+.cz .end{fill:var(--god);stroke:var(--panel);stroke-width:2}
 .path{display:flex;flex-wrap:wrap;gap:.3rem .3rem;font:400 .85rem var(--mono);align-items:center}
 .pv{padding:.1rem .45rem;border-radius:6px;border:1px solid transparent;color:var(--muted)}
 .pv.holy{border-color:var(--fg);color:var(--fg)}
-.pv.c-gate,.pv.c-evil{background:var(--c);color:var(--on-cat);font-weight:500}
+.pv.c-gate,.pv.c-evil,.pv.c-god{background:var(--c);color:var(--on-cat);font-weight:500}
 .path .loop{color:var(--muted);padding-left:.3rem}
 pre.bin{font:400 .95rem/1.7 var(--mono);overflow-x:auto;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--panel);justify-self:start;max-width:100%}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:2rem 2.5rem}

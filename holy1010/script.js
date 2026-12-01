@@ -7,11 +7,11 @@ function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.set
 function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
 const f1=x=>x.toFixed(1);
 const fmt=n=>n.toLocaleString("en-US");
-const CAT={0:"none n0",1:"evil n1",2:"evil n2",4:"evil n4",3:"good n3",6:"good n6",9:"good n9",7:"best n7",5:"neutral n5",8:"gate n8"};
+const CAT={0:"none n0",1:"god n1",2:"evil n2",4:"evil n4",3:"good n3",6:"good n6",9:"good n9",7:"best n7",5:"neutral n5",8:"gate n8"};
 // Colour modes. Each digit chip and bar carries a class for its digit (n0 to n9, set in CAT above
 // and added to the chips already in the page below). The stylesheet repaints them from <html data-hue>.
 const HUEKEY={
-  groups:[["c-evil","evil 4 2 1"],["c-good","good 3 6 9"],["c-best","best 7"],["c-neutral","neutral 5"],["c-gate","the gate 8"],["c-none","0 has none"]],
+  groups:[["c-god","god 1"],["c-evil","evil 4 2"],["c-good","good 3 6 9"],["c-best","best 7"],["c-neutral","neutral 5"],["c-gate","the gate 8"],["c-none","0 has none"]],
   parity:[["n1","odd"],["n0","even"]],
   balance:[["n1","divides 10: 1, 2, 5 and 0"],["n3","the rest"]],
   doubling:[["n1","the doubling loop 1 2 4 8 7 5"],["n3","3 and 6 swap"],["n9","9 and 0 stay put"]]
@@ -364,7 +364,7 @@ function listCz(){
   const n=czPath.length,tailFrom=(n>=4&&czPath[n-4]===8n)?n-4:(czPath[0]<=4n?0:n);
   const add=i=>{
     const v=czPath[i];let c="pv";
-    if(i>=tailFrom)c+=v===8n?" c-gate":" c-evil";else if(isHoly(v))c+=" holy";
+    if(i>=tailFrom)c+=v===8n?" c-gate":v===1n?" c-god":" c-evil";else if(isHoly(v))c+=" holy";
     h("span",c,fmt(v),box);
   };
   if(n<=140){for(let i=0;i<n;i++)add(i);}

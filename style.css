@@ -1,7 +1,7 @@
 /* Landing page. Same night-sky tokens as the projects, so the set reads as one site. */
 :root{
   --bg:#13111e; --panel:#1b1829; --line:#322e47; --fg:#ece9f6; --muted:#a8a3bd; --edge:#575173;
-  --evil:#e2506a; --good:#3b9fd8; --best:#c4951c; --neutral:#45a583; --gate:#a07ae8; --on-cat:#100e1a;
+  --evil:#e2506a; --good:#3b9fd8; --best:#c4951c; --neutral:#45a583; --gate:#a07ae8; --on-cat:#100e1a; --god:#ffffff;
   --display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
   --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
@@ -10,7 +10,7 @@
 @media (prefers-color-scheme: light){
   :root{
     --bg:#f2f0f7; --panel:#ffffff; --line:#d8d4e6; --fg:#1b1830; --muted:#5b5672; --edge:#aea8c6;
-    --evil:#c5283f; --good:#1a78b8; --best:#9a6d00; --neutral:#1f8a63; --gate:#7446cf; --on-cat:#ffffff;
+    --evil:#c5283f; --good:#1a78b8; --best:#9a6d00; --neutral:#1f8a63; --gate:#7446cf; --on-cat:#ffffff; --god:#1b1830;
     color-scheme:light;
   }
 }
@@ -42,7 +42,7 @@ h1 em{font-style:italic}
 .thumb circle{stroke:var(--panel);stroke-width:2}
 .thumb text{fill:var(--on-cat);font:700 15px var(--display);text-anchor:middle}
 .t-evil circle{fill:var(--evil)} .t-good circle{fill:var(--good)} .t-best circle{fill:var(--best)}
-.t-neutral circle{fill:var(--neutral)} .t-gate circle{fill:var(--gate)}
+.t-god circle{fill:var(--god)} .t-neutral circle{fill:var(--neutral)} .t-gate circle{fill:var(--gate)}
 .t-wave{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 .t-a{stroke:var(--good)} .t-b{stroke:var(--best)}
 .thumb .t-on-a{fill:var(--best)} .thumb .t-on-b{fill:var(--good)} .thumb .t-off{fill:none;stroke:var(--edge);stroke-width:2}

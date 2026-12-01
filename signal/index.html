@@ -104,6 +104,30 @@
       <p>In binary, 3 is 11: a number plus itself one tick later. Multiply 010101 by 3 and the wave gets added to its own shadow. Every gap is filled.</p>
     </div>
   </div>
+  <div class="tool" id="rootTool">
+    <h3>Keep sending the block and only 3, 6 and 9 light up</h3>
+    <p>Send the six bits again and again, and read each longer number. Then add up its digits until one digit is left. That's its digital root.</p>
+    <div class="row">
+      <button type="button" class="btn" data-wave="21" aria-pressed="true">010101 (21)</button>
+      <button type="button" class="btn" data-wave="42" aria-pressed="false">101010 (42)</button>
+    </div>
+    <div class="rrows" id="rootRows"></div>
+    <p class="muted small">Digital roots of the first 100,000 numbers:</p>
+    <div class="rbars" id="rootBars" role="img"></div>
+    <p id="rootSum"></p>
+  </div>
+  <div class="facts two">
+    <div class="fact">
+      <h3>Why it works</h3>
+      <p>Six more bits multiplies the number by 64, then adds the block. 64 is 63 plus 1, and 63 is 7 &times; 9, so multiplying by 64 leaves a digital root alone. The only thing that moves it is the block you add: 21, which has root 3. So the root climbs by 3 each time: 3, 6, 9, and back to 3. With 101010 you add 42, which has root 6, and it goes 6, 3, 9.</p>
+      <p>Count in fours and you can see it. These numbers are 111, then 111111, then 111111111: three ones, six ones, nine ones.</p>
+    </div>
+    <div class="fact">
+      <h3>What it isn't</h3>
+      <p>It's the digital root, not a count of the digits. Count the digits themselves and they spread out evenly, about 10% each, like the families on the <a href="../holy1010/">digit families page</a>.</p>
+      <p>And the block has to go in whole. Add two bits at a time, the way the wall does, and the roots run through all nine digits: 1, 5, 3, 4, 8, 6, 7, 2, 9.</p>
+    </div>
+  </div>
 </section>
 
 <section aria-labelledby="h-busy">

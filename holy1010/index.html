@@ -17,7 +17,7 @@
 <header class="top">
   <p class="eyebrow"><a href="../">&larr; All projects</a> / Holy 1010</p>
   <h1>Nine digits, <em>three families</em></h1>
-  <p class="lede">It started with a count. Two families of binary numbers, 0101 and 1010, and the question of which decimal digits each one favours. Then I sorted the digits into evil (4 2 1), good (3 6 9), best (7) and neutral (5). Here's the count, the structure under those groups, and where 8 lands.</p>
+  <p class="lede">It started with a count. Two families of binary numbers, 0101 and 1010, and the question of which decimal digits each one favours. Then I sorted the digits into god (1), evil (4 2), good (3 6 9), best (7) and neutral (5). Here's the count, the structure under those groups, and where 8 lands.</p>
 </header>
 
 <section aria-labelledby="h-count">
@@ -91,7 +91,7 @@
     </div>
     <div class="fact">
       <h3>How my groups land</h3>
-      <p>In the <b>difference</b> view at 50 numbers, the groups don't split into plus and minus. Good holds both the biggest rise (3) and the biggest drop (6). Evil has 2 going up while 4 and 1 go down. Best (7) and the unplaced 8 both rise a little, and neutral 5 drops. The families further down come from a different place: what doubling does to digital roots.</p>
+      <p>In the <b>difference</b> view at 50 numbers, the groups don't split into plus and minus. Good holds both the biggest rise (3) and the biggest drop (6). Evil has 2 going up while 4 goes down, and god (1) drops too. Best (7) and the unplaced 8 both rise a little, and neutral 5 drops. The families further down come from a different place: what doubling does to digital roots.</p>
     </div>
   </div>
   <div class="places">
@@ -111,7 +111,8 @@
   <div class="dialbox">
     <svg id="dial" class="dial" viewBox="0 0 520 520" role="group" aria-label="The digits 1 to 9 on a circle, with arrows showing where each digit goes under the chosen rule"></svg>
     <ul class="legend">
-      <li><span class="grp"><span class="d c-evil">4</span><span class="d c-evil">2</span><span class="d c-evil">1</span></span> evil</li>
+      <li><span class="d c-god">1</span> god</li>
+      <li><span class="grp"><span class="d c-evil">4</span><span class="d c-evil">2</span></span> evil</li>
       <li><span class="grp"><span class="d c-good">3</span><span class="d c-good">6</span><span class="d c-good">9</span></span> good</li>
       <li><span class="d c-best">7</span> best</li>
       <li><span class="d c-neutral">5</span> neutral</li>
@@ -172,15 +173,15 @@
   <h2 id="h-mirror">8 is 1 in the mirror</h2>
   <p>Pair each digit with the one that tops it up to 9.</p>
   <div class="pairs">
-    <span class="pair"><span class="d c-evil">1</span><span class="sym">+</span><span class="d c-gate">8</span></span>
+    <span class="pair"><span class="d c-god">1</span><span class="sym">+</span><span class="d c-gate">8</span></span>
     <span class="pair"><span class="d c-evil">2</span><span class="sym">+</span><span class="d c-best">7</span></span>
     <span class="pair"><span class="d c-evil">4</span><span class="sym">+</span><span class="d c-neutral">5</span></span>
     <span class="pair"><span class="d c-good">3</span><span class="sym">+</span><span class="d c-good">6</span></span>
   </div>
-  <p>My labels line up with this. The mirror images of evil 4 2 1 are 5, 7 and 8: my neutral, my best, and the one I hadn't placed. Good pairs with good.</p>
+  <p>My labels line up with this. The mirror images of evil 4 and 2 are 5 and 7: my neutral and my best. The mirror of 1, which I call god, is 8, the one I hadn't placed. Good pairs with good.</p>
   <p>Now write the doubling loop in two rows of three.</p>
   <div class="cols" role="img" aria-label="The doubling loop 1, 2, 4, 8, 7, 5 written in two rows. Each column adds to 9.">
-    <div class="col"><span class="d c-evil">1</span><span class="sym">+</span><span class="d c-gate">8</span><span class="sym">= 9</span></div>
+    <div class="col"><span class="d c-god">1</span><span class="sym">+</span><span class="d c-gate">8</span><span class="sym">= 9</span></div>
     <div class="col"><span class="d c-evil">2</span><span class="sym">+</span><span class="d c-best">7</span><span class="sym">= 9</span></div>
     <div class="col"><span class="d c-evil">4</span><span class="sym">+</span><span class="d c-neutral">5</span><span class="sym">= 9</span></div>
   </div>
@@ -259,7 +260,7 @@
 </section>
 
 <footer>
-  <p class="muted small">Good, evil, best and neutral are my names. Maths doesn't rank digits. What it does show is that the groups follow real families: 3 6 9 really are cut off from the other six, and 4 2 1 really is a loop that numbers don't leave.</p>
+  <p class="muted small">God, good, evil, best and neutral are my names. Maths doesn't rank digits. What it does show is that the groups follow real families: 3 6 9 really are cut off from the other six, and 4 2 1 really is a loop that numbers don't leave.</p>
   <p class="muted small">Where's 0? In digital roots, 0 and 9 are the same thing. Add either one to a number and its digital root doesn't change.</p>
 </footer>
 

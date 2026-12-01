@@ -49,6 +49,22 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem}
 .d{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;flex:none;
   background:var(--c);color:var(--on-cat);font:700 1rem/1 var(--display)}
 .c-good{--c:var(--w42)} .c-best{--c:var(--w21)}
+.d.off{background:transparent;border:1px solid var(--edge);color:var(--muted)}
+/* repeat the block: the first few numbers, then a tally of digital roots */
+.rrows{display:grid;border-top:1px solid var(--line)}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.3rem 1.25rem;align-items:center;
+  padding-block:.55rem;border-bottom:1px solid var(--line);font:400 .9rem var(--mono);font-variant-numeric:tabular-nums}
+.rrow .num{font-size:1rem;overflow-wrap:anywhere}
+.rrow .num span{display:block;font-size:.72rem;color:var(--muted)}
+.rrow .sum{color:var(--muted)}
+.rbars{display:grid;gap:.4rem}
+.rbar{display:grid;grid-template-columns:1.9rem minmax(0,1fr) 9.5rem;gap:.75rem;align-items:center;font:400 .85rem var(--mono);font-variant-numeric:tabular-nums}
+.rbar .d{font-size:.9rem}
+.rbar .track{height:.8rem;border-left:1px solid var(--edge)}
+.rbar .bar{height:100%;background:var(--c);border-radius:0 4px 4px 0}
+.rbar .cnt{text-align:right;color:var(--muted)}
+.rbar .cnt b{color:var(--fg);font-weight:500}
+@media (max-width:520px){.rbar{grid-template-columns:1.9rem minmax(0,1fr) 4.2rem}.rbar .cnt i{display:none}.rrow{grid-template-columns:minmax(0,1fr) auto}.rrow .sum{grid-column:1;grid-row:2}.rrow .d{grid-row:1 / span 2;grid-column:2}}
 
 /* scope traces */
 .scope{display:grid;gap:.25rem;padding:1rem;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
@@ -120,6 +136,7 @@ svg.trace{display:block;width:100%;height:auto;overflow:hidden}
 .tool{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:1.25rem;display:grid;gap:1rem;min-width:0}
 .tool>*{min-width:0}
 .tool .btn{background:var(--bg)}
+.tool .btn[aria-pressed="true"]{background:var(--fg)}
 .inp{font:500 1.1rem var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:.5rem .75rem;width:9rem;max-width:100%}
 .chip{font:500 .9rem var(--mono);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:8px;padding:.3rem .6rem;cursor:pointer}
 .chip:hover{border-color:var(--fg)}
