@@ -45,6 +45,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **The Formulas** (`formulas/`): a closed formula for every family and mix,
   each one checked in the browser against the pattern built bit by bit.
 
+- **The Clock in Base 60** (`clock/`): every known prime in the 67s and 97s with its
+  power in base 60, the prime's own base 60 ending, bigger clocks (3,600 and 216,000
+  hours) and each live hour's share of future primes. Data from `tools/clock60.py`.
+
 - **Six Rabbit Holes** (`holes/`): six attempts to find a rule for where primes fall
   in the families, each tested on fresh data. Programs `tools/hole1_forecast.py` to
   `tools/hole6_mirror.py`; `tools/holes_build.py` gathers their results for the page.

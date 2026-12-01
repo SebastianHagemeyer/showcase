@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Clock in Base 60</title>
+<meta name="description" content="Every known prime in the 67s and 97s, with its power written in base 60, and the odds each hour of the 60-hour clock has of holding the next one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Clock in Base 60</p>
+  <h1>The 60-hour clock, <em>written in base 60</em></h1>
+  <p class="lede">The 67s and the 97s each have a <a href="../primes/#h-clock">60-hour clock</a> that says where a prime can never be. This page lists every known prime in both families, writes their powers in base 60, and works out the odds each live hour has of holding the next one.</p>
+</header>
+
+<section aria-labelledby="h-fam">
+  <h2 id="h-fam">The two families</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The 67s</h3>
+      <p>A power of two, plus 3. 67 is 2<sup>6</sup> + 3, which is 1000011 in binary. "The power" on this page always means that small raised number, 6 here.</p>
+    </div>
+    <div class="fact">
+      <h3>The 97s, or the 67s backwards</h3>
+      <p>Three times a power of two, plus 1. 97 is 3 &times; 2<sup>5</sup> + 1, which is 1100001. That's 67 with its bits read backwards, so you can think of this family as the 76s.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-list">
+  <h2 id="h-list">Every known prime in both families</h2>
+  <p>These are the complete published lists: 58 primes in the 67s and 50 in the 97s. The numbers themselves are far too long to print (the biggest has almost five million digits), so each row gives the power, which is all you need to rebuild the number.</p>
+  <div class="seg" role="group" aria-label="Family">
+    <button type="button" data-fam="67s" aria-pressed="true">The 67s</button>
+    <button type="button" data-fam="97s" aria-pressed="false">The 97s</button>
+  </div>
+  <div class="tblwrap" style="max-height:30rem;overflow:auto">
+    <table class="cmp">
+      <thead><tr><th>No.</th><th>Power</th><th>Power in base 60</th><th>Hour</th><th>Digits in the prime</th><th>Prime ends, base 60</th><th>Front digit, base 8</th></tr></thead>
+      <tbody id="listRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="listNote"></p>
+  <p class="muted small">Powers from the public sequence database: <a href="https://oeis.org/A057732">A057732</a> for the 67s and <a href="https://oeis.org/A002253">A002253</a> for the 97s. The large 67s are "probable primes": they pass every test but nobody can fully prove numbers of that shape and size. The 97s are proved. Both lists as a file: <a href="known-primes.txt" download>known-primes.txt</a>.</p>
+</section>
+
+<section aria-labelledby="h-pow">
+  <h2 id="h-pow">The power in base 60</h2>
+  <p>Base 60 is how clocks count: 3,725 seconds is 1 hour, 2 minutes, 5 seconds, written 01:02:05. Write a power the same way and its last base 60 digit is exactly its hour on the clock. The digits in front say how many times it has been round.</p>
+  <div class="tool">
+    <h3>Try any power</h3>
+    <div class="row">
+      <label class="ctl" for="powIn">Power</label>
+      <input class="inp" id="powIn" type="number" min="1" max="100000000" value="2205444" inputmode="numeric">
+    </div>
+    <p class="readout" id="powOut" aria-live="polite"></p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The last digit decides dead or alive</h3>
+      <p>Only 22 of the 60 possible last digits can ever belong to a prime. For the 67s they are <span id="live67"></span>. Every power in the list above ends in one of them.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The digit before it says almost nothing</h3>
+      <p id="lapSay"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-num">
+  <h2 id="h-num">The prime itself in base 60</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>A 67s prime ends in 7, 11 or 19</h3>
+      <p>Past the first two, the last base 60 digit of a 67s number goes round 7, 11, 19, 35 for ever. 35 is a multiple of 5, so a prime never has it. 67 is 01:07, 131 is 02:11 and 4,099 is 01:08:19.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Its last two digits give the hour</h3>
+      <p>The last two base 60 digits of a 67s number repeat every 60 powers and never repeat sooner. So each hour of the clock has its own ending, and you can read the hour off the number without knowing the power. A 67s number ending 08:19 is on hour 12.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The 97s are less tidy</h3>
+      <p>A 97s prime ends in 13, 37 or 49 (25 is the dead one). Its last two digits repeat every 20 powers, so they pin the hour down to one of three, not one.</p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Live hour (67s)</th><th>The prime ends, in base 60</th><th>Known primes there</th></tr></thead>
+      <tbody id="tailRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-odds">
+  <h2 id="h-odds">Which live hour holds the next prime?</h2>
+  <p>Nothing here names the hour for certain. What can be worked out is the odds. The 60-hour clock only uses five small primes. Thousands of other small primes each knock out a few powers, and they don't hit every hour equally. Count what survives on each hour and you get its share of the future primes.</p>
+  <div class="seg" role="group" aria-label="Family for the odds">
+    <button type="button" data-odds="67s" aria-pressed="true">The 67s</button>
+    <button type="button" data-odds="97s" aria-pressed="false">The 97s</button>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Hour</th><th>Share of future primes</th><th></th><th>Known primes found</th><th>Expected from the share</th></tr></thead>
+      <tbody id="oddsRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="oddsNote"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The shares fit the known primes</h3>
+      <p id="fitSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Powers that are multiples of 6 are the richest lane</h3>
+      <p id="sixSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The best single guess</h3>
+      <p id="bestSay"></p>
+    </div>
+  </div>
+  <h3>The lanes, by what the power leaves when divided by 6</h3>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Power divided by 6 leaves</th><th>Power ends, in base 6</th><th>Richness (1 is average)</th><th>Known 67s primes</th><th>Known 97s primes</th></tr></thead>
+      <tbody id="sixRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-big">
+  <h2 id="h-big">A bigger clock, one base 60 digit at a time</h2>
+  <p>Use the last two base 60 digits of the power and the clock has 3,600 hours. Use three and it has 216,000. Each bigger clock can use more small primes, so more hours die.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Base 60 digits used</th><th>Hours on the clock</th><th>Live hours</th><th>Share alive</th><th>Small primes it uses</th><th>Search narrowed by</th></tr></thead>
+      <tbody id="bigRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Each extra digit helps less</h3>
+      <p id="bigSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Why 60 was a good choice</h3>
+      <p>A clock can only use a small prime whose cycle fits into it a whole number of times. 60 divides by 2, 3, 4, 5, 6, 10 and 12, so it catches the short cycles of 5, 7, 11 and 13 all at once. Those four do most of the killing.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What base 60 gives, and what it doesn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>It gives</h3>
+      <p>The hour, as the last digit of the power. The 22 hours a prime can sit on. A share for each of those hours that matches the primes found so far. One simple lane, multiples of 6, that holds about half of them.</p>
+    </div>
+    <div class="fact">
+      <h3>It doesn't give</h3>
+      <p>The next prime. The best hour is still only about a 1 in 15 chance, and nothing in the digits in front of the last one adds to that. Past the dead hours the primes behave like weighted dice.</p>
+    </div>
+    <div class="fact">
+      <h3>Where the next ones should be</h3>
+      <p id="nextSay"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/clock60.py">tools/clock60.py</a>, using every prime below 200,000. The tests leave out powers under 20, where the numbers are too small for the odds to mean anything. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
