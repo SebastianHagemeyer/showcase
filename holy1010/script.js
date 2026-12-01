@@ -499,4 +499,23 @@ SORTS.forEach(s=>{
   });
   $("#placesNote").textContent=notes.join(" ");
 })();
+
+/* ---------- how far in ---------- */
+// The gap at each of the last nine places: the most common digit's share minus the least common's,
+// in percentage points. Worked out exactly ahead of time by tools/places_deep.py, because the
+// ninth place needs whole cycles of up to 2.3 million numbers.
+(function(){
+  const tb=$("#deep");if(!tb)return;
+  const DEEP=[["0101 family",[50.0,20.0,0.0,0.8,0.0,0.032,0.0,0.00128,0.0]],["1010 family",[50.0,0.0,4.0,0.0,0.16,0.0,0.0064,0.0,0.000256]]];
+  const hr=h("tr",null,null,h("thead",null,null,tb));h("th","rl","place from the end",hr);
+  for(let i=1;i<=9;i++)h("th",null,String(i),hr);
+  const body=h("tbody",null,null,tb);
+  DEEP.forEach((r,ri)=>{
+    const tr=h("tr",ri?"pB":"pA",null,body);h("th","rl",r[0],tr);
+    r[1].forEach(v=>{
+      const td=h("td",null,v===0?"0":String(v>=1?Number(v.toFixed(2)):Number(v.toPrecision(3))),tr);
+      if(v>0)td.style.setProperty("--k",Math.max(8,Math.min(70,(Math.log10(v)+4)/6*70)).toFixed(1)+"%");
+    });
+  });
+})();
 })();
