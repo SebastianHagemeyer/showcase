@@ -19,6 +19,10 @@
   <p class="lede">An ordinary counter gives every place the same size: ten in decimal, two in binary. These counters give each lane its own. The 4 2 1 counter has a lane that fills at 1, a lane that fills at 2 and a lane that fills at 4. This page runs them and checks what each one shows about the primes.</p>
 </header>
 
+<nav aria-label="On this page">
+  <p class="muted small">On this page: <a href="#h-run">run a counter</a>, <a href="#h-primes">the primes on it</a>, <a href="#h-three">the counters asked for</a>, <a href="#h-mix">lamps as a number</a>, <a href="#h-steps">steps to make a prime</a>, <a href="#h-67">base 6 and base 7</a>, <a href="#h-fam">a family's clues as a counter</a>, <a href="#h-more">twins, mirrors and full turns</a>, <a href="#h-cmp">which counter is best</a>.</p>
+</nav>
+
 <section aria-labelledby="h-how">
   <h2 id="h-how">How to read one</h2>
   <div class="facts">
@@ -298,6 +302,95 @@
   </div>
 </section>
 
+<section aria-labelledby="h-fam">
+  <h2 id="h-fam">A family's clues as a counter</h2>
+  <p>The families already say which numbers are switched off: every small prime rules out some of a family's powers, on a fixed cycle. That makes a different kind of counter. Each small prime gets its own lane. The lane goes round that prime's cycle and has one slot switched off. A power can only give a prime when no lane is sitting on its switched-off slot.</p>
+  <div class="tool">
+    <div class="row">
+      <label class="ctl" for="famPick">Family</label>
+      <select class="pick" id="famPick"><option value="67">The 67s (2 to the power, plus 3)</option><option value="97">The 97s (3 times that, plus 1)</option><option value="c">2 to the power, plus your number</option></select>
+      <label class="ctl" for="famC" id="famCLab" hidden>plus</label>
+      <input class="inp" id="famC" type="number" min="1" max="9999" step="2" value="15" inputmode="numeric" style="width:7rem" hidden>
+    </div>
+    <div class="row">
+      <label class="ctl" for="famK">Power</label>
+      <input class="inp" id="famK" type="number" min="1" max="100000000" value="84" inputmode="numeric" style="width:10rem">
+    </div>
+    <p id="famSay" aria-live="polite"></p>
+  </div>
+  <div class="tblwrap countbox">
+    <table class="cmp">
+      <thead><tr><th>Lane (prime)</th><th>Slots in the lane</th><th>Switched-off slot</th><th>This power sits on</th><th></th></tr></thead>
+      <tbody id="famRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Nearly half the primes have no switched-off slot</h3>
+      <p id="famNever"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The 97s' slots are the 67s' slots counted backwards</h3>
+      <p>Lane 5 has four slots: the 67s have slot 1 off and the 97s have slot 3 off. Lane 7 has three: 2 and 1. Lane 11 has ten: 3 and 7. In every lane the two add up to the lane's length. That's the two families being mirror images, seen one lane at a time, and it's why both families are blind to the very same primes.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>How much the lanes rule out</h3>
+      <p id="famSurv"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>What the clues give</h3>
+      <p>They say exactly where a prime can't be, and they're the 60-hour clock drawn one lane at a time. Among the powers that pass every lane, the clues don't pick a winner: every known prime passes them, and so do thousands of powers that aren't prime.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-more">
+  <h2 id="h-more">More things the counters show</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Twin primes sit either side of a double carry</h3>
+      <p id="twinSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Orange is green in a mirror</h3>
+      <p>Take a count and its opposite number, the one the same distance from the end of the counter's turn. A lane that's full for one is empty for the other. So the orange row of a count is the green row of its opposite, with every lamp flipped. I checked every count on five counters. The two lamp rules carry the same information.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Two counters together know more than either alone</h3>
+      <p id="pairSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>How many lanes roll over next says nothing</h3>
+      <p>On the primes counter I counted how many lanes are full at the right-hand end, which is how many roll over on the next step. For numbers the counter allows it's one lane 50.0% of the time, two 37.5%, three 10.4%. For primes it's 49.9%, 37.6%, 10.5%.</p>
+    </div>
+  </div>
+  <h3>A full turn, and the step after it</h3>
+  <p>On the primes counter, every lane full means the number is one short of a full turn. One step later every lane is empty and a new lane starts. That next number can't divide by any prime the counter has a lane for, because every one of those lanes has just reset. So it's either a new prime or built from new primes. This is the oldest proof that the primes never run out, from about 300 BC.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Lanes</th><th>Biggest lane prime</th><th>Every lane full</th><th>Is it prime?</th><th>One step later</th><th>Is it prime?</th></tr></thead>
+      <tbody>
+        <tr><th>2</th><td>3</td><td>5</td><td>prime</td><td>7</td><td>prime</td></tr>
+        <tr><th>3</th><td>5</td><td>29</td><td>prime</td><td>31</td><td>prime</td></tr>
+        <tr><th>4</th><td>7</td><td>209</td><td>11 &times; 19</td><td>211</td><td>prime</td></tr>
+        <tr><th>5</th><td>11</td><td>2,309</td><td>prime</td><td>2,311</td><td>prime</td></tr>
+        <tr><th>6</th><td>13</td><td>30,029</td><td>prime</td><td>30,031</td><td>59 &times; 509</td></tr>
+        <tr><th>7</th><td>17</td><td>510,509</td><td>61 &times; 8,369</td><td>510,511</td><td>19 &times; 97 &times; 277</td></tr>
+        <tr><th>8</th><td>19</td><td>9,699,689</td><td>53 &times; 197 &times; 929</td><td>9,699,691</td><td>347 &times; 27,953</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Every factor in the table is bigger than the biggest lane prime on its row, as the argument says it must be. Up to 6 lanes most of these are prime. Beyond that they mostly aren't: from 7 lanes to 15, only two of the eighteen numbers are prime.</p>
+</section>
+
 <section aria-labelledby="h-cmp">
   <h2 id="h-cmp">Which counter is best for primes?</h2>
   <p>A counter rules a number out when one of its lanes shows it divides by a small prime. The fewer numbers left standing, the better the counter.</p>
@@ -346,7 +439,7 @@
 </section>
 
 <footer>
-  <p class="muted small">Everything on this page is worked out in your browser, on the numbers up to 100,000. The lamp-number results were also run separately by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/counter_mix.py">tools/counter_mix.py</a>. None of it has been reviewed by a mathematician.</p>
+  <p class="muted small">Everything on this page is worked out in your browser, on the numbers up to 100,000. The lamp-number results were also run separately by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/counter_mix.py">tools/counter_mix.py</a>, and the later sections by family_lanes.py and counter_more.py in the same folder. None of it has been reviewed by a mathematician.</p>
 </footer>
 
 </div>

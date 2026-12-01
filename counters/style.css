@@ -436,3 +436,4 @@ svg.scatter{width:100%;max-width:34rem;height:auto;display:block}
 .countbox .cmp thead th{position:sticky;top:0;background:var(--bg)}
 #tops{width:24rem}
 .pick{font:500 .95rem var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem}
+.pick{max-width:100%}

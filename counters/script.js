@@ -253,5 +253,58 @@ function mixDraw(){
   $("#b67Say").textContent="Feed in the "+fmt(pin)+" primes from 11 up to 100,000 and "+(pout/pin*100).toFixed(1)+"% of the readings are prime. Feed in the non-primes that have no factor of 2, 3, 5 or 7 and it's "+(cout/cin*100).toFixed(1)+"%. So a prime going in doesn't make a prime coming out any likelier.";
   $("#b67Five").textContent="Among counts with no factor of 2 or 3: a multiple of 5 gives a prime reading "+(by[0][1]/by[0][0]*100).toFixed(1)+"% of the time, but a count that's 2 or 3 more than a multiple of 5 gives one "+(by[2][1]/by[2][0]*100).toFixed(1)+"% of the time. The reason is the digit sum. Adding the base 6 digits gives the count's remainder by 5, and the same sum gives the reading's remainder by 6. At this size the digit sums bunch around 15, so the two are tied together. It should fade as numbers get longer, though I only ran it to 100,000.";
 }
+// ---- a family's clues as lanes with one slot switched off ----
+{
+  const K67=[1,2,3,4,6,7,12,15,16,18,28,30,55,67,84,228,390,784,1110,1704,2008,2139,2191,2367,2370,4002,4060,4062,4552,5547,8739,17187,17220,17934,20724,22732,25927,31854,33028,35754,38244,39796,40347,55456,58312,122550,205962,235326,363120,479844,685578,742452,1213815,1434400,1594947,1875552,1940812,2205444];
+  const K97=[1,2,5,6,8,12,18,30,36,41,66,189,201,209,276,353,408,438,534,2208,2816,3168,3189,3912,20909,34350,42294,42665,44685,48150,54792,55182,59973,80190,157169,213321,303093,362765,382449,709968,801978,916773,1832496,2145353,2291610,2478785,5082306,7033641,10829346,16408818];
+  // lanes for the family A * 2^k + C: [prime, cycle, switched-off slot or -1]
+  function lanesOfFamily(A,C,limit){
+    const L=[];
+    for(const q of PR){
+      if(q>=limit)break;if(q===2||A%q===0)continue;
+      let inv=1;while((A*inv)%q!==1)inv++;
+      const target=((-C*inv)%q+q*C)%q;let x=1,m=0,r=-1;
+      do{if(x===target&&r<0)r=m;x=x*2%q;m++;}while(x!==1);
+      L.push([q,m,target===0?-1:r]);
+    }
+    return L;
+  }
+  const pick=$("#famPick"),cIn=$("#famC"),kIn=$("#famK");
+  function famDraw(){
+    const custom=pick.value==="c";cIn.hidden=$("#famCLab").hidden=!custom;
+    let A=1,C=3,known=K67,name="the 67s";
+    if(pick.value==="97"){A=3;C=1;known=K97;name="the 97s";}
+    if(custom){C=Math.floor(Number(cIn.value));known=null;name="2 to the power, plus "+C;if(!(C>=1&&C<=9999&&C%2===1)){$("#famSay").textContent="Pick an odd number from 1 to 9,999.";return;}}
+    const k=Math.floor(Number(kIn.value));
+    if(!(k>=1&&k<=1e8)){$("#famSay").textContent="Pick a power from 1 to 100,000,000.";return;}
+    const L=lanesOfFamily(A,C,3000);
+    let h="";const hits=[];
+    L.forEach(([q,m,r])=>{const at=k%m,dead=r>=0&&at===r;if(dead)hits.push(q);
+      if(q<100)h+='<tr'+(dead?' class="isp"':'')+'><th>'+q+'</th><td>'+m+'</td><td>'+(r<0?"none":r)+'</td><td>'+at+'</td><td>'+(dead?'<span class="pm">off: divides by '+q+'</span>':(r<0?'<span class="pm">never divides</span>':''))+'</td></tr>';});
+    $("#famRows").innerHTML=h;
+    // survivors among the first 60,000 powers, lane by lane
+    const KM=60000,alive=new Uint8Array(KM+1).fill(1);const marks=[8,14,100,1000,3000],surv={};let mi=0;
+    const count=()=>{let c=0;for(let i=60;i<=KM;i++)c+=alive[i];return c/(KM-59)*100;};
+    L.forEach(([q,m,r])=>{while(mi<marks.length&&q>marks[mi]){surv[marks[mi]]=count();mi++;}if(r>=0)for(let i=r;i<=KM;i+=m)alive[i]=0;});
+    while(mi<marks.length){surv[marks[mi]]=count();mi++;}
+    const never=L.filter(x=>x[2]<0).map(x=>x[0]);
+    const small=hits.length&&A*Math.pow(2,Math.min(k,40))+C===hits[0]&&k<40;
+    $("#famSay").textContent="Power "+fmt(k)+" in "+name+": "+(hits.length&&!small?"switched off. It sits on the off slot of lane "+hits.slice(0,4).join(" and lane ")+(hits.length>4?" and more":"")+", so the number divides by "+(hits.length>1?"those primes":"that prime")+".":"it passes every lane up to 3,000.")+(known?(known.includes(k)?" It is one of the known primes.":(hits.length?"":" It isn't one of the known primes, though: passing the lanes is needed, not enough.")):"");
+    $("#famNever").textContent="For "+name+", the primes under 200 that can never divide any member are "+never.filter(q=>q<200).join(", ")+". Their lanes have no switched-off slot at all. Under 3,000 that's "+never.length+" of the "+L.length+" primes, "+(never.length/L.length*100).toFixed(0)+"%.";
+    $("#famSurv").textContent="Share of powers still alive for "+name+": "+surv[8].toFixed(1)+"% after the lanes for 5 and 7, "+surv[14].toFixed(1)+"% after 11 and 13, "+surv[100].toFixed(1)+"% after every lane up to 100, "+surv[1000].toFixed(1)+"% up to 1,000 and "+surv[3000].toFixed(1)+"% up to 3,000. Each lane added rules out less than the one before.";
+  }
+  [pick,cIn,kIn].forEach(e=>e.addEventListener("input",famDraw));famDraw();
+}
+// ---- twins and carries, two counters together ----
+{
+  let tw=0,all5=true,tri=0,quad=0;
+  for(let p=5;p<N;p++){if(isP(p)&&isP(p+2)){tw++;if(p%6!==5)all5=false;if(p%30===29)tri++;if(p%210===209)quad++;}}
+  const dbl=Math.floor((N-5)/6)+1;
+  $("#twinSay").textContent="A double carry is a step where the two right-hand lanes of 4 2 1 are both full and roll over together. It happens when the number is one below a multiple of 6. "+(all5?"All ":"Not all ")+fmt(tw)+" pairs of twin primes below 100,000 (past 3 and 5) have their smaller prime on that step and their larger one two steps on, just after the carry. "+fmt(tri)+" of the pairs sit either side of a triple carry, and "+fmt(quad)+" either side of a four-lane carry on the primes counter. It doesn't work backwards: only "+(tw/dbl*100).toFixed(1)+"% of double carries have a twin pair around them.";
+  const sh=f=>{let k=0,p=0;for(let n=2;n<=N;n++){if(f(n)){k++;if(isP(n))p++;}}return [k,p/k*100];};
+  const g=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;};
+  const a=sh(n=>g(n,30)===1),b=sh(n=>g(n,70)===1),c=sh(n=>g(n,210)===1),d=sh(n=>n%30===29&&n%280===279);
+  $("#pairSay").textContent="Of the numbers 4 2 1 can't rule out, "+a[1].toFixed(1)+"% are prime. For 9 6 3 it's "+b[1].toFixed(1)+"%. Keep only the numbers that neither can rule out and it's "+c[1].toFixed(1)+"%, because between them they see 2, 3, 5 and 7. Every lamp full on both at once happens "+d[0]+" times up to 100,000 (839, 1,679 and so on) and "+d[1].toFixed(1)+"% of those are prime.";
+}
 draw(PRESETS[0]);
 })();
