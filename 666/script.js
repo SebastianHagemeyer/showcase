@@ -334,4 +334,18 @@ const FOUND666={"a":{"tested":20000,"primes":[{"index":2,"digits":1,"value":"2"}
   h("div","fdiv","divide both by 3",bitsBox);
   line("222",222,"pA");line("341",341,"pB");
 })();
+/* ---------- more sixes ---------- */
+// 6, 66, 666... in binary, right-aligned. The bottom k+1 bits of k sixes always alternate
+// (a string of sixes is 2/3 of 10^k - 1, and 2/3 in binary is 0.101010...), so that run is shaded.
+(function(){
+  const box=$("#sixRows");if(!box)return;
+  for(let k=1;k<=16;k++){
+    const v=2n*(10n**BigInt(k)-1n)/3n,b=v.toString(2),tail=k+1;
+    const row=h("div","sixrow",null,box);
+    h("span","sk",k+(k===1?" six":" sixes"),row);
+    const bits=h("span","sbits",null,row);
+    h("span",null,b.slice(0,b.length-tail),bits);h("span","stail",b.slice(-tail),bits);
+    row.title="6".repeat(k)+" is "+b.length+" bits long. The bottom "+tail+" alternate.";
+  }
+})();
 })();

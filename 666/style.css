@@ -313,3 +313,10 @@ table.pl.deep td{min-width:3.3rem}
 .fbit.on{background:var(--c);border-color:transparent;color:var(--on-cat);font-weight:500}
 .fdiv{font:400 .78rem var(--mono);color:var(--muted);padding:.2rem 0 .2rem 3.85rem}
 @media (max-width:420px){.fbrow{grid-template-columns:3rem repeat(10,1.3rem);gap:.18rem}.fbit{width:1.3rem;height:1.3rem}.fdiv{padding-left:3.2rem}}
+
+/* more sixes: binary rows lined up on the right, with the alternating tail shaded */
+.sixwall{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:.9rem 1.1rem}
+.sixrow{display:grid;grid-template-columns:5.2rem minmax(max-content,1fr);gap:.75rem;align-items:baseline;min-width:max-content;padding-block:.12rem;font:400 .8rem var(--mono)}
+.sixrow .sk{color:var(--muted)}
+.sixrow .sbits{text-align:right;letter-spacing:.14em;white-space:nowrap}
+.sixrow .stail{background:color-mix(in srgb,var(--good) 32%,transparent);border-radius:3px;font-weight:500;padding-inline:.1em}

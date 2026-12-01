@@ -180,6 +180,68 @@
   </div>
 </section>
 
+<section aria-labelledby="h-more">
+  <h2 id="h-more">More sixes</h2>
+  <p>666 isn't the only one. Here are 6, 66, 666, 6666 and so on in binary, lined up on the right. I ran it out to 1,000 sixes.</p>
+  <div class="sixwall" id="sixRows" role="img" aria-label="The binary of 6, 66, 666 and so on up to sixteen sixes, right-aligned. The bottom bits of every row alternate 1 0 1 0, and the alternating run is one bit longer on each row."></div>
+  <p class="muted small">The shaded bits are the part that flips on every tick.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every string of sixes ends in the 1010 signal</h3>
+      <p>The shaded run is always exactly one bit longer than the number of sixes: 6 ends in 2 alternating bits, 66 in 3, 666 in 4. Fifty sixes end in 51 of them. It holds for every length, and I checked each one up to 2,000 to be sure. The reason: a string of sixes is two thirds of a power of ten, minus a bit, and two thirds in binary is 0.101010 for ever.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Nearly a third of the number is signal</h3>
+      <p>Each extra six adds a little over three bits to the number and exactly one bit to the signal at the bottom. So about 30% of any long string of sixes is pure 1010.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The top doesn't settle</h3>
+      <p>The bits above the shaded run are the front end of a power of ten, and they don't repeat. 666 starting with 1010 as well is a coincidence: 6666 starts 1101.</p>
+    </div>
+  </div>
+  <h3>Are there primes in there?</h3>
+  <p>Not in the sixes themselves, which are all even. So I tried changing each one: adding 1, and inverting it by the same-width row of every family. This counts the primes among 1 to 1,000 sixes.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>What's done to the sixes</th><th>Primes out of 1,000</th><th>How many sixes</th></tr></thead>
+      <tbody>
+        <tr><th>Add 1 (7, 67, 667, 6667...)</th><td>20</td><td class="nums">1, 2, 6, 8, 9, 11, 20, 23, 41, 63, 66, 119, 122, 149, 252, 284, 305, 592, 746, 875</td></tr>
+        <tr><th>Inverted by 0101</th><td>8</td><td class="nums">1, 2, 14, 16, 26, 34, 224, 470</td></tr>
+        <tr><th>Inverted by the 000111s</th><td>8</td><td class="nums">2, 10, 11, 20, 27, 31, 53, 271</td></tr>
+        <tr><th>Inverted by the Fibonacci mirror</th><td>6</td><td class="nums">2, 22, 33, 380, 530, 598</td></tr>
+        <tr><th>Inverted by the 101s</th><td>5</td><td class="nums">1, 2, 17, 23, 77</td></tr>
+        <tr><th>Inverted by the 97s</th><td>4</td><td class="nums">4, 40, 52, 642</td></tr>
+        <tr><th>Inverted by the 67s</th><td>4</td><td class="nums">5, 87, 235, 579</td></tr>
+        <tr><th>Inverted by the 666s</th><td>4</td><td class="nums">1, 2, 34, 93</td></tr>
+        <tr><th>Inverted by the 357s</th><td>1</td><td class="nums">95</td></tr>
+        <tr><th>Inverted by 1010, the 010s or the 111000s</th><td>0</td><td>always even</td></tr>
+        <tr><th>Ordinary odd numbers the same size</th><td>about 6</td><td>what chance alone would give</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Inverting doesn't bring more primes</h3>
+      <p>Every inversion gives between 1 and 8 primes, which is what you'd get from ordinary odd numbers of the same size. Scrambling the bits with a family makes the result behave like any other number.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Adding 1 does, and there's a reason</h3>
+      <p>Sixes plus 1 gives 20 primes, more than three times chance. The first two are 7 and 67. These numbers can never be divided by 2, 3, 5, 11 or 13, so five of the commonest ways for a number to fail are closed off.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Inverted by 0101, the tail turns to all ones</h3>
+      <p>The bottom of the sixes is 1010 and the 0101 family is the opposite, so inverting fills every gap. Those numbers end in a run of ones, again exactly one longer than the number of sixes.</p>
+    </div>
+  </div>
+  <p class="muted small">Counts are from tools/sixes_experiment.py in this site's code. The sixes-plus-1 list matches entry A096507 in the On-Line Encyclopedia of Integer Sequences.</p>
+</section>
+
 <section aria-labelledby="h-rules">
   <h2 id="h-rules">Does it follow the eight rules?</h2>
   <p>The <a href="../families/">all the families page</a> has eight rules that hold for the other eight families. This is the first family built a different way, so it's a fair test.</p>
