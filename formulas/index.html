@@ -64,6 +64,36 @@
   </div>
 </section>
 
+<section aria-labelledby="h-oct">
+  <h2 id="h-oct">The same families, written straight down in base 8</h2>
+  <p>A base-8 digit is worth exactly three bits. So any power of two is a 1, a 2 or a 4 followed by zeros: split the power into threes with something left over, <span class="fx">n = 3q + r</span>, and <span class="fx">2<sup>n</sup> = 2<sup>r</sup> &times; 8<sup>q</sup></span>. Swap that into each formula and it turns into a recipe for the digits themselves.</p>
+  <div class="tblwrap">
+    <table class="cmp form">
+      <thead><tr><th>Family</th><th>In powers of 8</th><th>How to write it down</th><th>First ones, in base 8</th><th>Check</th></tr></thead>
+      <tbody id="fOct"></tbody>
+    </table>
+  </div>
+  <p id="octNote" aria-live="polite"></p>
+  <div class="facts">
+    <div class="fact">
+      <h3>The leading digit goes round in threes</h3>
+      <p>Row after row, the front digit of the 101s and 67s steps 1, 2, 4, and then a zero is added and it starts again. The 97s do the same with 3, 6 and 14, because their front is three times a power of two.</p>
+    </div>
+    <div class="fact">
+      <h3>One third is 0.2525... and two thirds is 0.5252...</h3>
+      <p>That's why 0101 is all 2s and 5s. In binary a third is 0.0101 for ever. Group those bits in threes and you get 010, 101, 010, 101, which reads 2, 5, 2, 5.</p>
+    </div>
+    <div class="fact">
+      <h3>A ninth is 0.0707...</h3>
+      <p>Three off, three on is 000 then 111, which reads 0 then 7. So the 000111s are a 1, 3 or 7 followed by 07 over and over.</p>
+    </div>
+    <div class="fact">
+      <h3>Where it doesn't work</h3>
+      <p>The 666s have no tidy recipe here. Their pattern is ten bits long and a base-8 digit is three, so the two only line up every thirty bits. The Fibonacci and prime families never repeat at all, so they have no recipe in any base.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-mix">
   <h2 id="h-mix">The mixes and the sixes</h2>
   <p>The families made by inverting one family by another, from the <a href="../mix/">mixing page</a>, and the strings of sixes from the <a href="../666/">666 page</a>.</p>

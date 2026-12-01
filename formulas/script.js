@@ -66,6 +66,53 @@ function table(id,list){
   });
   return bad;
 }
+/* ---------- the same families, written straight down in base 8 ---------- */
+// A base-8 digit is three bits, so 2^n is always a 1, 2 or 4 followed by zeros: split the power
+// as n = 3q + r, and 2^n = 2^r x 8^q. Each family then has a recipe for its base-8 digits.
+// build() makes the digits from the recipe as text. f() is the ordinary formula. They are compared.
+const L124=["1","2","4"],rep=(t,n)=>n>0?t.repeat(n):"";
+const OCT=[
+  {name:"Powers of two",p8:"2<sup>r</sup> × 8<sup>q</sup>",how:"a 1, 2 or 4, then q zeros",of:"power n = 3q + r",from:0,
+    f:n=>p2(n),build:n=>L124[n%3]+rep("0",Math.floor(n/3))},
+  {name:"All ones",p8:"2<sup>r</sup> × 8<sup>q</sup> − 1",how:"nothing, a 1 or a 3, then q sevens",of:"row n = 3q + r",from:1,
+    f:n=>p2(n)-1n,build:n=>["","1","3"][n%3]+rep("7",Math.floor(n/3))},
+  {name:"101s",p8:"2<sup>r</sup> × 8<sup>q</sup> + 1",how:"a 1, 2 or 4, then q − 1 zeros, then 1",of:"row n, with n − 1 = 3q + r",from:4,
+    f:n=>p2(n-1)+1n,build:n=>{const e=n-1,q=Math.floor(e/3);return L124[e%3]+rep("0",q-1)+"1";}},
+  {name:"67s",p8:"2<sup>r</sup> × 8<sup>q</sup> + 3",how:"a 1, 2 or 4, then q − 1 zeros, then 3",of:"row n, with n − 1 = 3q + r",from:4,
+    f:n=>p2(n-1)+3n,build:n=>{const e=n-1,q=Math.floor(e/3);return L124[e%3]+rep("0",q-1)+"3";}},
+  {name:"97s",p8:"3 × 2<sup>r</sup> × 8<sup>q</sup> + 1",how:"3, 6 or 14, then q − 1 zeros, then 1",of:"row n, with n − 2 = 3q + r",from:5,
+    f:n=>3n*p2(n-2)+1n,build:n=>{const e=n-2,q=Math.floor(e/3);return ["3","6","14"][e%3]+rep("0",q-1)+"1";}},
+  {name:"010s",p8:"2<sup>r</sup> × 8<sup>q</sup> − 2",how:"nothing, a 1 or a 3, then q − 1 sevens, then 6",of:"row n, with n − 1 = 3q + r",from:4,
+    f:n=>p2(n-1)-2n,build:n=>{const e=n-1,q=Math.floor(e/3);return ["","1","3"][e%3]+rep("7",q-1)+"6";}},
+  {name:"0101",p8:"(4<sup>s</sup> × 64<sup>j</sup> − 1) ÷ 3",how:"nothing, a 1 or a 5, then 25 written j times",of:"k = 3j + s",from:1,
+    f:k=>(p2(2*k)-1n)/3n,build:k=>["","1","5"][k%3]+rep("25",Math.floor(k/3))},
+  {name:"1010",p8:"2 × (4<sup>s</sup> × 64<sup>j</sup> − 1) ÷ 3",how:"nothing, a 2 or 12, then 52 written j times",of:"k = 3j + s",from:1,
+    f:k=>2n*(p2(2*k)-1n)/3n,build:k=>["","2","12"][k%3]+rep("52",Math.floor(k/3))},
+  {name:"000111s, thread from 1",p8:"(10 × 64<sup>m</sup> − 1) ÷ 9",how:"a 1, then 07 written m times",of:"m = 0, 1, 2...",from:0,
+    f:m=>(10n*p2(6*m)-1n)/9n,build:m=>"1"+rep("07",m)},
+  {name:"000111s, thread from 3",p8:"(28 × 64<sup>m</sup> − 1) ÷ 9",how:"a 3, then 07 written m times",of:"m = 0, 1, 2...",from:0,
+    f:m=>(28n*p2(6*m)-1n)/9n,build:m=>"3"+rep("07",m)},
+  {name:"000111s, thread from 7",p8:"(64<sup>m+1</sup> − 1) ÷ 9",how:"a 7, then 07 written m times",of:"m = 0, 1, 2...",from:0,
+    f:m=>(p2(6*m+6)-1n)/9n,build:m=>"7"+rep("07",m)},
+  {name:"111000s",p8:"8 × the matching 000111s number",how:"the 000111s digits with a 0 on the end",of:"each thread",from:0,
+    f:m=>8n*(10n*p2(6*m)-1n)/9n,build:m=>"1"+rep("07",m)+"0"}
+];
+let badOct=0;
+(function(){
+  const tb=$("#fOct");if(!tb)return;
+  OCT.forEach(r=>{
+    const tr=h("tr",null,null,tb);h("th",null,r.name,tr);
+    h("td","fx",null,tr).innerHTML=r.p8;
+    h("td",null,r.how,tr);
+    const first=[];for(let i=0;i<6;i++)first.push(r.build(r.from+i));
+    h("td","nums",first.join(", "),tr);
+    let ok=true;for(let i=0;i<CHECKS;i++){const k=r.from+i;if(r.f(k).toString(8)!==r.build(k)){ok=false;break;}}
+    if(!ok)badOct++;
+    h("span","okmark"+(ok?"":" bad"),ok?"matches":"differs",h("td",null,null,tr));
+  });
+  const note=$("#octNote");
+  if(note)note.textContent=badOct?badOct+" of these recipes did not match. That is a mistake on this page.":"Each recipe was just used to write out the first "+CHECKS+" numbers as base-8 digits, and the result compared with the ordinary formula converted to base 8. All "+OCT.length+" match.";
+})();
 const bad=table("#fFam",FAMILIES)+table("#fMix",MIXES)+table("#fNone",NONE);
 const total=FAMILIES.length+MIXES.length+NONE.length;
 $("#checkNote").textContent=bad?bad+" of the "+total+" formulas on this page did not match their pattern. That is a mistake on this page.":"All "+total+" formulas on this page were just checked in your browser against the pattern built bit by bit, for the first "+CHECKS+" values each. Every one matches.";
