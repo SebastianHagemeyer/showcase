@@ -137,6 +137,7 @@ function stats(n){
   }
   return{b:b,ones:ones,zeros:b.length-ones,flips:flips,max:b.length-1,run:best};
 }
+let flipTo=null;
 function show(){
   const raw=$("#num").value.replace(/[\s,]/g,""),msg=$("#mmsg");
   if(!/^\d{1,5}$/.test(raw)||Number(raw)<1||Number(raw)>65535){msg.textContent="Type a whole number from 1 to 65,535.";return;}
@@ -148,7 +149,9 @@ function show(){
   else if(pct<40)verdict="Lopsided. Mostly flat.";
   else if(pct<75)verdict="Somewhere in between.";
   else verdict="Busy, but not perfect.";
-  msg.textContent=n+" is "+s.b+" in binary. "+verdict;
+  const rev=s.b.split("").reverse().join(""),rv=parseInt(rev,2);
+  flipTo=rv;
+  msg.textContent=n+" is "+s.b+" in binary. "+verdict+(rv===n?" It reads the same flipped.":" Flipped, it's "+rev+", which is "+rv+".");
   const svg=$("#mwave");svg.textContent="";
   const W=720,T=Math.min(110,W/s.b.length),x0=(W-T*s.b.length)/2;
   for(let i=0;i<=s.b.length;i++)el("line",{x1:x0+i*T,y1:6,x2:x0+i*T,y2:74,"class":"gridl"},svg);
@@ -163,7 +166,8 @@ function show(){
   const dd=tile("How busy",pct+"%"),m=h("div","meter",null,dd.parentNode);h("i",null,null,m).style.width=pct+"%";
 }
 $("#mform").addEventListener("submit",e=>{e.preventDefault();show();});
-[67,42,21,63,85,170,255].forEach(v=>{
+$("#flip").addEventListener("click",()=>{if(flipTo){$("#num").value=String(flipTo);show();}});
+[67,97,42,21,63,85,170,255].forEach(v=>{
   const b=h("button","chip",String(v),$("#presets"));b.type="button";
   b.addEventListener("click",()=>{$("#num").value=String(v);show();});
 });

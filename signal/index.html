@@ -119,6 +119,7 @@
       <label for="num" class="small muted">Any number</label>
       <input class="inp" id="num" type="text" inputmode="numeric" autocomplete="off" value="67">
       <button type="submit" class="btn">Show its wave</button>
+      <button type="button" class="btn" id="flip">Flip it</button>
       <span class="row" id="presets" aria-label="Examples"></span>
     </form>
     <p id="mmsg"></p>
@@ -126,7 +127,12 @@
     <dl class="stats" id="mstats"></dl>
     <p class="muted small">For comparison, 42 is 101010: 3 ones to 3 zeros, 5 flips out of 5, no flat stretch longer than one tick.</p>
   </div>
-  <div class="facts">
+  <div class="facts two">
+    <div class="fact">
+      <h3>Flip it and it's 97</h3>
+      <p>Read 67 backwards and it's 1100001, which is 97. Same three ones, same two flips, same flat stretch of four. A mirror can't fix lopsided. The 3 just moves from the bottom to the top: 64 + 3 becomes 3 &times; 32 + 1. Both are prime.</p>
+      <p>It's also what 67 looks like on a real wire. 67 is the letter C, and a serial line sends the lowest bit first, so C travels as 1100001. Now try flipping 42.</p>
+    </div>
     <div class="fact">
       <h3>Why flat stretches matter</h3>
       <p>A receiver keeps time by watching for flips. Give it a long flat stretch and it loses the beat. Real links re-code their data so that can't happen, which is another way of saying they make everything look a bit more like 1010.</p>
