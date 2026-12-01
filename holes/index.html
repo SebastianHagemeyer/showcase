@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Six Rabbit Holes</title>
+<meta name="description" content="Six attempts to find a reliable rule for where primes fall in the families, each one tested on data it wasn't built from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Six Rabbit Holes</p>
+  <h1>Hunting for a rule, <em>six ways</em></h1>
+  <p class="lede">Six different attempts to find an equation or rule that says where primes turn up in a family. Each rule was built on one set of numbers and then tested on numbers it had never seen, because a rule that only fits the data it came from isn't a rule.</p>
+</header>
+
+<section aria-labelledby="h-sum">
+  <h2 id="h-sum">The short version</h2>
+  <div class="tblwrap">
+    <table class="cmp plain">
+      <thead><tr><th>Rabbit hole</th><th>What came out</th><th>Does it hold on fresh data?</th></tr></thead>
+      <tbody>
+        <tr><th><a href="#h1">1. One equation for how many primes</a></th><td>About 8.3 primes each time the power grows tenfold, for both the 67s and 97s</td><td>Yes for the count. It says nothing about which rows.</td></tr>
+        <tr><th><a href="#h2">2. Which cousin family is richest</a></th><td>A formula using only small primes ranks 1,000 families by how many primes they hold</td><td>Yes, about as well as any forecast could.</td></tr>
+        <tr><th><a href="#h3">3. A learning machine on the digits of bases 2 to 16</a></th><td>It rediscovers "does it divide by a small prime" and nothing else</td><td>It ties with the plain sieve, and is pure guesswork beyond it.</td></tr>
+        <tr><th><a href="#h4">4. Guessing the next prime from this one's endings</a></th><td>Knowing the last digit in several bases at once names the exact next prime about a quarter of the time</td><td>Yes, but the edge shrinks as primes get bigger.</td></tr>
+        <tr><th><a href="#h5">5. A family that picks its own bits</a></th><td>A prime every 10 rows or so, for as long as you like, with a formula for how often</td><td>Yes. It works by searching, not by predicting.</td></tr>
+        <tr><th><a href="#h6">6. What the 67s and 97s share</a></th><td>They are each other read backwards, and the 97s' clock is the 67s' clock run in reverse</td><td>Exact. It explains why they're twins, not where their primes are.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verdict"><b>Where that leaves the hunt.</b> Four things about primes in these families can be predicted reliably: where a prime can never be, how many to expect in any stretch, which family will be richer, and how to build a family that keeps landing on primes. One thing can't, by any method tried here: which particular row is next. Every hole ran into that same wall from a different side.</p>
+</section>
+
+<section aria-labelledby="h1">
+  <h2 id="h1">1. One equation for how many primes</h2>
+  <p>The <a href="../primes/#h-clock">60-hour clock</a> says which powers can never give a prime. Taking it further, with every prime under 100,000 instead of five, gives a forecast for any stretch of powers. It boils down to one line.</p>
+  <p class="eq" id="eq1"></p>
+  <p>I built it on my own search, which stops at a power of 20,000. Then I checked it against the published lists, which run more than a hundred times further for the 67s and eight hundred times further for the 97s.</p>
+  <div class="tblwrap">
+    <table class="cmp num">
+      <thead><tr><th>Powers from</th><th>to</th><th>67s expected</th><th>67s found</th><th>97s expected</th><th>97s found</th></tr></thead>
+      <tbody id="t1"></tbody>
+    </table>
+  </div>
+  <p class="verdict" id="v1"></p>
+</section>
+
+<section aria-labelledby="h2">
+  <h2 id="h2">2. Which cousin family is richest</h2>
+  <p>The 67s are a power of two plus 3. Swap the 3 for any other odd number and you get a cousin. Is there a formula that says which cousins will be rich in primes, without testing a single number for primality?</p>
+  <p>There is. For each cousin, work out which powers the small primes kill, and add up the odds on the powers left standing. I did that for all 1,000 cousins from plus 1 to plus 1,999 using only the primes under 20,000. Then I searched every cousin properly, up to a power of 2,000, and compared.</p>
+  <div class="basesec">
+    <svg class="scatter" id="sc2" viewBox="0 0 420 420" role="img"></svg>
+    <div class="txt">
+      <div class="tblwrap">
+        <table class="cmp num">
+          <thead><tr><th>Cousins, ranked by forecast</th><th>Forecast</th><th>Found</th></tr></thead>
+          <tbody id="t2"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p class="muted small" id="n2"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The forecast is about as good as a forecast can be</h3>
+      <p id="c2"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The rule for a rich family</h3>
+      <p>Add a number that is itself a multiple of lots of small primes. A power of two never divides by 3, so "a power of two plus a multiple of 3" never divides by 3 either. The same goes for 5, 7 and 11. Every prime you build into the added number is a prime that can never spoil the family.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The 67s are middling</h3>
+      <p id="m2"></p>
+    </div>
+  </div>
+  <p class="verdict">This is the nearest thing to an equation for primes in this whole project: a formula made from small primes alone that correctly sorts a thousand families from richest to poorest. It still doesn't say which powers hold the primes, only how many there'll be.</p>
+</section>
+
+<section aria-labelledby="h3">
+  <h2 id="h3">3. A learning machine on the digits of bases 2 to 16</h2>
+  <p>If there were a hidden rule in the digits, across the bases above and below ten, a learning program should be able to find it. I gave one 90 facts about each number: for every base from 2 to 16, its last digit, second-last digit, digit sum, the digit sum's remainder, the alternating digit sum's remainder and how many 1s it has. It trained on 300,000 odd numbers between 1 and 2 million and was tested on 150,000 between 5 and 6 million.</p>
+  <div class="tblwrap">
+    <table class="cmp plain">
+      <thead><tr><th>Method</th><th>Score</th><th>What it means</th></tr></thead>
+      <tbody id="t3"></tbody>
+    </table>
+  </div>
+  <p class="muted small">The score runs from 0.5, which is guessing, to 1, which is always right. The plain sieve says "not prime" if the number divides by a small prime, and gives every other number the same odds.</p>
+  <p class="verdict no">The machine tied with the plain sieve to three decimal places. Those 90 digit facts hold exactly the same information as "does it divide by 2, 3, 5, 7, 11, 13 or 17", and it found all of that and no more. Among the numbers the sieve can't rule out, it scored 0.49: a coin flip. Digits in other bases are a way of writing down small-prime divisibility, and nothing else about primes lives in them.</p>
+</section>
+
+<section aria-labelledby="h4">
+  <h2 id="h4">4. Guessing the next prime from this one's endings</h2>
+  <p>Primes avoid repeating their last digit. How far can that be pushed? For every prime up to 100 million I took its ending in one base, or several bases at once, and used it to guess the exact next prime. The guesses were learned on the first half of each size band and scored on the second half.</p>
+  <div class="tblwrap">
+    <table class="cmp num">
+      <thead><tr><th>Primes between</th><th>Typical gap</th><th>Blind guess</th><th>From the base 10 ending</th><th>From the endings in bases 2, 3 and 5</th><th>Adding base 7</th><th>Adding base 11</th></tr></thead>
+      <tbody id="t4"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Each figure is how often the single best guess names the next prime exactly. The blind guess is "add the commonest gap". Knowing the endings in bases 2, 3 and 5 together is the same as knowing the remainder by 30. In the smallest band there are too few primes to learn the five-base recipe properly, which is why its last figure dips.</p>
+  <p class="verdict">This one is real and it stacks: each extra base sharpens the guess. With five bases the best guess is right about twice as often as a blind one. But it fades. The same recipe is right 34% of the time for six-digit primes and 26% for eight-digit ones, and the trend carries on down. It narrows the next prime to a shortlist. It never names it.</p>
+</section>
+
+<section aria-labelledby="h5">
+  <h2 id="h5">5. A family that picks its own bits</h2>
+  <p>Every family so far sends a fixed pattern of bits and takes whatever primes happen to turn up: a few dozen in 20,000 rows. This one is built the other way round. Start at 1. To get the next number, add bits on the right, as few as possible, so that the result is prime. Every stop is a prime.</p>
+  <p class="eq" id="eq5"></p>
+  <div class="tblwrap">
+    <table class="cmp num">
+      <thead><tr><th>Rows</th><th>Primes in this family</th><th>Formula says</th><th>Primes in the 67s by then</th></tr></thead>
+      <tbody id="t5"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="n5"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The spacing follows a formula</h3>
+      <p id="c5"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>It never has to stop</h3>
+      <p>There is always a prime within reach. Add enough bits and the stretch of numbers you can land on is certain to contain a prime. That follows from a proved theorem about how slowly primes thin out. So this family can be carried on for ever, which no fixed family has been proved to do.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Already known</h3>
+      <p>The start of this family, 3, 7, 29, 59, 239, 479, 3,833, is in the sequence database as A261270, added in 2015. So it isn't new. It is the clearest example here of a "dynamic rule": a family that reacts to what it finds.</p>
+    </div>
+  </div>
+  <p class="verdict">It gives a prime line that goes on for ever, with a reliable formula for how thick the primes are. The catch is in how it's made: each next step is found by testing candidates until one is prime. The formula predicts how many tests that takes, not which candidate wins.</p>
+</section>
+
+<section aria-labelledby="h6">
+  <h2 id="h6">6. What the 67s and 97s share</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>They are each other read backwards</h3>
+      <p>67 is 1000011 in binary and 97 is 1100001. On every row the 97s number is the 67s number with its bits reversed. Both are a power of two with a 3 attached: the 67s have it at the back, the 97s at the front.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The 97s' clock is the 67s' clock run backwards</h3>
+      <p id="c6a"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>So they have exactly the same odds</h3>
+      <p>Every small prime removes the same share of rows from both families. That's why the forecast in the first rabbit hole gives both the same figure, and why both have 22 live hours out of 60. As far as small primes can tell, they're twins.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Reading a prime backwards helps a little</h3>
+      <p id="c6b"></p>
+    </div>
+  </div>
+  <h3>The two clocks lined up by row</h3>
+  <div class="hours60" id="h60" role="img"></div>
+  <p class="key60"><span><i class="both"></i>both families can be prime here</span><span><i class="a"></i>only the 67s</span><span><i class="b"></i>only the 97s</span><span><i></i>neither</span></p>
+  <p class="muted small" id="n6"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Both prime on the same row: 4, 7, 8, 68, and probably never again</h3>
+      <p id="c6c"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Do they go on for ever?</h3>
+      <p>The forecast says yes for each family on its own: about 8.3 more primes every time the power grows tenfold, with no end. That's what everyone expects, and the published lists fit it. But it has never been proved for either family, or for any family of this kind.</p>
+    </div>
+  </div>
+  <p class="verdict">What they have in common is nearly everything: same shape mirrored, same clock mirrored, same odds. What they don't share is which hours are live, and those differences are fully decided by five small primes. Neither that nor their mirror symmetry gives a way to produce the next prime of either one.</p>
+</section>
+
+<footer>
+  <p class="muted small">Programs: hole1_forecast.py to hole6_mirror.py in the tools folder of the site's code, each with its results beside it. Primes past a trillion are probable primes. The published lists of the 67s and 97s primes come from the sequence database (A057732 and A002253); the forecasts assume those lists have no gaps.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

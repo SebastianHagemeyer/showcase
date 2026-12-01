@@ -45,6 +45,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **The Formulas** (`formulas/`): a closed formula for every family and mix,
   each one checked in the browser against the pattern built bit by bit.
 
+- **Six Rabbit Holes** (`holes/`): six attempts to find a rule for where primes fall
+  in the families, each tested on fresh data. Programs `tools/hole1_forecast.py` to
+  `tools/hole6_mirror.py`; `tools/holes_build.py` gathers their results for the page.
+
 - **Bases 0, 1, 2 and 8** (`bases/`): tally marks, binary and base 8. A tally read
   in base 4 is the 0101 family, the families counted in base 8, and which base 8
   digits each family can ever use. Data from `tools/base8_study.py`.
