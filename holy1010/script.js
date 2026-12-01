@@ -1,0 +1,300 @@
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const $=s=>document.querySelector(s);
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
+const f1=x=>x.toFixed(1);
+const fmt=n=>n.toLocaleString("en-US");
+const CAT={0:"none",1:"evil",2:"evil",4:"evil",3:"good",6:"good",9:"good",7:"best",5:"neutral",8:"gate"};
+const root=n=>{const r=Number(n%9n);return r===0?9:r;};
+
+/* ---------- the count ---------- */
+const NMAX=400,CUM={a:{all:[],last:[]},b:{all:[],last:[]}};
+[["a",1n,1n],["b",2n,2n]].forEach(function(q){
+  let x=q[1];const all=new Array(10).fill(0),last=new Array(10).fill(0);
+  for(let i=0;i<NMAX;i++){
+    const s=x.toString();
+    for(let j=0;j<s.length;j++)all[s.charCodeAt(j)-48]++;
+    last[s.charCodeAt(s.length-1)-48]++;
+    CUM[q[0]].all.push(all.slice());CUM[q[0]].last.push(last.slice());
+    x=4n*x+q[2];
+  }
+});
+let dMode="all";
+const sgn=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v);
+function counts(k,n){const A=CUM[k].all[n-1],L=CUM[k].last[n-1];return dMode==="all"?A:dMode==="last"?L:A.map((v,i)=>v-L[i]);}
+function drawDiff(){
+  const n=Number($("#terms").value);$("#termsN").textContent=n;
+  const a=counts("a",n),b=counts("b",n),rows=[];
+  for(let d=0;d<10;d++)rows.push({d:d,a:a[d],b:b[d],v:b[d]-a[d]});
+  rows.sort((p,q)=>q.v-p.v||p.d-q.d);
+  const mx=Math.max(1,Math.max.apply(null,rows.map(r=>Math.abs(r.v)))),box=$("#diff");box.textContent="";
+  rows.forEach(r=>{
+    const row=h("div","drow",null,box);
+    h("span","d c-"+CAT[r.d],String(r.d),row);
+    const tr=h("div","track c-"+CAT[r.d],null,row),w=(Math.abs(r.v)/mx*34).toFixed(2);
+    if(r.v){const bar=h("div","bar "+(r.v>0?"pos":"neg"),null,tr);bar.style.width=w+"%";}
+    const val=h("span","val",sgn(r.v),tr);
+    if(r.v>=0)val.style.left="calc(50% + "+w+"% + 7px)";else val.style.right="calc(50% + "+w+"% + 7px)";
+    h("span","cnt",r.a+" \u2192 "+r.b,row);
+    row.title="Digit "+r.d+": "+r.a+" in the 0101 family, "+r.b+" in the 1010 family, difference "+sgn(r.v);
+  });
+  const names=v=>rows.filter(r=>r.v===v).map(r=>r.d).join(" and ");
+  const top=rows[0].v,bot=rows[9].v,ta=a.reduce((x,y)=>x+y,0),tb=b.reduce((x,y)=>x+y,0);
+  $("#diffSum").textContent=(top>0?"Biggest rise: "+names(top)+" ("+sgn(top)+"). ":"")+(bot<0?"Biggest drop: "+names(bot)+" ("+sgn(bot)+"). ":"")+
+    "Counted "+fmt(ta)+" digits in the 0101 family and "+fmt(tb)+" in the 1010 family.";
+}
+$("#terms").addEventListener("input",drawDiff);
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+  dMode=b.dataset.mode;
+  document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  drawDiff();
+}));
+drawDiff();
+
+/* ---------- generic dial ---------- */
+function buildDial(svg,o){
+  svg.textContent="";
+  const S=o.size,cx=S/2,cy=S/2+(o.dy||0),id=svg.id;
+  const P=d=>{const a=(-90+d*360/o.m)*Math.PI/180;return{x:cx+o.R*Math.cos(a),y:cy+o.R*Math.sin(a),a:a};};
+  const defs=el("defs",{},svg);
+  ["","on"].forEach(k=>{
+    const mk=el("marker",{id:id+"-arr"+k,viewBox:"0 0 10 10",refX:8.5,refY:5,markerUnits:"userSpaceOnUse",markerWidth:o.arrow,markerHeight:o.arrow,orient:"auto"},defs);
+    el("path",{d:"M0,1 L10,5 L0,9 z","class":"arrhead "+k},mk);
+  });
+  const gM=el("g",{},svg),gE=el("g",{},svg),gN=el("g",{},svg);
+  const edges={};
+  for(let d=1;d<=o.m;d++){
+    const t=o.map(d),a=P(d),b=P(t);let dd;
+    if(t===d){
+      const rot=(ang,rad)=>({x:a.x+rad*Math.cos(a.a+ang),y:a.y+rad*Math.sin(a.a+ang)});
+      const s=rot(-0.62,o.r+2),e=rot(0.62,o.r+7),c1=rot(-0.78,o.r+o.loop),c2=rot(0.78,o.r+o.loop);
+      dd="M"+f1(s.x)+","+f1(s.y)+" C"+f1(c1.x)+","+f1(c1.y)+" "+f1(c2.x)+","+f1(c2.y)+" "+f1(e.x)+","+f1(e.y);
+    }else{
+      const dx=b.x-a.x,dy=b.y-a.y;
+      const c={x:(a.x+b.x)/2-dy*o.bow,y:(a.y+b.y)/2+dx*o.bow};
+      const u=(p,q,rad)=>{const l=Math.hypot(q.x-p.x,q.y-p.y);return{x:p.x+(q.x-p.x)/l*rad,y:p.y+(q.y-p.y)/l*rad};};
+      const s=u(a,c,o.r+2),e=u(b,c,o.r+7);
+      dd="M"+f1(s.x)+","+f1(s.y)+" Q"+f1(c.x)+","+f1(c.y)+" "+f1(e.x)+","+f1(e.y);
+    }
+    edges[d]=el("path",{d:dd,"class":"edge","marker-end":"url(#"+id+"-arr)"},gE);
+  }
+  for(let d=1;d<=o.m;d++){
+    const p=P(d),g=el("g",{"class":"node "+o.cls(d),transform:"translate("+f1(p.x)+","+f1(p.y)+")"},gN);
+    el("circle",{r:o.r},g);
+    const t=el("text",{"text-anchor":"middle",dy:"0.34em","font-size":o.font},g);t.textContent=o.label(d);
+    if(o.onPick){
+      g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Start from "+o.label(d));
+      g.addEventListener("click",()=>o.onPick(d));
+      g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();o.onPick(d);}});
+    }
+  }
+  return{P:P,edges:edges,gM:gM,svg:svg,id:id};
+}
+
+/* ---------- main dial ---------- */
+const RULES={
+  x2:{f:n=>n*2n,pre:6,text:"<b>Doubling.</b> 1 goes to 2, then 4, 8, 7, 5 and back to 1. 3 and 6 swap places. 9 never moves. Nothing ever crosses from one group to another."},
+  x5:{f:n=>n*5n,pre:6,text:"<b>Times 5 runs the doubling loop backwards.</b> That's because 2 &times; 5 = 10, and 10 adds up to 1. So 5 is the undo button for 2, and the three groups stay just as separate."},
+  x3:{f:n=>n*3n,pre:2,text:"<b>Tripling pulls every digit into 3, 6 or 9</b> in one step, and into 9 in two. Nothing comes back out. Click a few digits to see them fall in."},
+  holy:{f:n=>n*4n+1n,pre:9,text:"<b>The Holy 0101 rule</b> builds 1, 5, 21, 85, 341... Its digital roots go 1, 5, 3, 4, 8, 6, 7, 2, 9 and repeat. It's the only rule here that visits all nine digits and mixes the families."}
+};
+const MAX_STEPS=30;
+let rule="x2",hist=[],lit=new Set(),dial=null,token=null,timer=null,animId=0;
+
+function setTok(p){token.setAttribute("cx",f1(p.x));token.setAttribute("cy",f1(p.y));}
+function rebuild(){
+  const R=RULES[rule];
+  dial=buildDial($("#dial"),{m:9,size:520,R:186,r:29,loop:52,bow:0.13,font:30,arrow:12,
+    map:d=>root(R.f(BigInt(d))),label:d=>String(d),cls:d=>"c-"+CAT[d],onPick:d=>start(d,0)});
+  for(let d=1;d<=4;d++){const a=dial.P(d),b=dial.P(9-d);el("line",{x1:f1(a.x),y1:f1(a.y),x2:f1(b.x),y2:f1(b.y),"class":"mirror"},dial.gM);}
+  token=el("circle",{r:37,"class":"token"},dial.svg);
+  $("#ruleText").innerHTML=R.text;
+}
+function paint(){
+  for(let d=1;d<=9;d++){
+    const on=lit.has(d),e=dial.edges[d];
+    e.setAttribute("class","edge"+(on?" on":""));
+    e.setAttribute("marker-end","url(#"+dial.id+"-arr"+(on?"on":"")+")");
+  }
+  const box=$("#strip");box.textContent="";
+  const show=hist.slice(-12);
+  if(hist.length>show.length)h("span","arr","...",box);
+  show.forEach((n,i)=>{
+    if(i)h("span","arr","→",box);
+    const it=h("div","it",null,box);
+    h("span","num",fmt(n),it);
+    const r=root(n);h("span","d c-"+CAT[r],String(r),it);
+  });
+  box.scrollLeft=box.scrollWidth;
+  const done=hist.length>MAX_STEPS;
+  $("#step").disabled=done;$("#play").disabled=done;
+  $("#hint").textContent=done?"That's "+MAX_STEPS+" steps. Press Reset or click a digit to go again.":"Top row is the real number, the circle under it is its digital root. Click any digit on the dial to start from it.";
+}
+function advance(){
+  const n=hist[hist.length-1];
+  lit.add(root(n));hist.push(RULES[rule].f(n));
+  return root(n);
+}
+function moveToken(from){
+  const to=dial.P(root(hist[hist.length-1]));
+  const my=++animId;
+  if(reduce){setTok(to);return;}
+  const path=dial.edges[from],L=path.getTotalLength(),t0=performance.now();
+  (function frame(t){
+    if(my!==animId)return;
+    const k=Math.min(1,Math.max(0,(t-t0)/420)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    setTok(k<1?path.getPointAtLength(L*e):to);
+    if(k<1)requestAnimationFrame(frame);
+  })(t0);
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}$("#play").textContent="Play";}
+function start(d,pre){
+  stop();animId++;hist=[BigInt(d)];lit=new Set();
+  for(let i=0;i<pre;i++)advance();
+  paint();setTok(dial.P(root(hist[hist.length-1])));
+}
+function step(){if(hist.length>MAX_STEPS){stop();return;}const from=advance();paint();moveToken(from);if(hist.length>MAX_STEPS)stop();}
+$("#step").addEventListener("click",()=>{stop();step();});
+$("#play").addEventListener("click",()=>{
+  if(timer){stop();return;}
+  $("#play").textContent="Pause";step();timer=setInterval(step,750);
+});
+$("#reset").addEventListener("click",()=>start(1,0));
+$("#mirror").addEventListener("change",e=>$("#dial").classList.toggle("show-mirror",e.target.checked));
+document.querySelectorAll("[data-rule]").forEach(b=>b.addEventListener("click",()=>{
+  rule=b.dataset.rule;
+  document.querySelectorAll("[data-rule]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  rebuild();if($("#mirror").checked)$("#dial").classList.add("show-mirror");
+  start(1,RULES[rule].pre);
+}));
+rebuild();start(1,RULES[rule].pre);
+
+/* ---------- other bases ---------- */
+const BASE_NOTES={
+  4:"Digit sums work in threes here. 1 and 2 swap, and 3 sits alone.",
+  8:"Digit sums work in sevens. 7 is prime, so nothing but 7 itself is cut off. And look at 1, 2, 4: in base 8 they close into a loop of their own.",
+  10:"Our system. Digit sums work in nines, and 9 = 3 × 3, so 3 and 6 are cut off along with 9.",
+  12:"Digit sums work in elevens. 11 is prime, so the other ten digits all join one giant loop.",
+  16:"Digit sums work in fifteens. 15 = 3 × 5, so the cut-off group is bigger: every multiple of 3 or 5."
+};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function drawBase(b){
+  const m=b-1,lab=d=>d.toString(b).toUpperCase(),map=d=>(2*d)%m||m;
+  buildDial($("#bdial"),{m:m,size:360,R:128,r:m>11?16:19,loop:32,bow:0.13,font:m>11?16:19,arrow:9,dy:8,
+    map:map,label:lab,cls:d=>"bn"+(gcd(d,m)>1?" apart":"")});
+  const seen=new Set(),ul=$("#baseLoops");ul.textContent="";
+  for(let d=1;d<=m;d++){
+    if(seen.has(d))continue;
+    const loop=[];let x=d;while(!seen.has(x)){seen.add(x);loop.push(lab(x));x=map(x);}
+    h("li",null,loop.join(" → "),ul);
+  }
+  $("#baseNote").textContent=BASE_NOTES[b];
+}
+document.querySelectorAll("[data-base]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-base]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  drawBase(Number(b.dataset.base));
+}));
+drawBase(10);
+
+/* ---------- the 4 2 1 trap ---------- */
+const isPow2=n=>n>0n&&(n&(n-1n))===0n;
+const isHoly=n=>n>1n&&isPow2(3n*n+1n);
+let czVals=[],czPath=[];
+function runCz(){
+  const raw=$("#cz").value.replace(/[\s,]/g,""),msg=$("#czmsg");
+  if(!/^\d{1,16}$/.test(raw)||BigInt(raw)<1n||BigInt(raw)>10n**15n){
+    msg.textContent="Type a whole number from 1 to 1,000,000,000,000,000.";return;
+  }
+  let n=BigInt(raw);const start=n,path=[n];
+  while(n!==1n&&path.length<6000){n=n%2n===0n?n/2n:3n*n+1n;path.push(n);}
+  czPath=path;czVals=path.map(Number);
+  const steps=path.length-1;let peak=path[0];path.forEach(v=>{if(v>peak)peak=v;});
+  let lastOdd=null;for(let i=path.length-2;i>=0;i--){if(path[i]%2n===1n&&path[i]>1n){lastOdd=path[i];break;}}
+  let s;
+  if(start===1n||start===2n||start===4n)s=fmt(start)+" is already inside the loop.";
+  else{
+    s=fmt(start)+" reaches 1 in "+steps+" step"+(steps===1?"":"s")+(peak>start?" and climbs as high as "+fmt(peak)+" on the way. ":". ");
+    if(isPow2(start))s+=(start===8n?"It's the door itself.":"It's a pure power of two, so it just halves all the way down, through 8.");
+    else if(isHoly(start))s+="It's a Holy 0101 number: 3 × "+fmt(start)+" + 1 = "+fmt(3n*start+1n)+", a power of two, so it drops straight in.";
+    else if(start%2n===0n&&isHoly(start/2n))s+="It's a Holy 1010 number. Halve it once and you're on "+fmt(start/2n)+", its 0101 twin, which drops straight in.";
+    else s+="The last odd number on the way is "+fmt(lastOdd)+", a Holy 0101 number.";
+  }
+  msg.textContent=s;
+  drawCz();listCz();
+}
+const CZ={W:720,H:230,l:10,r:10,t:30,b:26};
+function czX(i){const n=czVals.length;return CZ.l+(CZ.W-CZ.l-CZ.r)*(n>1?i/(n-1):.5);}
+function czY(v){const mx=Math.max.apply(null,czVals);return CZ.H-CZ.b-(CZ.H-CZ.t-CZ.b)*(v/mx);}
+function czDefault(){
+  let pi=0;czVals.forEach((v,i)=>{if(v>czVals[pi])pi=i;});
+  $("#czread").textContent="Peak "+fmt(czPath[pi])+" at step "+pi+" of "+(czPath.length-1)+". Move across the chart to read any step.";
+}
+function drawCz(){
+  const svg=$("#czchart");svg.textContent="";
+  const n=czVals.length,base=CZ.H-CZ.b;
+  let pts="";czVals.forEach((v,i)=>{pts+=f1(czX(i))+","+f1(czY(v))+" ";});
+  el("line",{x1:CZ.l,y1:CZ.t,x2:CZ.W-CZ.r,y2:CZ.t,"class":"guide"},svg);
+  el("line",{x1:CZ.l,y1:base,x2:CZ.W-CZ.r,y2:base,"class":"base"},svg);
+  if(n>1){
+    el("polygon",{points:f1(czX(0))+","+base+" "+pts+f1(czX(n-1))+","+base,"class":"area"},svg);
+    el("polyline",{points:pts,"class":"line"},svg);
+  }
+  let peak=czPath[0];czPath.forEach(v=>{if(v>peak)peak=v;});
+  el("text",{x:CZ.l,y:CZ.t-9},svg).textContent="peak "+fmt(peak);
+  el("text",{x:CZ.l,y:CZ.H-7},svg).textContent="start";
+  el("text",{x:CZ.W-CZ.r,y:CZ.H-7,"text-anchor":"end"},svg).textContent="step "+(n-1);
+  el("circle",{cx:f1(czX(n-1)),cy:f1(czY(czVals[n-1])),r:5,"class":"end"},svg);
+  const cross=el("line",{y1:CZ.t,y2:base,"class":"cross",visibility:"hidden"},svg);
+  const dot=el("circle",{r:5,"class":"dot",visibility:"hidden"},svg);
+  function at(e){
+    const rc=svg.getBoundingClientRect(),px=(e.clientX-rc.left)/rc.width*CZ.W;
+    let i=n>1?Math.round((px-CZ.l)/(CZ.W-CZ.l-CZ.r)*(n-1)):0;i=Math.max(0,Math.min(n-1,i));
+    const x=f1(czX(i));cross.setAttribute("x1",x);cross.setAttribute("x2",x);
+    dot.setAttribute("cx",x);dot.setAttribute("cy",f1(czY(czVals[i])));
+    cross.setAttribute("visibility","visible");dot.setAttribute("visibility","visible");
+    $("#czread").textContent="Step "+i+" of "+(n-1)+": "+fmt(czPath[i]);
+  }
+  svg.onpointermove=at;svg.onpointerdown=at;
+  svg.onpointerleave=()=>{cross.setAttribute("visibility","hidden");dot.setAttribute("visibility","hidden");czDefault();};
+  czDefault();
+}
+function listCz(){
+  const box=$("#czpath");box.textContent="";
+  const n=czPath.length,tailFrom=(n>=4&&czPath[n-4]===8n)?n-4:(czPath[0]<=4n?0:n);
+  const add=i=>{
+    const v=czPath[i];let c="pv";
+    if(i>=tailFrom)c+=v===8n?" c-gate":" c-evil";else if(isHoly(v))c+=" holy";
+    h("span",c,fmt(v),box);
+  };
+  if(n<=140){for(let i=0;i<n;i++)add(i);}
+  else{for(let i=0;i<70;i++)add(i);h("span","loop","... "+(n-110)+" more ...",box);for(let i=n-40;i<n;i++)add(i);}
+  h("span","loop","then 4, 2, 1 forever",box);
+}
+$("#czform").addEventListener("submit",e=>{e.preventDefault();runCz();});
+[27,85,341,42,97,8].forEach(v=>{
+  const b=h("button","chip",String(v),$("#czpresets"));b.type="button";
+  b.addEventListener("click",()=>{$("#cz").value=String(v);runCz();});
+});
+runCz();
+
+/* ---------- ways to sort ---------- */
+const SORTS=[
+  ["The binary count","At 50 numbers: digits the 1010 family has more of, then fewer of. This one shifts as you count more.",[[3,2,0,8,7,9],[4,1,5,6]],"On the plus side, by 11."],
+  ["Doubling loops","Which digits chase each other when you keep doubling.",[[1,2,4,8,7,5],[3,6],[9]],"In the big loop, with 4 2 1 and with 7 and 5."],
+  ["Mirror pairs","Partners that add to 9.",[[1,8],[2,7],[4,5],[3,6],[9]],"Opposite 1."],
+  ["Undo partners","Multiply the pair and the digital root is 1. 3, 6 and 9 have no partner at all.",[[2,5],[4,7],[1],[8]],"Its own partner: 8 × 8 = 64, and 6 + 4 = 10, then 1."],
+  ["Remainder by 3","What's left over after dividing by 3.",[[1,4,7],[2,5,8],[3,6,9]],"With 2 and 5."],
+  ["The 4 2 1 trap","The loop every tested number falls into, and its one door.",[[4,2,1],[8]],"The only way in."]
+];
+const sorts=$("#sorts");
+SORTS.forEach(s=>{
+  const row=h("div","sort",null,sorts),a=h("div",null,null,row);
+  h("div","name",s[0],a);h("div","muted small",s[1],a);
+  const g=h("div","groups",null,row);
+  s[2].forEach(grp=>{const w=h("span","grp",null,g);grp.forEach(d=>h("span","d c-"+CAT[d],String(d),w));});
+  const w=h("div","where",null,row);h("b",null,"8: ",w);w.appendChild(document.createTextNode(s[3]));
+});
+})();

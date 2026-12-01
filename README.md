@@ -1,0 +1,22 @@
+# Project Showcase
+
+Small interactive projects. Plain HTML, CSS and JS, with no build step.
+
+## Projects
+
+- **Holy 1010 Digit Families** (`holy1010/`): two families of binary numbers
+  (0101... and 1010...), the decimal digits each one favours, and why 4 2 1,
+  3 6 9 and 8 behave so differently.
+
+## Run it
+
+Open `index.html` in a browser. That's all.
+
+## Add a project
+
+1. Make a folder with its own `index.html`, `style.css` and `script.js`.
+2. Copy the `<a class="card">` block in the top-level `index.html` and point it
+   at the new folder.
+
+Keep links relative (`holy1010/`, `../`), so the site works from a subfolder
+on GitHub Pages as well as from the file system.
