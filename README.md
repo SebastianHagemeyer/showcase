@@ -49,6 +49,8 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   in base 4 is the 0101 family, the families counted in base 8, and which base 8
   digits each family can ever use. Data from `tools/base8_study.py`.
 
+- `tools/base_sweep.py`: the stale-or-echoing count repeated in bases 3 to 14 (and a
+  quick look at bigger even bases).
 - `tools/block_search.py` and `tools/block_spread.py`: primes on every thread of the
   block families (0011, 000111, 00001111 and so on) up to 20,000 bits, and a test of
   whether the spread across threads is more uneven than chance.

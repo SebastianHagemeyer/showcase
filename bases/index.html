@@ -182,6 +182,51 @@
   </div>
 </section>
 
+<section aria-labelledby="h-stale">
+  <h2 id="h-stale">Is base 10 special? The same search in every base</h2>
+  <p>In ordinary digits the families come in three kinds. Some go stale: uneven in the last digit or two, then exactly level for ever, like the 97s and 67s. Some echo: the unevenness shrinks at every place and never reaches zero, like 0101. I ran the same exact count in base 3 to base 9, and in 12 and 14, to see whether that only happens in base 10.</p>
+  <div class="tblwrap">
+    <table class="cmp plain" id="staleTable">
+      <thead><tr><th>Base</th><th>97s</th><th>67s</th><th>1null1s</th><th>0101</th><th>000111s</th><th>666s</th><th>In short</th></tr></thead>
+      <tbody id="staleRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="staleNote"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Base 6 is base 10's twin</h3>
+      <p>It has the whole system. The 67s go level after two places and the 1null1s after one. The 0101s, 000111s and 666s echo for ever, with the gap shrinking 3 times at each place where base 10 shrinks it 5 times.</p>
+      <p id="cousinSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Odd bases have no echoes at all</h3>
+      <p>In base 3, 5, 7 and 9 every family is exactly level by the third place. An odd base shares nothing with 2, so the powers of two wander through every ending freely and only the last digit is restricted. In base 3 and base 9 the 0101s and 000111s are level in every place, even the last.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Bases 4 and 8 never even out</h3>
+      <p>These are binary regrouped, so each place holds one fixed digit and never changes. There's no decay because there's nothing random to settle down. It's frozen from the start.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The fading needs a base that's even but not a power of two</h3>
+      <p>The 2 in the base locks the last digits to the bit pattern, and the odd part stirs everything above. Base 10 is 2 &times; 5 and base 6 is 2 &times; 3. Bases 18, 20, 22, 26, 34, 38 and 50 behave the same way. But 12, 14, 28 and 30 don't: there everything echoes and nothing goes stale.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>A rule that fits, not yet proved</h3>
+      <p>For a base that's twice an odd number, it works when some power of two is one short of a multiple of that odd number. 4 is one short of 5. 2 is one short of 3. 8 is one short of 9, and 32 is one short of 33, which is 3 &times; 11. With 7 it fails: powers of two only ever leave 1, 2 or 4 when divided by 7, never 6. That matches all ten such bases I tried.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>One difference in base 6</h3>
+      <p>The 97s take two places to settle there instead of one. A 97s number is 3 times a power of two, plus 1, and 3 divides 6. Base 3 does the same thing more plainly: a 97s number in base 3 is a power of two with a 1 written after it.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-primes">
   <h2 id="h-primes">The primes, base by base</h2>
   <div class="tblwrap">
@@ -235,6 +280,7 @@
 
 </div>
 <script src="data.js"></script>
+<script src="sweep.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

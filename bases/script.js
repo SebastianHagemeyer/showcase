@@ -94,4 +94,29 @@ $("#octNote").textContent="Share of all the base 8 digits in the first "+fmt(D.r
   });
   $("#rootNote").textContent="All "+fmt(primes.length)+" primes up to 100,000, counted in your browser. The odd ones out are the few primes that divide one less than the base. In base 16 the roots run past 9, so 11, 13 and 14 are single digits there.";
 })();
+/* ---------- stale, echoing or frozen, base by base ---------- */
+// Data from tools/base_sweep.py (sweep.js): the exact gap between the most and least common
+// digit at each place from the end, over one whole cycle of the family's last digits.
+(function(){
+  const S=window.SWEEP,tb=$("#staleRows");if(!S||!tb)return;
+  const SHORT={3:"level within two places",4:"frozen",5:"level within two places",6:"the same system as base 10",7:"level within two places",
+    8:"frozen",9:"level after the last digit",10:"stale families and echoes",12:"everything echoes",14:"nearly everything echoes"};
+  const pow2=b=>(b&(b-1))===0;
+  const kind=(g,b)=>{
+    let d=0;g.forEach((v,i)=>{if(v)d=i+1;});
+    if(d===0)return ["level everywhere","hi"];
+    if(d<g.length)return ["level after "+(d===1?"1 place":d+" places"),null];
+    return pow2(b)?["frozen","z"]:["echoes","hi"];
+  };
+  Object.keys(S.families).map(Number).sort((a,b)=>a-b).forEach(b=>{
+    const f=S.families[String(b)],tr=h("tr",null,null,tb);h("th",null,"base "+b,tr);
+    ["97s","67s","1null1s","0101","000111s","666s"].forEach(n=>{const k=kind(f[n],b);h("td",k[1],k[0],tr);});
+    h("td",null,SHORT[b]||"",tr);
+  });
+  const P=S.places;
+  $("#staleNote").textContent="Each cell is an exact count over a whole cycle of the family's last digits, "+Object.keys(P).filter(b=>S.families[b]).map(b=>P[b]+" places in base "+b).join(", ")+". \"Echoes\" means every place looked at was still uneven, with the gap shrinking each time.";
+  const c6=S.cousins["6"],c10=S.cousins["10"];
+  const same=c6.every((v,i)=>v===c10[i]);
+  $("#cousinSay").textContent=same?"The cousins of the 67s, a power of two plus some number, match too. For every number from 1 to "+c6.length+" the pattern reaches exactly as many places in base 6 as in base 10: the number of bits in the number added.":"The cousins of the 67s do not match base 10 exactly.";
+})();
 })();
