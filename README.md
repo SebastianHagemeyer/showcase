@@ -59,6 +59,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **The Clock in Base 60** (`clock/`): every known prime in the 67s and 97s with its
   power in base 60, the prime's own base 60 ending, bigger clocks (3,600 and 216,000
   hours) and each live hour's share of future primes. Data from `tools/clock60.py`.
+  Also a test of formulas for the nth prime of each family (`tools/nth_67.py`): a
+  geometric law fits roughly, drifts when used as a forecast, and the leftover
+  passes three tests for pure chance.
 
 - **Six Rabbit Holes** (`holes/`): six attempts to find a rule for where primes fall
   in the families, each tested on fresh data. Programs `tools/hole1_forecast.py` to

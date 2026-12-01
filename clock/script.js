@@ -84,4 +84,38 @@ seg("data-odds",drawOdds);drawOdds("67s");
   const b=D["97s"];
   $("#nextSay").textContent="From the rate of about 8.3 primes each time the power grows tenfold: the next 67s prime after power "+fmt(a.last)+" has an even chance of turning up before power "+fmt(Math.round(a.median_next/10000)*10000)+", and a 9 in 10 chance before "+fmt(Math.round(a.ninety_next/10000)*10000)+". For the 97s, after "+fmt(b.last)+", it's "+fmt(Math.round(b.median_next/10000)*10000)+" and "+fmt(Math.round(b.ninety_next/10000)*10000)+". That assumes nobody has already searched past the end of the published lists.";
 }
+
+// ---- a formula for the nth prime? ----
+{
+  const NT=window.NTH,NS="http://www.w3.org/2000/svg",wrap=$("#nthChart"),tip=$("#nthTip");
+  const E=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+  const times=x=>(x>=1?x:1/x);
+  function drawNth(name){
+    const F=NT[name],T=F.table,W=560,H=400,L=98,R=70,TP=14,B=40,nMax=T.length,yMax=7.5;
+    const X=n=>L+(n-1)/(nMax-1)*(W-L-R),Y=k=>H-B-Math.log10(k)/yMax*(H-TP-B);
+    const old=wrap.querySelector("svg");if(old)old.remove();
+    const svg=E("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"The power of each known prime of "+name+" against its place in the list, with the fitted formula as a line"});
+    for(let e=0;e<=7;e++){E("line",{class:"grid",x1:L,x2:W-R,y1:Y(Math.pow(10,e)),y2:Y(Math.pow(10,e))},svg);const tx=E("text",{class:"axis",x:L-8,y:Y(Math.pow(10,e))+4,"text-anchor":"end"},svg);tx.textContent=e===6?"1 million":e===7?"10 million":fmt(Math.pow(10,e));}
+    for(let n=10;n<=nMax;n+=10){const tx=E("text",{class:"axis",x:X(n),y:H-B+22,"text-anchor":"middle"},svg);tx.textContent=n;}
+    {const tx=E("text",{class:"axis",x:X(1),y:H-B+22,"text-anchor":"middle"},svg);tx.textContent="1";}
+    E("path",{class:"fit",d:"M"+X(1)+" "+Y(T[0].guess)+" L"+X(nMax)+" "+Y(T[nMax-1].guess)},svg);
+    {const tx=E("text",{class:"lab",x:X(nMax)+8,y:Y(T[nMax-1].guess)+5},svg);tx.textContent="formula";}
+    T.forEach(r=>{
+      const g=E("g",{},svg),off=times(r.guess/r.k);
+      const hit=E("circle",{class:"hit",cx:X(r.n),cy:Y(r.k),r:11,tabindex:0,"aria-label":"Prime number "+r.n+": power "+fmt(r.k)+", formula guesses "+fmt(Math.round(r.guess))},g);
+      E("circle",{class:"dot",cx:X(r.n),cy:Y(r.k),r:5},g);
+      const show=()=>{tip.textContent="";const b=document.createElement("b");b.textContent="Prime number "+r.n;tip.appendChild(b);tip.appendChild(document.createElement("br"));tip.appendChild(document.createTextNode("Power "+fmt(r.k)+". Formula guesses "+fmt(Math.round(r.guess))+", "+(off<1.05?"almost exact":off.toFixed(1)+" times too "+(r.guess>r.k?"high":"low"))+"."));
+        tip.hidden=false;const bw=wrap.clientWidth,sx=bw/W,left=Math.min(Math.max(X(r.n)*sx-90,0),bw-200);tip.style.left=left+"px";tip.style.top=(Y(r.k)*sx+14)+"px";};
+      hit.addEventListener("pointerenter",show);hit.addEventListener("focus",show);hit.addEventListener("pointerleave",()=>{tip.hidden=true;});hit.addEventListener("blur",()=>{tip.hidden=true;});
+    });
+    wrap.appendChild(svg);
+    const g=F.all_geo,fa=F.fair,st=F.step,box=$("#nthRows");box.textContent="";
+    T.forEach(r=>{const off=times(r.guess/r.k);box.appendChild(row([r.n,fmt(r.k),fmt(Math.round(r.guess)),off<1.05?"almost exact":off.toFixed(1)+" times "+(r.guess>r.k?"high":"low")]));});
+    $("#nthLaw").textContent="Fitted to all "+F.count+" known primes of the "+name+": power of the nth prime = "+g.C.toFixed(2)+" \u00d7 "+g.r.toFixed(3)+" to the power n. That's about "+g.per_tenfold.toFixed(1)+" primes each time the power grows tenfold. It lands within a factor of 2 for "+g.within_2x+" of the "+F.count+", within 3 for "+g.within_3x+", and its worst miss is "+g.worst_times_off.toFixed(1)+" times.";
+    $("#nthDrift").textContent="That fit was made knowing all the answers. Fit the same law on primes "+fa.fit_from+" to "+fa.fit_to+" only, then ask it for primes "+fa.test_from+" to "+fa.test_to+", and it's typically "+fa.geometric.toFixed(1)+" times off. By the last one it guesses a power of "+fmt(Math.round(fa.last_guess_geo/1e5)*1e5)+" where the real one is "+fmt(T[nMax-1].k)+". A curved version of the law does far worse.";
+    $("#nthDice").textContent="Three checks on the gaps between neighbouring primes, from the 10th on. Their sizes match what pure chance at a steady rate gives (a spread this far from it turns up in "+(F.ks_p*100).toFixed(0)+"% of random runs). A big gap isn't followed by a big or small one any more than chance (link "+F.lag1.toFixed(2)+", which chance beats "+(F.lag1_p*100).toFixed(0)+"% of the time). And made-up families built from dice wobble around their own straight line as much as this one does in "+(F.fake_rms_share_worse*100).toFixed(0)+"% of cases.";
+    $("#nthStep").textContent="Start from the last known prime and ask only about the next. Half the time it should come before "+st.median_factor.toFixed(2)+" times the last power, and nine times in ten before "+st.ninety_factor.toFixed(2)+" times. Checked on the "+st.tested+" steps from the 10th prime on: "+st.under_median+" came before the halfway mark and "+st.under_ninety+" before the nine-in-ten mark. For the next "+name.slice(0,-1)+"s prime that means an even chance before power "+fmt(Math.round(st.next_median/1e4)*1e4)+" and nine in ten before "+fmt(Math.round(st.next_ninety/1e4)*1e4)+".";
+  }
+  seg("data-nth",drawNth);drawNth("67s");
+}
 })();

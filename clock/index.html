@@ -165,6 +165,52 @@
   </div>
 </section>
 
+<section aria-labelledby="h-nth">
+  <h2 id="h-nth">Is there a formula for the nth prime of the family?</h2>
+  <p>Number the family's primes in order: the 1st, the 2nd, up to the 58th for the 67s. Is there a formula that takes n and gives the power of the nth one? There is a law for roughly where it is. There isn't one for exactly where, and the tests below say why.</p>
+  <div class="seg" role="group" aria-label="Family for the formula">
+    <button type="button" data-nth="67s" aria-pressed="true">The 67s</button>
+    <button type="button" data-nth="97s" aria-pressed="false">The 97s</button>
+  </div>
+  <p class="klegend"><span><i class="kdot"></i>a known prime</span><span><i class="kline"></i>the formula</span></p>
+  <div class="chartwrap" id="nthChart"><div class="tip" id="nthTip" hidden></div></div>
+  <p class="muted small">Across: which prime it is, counting from the first. Up: its power, on a scale where each line is ten times the one below. Touch a dot for its numbers.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The rough law: each prime is about 1.3 times further out</h3>
+      <p id="nthLaw"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Used as a forecast, it drifts</h3>
+      <p id="nthDrift"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>What's left over behaves like dice</h3>
+      <p id="nthDice"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The forecast that does work: one step ahead</h3>
+      <p id="nthStep"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Why a formula in n can't do better</h3>
+      <p>If each prime turns up by chance at a known rate, then once you know where the last one was, nothing earlier helps. Counting from the start, the misses pile up like a walk that never gets pulled back to the line. So the rate is predictable and the next step is predictable in odds, but the 59th can't be read off from the number 59.</p>
+    </div>
+  </div>
+  <div class="tblwrap" style="max-height:26rem;overflow:auto">
+    <table class="cmp">
+      <thead><tr><th>Which prime</th><th>Its power</th><th>The formula's guess</th><th>Formula is off by</th></tr></thead>
+      <tbody id="nthRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/nth_67.py">tools/nth_67.py</a>. The last 67s prime in the published list was found in August 2020. The list doesn't say how far past it anyone has searched, so the next one may already be overdue or may be found tomorrow.</p>
+</section>
+
 <section aria-labelledby="h-not">
   <h2 id="h-not">What base 60 gives, and what it doesn't</h2>
   <div class="facts">
@@ -189,6 +235,7 @@
 
 </div>
 <script src="data.js"></script>
+<script src="nth.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
