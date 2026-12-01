@@ -1,0 +1,187 @@
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
+const fmt=n=>n.toLocaleString("en-US");
+// digit colours: the groups from the digit families page (4 2 1, 3 6 9, 7, 5, 8; 0 has none)
+const CAT={0:"none",1:"evil",2:"evil",4:"evil",3:"good",6:"good",9:"good",7:"best",5:"neutral",8:"gate"};
+
+// Both families start 1, 3, 7 (binary 1, 11, 111). After that each number is double the last,
+// take away TAKE: 1 for the 97s (11 at the front), 3 for the 67s (11 at the back).
+const TAKE={a:1,b:3};
+const NAME={a:"the 97s",b:"the 67s"};
+
+/* ---------- the two walls ---------- */
+// Laid out like a spreadsheet: place values across the top, bits right-aligned in 4-character fields.
+(function(){
+  const more=$("#wallMore"),status=$("#wallStatus"),CAP=2000,COLS=40; // only the lowest COLS bits are drawn
+  const SUP="⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const head=e=>(e<10?String(Math.pow(2,e)):"2"+String(e).split("").map(d=>SUP[d]).join("")).padStart(4," ");
+  // Up to 12 digits are shown in full. Past that the number is shortened, with the full value in the tooltip.
+  function show(v){
+    const t=v.toString();
+    return t.length<=12?v.toLocaleString("en-US"):"≈ "+t[0]+"."+t.slice(1,4)+" × 10^"+(t.length-1);
+  }
+  const W=[{el:$("#wallA"),k:"a",v:0n},{el:$("#wallB"),k:"b",v:0n}];
+  W.forEach(w=>{
+    const hd=h("div","wr whead",null,w.el);w.hbits=h("span",null,"",h("div","wbits",null,hd));h("span","wv","number",hd);
+    w.rows=h("div",null,null,w.el);w.end_=h("div",null,null,w.el);
+  });
+  let k=0,heads="";
+  function add(n){
+    for(let i=0;i<n&&k<CAP;i++){
+      k++;
+      if(k<=COLS)heads=head(k-1)+heads;
+      W.forEach(w=>{
+        w.v=k<=3?[1n,3n,7n][k-1]:2n*w.v-BigInt(TAKE[w.k]);
+        const bits=w.v.toString(2).slice(-COLS).split("").map(b=>"   "+b).join("");
+        const row=h("div","wr"+(k===7?" mark":""),null,w.rows);
+        h("span",null,bits,h("div","wbits",null,row));
+        const val=h("span","wv",show(w.v),row);val.title=w.v.toLocaleString("en-US");
+      });
+    }
+    W.forEach(w=>{w.hbits.textContent=heads;});
+    const done=k>=CAP;
+    status.textContent=done?"That's "+CAP.toLocaleString("en-US")+" rows. The pattern never ends, but this page has to."
+      :"Rows 1 to "+k+". Scroll either wall and they both keep going.";
+    more.hidden=done;
+  }
+  add(12);
+  more.addEventListener("click",()=>add(24));
+  let lock=false; // scrolling one wall scrolls the other, so the same row stays level in both
+  W.forEach((w,i)=>w.el.addEventListener("scroll",()=>{
+    if(lock)return;lock=true;W[1-i].el.scrollTop=w.el.scrollTop;requestAnimationFrame(()=>{lock=false;});
+  }));
+  if("IntersectionObserver" in window){
+    W.forEach(w=>new IntersectionObserver(es=>{if(es[0].isIntersecting)add(24);},{root:w.el,rootMargin:"300px"}).observe(w.end_));
+  }
+})();
+
+/* ---------- the digit tally ---------- */
+// Slider stops. Counting is done lazily, only as far as the slider has been dragged.
+// Each number is kept as 7-digit chunks (lowest first), so "double it and take away 1 or 3"
+// and the digit count are plain arithmetic.
+const STOPS=[10,20,30,40,50,60,70,80,90,100,150,200,250,300,400,500,750,1000,1500,2000,3000,4000,5000,7500,10000,20000,50000,100000];
+// Past 10,000 the counting is too slow for a browser, so those sizes were counted ahead of time
+// with tools/count_families.js (node count_families.js 67) and are stored here.
+const LIVE_MAX=10000;
+const PRE={"20000":{"a":{"all":[6023258,6025298,6025079,6021331,6018528,6025466,6017314,6020120,6017324,6022793],"first":[0,6021,3521,2500,1938,1582,1338,1162,1023,915],"second":[2000,2000,1999,2000,2000,1999,1999,2000,2000,2000],"last":[0,1,0,5001,0,4999,0,5000,0,4999]},"b":{"all":[6016750,6027606,6016118,6024316,6018126,6022813,6019033,6026009,6016927,6025293],"first":[0,6022,3522,2498,1938,1584,1339,1159,1023,915],"second":[999,3000,1000,3000,1000,2999,1000,2999,1000,3000],"last":[0,5001,0,1,0,4999,0,5000,0,4999]}},"50000":{"a":{"all":[37624724,37637594,37630460,37630186,37627251,37638036,37613547,37637927,37624237,37649813],"first":[0,15052,8806,6246,4845,3960,3345,2901,2558,2287],"second":[5000,5000,4999,5000,5000,4999,4999,5000,5000,5000],"last":[0,1,0,12501,0,12499,0,12500,0,12499]},"b":{"all":[37625211,37645465,37619311,37636649,37619199,37633482,37625982,37636352,37616164,37647155],"first":[0,15053,8803,6248,4845,3958,3347,2901,2557,2288],"second":[2499,7500,2500,7500,2500,7499,2500,7499,2500,7500],"last":[0,12501,0,1,0,12499,0,12500,0,12499]}},"100000":{"a":{"all":[150500534,150532121,150521888,150525152,150507365,150532992,150495991,150524519,150501382,150560592],"first":[0,30103,17608,12495,9691,7917,6695,5800,5116,4575],"second":[10000,10000,9999,10000,10000,9999,9999,10000,10000,10000],"last":[0,1,0,25001,0,24999,0,25000,0,24999]},"b":{"all":[150528975,150555648,150511680,150519353,150494533,150531504,150506528,150520413,150488592,150527703],"first":[0,30104,17610,12493,9691,7919,6695,5798,5115,4575],"second":[4999,15000,5000,15000,5000,14999,5000,14999,5000,15000],"last":[0,25001,0,1,0,24999,0,25000,0,24999]}}};
+const FAM={a:{q:[0]},b:{q:[0]}};
+["a","b"].forEach(k=>{const f=FAM[k];["all","first","second","last"].forEach(m=>{f[m]=new Array(10).fill(0);});f.A=[];f.F=[];f.S=[];f.L=[];});
+// The one-digit numbers are 1, 3 and 7, in both families. Their single digit is both first and last.
+const SINGLE=n=>[0,1,0,n>1?1:0,0,0,0,n>2?1:0,0,0];
+function need(n){
+  n=Math.min(n,LIVE_MAX);
+  ["a","b"].forEach(k=>{
+    const f=FAM[k],q=f.q;
+    while(f.A.length<n){
+      const i0=f.A.length; // 0-based index of the number about to be counted
+      if(i0<3){q.length=1;q[0]=[1,3,7][i0];}
+      else{
+        let c=-TAKE[k];
+        for(let i=0;i<q.length;i++){const t=q[i]*2+c;c=Math.floor(t/10000000);q[i]=t-c*10000000;}
+        if(c>0)q.push(c);
+      }
+      const top=q.length-1;
+      for(let i=0;i<top;i++){let v=q[i];for(let j=0;j<7;j++){f.all[v%10]++;v=(v/10)|0;}}
+      let v=q[top],lead=0;do{lead=v%10;f.all[lead]++;v=(v/10)|0;}while(v>0);
+      f.first[lead]++;f.last[q[0]%10]++;
+      if(top>0||q[0]>=10)f.second[((q[0]/10)|0)%10]++;
+      f.A.push(f.all.slice());f.F.push(f.first.slice());f.S.push(f.second.slice());f.L.push(f.last.slice());
+    }
+  });
+}
+let dMode="all",dView="both",dZoom=false;
+const who=()=>dView==="both"?"both families together":NAME[dView];
+function setHead(l,r,c){const s=document.querySelectorAll(".dhead .mid span");s[0].textContent=l;s[1].textContent=r;$(".dhead .r").textContent=c;}
+function counts(k,n){
+  if(k==="both"){const a=counts("a",n),b=counts("b",n);return a.map((v,i)=>v+b[i]);} // both families tallied together
+  const p=PRE[n],f=FAM[k];
+  const A=p?p[k].all:f.A[n-1],F=p?p[k].first:f.F[n-1],S=p?p[k].second:f.S[n-1],L=p?p[k].last:f.L[n-1];
+  if(dMode==="all")return A;if(dMode==="first")return F;if(dMode==="second")return S;if(dMode==="last")return L;
+  const one=SINGLE(n);return A.map((v,i)=>v-F[i]-L[i]+one[i]); // the middle: everything between the first and last digit
+}
+const ENDS={first:" First digits never even out: this is Benford's law.",
+  last:" Last digits never even out: the rule that builds each family fixes them.",
+  second:" In the 67s the second-last digit leans odd, because adding 3 to a power of two ending in 8 carries over."};
+// The plain tally: digits 0 to 9 in order, bars from zero, share and count beside each.
+function drawFreq(n){
+  const c=counts(dView,n),tot=Math.max(1,c.reduce((x,y)=>x+y,0)),mx=Math.max(1,Math.max.apply(null,c));
+  const sh=c.map(v=>v/tot*100),hi=Math.max.apply(null,sh),lo=Math.min.apply(null,sh),dp=hi-lo<0.5?(hi-lo<0.02?4:3):2;
+  const box=$("#diff");box.textContent="";
+  setHead("share of all the digits counted","","count");
+  for(let d=0;d<10;d++){
+    const row=h("div","drow",null,box);
+    h("span","d c-"+CAT[d],String(d),row);
+    const tr=h("div","track zero c-"+CAT[d],null,row),w=(c[d]/mx*70).toFixed(2);
+    if(c[d]){const bar=h("div","bar from0",null,tr);bar.style.width=w+"%";}
+    h("span","val",sh[d].toFixed(dp)+"%",tr).style.left="calc("+w+"% + 7px)";
+    h("span","cnt",fmt(c[d]),row);
+    row.title="Digit "+d+": "+fmt(c[d])+" of "+fmt(tot)+" digits";
+  }
+  const pick=v=>sh.map((s,d)=>s===v?d:-1).filter(d=>d>=0).join(", ");
+  $("#diffSum").textContent="Counted "+fmt(tot)+" digits across the first "+fmt(n)+" numbers of "+(dView==="both"?"each family":who())+". Most common: "+pick(hi)+" ("+hi.toFixed(dp)+"%). Least common: "+pick(lo)+" ("+lo.toFixed(dp)+"%). An even split would be 10% each."+(ENDS[dMode]||"");
+}
+// The same tally drawn as gaps from an even 10%, on a fixed scale so the bars shrink as the counts even out.
+function drawShare(n){
+  const c=counts(dView,n),tot=Math.max(1,c.reduce((x,y)=>x+y,0)),rows=[];
+  for(let d=0;d<10;d++)rows.push({d:d,c:c[d],s:c[d]/tot*100});
+  rows.sort((p,q)=>q.s-p.s||p.d-q.d);
+  const dp=rows[0].s-rows[9].s<0.5?(rows[0].s-rows[9].s<0.02?4:3):2;
+  const full=dMode==="all"||dMode==="mid"?3:45; // percentage points that fill a bar
+  const box=$("#diff");box.textContent="";
+  setHead("← under 10%","over 10% →","count");
+  rows.forEach(r=>{
+    const row=h("div","drow",null,box);
+    h("span","d c-"+CAT[r.d],String(r.d),row);
+    const v=r.s-10,tr=h("div","track c-"+CAT[r.d],null,row),w=(Math.min(1,Math.abs(v)/full)*28).toFixed(2);
+    if(Math.abs(v)>0.004){const bar=h("div","bar "+(v>0?"pos":"neg"),null,tr);bar.style.width=w+"%";}
+    const val=h("span","val",r.s.toFixed(dp)+"%",tr);
+    if(v>=0)val.style.left="calc(50% + "+w+"% + 7px)";else val.style.right="calc(50% + "+w+"% + 7px)";
+    h("span","cnt",fmt(r.c),row);
+  });
+  $("#diffSum").textContent="In "+who()+", "+rows[0].d+" is the most common digit ("+rows[0].s.toFixed(dp)+"%) and "+rows[9].d+" the least ("+rows[9].s.toFixed(dp)+"%). An even split would be 10% each."+(ENDS[dMode]||" The bars use a fixed scale, so they shrink as the counts even out.");
+}
+const sgn=v=>(v>0?"+":v<0?"−":"")+fmt(Math.abs(v));
+// The 67s count minus the 97s count, digit by digit, biggest rise first.
+function drawGap(n){
+  setHead("← fewer in the 67s","more in the 67s →","97s → 67s");
+  const a=counts("a",n),b=counts("b",n),rows=[];
+  for(let d=0;d<10;d++)rows.push({d:d,a:a[d],b:b[d],v:b[d]-a[d]});
+  rows.sort((p,q)=>q.v-p.v||p.d-q.d);
+  const mx=Math.max(1,Math.max.apply(null,rows.map(r=>Math.abs(r.v)))),box=$("#diff");box.textContent="";
+  rows.forEach(r=>{
+    const row=h("div","drow",null,box);
+    h("span","d c-"+CAT[r.d],String(r.d),row);
+    const tr=h("div","track c-"+CAT[r.d],null,row),w=(Math.abs(r.v)/mx*28).toFixed(2);
+    if(r.v){const bar=h("div","bar "+(r.v>0?"pos":"neg"),null,tr);bar.style.width=w+"%";}
+    const val=h("span","val",sgn(r.v),tr);
+    if(r.v>=0)val.style.left="calc(50% + "+w+"% + 7px)";else val.style.right="calc(50% + "+w+"% + 7px)";
+    h("span","cnt",r.a+" → "+r.b,row);
+  });
+  const names=v=>rows.filter(r=>r.v===v).map(r=>r.d).join(", ");
+  const top=rows[0].v,bot=rows[9].v,ta=a.reduce((x,y)=>x+y,0),tb=b.reduce((x,y)=>x+y,0),sh=mx/Math.max(1,ta)*100;
+  $("#diffSum").textContent=(top>0?"More in the 67s: "+names(top)+" ("+sgn(top)+"). ":"")+(bot<0?"Fewer in the 67s: "+names(bot)+" ("+sgn(bot)+"). ":"")+
+    "Counted "+fmt(ta)+" digits in the 97s and "+fmt(tb)+" in the 67s. The biggest gap is "+(sh>=0.1?sh.toFixed(2):sh.toFixed(3))+"% of the digits counted.";
+}
+function draw(){
+  const n=STOPS[Number($("#terms").value)];need(n);
+  $("#termsN").textContent=fmt(n);
+  $("#termsWhat").textContent=dView==="both"?"numbers of each family, tallied together":dView==="diff"?"numbers of each family":"numbers of "+who();
+  $("#zoom").disabled=dView==="diff";
+  if(dView==="diff")drawGap(n);else(dZoom?drawShare:drawFreq)(n);
+}
+$("#terms").addEventListener("input",draw);
+$("#zoom").addEventListener("change",e=>{dZoom=e.target.checked;draw();});
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
+  dView=b.dataset.view;
+  document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  draw();
+}));
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+  dMode=b.dataset.mode;
+  document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  draw();
+}));
+draw();
+})();

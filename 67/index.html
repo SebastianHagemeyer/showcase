@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 67 Families</title>
+<meta name="description" content="67 and its mirror image 97 stretched into two families of numbers, and whether their digits pile up differently.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 67 Families</p>
+  <h1>The 67 <em>families</em></h1>
+  <p class="lede">67 is 1000011 in binary: a 1, a gap of zeros, then 11. Read it backwards and it's 1100001, which is 97. Stretch the gap one zero at a time and each of them grows into a family.</p>
+</header>
+
+<section aria-labelledby="h-wall">
+  <h2 id="h-wall">The two walls</h2>
+  <p>Both walls start the same way: 1, then 11, then 111. After that each row slips one more zero into the gap. On the left the 11 stays at the front. On the right it stays at the back.</p>
+  <div class="walls">
+    <div class="wallcol wA">
+      <p class="wlabel">11 at the front: the 97s</p>
+      <div class="wall" id="wallA" tabindex="0" role="region" aria-label="The wall with 11 at the front. It reaches 97 at row 7. Scroll for more rows."></div>
+    </div>
+    <div class="wallcol wB">
+      <p class="wlabel">11 at the back: the 67s</p>
+      <div class="wall" id="wallB" tabindex="0" role="region" aria-label="The wall with 11 at the back. It reaches 67 at row 7. Scroll for more rows."></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" id="wallMore">More rows</button>
+    <span class="muted small" id="wallStatus" aria-live="polite"></span>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Row 7 is the meme</h3>
+      <p>Seven bits wide, the walls read 97 and 67. The shaded row marks it.</p>
+    </div>
+    <div class="fact">
+      <h3>Mirror images</h3>
+      <p>Read any row of one wall backwards and you get the same row of the other. The bits are a perfect reflection. The numbers they spell have nothing obvious in common.</p>
+    </div>
+    <div class="fact">
+      <h3>Nearly doubling</h3>
+      <p>On the left, each number is double the last, take away 1: 13, 25, 49, 97. On the right it's double, take away 3: 11, 19, 35, 67. So every row is a new number, with no repeats.</p>
+    </div>
+    <div class="fact">
+      <h3>Three bits on, forever</h3>
+      <p>From row 3 down, every number has exactly three 1s, however long it gets. As a signal it just gets flatter and flatter.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Do their digits pile up differently?</h2>
+  <p>Write the numbers out in ordinary decimal and tally every digit you see. 131 adds two 1s and a 3. The chart is that tally: how often each digit from 0 to 9 has turned up so far.</p>
+  <div class="tool">
+    <div class="row">
+      <label for="terms">First <b id="termsN">50</b> <span id="termsWhat">numbers of each family, tallied together</span></label>
+      <input type="range" id="terms" min="0" max="27" step="1" value="4" aria-label="How many numbers to count">
+    </div>
+    <div class="row">
+      <span class="ctl">Show</span>
+      <div class="seg" role="group" aria-label="Which numbers to tally">
+        <button type="button" data-view="both" aria-pressed="true">both families</button>
+        <button type="button" data-view="a" aria-pressed="false">97s only</button>
+        <button type="button" data-view="b" aria-pressed="false">67s only</button>
+        <button type="button" data-view="diff" aria-pressed="false">difference</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="ctl">Count</span>
+      <div class="seg" role="group" aria-label="Which part of each number to count">
+        <button type="button" data-mode="all" aria-pressed="true">whole numbers</button>
+        <button type="button" data-mode="first" aria-pressed="false">first digit only</button>
+        <button type="button" data-mode="second" aria-pressed="false">second-last digit only</button>
+        <button type="button" data-mode="last" aria-pressed="false">last digit only</button>
+        <button type="button" data-mode="mid" aria-pressed="false">middle digits only</button>
+      </div>
+    </div>
+    <label class="check" for="zoom"><input type="checkbox" id="zoom"> Zoom in on the gaps from an even 10%</label>
+    <div class="dhead" aria-hidden="true"><span>digit</span><span class="mid"><span></span><span></span></span><span class="r"></span></div>
+    <div class="diff" id="diff"></div>
+    <p id="diffSum"></p>
+    <p class="muted small">Bar colours are my groups from the digit families page (0 has none, so it's grey). The number on the right is how many times that digit turned up. Sizes above 10,000 were counted ahead of time.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Yes, at the very end</h3>
+      <p>The 67s only ever end in 1, 5, 7 or 9. The 97s only ever end in 3, 5, 7 or 9. A quarter each, at every size. Pick <b>last digit only</b> and switch between the two families to see it.</p>
+    </div>
+    <div class="fact">
+      <h3>The 67s lean odd in the tens place</h3>
+      <p>Pick <b>second-last digit only</b>. In the 67s, each odd digit shows up 15% of the time and each even digit only 5%. In the 97s every digit gets 10%. This is the one place the two families really differ.</p>
+    </div>
+    <div class="fact">
+      <h3>Why the tens place leans</h3>
+      <p>A 67 number is a power of two, plus 3. Powers of two end in 2, 4, 8 or 6, and the ones ending in 8 always have an even tens digit. Add 3 to those and the 8 rolls over to 1, which bumps the tens digit from even to odd.</p>
+    </div>
+    <div class="fact">
+      <h3>The first digit is the same story</h3>
+      <p>About 30% of the numbers in both families start with 1, and under 5% start with 9. That's Benford's law again, the same split as the 0101 and 1010 families.</p>
+    </div>
+    <div class="fact">
+      <h3>Everything else flattens out</h3>
+      <p>Counting whole numbers, the first rows are nearly all odd digits. By 100,000 numbers of each family every digit sits between 9.998% and 10.003%, and which one is ahead keeps changing.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-cmp">
+  <h2 id="h-cmp">Four families side by side</h2>
+  <p>The two here, next to the two from the <a href="../holy1010/">digit families page</a>.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Binary shape</th><th>Starts</th><th>Each new number</th><th>Can end in</th></tr></thead>
+      <tbody>
+        <tr><th>0101</th><td>10101...01</td><td>1, 5, 21, 85</td><td>times 4, plus 1</td><td>1, 5</td></tr>
+        <tr><th>1010</th><td>10101...10</td><td>2, 10, 42, 170</td><td>times 4, plus 2</td><td>0, 2</td></tr>
+        <tr><th>97s</th><td>11000...01</td><td>13, 25, 49, 97</td><td>times 2, take away 1</td><td>3, 5, 7, 9</td></tr>
+        <tr><th>67s</th><td>10000...11</td><td>11, 19, 35, 67</td><td>times 2, take away 3</td><td>1, 5, 7, 9</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The pattern is the same in all four. The way a family is built pins down its last digit, the first digit follows Benford's law, and nearly everything in between comes out even. The one exception found so far is the tens place of the 67s.</p>
+</section>
+
+<footer>
+  <p class="muted small">The counts are exact up to 100,000 numbers of each family, about 1.5 billion digits a family. That every digit keeps heading for 10% beyond that is what the counts suggest, not something anyone has proved.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

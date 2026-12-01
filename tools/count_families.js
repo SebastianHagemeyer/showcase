@@ -1,44 +1,59 @@
-// Counts how often each decimal digit 0-9 appears in the first N numbers of the
-// 0101 family (1, 5, 21, 85, ...  x -> 4x + 1) and the 1010 family (2, 10, 42, ...  x -> 4x + 2).
-// Prints running totals at the sizes listed in MARKS, as JSON, for the showcase page to embed:
-// every digit (all), the leading digit of each number (first) and the final digit (last).
+// Counts how often each decimal digit 0-9 appears in the first N numbers of a family,
+// and prints running totals at the sizes in MARKS as JSON for the showcase pages to embed:
+// every digit (all), the leading digit of each number (first), the final digit (last)
+// and the digit before the final one (second, counted only for numbers of two digits or more).
 //
-//   node count_families.js > counts.json
+//   node count_families.js holy > counts.json      the Holy 1010 page
+//   node count_families.js 67   > counts.json      the 67 families page
+//
+// A family is a few starting numbers, then a rule "multiply by mul, add add" (add can be negative).
+//   0101:  1, then x -> 4x + 1        1, 5, 21, 85, 341...
+//   1010:  2, then x -> 4x + 2        2, 10, 42, 170, 682...
+//   97s:   1, 3, 7, then x -> 2x - 1  13, 25, 49, 97, 193...   binary 11 0...0 1
+//   67s:   1, 3, 7, then x -> 2x - 3  11, 19, 35, 67, 131...   binary 1 0...0 11
 //
 // Each number is held as 7-digit chunks. Rather than pulling out seven digits per chunk
-// (3 billion digit steps per family at N = 100,000), every chunk is tallied as a
-// 4-digit half and a 3-digit half, and those tallies are turned into digit counts
-// only when a mark is reached.
+// (billions of digit steps at N = 100,000), every chunk is tallied as a 4-digit half and a
+// 3-digit half, and those tallies are turned into digit counts only when a mark is reached.
+const SETS = {
+  holy: { a: { start: [1], mul: 4, add: 1 }, b: { start: [2], mul: 4, add: 2 } },
+  67: { a: { start: [1, 3, 7], mul: 2, add: -1 }, b: { start: [1, 3, 7], mul: 2, add: -3 } },
+};
 const MARKS = [10000, 20000, 50000, 100000];
 const N = MARKS[MARKS.length - 1];
+const B = 10000000;
 
-function run(add, start) {
-  const q = new Int32Array(Math.ceil((N * 0.60206 + 2) / 7) + 2);
-  q[0] = start;
+function run(f) {
+  const q = new Int32Array(Math.ceil((N * Math.log10(f.mul) + 4) / 7) + 2);
   let len = 1;
   const lo = new Float64Array(10000), hi = new Float64Array(1000); // tallies of full chunks
-  const top = new Array(10).fill(0), last = new Array(10).fill(0);
-  const first = new Array(10).fill(0); // leading digit of each number
+  const top = new Array(10).fill(0), first = new Array(10).fill(0), last = new Array(10).fill(0), second = new Array(10).fill(0);
   const out = {};
   for (let n = 1; n <= N; n++) {
+    if (n <= f.start.length) { q.fill(0); q[0] = f.start[n - 1]; len = 1; } // the starting numbers are small
+    else {
+      let c = f.add;
+      for (let i = 0; i < len; i++) { const m = q[i] * f.mul + c; c = Math.floor(m / B); q[i] = m - c * B; }
+      if (c > 0) q[len++] = c;
+    }
     const t = len - 1;
     for (let i = 0; i < t; i++) { const v = q[i]; lo[v % 10000]++; hi[(v / 10000) | 0]++; }
     let v = q[t], lead = 0; do { lead = v % 10; top[lead]++; v = (v / 10) | 0; } while (v > 0);
     first[lead]++;
     last[q[0] % 10]++;
+    if (len > 1 || q[0] >= 10) second[((q[0] / 10) | 0) % 10]++;
     if (MARKS.includes(n)) {
       const all = top.slice();
       for (let x = 0; x < 10000; x++) if (lo[x]) { let y = x; for (let j = 0; j < 4; j++) { all[y % 10] += lo[x]; y = (y / 10) | 0; } }
       for (let x = 0; x < 1000; x++) if (hi[x]) { let y = x; for (let j = 0; j < 3; j++) { all[y % 10] += hi[x]; y = (y / 10) | 0; } }
-      out[n] = { all, first: first.slice(), last: last.slice() };
+      out[n] = { all, first: first.slice(), last: last.slice(), second: second.slice() };
     }
-    let c = add;
-    for (let i = 0; i < len; i++) { const m = q[i] * 4 + c; q[i] = m % 10000000; c = (m / 10000000) | 0; }
-    if (c) q[len++] = c;
   }
   return out;
 }
+const set = SETS[process.argv[2] || "holy"];
+if (!set) { process.stderr.write("usage: node count_families.js holy|67\n"); process.exit(1); }
 const t0 = Date.now();
-const res = { a: run(1, 1), b: run(2, 2) };
+const res = { a: run(set.a), b: run(set.b) };
 process.stderr.write("took " + (Date.now() - t0) + " ms\n");
 process.stdout.write(JSON.stringify(res));

@@ -11,9 +11,14 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   101010 is the busiest signal a wire can carry, where 3 and 6 hide in it, and
   why 67 is lopsided.
 
-`tools/count_families.js` is the Node script that counted the Holy 1010 digit
-totals for 20,000, 50,000 and 100,000 numbers. Those sizes are too slow to count
-in a browser, so the results are stored in `holy1010/script.js`.
+- **The 67 Families** (`67/`): 67 (binary 1000011) and its mirror image 97
+  (1100001), each stretched into a family by widening the gap of zeros. Two
+  walls of bits and a digit tally for each.
+
+`tools/count_families.js` is the Node script that counted the digit totals for
+20,000, 50,000 and 100,000 numbers (`node count_families.js holy` or `67`).
+Those sizes are too slow to count in a browser, so the results are stored in
+each page's `script.js`.
 
 ## Run it
 

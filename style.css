@@ -45,4 +45,5 @@ h1 em{font-style:italic}
 .t-neutral circle{fill:var(--neutral)} .t-gate circle{fill:var(--gate)}
 .t-wave{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 .t-a{stroke:var(--good)} .t-b{stroke:var(--best)}
+.thumb .t-on-a{fill:var(--best)} .thumb .t-on-b{fill:var(--good)} .thumb .t-off{fill:none;stroke:var(--edge);stroke-width:2}
 @media (max-width:480px){.card{grid-template-columns:minmax(0,1fr)}.thumb{max-width:11rem}}
