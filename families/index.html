@@ -135,6 +135,57 @@
   </ul>
 </section>
 
+<section aria-labelledby="h-rel">
+  <h2 id="h-rel">How related are they?</h2>
+  <p>There are twelve families now: the eight above, plus the <a href="../666/">666s and 357s</a> and the <a href="../fib/">Fibonacci family and its mirror</a>. To compare them I gave each one a fingerprint from its first 100,000 numbers: how often each digit turns up as the last digit, as the second-last digit, and as the digital root. Two families are close when those three charts overlap, and far apart when they don't.</p>
+  <svg id="relMap" class="relmap" role="img"></svg>
+  <p class="keyrow"><span><i class="kodd"></i>all odd</span><span><i class="keven"></i>all even</span><span><i class="kmix"></i>a mix</span><span><i class="kline"></i>joined to its mirror</span></p>
+  <p class="muted small">Closer together means more alike. The two directions don't stand for anything on their own. A flat map can't keep every distance right, so use the tables below for exact figures.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>The biggest split is odd against even</h3>
+      <p>The odd families gather on one side of the map and the even ones on the other. Whether a family ends in a 1 bit or a 0 bit decides more about its digits than anything else.</p>
+    </div>
+    <div class="fact">
+      <h3>Closest and furthest</h3>
+      <p id="relClose"></p>
+      <p id="relFar"></p>
+    </div>
+    <div class="fact">
+      <h3>Mirrors are opposites, not twins</h3>
+      <p>A family and its mirror add up to all ones, so wherever one ends in an odd digit the other ends in an even one. That puts every pair of partners well apart on the map. The 101s and 010s are the closest partners, because they're the same numbers apart from the last digit.</p>
+    </div>
+    <div class="fact">
+      <h3>The loner</h3>
+      <p id="relLoner"></p>
+    </div>
+    <div class="fact">
+      <h3>The Fibonacci family behaves like the 111000s</h3>
+      <p>The one family whose pattern never repeats ends up nearest to three on, three off, and its mirror ends up nearest to the 000111s. Both spend most of their time on a single favourite ending with the rest shared out evenly.</p>
+    </div>
+  </div>
+  <h3>Each family's identity</h3>
+  <div class="tblwrap">
+    <table class="cmp rel">
+      <thead><tr><th>Family</th><th>Identity</th><th>Closest relative</th><th>Furthest</th><th>Distance to its mirror</th></tr></thead>
+      <tbody id="relTable"></tbody>
+    </table>
+  </div>
+  <p class="muted small">The percentages are how different two fingerprints are: 0% would be identical, 100% would be nothing in common.</p>
+  <h3>Every pair</h3>
+  <div class="plwrap"><table class="pl relgrid" id="relGrid"></table></div>
+  <p class="muted small">How different each pair is, in percent. Darker means more alike.</p>
+  <h3>What each pair makes together</h3>
+  <p>Tally a family and its mirror together and look at the last digit.</p>
+  <div class="tblwrap">
+    <table class="cmp rel">
+      <thead><tr><th>Pair</th><th>Together they end in</th><th>Never</th><th>How far from an even 10% each</th><th>How different the two partners are</th></tr></thead>
+      <tbody id="relUnions"></tbody>
+    </table>
+  </div>
+  <p class="muted small">All of this is worked out in your browser from each family's rule, over its first 100,000 numbers. The whole-number tally and the first digit are left out of the fingerprint because they're the same in every family.</p>
+</section>
+
 <section aria-labelledby="h-not">
   <h2 id="h-not">What isn't a rule</h2>
   <div class="facts">

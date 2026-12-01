@@ -296,3 +296,19 @@ table.pl.deep td{min-width:3.3rem}
 .rulen{font:500 .8rem var(--mono);color:var(--muted)}
 .links{margin:0;padding:0;list-style:none;display:grid;gap:.5rem;max-width:66ch}
 .links li{border-top:1px solid var(--line);padding-top:.5rem}
+
+/* relatedness */
+.relmap{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.rlink{stroke:var(--edge);stroke-width:1.5;stroke-dasharray:3 4}
+.rnode circle{stroke:var(--panel);stroke-width:2}
+.rnode text{fill:var(--fg);font:500 13px var(--mono)}
+.rodd circle{fill:var(--best)} .reven circle{fill:var(--good)}
+.rmix circle{fill:var(--panel);stroke:var(--fg);stroke-width:2.5}
+.keyrow{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font:400 .8rem var(--mono);color:var(--muted);margin:0}
+.keyrow i{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;margin-right:.4rem;vertical-align:-1px}
+.keyrow .kodd{background:var(--best)} .keyrow .keven{background:var(--good)}
+.keyrow .kmix{background:var(--panel);border:2px solid var(--fg)}
+.keyrow .kline{width:1.4rem;height:0;border-radius:0;border-top:2px dashed var(--edge);vertical-align:3px}
+.cmp.rel td{font-family:var(--body);font-size:.9rem}
+table.pl.relgrid{min-width:46rem}
+table.pl.relgrid td{min-width:2.6rem}
