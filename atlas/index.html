@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Whole Map</title>
+<meta name="description" content="All thirteen binary families on one page: how each is built, how each ends, which rules survive, how closely they're related, and where to find everything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Whole Map</p>
+  <h1>Every family <em>so far</em></h1>
+  <p class="lede">There are thirteen families on this site now. This page puts them all in one place: what each one is, how it ends, which rules it keeps, and how closely they're related. The <a href="../families/">first study</a>, of the original eight, has its own page and is left as it was.</p>
+</header>
+
+<section aria-labelledby="h-read">
+  <h2 id="h-read">How to read this</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>A family</h3>
+      <p>A list of numbers that all share one pattern in binary. Each number is the one before it with a bit or two added. The 67s are 1, 3, 7, 11, 19, 35, 67: in binary that's a 1, a growing run of zeros, then 11.</p>
+    </div>
+    <div class="fact">
+      <h3>A row</h3>
+      <p>A number's place in its family. Row 7 of the 67s is 67. When a page says "prime on row 8", it means the eighth number in that family is prime.</p>
+    </div>
+    <div class="fact">
+      <h3>Growing on the left or the right</h3>
+      <p>The first eight families add their new bits on the left, so the right-hand end never changes. The later five add one bit on the right each time, following a pattern: the bits of 666, the Fibonacci numbers or the primes.</p>
+    </div>
+    <div class="fact">
+      <h3>A mirror</h3>
+      <p>The same family with every bit swapped. A family and its mirror always add up to a row of all ones.</p>
+    </div>
+    <div class="fact">
+      <h3>A digital root</h3>
+      <p>Add up a number's digits, and keep going until one digit is left. 67 gives 6 + 7 = 13, then 1 + 3 = 4.</p>
+    </div>
+    <div class="fact">
+      <h3>Proved, exact or measured</h3>
+      <p>Proved and exact mean it follows from the arithmetic and can't break. Measured means I counted it, usually to 100,000 numbers, and it held, but nobody has shown it goes on for ever.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-built">
+  <h2 id="h-built">How each one is built</h2>
+  <p>Adding a bit on either side doubles a number. What differs is what gets added after the doubling, and which end the new bit goes on.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Binary shape</th><th>Starts</th><th>Each new number</th><th>Grows by</th></tr></thead>
+      <tbody id="built"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Tap a family name to open its page. Families share pages in pairs, and the prime family is on the modulo page.</p>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">How each one ends</h2>
+  <p>For each family: whether its numbers are odd or even, how its last digit behaves, which last digit its building rule sends back to itself, and what its digital roots do.</p>
+  <div class="row">
+    <span class="ctl">Colour</span>
+    <div class="seg" role="group" aria-label="How to colour the digits">
+      <button type="button" data-hue="groups" aria-pressed="true">my groups</button>
+      <button type="button" data-hue="parity" aria-pressed="false">odd / even</button>
+      <button type="button" data-hue="balance" aria-pressed="false">balance</button>
+      <button type="button" data-hue="doubling" aria-pressed="false">doubling</button>
+    </div>
+  </div>
+  <p class="huekey" id="hueKey"></p>
+  <div class="tblwrap">
+    <table class="cmp ends">
+      <thead><tr><th>Family</th><th>Odd or even</th><th>Last digit</th><th>Stay-put digit</th><th>Digital roots</th></tr></thead>
+      <tbody id="ends"></tbody>
+    </table>
+  </div>
+  <p class="muted small">The loops in this table are worked out on the spot from each family's rule. The notes for the three families with no loop come from counting their first 100,000 rows.</p>
+</section>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">Which rules survive</h2>
+  <p>The <a href="../families/">first study</a> found eight rules that hold for all eight original families. The five later families are built differently, so they're a fair test of which rules are deep and which only came from the way the first eight were made.</p>
+  <div class="tblwrap">
+    <table class="cmp rules8">
+      <thead><tr><th>Rule</th><th>The original eight</th><th>666s and 357s</th><th>Fibonacci, its mirror, the prime family</th></tr></thead>
+      <tbody>
+        <tr><th>1. All odd or all even</th><td>Yes</td><td>No, half and half</td><td>No, it flips on the special rows</td></tr>
+        <tr><th>2. The last digit runs in a loop</th><td>Yes</td><td>Yes, a loop of 20</td><td>No, the pattern never repeats</td></tr>
+        <tr><th>3. One stay-put digit the family goes around</th><td>Yes</td><td>No, two rules take turns</td><td>No</td></tr>
+        <tr><th>4. One-bit families miss a trio of digital roots</th><td>Yes</td><td>No</td><td>No</td></tr>
+        <tr><th>5. First digits follow Benford's law</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th>6. Whole-number counts even out</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th>7. The pattern lives at the end of the number</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th>8. Every family has a linked partner</th><td>Yes</td><td>Yes</td><td>Yes, though I haven't built the prime family's mirror</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Three rules hold for all thirteen</h3>
+      <p>About 30.1% of the numbers start with a 1. Count every digit of the first 100,000 numbers and each one lands between 9.997% and 10.003%. And whatever is lopsided about a family is in its last few digits. None of the thirteen breaks any of those.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Rules 1 to 4 came from the last bit never changing</h3>
+      <p>The original eight add bits on the left, so their right-hand end is fixed. That's what made them all odd or all even, and it's what the loops and the stay-put digit grew out of. Add bits on the right and all four go.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-rel">
+  <h2 id="h-rel">How related are they?</h2>
+  <p>This compares twelve of the thirteen (the prime family isn't in it yet). I gave each one a fingerprint from its first 100,000 numbers: how often each digit turns up as the last digit, as the second-last digit, and as the digital root. Two families are close when those three charts overlap, and far apart when they don't.</p>
+  <svg id="relMap" class="relmap" role="img"></svg>
+  <p class="keyrow"><span><i class="kodd"></i>all odd</span><span><i class="keven"></i>all even</span><span><i class="kmix"></i>a mix</span><span><i class="kline"></i>joined to its mirror</span></p>
+  <p class="muted small">Closer together means more alike. The two directions don't stand for anything on their own. A flat map can't keep every distance right, so use the tables below for exact figures.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>The biggest split is odd against even</h3>
+      <p>The odd families gather on one side of the map and the even ones on the other. Whether a family ends in a 1 bit or a 0 bit decides more about its digits than anything else.</p>
+    </div>
+    <div class="fact">
+      <h3>Closest and furthest</h3>
+      <p id="relClose"></p>
+      <p id="relFar"></p>
+    </div>
+    <div class="fact">
+      <h3>Mirrors are opposites, not twins</h3>
+      <p>A family and its mirror add up to all ones, so wherever one ends in an odd digit the other ends in an even one. That puts every pair of partners well apart on the map. The 101s and 010s are the closest partners, because they're the same numbers apart from the last digit.</p>
+    </div>
+    <div class="fact">
+      <h3>The loner</h3>
+      <p id="relLoner"></p>
+    </div>
+    <div class="fact">
+      <h3>The Fibonacci family behaves like the 111000s</h3>
+      <p>The one family whose pattern never repeats ends up nearest to three on, three off, and its mirror ends up nearest to the 000111s. Both spend most of their time on a single favourite ending with the rest shared out evenly.</p>
+    </div>
+  </div>
+  <h3>Each family's identity</h3>
+  <div class="tblwrap">
+    <table class="cmp rel">
+      <thead><tr><th>Family</th><th>Identity</th><th>Closest relative</th><th>Furthest</th><th>Distance to its mirror</th></tr></thead>
+      <tbody id="relTable"></tbody>
+    </table>
+  </div>
+  <p class="muted small">The percentages are how different two fingerprints are: 0% would be identical, 100% would be nothing in common.</p>
+  <h3>Every pair</h3>
+  <div class="plwrap"><table class="pl relgrid" id="relGrid"></table></div>
+  <p class="muted small">How different each pair is, in percent. Darker means more alike.</p>
+  <h3>What each pair makes together</h3>
+  <p>Tally a family and its mirror together and look at the last digit.</p>
+  <div class="tblwrap">
+    <table class="cmp rel">
+      <thead><tr><th>Pair</th><th>Together they end in</th><th>Never</th><th>How far from an even 10% each</th><th>How different the two partners are</th></tr></thead>
+      <tbody id="relUnions"></tbody>
+    </table>
+  </div>
+  <p class="muted small">All of this is worked out in your browser from each family's rule, over its first 100,000 numbers. The whole-number tally and the first digit are left out of the fingerprint because they're the same in every family.</p>
+</section>
+
+<section aria-labelledby="h-stand">
+  <h2 id="h-stand">The standouts</h2>
+  <ul class="links">
+    <li><b>The richest in primes:</b> 1010 inverted by the 101s, on the <a href="../mix/">mixing page</a>. 47 primes in 20,000 rows.</li>
+    <li><b>The loner:</b> the <a href="../666/">666s</a>. Their closest relative is their own mirror. They're also the strongest signal minus 16.</li>
+    <li><b>The one that never repeats:</b> the <a href="../fib/">Fibonacci family</a>, with primes on rows 2, 3, 5, 8 and 13.</li>
+    <li><b>The outsider:</b> the <a href="../67/">97s</a>. Digital roots only ever 4 or 7, and always on hour 1 of the <a href="../modulo/">24-hour clock</a>.</li>
+    <li><b>The plainest:</b> the <a href="../101/">101s and 010s</a>. The weakest signal, with nothing uneven past the last digit.</li>
+    <li><b>The unexplained one:</b> the <a href="../111000/">000111s</a>. One of its threads has 1 prime where about 7 are expected, and its twin has 14. See the <a href="../primes/">primes page</a>.</li>
+    <li><b>The one with exactly one prime:</b> <a href="../holy1010/">0101</a>. Only 5, and that's proved.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-where">
+  <h2 id="h-where">Where everything is</h2>
+  <ul class="links">
+    <li><a href="../holy1010/"><b>Holy 1010 Digit Families</b></a>: 0101 and 1010, the digit groups, the dial, and where 8 belongs.</li>
+    <li><a href="../signal/"><b>The 101010 Signal</b></a>: 42 and 21 as waves, the signal wall, and 3, 6, 9.</li>
+    <li><a href="../67/"><b>The 67 Families</b></a>: the 67s and the 97s.</li>
+    <li><a href="../111000/"><b>The 111000 Families</b></a>: three on, three off.</li>
+    <li><a href="../101/"><b>The 101 Families</b></a>: the weakest signal.</li>
+    <li><a href="../666/"><b>The 666 Families</b></a>: 666 on repeat, and more sixes.</li>
+    <li><a href="../fib/"><b>The Fibonacci Family</b></a>: a 1 on every Fibonacci row.</li>
+    <li><a href="../mix/"><b>Mixing the Families</b></a>: inverting and subtracting families, shifting by Fibonacci, and what can be proved.</li>
+    <li><a href="../modulo/"><b>Modulo</b></a>: the 24-hour clock, crossing out, the prime family, and the pen.</li>
+    <li><a href="../primes/"><b>Primes in the Families</b></a>: every prime to 100,000, the big search, the gaps, and the oddity.</li>
+    <li><a href="../families/"><b>All the Families</b></a>: the first study of the original eight, and how deep their patterns go.</li>
+  </ul>
+</section>
+
+<footer>
+  <p class="muted small">The tables and the map are worked out in your browser from each family's rule. The 100,000-number counts behind rules 5 and 6 were worked out ahead of time by the scripts in the tools folder of this site's code.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

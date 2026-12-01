@@ -9,6 +9,7 @@
 //   node count_families.js 101  > counts.json     the 101 families page
 //   node count_families.js 666  > counts.json     the 666 families page
 //   node count_families.js fib  > counts.json     the Fibonacci families page
+//   node count_families.js prime > counts.json    the prime family (a 1 on every prime row) and its mirror
 //
 // A family is a few starting numbers, then a rule "multiply by mul, add add" (add can be negative).
 //   0101:  1, then x -> 4x + 1        1, 5, 21, 85, 341...
@@ -41,8 +42,11 @@ const SETS = {
   101: { a: { start: [1, 3], mul: 2, add: -1 }, b: { start: [0, 0], mul: 2, add: 2 } },
   666: { a: { start: [1], mul: 2, bits: "1010011010" }, b: { start: [0], mul: 2, bits: "0101100101" } },
   fib: { a: { start: [1], mul: 2, fib: 1 }, b: { start: [0], mul: 2, fib: 0 } },
+  prime: { a: { start: [0], mul: 2, prime: 1 }, b: { start: [1], mul: 2, prime: 0 } },
 };
 const MARKS = [10000, 20000, 50000, 100000];
+const ISPRIME = new Uint8Array(200001).fill(1); ISPRIME[0] = ISPRIME[1] = 0;
+for (let i = 2; i * i <= 200000; i++) if (ISPRIME[i]) for (let j = i * i; j <= 200000; j += i) ISPRIME[j] = 0;
 const FIBS = new Set(); for (let x = 1, y = 2; x <= 200000; [x, y] = [y, x + y]) FIBS.add(x);
 const N = MARKS[MARKS.length - 1];
 const B = 10000000;
@@ -61,7 +65,7 @@ function run(f) {
     let len = LEN[ti];
     if (n <= opening.length) { q.fill(0); q[0] = opening[n - 1]; len = 1; }
     else {
-      let c = f.bits ? Number(f.bits[(n - 1) % f.bits.length]) : f.fib !== undefined ? (FIBS.has(n) ? f.fib : 1 - f.fib) : f.add;
+      let c = f.bits ? Number(f.bits[(n - 1) % f.bits.length]) : f.fib !== undefined ? (FIBS.has(n) ? f.fib : 1 - f.fib) : f.prime !== undefined ? (ISPRIME[n] ? f.prime : 1 - f.prime) : f.add;
       for (let i = 0; i < len; i++) { const m = q[i] * f.mul + c; c = Math.floor(m / B); q[i] = m - c * B; }
       if (c > 0) q[len++] = c;
     }

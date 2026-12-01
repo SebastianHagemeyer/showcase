@@ -38,6 +38,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   together), crossing out multiples to leave the primes, the prime family, and
   an old pen-drawing program rebuilt for the browser.
 
+- **The Whole Map** (`atlas/`): the overview. All thirteen families in two
+  tables, which of the eight rules survive, a map of how related the families
+  are, and links to every page.
+
 - **All the Families** (`families/`): all eight families in two tables, and the
   rules that hold for every one of them.
 
