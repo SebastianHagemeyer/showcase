@@ -330,3 +330,4 @@ table.pl.deep td{min-width:3.3rem}
 /* base 8 tables */
 .cmp td.yes{font-weight:600}
 .cmp td.dim{color:var(--muted)}
+#b8last td,#b8pairs td{font-family:var(--mono);font-size:.88rem}
