@@ -179,6 +179,53 @@
   </ul>
 </section>
 
+<section aria-labelledby="h-settle">
+  <h2 id="h-settle">Does every pattern settle?</h2>
+  <p>Tally the last digit of a family for long enough and the shares stop moving: 25% each for 3, 5, 7 and 9 in the 97s, for example. Whether that always happens depends on one thing: whether the pattern of bits repeats.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Kind of pattern</th><th>Do the shares settle?</th><th>How fast</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><th>The bits repeat</th><td>Always, and exactly</td><td>The last digit within 20 rows. The last two digits within 200.</td><td>all ten repeating families here, and every block of bits I tried</td></tr>
+        <tr><th>The bits thin out slowly</th><td>Yes, but very slowly</td><td>Still drifting after 10 million rows</td><td>the prime family</td></tr>
+        <tr><th>The bits thin out fast</th><td>Never</td><td>The shares swing for ever</td><td>the Fibonacci family</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Why a repeating pattern must settle</h3>
+      <p>The last digit of the next number depends on only two things: the last digit now, and the next bit. If the bits repeat, there are only so many combinations of "last digit" and "place in the pattern", so sooner or later one comes round again, and from then on everything loops. The shares are just the loop, counted.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Every repeating block of bits, up to ten long</h3>
+      <p>There are 225 different ones. Every one loops, and none takes more than a single row to get into its loop. The last two digits repeat every 8 to 200 rows. In the last place they use anywhere from 4 different digits to all 10. Only 18 of the 225 have a perfectly level second-last digit.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>What sets the shares</h3>
+      <p>The last digit is two facts glued together. Odd or even is simply the newest bit. The rest is the remainder after dividing by 5, which follows "double it, then add the bit". Doubling goes round in fours, which is why the 67s and 97s loop every 4 rows, and a ten-bit pattern like the 666s loops every 20.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Each place further in takes five times longer</h3>
+      <p>The last digit of a doubling family loops every 4 rows, the last two every 20, the last three every 100, then 500, 2,500 and so on. So a tally of 100,000 rows has seen the last five digits loop many times, but the eighth digit hasn't finished one lap. That's why the deep tables on this site count whole loops instead of stopping at 100,000.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The prime family settles, slowly</h3>
+      <p>Its odd last digits fade as the primes thin out, and the five even digits share what's left. After 1,000 rows each even digit has about 17% and each odd digit 3%. After 10 million it's 18.67% and 1.33%. It's heading for 20% and nothing, and will take for ever to get there.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The Fibonacci family never settles</h3>
+      <p>The share of numbers ending in 0 was 27% after 1,000 rows, 11% after 2,500, 42% after 4,000, 52% after 42,000, 2% after 1.2 million and 34% after 2 million. Between two Fibonacci rows the number just doubles. If it lands on a multiple of 5 it ends in 0 the whole way, and if not it goes round 2, 4, 8, 6. Each stretch is more than half as long as everything before it, so the newest stretch always drags the tally its own way.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-where">
   <h2 id="h-where">Where everything is</h2>
   <ul class="links">
