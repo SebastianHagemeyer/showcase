@@ -63,6 +63,21 @@ svg.trace{display:block;width:100%;height:auto;overflow:hidden}
 @media (prefers-reduced-motion: reduce){.scroll{animation:none}}
 .t42{--c:var(--w42)} .t21{--c:var(--w21)} .t63{--c:var(--w63)} .t67{--c:var(--w67)} .tfg{--c:var(--fg)}
 
+/* the signal wall */
+.wall{max-height:27rem;overflow-y:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);
+  overscroll-behavior:contain}
+.wall:focus-visible{outline:2px solid var(--trail);outline-offset:2px}
+.wr{display:grid;grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr);gap:.1rem 1rem;align-items:baseline;
+  padding:.3rem 1rem;border-bottom:1px solid var(--line)}
+.wr.mark{background:var(--bg)}
+.whead{position:sticky;top:0;z-index:1;background:var(--panel);padding-block:.6rem;
+  font:400 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wn{font:400 .75rem var(--mono);color:var(--muted)}
+.wc{display:flex;flex-wrap:wrap;gap:0 .6rem;align-items:baseline;min-width:0}
+.wb{font:500 .9rem var(--mono);color:var(--c);overflow-wrap:anywhere;min-width:0}
+.wv{font:400 .85rem var(--mono);color:var(--fg);overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums}
+.wt{grid-column:2 / -1;font-size:.8rem;color:var(--muted)}
+
 /* the sketch */
 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem 2.5rem;align-items:center}
 .sk,.txt{display:grid;gap:1rem;min-width:0}
@@ -121,6 +136,8 @@ svg.mwave{display:block;width:100%;height:auto}
   .trow svg.trace{grid-column:1 / -1}
 }
 @media (max-width:560px){
+  .wr{padding-inline:.6rem;gap:.1rem .6rem;grid-template-columns:1.6rem minmax(0,1fr) minmax(0,1fr)}
+  .wb{font-size:.8rem}.wv{font-size:.78rem}
   .tr{grid-template-columns:minmax(0,1fr);gap:.15rem}
   .trlab{display:flex;gap:.6rem;align-items:baseline}
   .scope{gap:.8rem}

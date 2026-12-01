@@ -42,6 +42,38 @@ const race=$("#raceScope");
   scopeRow(race,{cls:r[0],label:r[1],sub:r[2]+": "+f+" flip"+(f===1?"":"s"),pattern:r[3]});
 });
 
+/* ---------- the signal wall ---------- */
+// Row k is k alternating bits. Left starts with 0, right starts with 1.
+// Adding a bit doubles the number; adding a 1 also adds one. Values are BigInt, so they never round.
+(function(){
+  const wall=$("#wall"),body=$("#wallRows"),status=$("#wallStatus"),more=$("#wallMore"),CAP=2000;
+  const TAGS={6:"Row 6: my sketch, 21 and 42",8:"Row 8: 55 and AA in hex, the memory test pair"};
+  let k=0,lb="",rb="",lv=0n,rv=0n;
+  function cell(row,bits,val,cls){
+    const c=h("div","wc "+cls,null,row);
+    h("span","wb",bits,c);h("span","wv","= "+val.toLocaleString("en-US"),c);
+  }
+  function add(n){
+    for(let i=0;i<n&&k<CAP;i++){
+      k++;const odd=k%2===1;
+      lb+=odd?"0":"1";rb+=odd?"1":"0";
+      lv=2n*lv+(odd?0n:1n);rv=2n*rv+(odd?1n:0n);
+      const row=h("div","wr"+(TAGS[k]?" mark":""),null,body);
+      h("span","wn",String(k),row);cell(row,lb,lv,"t21");cell(row,rb,rv,"t42");
+      if(TAGS[k])h("span","wt",TAGS[k],row);
+    }
+    const done=k>=CAP;
+    status.textContent=done?"That's "+CAP.toLocaleString("en-US")+" rows. The pattern never ends, but this page has to."
+      :"Rows 1 to "+k+". Scroll the wall and it keeps going.";
+    more.hidden=done;
+  }
+  add(12);
+  more.addEventListener("click",()=>add(24));
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(es=>{if(es[0].isIntersecting)add(24);},{root:wall,rootMargin:"300px"}).observe($("#wallEnd"));
+  }
+})();
+
 /* ---------- the sketch ---------- */
 (function(){
   const svg=$("#sketch"),X0=86,CW=62,PV=[32,16,8,4,2,1];

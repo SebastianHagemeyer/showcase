@@ -20,6 +20,34 @@
   <div class="scope" id="heroScope" role="img" aria-label="Two square waves scrolling past. The top one reads 101010 and is 42. The bottom one reads 010101 and is 21. It is the same wave, one tick behind."></div>
 </header>
 
+<section aria-labelledby="h-wall">
+  <h2 id="h-wall">The signal wall</h2>
+  <p>Start with a single bit and keep adding the opposite one. The left wall starts with 0, the right wall starts with 1. Beside each row is the number it spells.</p>
+  <div class="wall" id="wall" tabindex="0" role="region" aria-label="The signal wall. Scroll to add more rows.">
+    <div class="wr whead"><span class="wn">bits</span><span>starts with 0</span><span>starts with 1</span></div>
+    <div id="wallRows"></div>
+    <div id="wallEnd"></div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" id="wallMore">More rows</button>
+    <span class="muted small" id="wallStatus" aria-live="polite"></span>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>One row apart</h3>
+      <p>A 0 at the front changes nothing, so every number on the left is the one from the row above on the right. It's the same wall, one row late.</p>
+    </div>
+    <div class="fact">
+      <h3>Double, then double and add one</h3>
+      <p>Each new bit doubles the number, and a new 1 adds one more. So the right wall goes 1, 2, 5, 10, 21, 42: times 2, then times 2 plus 1, over and over.</p>
+    </div>
+    <div class="fact">
+      <h3>Row 6 is my sketch</h3>
+      <p>Six bits wide, the wall reads 21 on the left and 42 on the right. Two rows later it reads 85 and 170, which are 55 and AA in hex: the memory test pair from further down.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-memes">
   <h2 id="h-memes">Two memes, one wave</h2>
   <div class="split">
