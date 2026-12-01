@@ -42,6 +42,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   tables, which of the eight rules survive, a map of how related the families
   are, and links to every page.
 
+- **The Formulas** (`formulas/`): a closed formula for every family and mix,
+  each one checked in the browser against the pattern built bit by bit.
+
 - **All the Families** (`families/`): all eight families in two tables, and the
   rules that hold for every one of them.
 

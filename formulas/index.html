@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Formulas</title>
+<meta name="description" content="Every family on this site written as a one-line formula, checked live against the pattern it describes, plus the families that have no formula at all.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Formulas</p>
+  <h1>Every pattern, <em>in one line</em></h1>
+  <p class="lede">Any pattern of bits that repeats can be written as a short formula. This page has the formula for every family on the site, and the few that don't have one. Each formula is checked against its pattern as the page loads.</p>
+</header>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why a repeating pattern always has a formula</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The trick, with ordinary digits</h3>
+      <p>999 is 1,000 minus 1. So 111 is 999 &divide; 9, which is (10<sup>3</sup> &minus; 1) &divide; 9. Any run of ones works the same way, and any repeating block is just a run of ones times the block: 474747 is 47 &times; 10101.</p>
+    </div>
+    <div class="fact">
+      <h3>The same trick in binary</h3>
+      <p>The 0101 numbers are a 1 in every second place. That's a run of ones counted in fours, so it's (4<sup>k</sup> &minus; 1) &divide; 3. Three on, three off repeats every six bits, so its formulas use 64, which is 2<sup>6</sup>.</p>
+    </div>
+    <div class="fact">
+      <h3>What a formula is good for</h3>
+      <p>It skips the building. Row 100 of the 67s is 2<sup>99</sup> + 3, with no need to work through the 99 rows before it. And it's what makes proofs possible: every "proved" on this site came from one of these lines.</p>
+    </div>
+    <div class="fact">
+      <h3>What it can't do</h3>
+      <p>It gives you the numbers. It doesn't tell you which of them are prime. For that, each one still has to be tested.</p>
+    </div>
+  </div>
+  <p id="checkNote" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-fam">
+  <h2 id="h-fam">The families</h2>
+  <div class="tblwrap">
+    <table class="cmp form">
+      <thead><tr><th>Family</th><th>Formula</th><th>Where the letter runs</th><th>First numbers it gives</th><th>Check</th></tr></thead>
+      <tbody id="fFam"></tbody>
+    </table>
+  </div>
+  <div class="tool calc">
+    <h3>Jump to any row</h3>
+    <div class="row">
+      <label class="ctl" for="calcFam">Family</label>
+      <select class="pick" id="calcFam"></select>
+      <label class="ctl" for="calcN" id="calcOf">row n</label>
+      <input class="inp" id="calcN" type="number" min="0" max="20000" value="100" inputmode="numeric">
+    </div>
+    <p class="fx" id="calcFx"></p>
+    <p class="calcout" id="calcOut" aria-live="polite"></p>
+    <p class="muted small">Up to 20,000. Long answers show their first and last digits and how many digits there are.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-mix">
+  <h2 id="h-mix">The mixes and the sixes</h2>
+  <p>The families made by inverting one family by another, from the <a href="../mix/">mixing page</a>, and the strings of sixes from the <a href="../666/">666 page</a>.</p>
+  <div class="tblwrap">
+    <table class="cmp form">
+      <thead><tr><th>Pattern</th><th>Formula</th><th>Where the letter runs</th><th>First numbers it gives</th><th>Check</th></tr></thead>
+      <tbody id="fMix"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-none">
+  <h2 id="h-none">The ones with no formula</h2>
+  <p>A short formula needs a pattern that repeats. These two never do, so the best anyone can write is "add up one piece for every Fibonacci number" or "for every prime". That isn't a shortcut. It's the building, written down.</p>
+  <div class="tblwrap">
+    <table class="cmp form">
+      <thead><tr><th>Family</th><th>The best there is</th><th>Where the letter runs</th><th>First numbers it gives</th><th>Check</th></tr></thead>
+      <tbody id="fNone"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Fibonacci could be shortened a little</h3>
+      <p>There is a formula for the Fibonacci numbers themselves, so you can say where each 1 goes without counting. But the family's numbers still have to be added up one piece at a time.</p>
+    </div>
+    <div class="fact">
+      <h3>The primes can't</h3>
+      <p>Nobody has a usable formula for where the primes are. That's the same wall every search on this site ran into, seen from the other side.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-other">
+  <h2 id="h-other">The other formulas on this site</h2>
+  <div class="tblwrap">
+    <table class="cmp form">
+      <thead><tr><th>What</th><th>Formula</th><th>Status</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><th>Last digit</th><td class="fx">n modulo 10</td><td>exact</td><td><a href="../modulo/">Modulo</a></td></tr>
+        <tr><th>Digital root</th><td class="fx">1 + (n &minus; 1) modulo 9</td><td>exact</td><td><a href="../holy1010/">Holy 1010</a></td></tr>
+        <tr><th>Hour on the 24-hour clock</th><td class="fx">n modulo 24</td><td>exact</td><td><a href="../modulo/">Modulo</a></td></tr>
+        <tr><th>Stay-put digit of a rule "times m, plus c"</th><td class="fx">the digit d where m &times; d + c ends in d</td><td>exact</td><td><a href="../families/">All the Families</a></td></tr>
+        <tr><th>A family and its mirror</th><td class="fx">family + mirror = 2<sup>n</sup> &minus; 1</td><td>exact</td><td><a href="../atlas/">The Whole Map</a></td></tr>
+        <tr><th>How deep "a power of two plus c" stays uneven</th><td class="fx">at most the number of bits in c</td><td>proved</td><td><a href="../families/">All the Families</a></td></tr>
+        <tr><th>A 0101 number, tripled and plus 1</th><td class="fx">3 &times; (4<sup>k</sup> &minus; 1) &divide; 3 + 1 = 4<sup>k</sup></td><td>exact</td><td><a href="../holy1010/">Holy 1010</a></td></tr>
+        <tr><th>A 0101 number, split in two</th><td class="fx">(2<sup>k</sup> &minus; 1) &times; (2<sup>k</sup> + 1) &divide; 3</td><td>proved</td><td><a href="../primes/">Primes</a></td></tr>
+        <tr><th>What the 666s close in on</th><td class="fx">666 &divide; 1,023 = 222 &divide; 341</td><td>exact</td><td><a href="../666/">666</a></td></tr>
+        <tr><th>666 against the strongest signal</th><td class="fx">682 &minus; 666 = 16</td><td>exact</td><td><a href="../mix/">Mixing</a></td></tr>
+        <tr><th>Primes up to a number N</th><td class="fx">roughly N &divide; (2.3 &times; its digit count)</td><td>rule of thumb</td><td><a href="../primes/">Primes</a></td></tr>
+        <tr><th>Wait for the next prime row</th><td class="fx">roughly the row &divide; 3.6 for the 67s and 97s</td><td>measured</td><td><a href="../primes/">Primes</a></td></tr>
+        <tr><th>All the modulo families added up</th><td class="fx">1 + 1&frasl;3 + 1&frasl;7 + 1&frasl;15 + ... = 1.6067</td><td>exact</td><td><a href="../modulo/">Modulo</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Every formula in the first three tables is tested in your browser against the pattern built one bit at a time. "Matches" means they agreed on all of the first 120 values. That is a check, not a proof. The family formulas also follow from the repeating-block argument at the top of the page, and the mixes from working the bits through by hand.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
