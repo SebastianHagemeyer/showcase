@@ -4,7 +4,27 @@ const $=s=>document.querySelector(s);
 function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
 const fmt=n=>n.toLocaleString("en-US");
 // digit colours: the groups from the digit families page (4 2 1, 3 6 9, 7, 5, 8; 0 has none)
-const CAT={0:"none",1:"evil",2:"evil",4:"evil",3:"good",6:"good",9:"good",7:"best",5:"neutral",8:"gate"};
+const CAT={0:"none n0",1:"evil n1",2:"evil n2",4:"evil n4",3:"good n3",6:"good n6",9:"good n9",7:"best n7",5:"neutral n5",8:"gate n8"};
+// Colour modes. Each digit chip and bar carries a class for its digit (n0 to n9, set in CAT above
+// and added to the chips already in the page below). The stylesheet repaints them from <html data-hue>.
+const HUEKEY={
+  groups:[["c-evil","evil 4 2 1"],["c-good","good 3 6 9"],["c-best","best 7"],["c-neutral","neutral 5"],["c-gate","the gate 8"],["c-none","0 has none"]],
+  parity:[["n1","odd"],["n0","even"]],
+  balance:[["n1","divides 10: 1, 2, 5 and 0"],["n3","the rest"]],
+  doubling:[["n1","the doubling loop 1 2 4 8 7 5"],["n3","3 and 6 swap"],["n9","9 and 0 stay put"]]
+};
+function setHue(m){
+  if(!HUEKEY[m])m="groups";
+  const r=document.documentElement;
+  if(m==="groups")r.removeAttribute("data-hue");else r.setAttribute("data-hue",m);
+  document.querySelectorAll("button[data-hue]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.hue===m)));
+  const k=document.getElementById("hueKey");
+  if(k){k.textContent="";HUEKEY[m].forEach(p=>{const s=h("span","hk",null,k);h("span","sw "+p[0],null,s);s.appendChild(document.createTextNode(p[1]));});}
+  try{localStorage.setItem("showcase-hue",m);}catch(e){}
+}
+document.querySelectorAll(".d").forEach(e=>{const t=e.textContent.trim();if(/^[0-9]$/.test(t))e.classList.add("n"+t);});
+document.querySelectorAll("button[data-hue]").forEach(b=>b.addEventListener("click",()=>setHue(b.dataset.hue)));
+{let m="groups";try{m=localStorage.getItem("showcase-hue")||"groups";}catch(e){}setHue(m);}
 
 // Both families start 1, 3, 7 (binary 1, 11, 111). After that each number is double the last,
 // take away TAKE: 1 for the 97s (11 at the front), 3 for the 67s (11 at the back).

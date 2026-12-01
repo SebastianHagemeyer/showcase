@@ -48,11 +48,21 @@
         <button type="button" data-mode="mid" aria-pressed="false">middle digits only</button>
       </div>
     </div>
+    <div class="row">
+      <span class="ctl">Colour</span>
+      <div class="seg" role="group" aria-label="How to colour the digits">
+        <button type="button" data-hue="groups" aria-pressed="true">my groups</button>
+        <button type="button" data-hue="parity" aria-pressed="false">odd / even</button>
+        <button type="button" data-hue="balance" aria-pressed="false">balance</button>
+        <button type="button" data-hue="doubling" aria-pressed="false">doubling</button>
+      </div>
+    </div>
+    <p class="huekey" id="hueKey"></p>
     <label class="check" for="zoom"><input type="checkbox" id="zoom"> Zoom in on the gaps from an even 10%</label>
     <div class="dhead" aria-hidden="true"><span>digit</span><span class="mid"><span></span><span></span></span><span class="r"></span></div>
     <div class="diff" id="diff"></div>
     <p id="diffSum"></p>
-    <p class="muted small">Bar colours are my groups (0 has none, so it's grey). The number on the right is how many times that digit turned up. Sizes above 10,000 were counted ahead of time, because 100,000 numbers is three billion digits a family.</p>
+    <p class="muted small">The Colour setting repaints every digit on this page, not just this chart. The number on the right is how many times that digit turned up. Sizes above 10,000 were counted ahead of time, because 100,000 numbers is three billion digits a family.</p>
   </div>
   <div class="facts">
     <div class="fact">
@@ -107,6 +117,15 @@
       <li><span class="d c-neutral">5</span> neutral</li>
       <li><span class="d c-gate">8</span> unplaced</li>
     </ul>
+    <div class="row huerow">
+      <span class="ctl">Colour</span>
+      <div class="seg" role="group" aria-label="How to colour the digits">
+        <button type="button" data-hue="groups" aria-pressed="true">my groups</button>
+        <button type="button" data-hue="parity" aria-pressed="false">odd / even</button>
+        <button type="button" data-hue="balance" aria-pressed="false">balance</button>
+        <button type="button" data-hue="doubling" aria-pressed="false">doubling</button>
+      </div>
+    </div>
   </div>
   <div class="dialside">
     <h2 id="h-dial">Pick a rule and watch where each digit goes</h2>
