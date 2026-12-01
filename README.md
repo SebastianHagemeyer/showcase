@@ -23,6 +23,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   between (1, 3, 5, 9, 17...) and its mirror image (0, 0, 2, 6, 14...). Only the
   last digit has a pattern.
 
+- **All the Families** (`families/`): all eight families in two tables, and the
+  rules that hold for every one of them.
+
 `tools/count_families.js` is the Node script that counted the digit totals for
 20,000, 50,000 and 100,000 numbers (`node count_families.js holy`, `67`, `111000` or `101`).
 Those sizes are too slow to count in a browser, so the results are stored in

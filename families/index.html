@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All the Families</title>
+<meta name="description" content="Eight families of binary numbers side by side, and the rules that hold for every one of them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / All the Families</p>
+  <h1>Eight families, <em>one set of rules</em></h1>
+  <p class="lede">Every family on this site is built the same way: start with a few bits and keep adding more on the left. Here they all are side by side, with the rules that turned out to hold for every one of them.</p>
+</header>
+
+<section aria-labelledby="h-built">
+  <h2 id="h-built">How each one is built</h2>
+  <p>Each new number is the last one times something, plus or minus something. Adding one bit doubles a number. Adding two bits multiplies it by 4. Adding six multiplies it by 64.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Binary shape</th><th>Starts</th><th>Each new number</th><th>Grows by</th></tr></thead>
+      <tbody id="built"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Tap a family name to open its page. The 0101 and 1010 families share a page, and so do each of the other pairs.</p>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">How each one ends</h2>
+  <p>The last digit of each family runs in a loop. The digital root does too: that's what you get by adding up a number's digits until one digit is left.</p>
+  <div class="row">
+    <span class="ctl">Colour</span>
+    <div class="seg" role="group" aria-label="How to colour the digits">
+      <button type="button" data-hue="groups" aria-pressed="true">my groups</button>
+      <button type="button" data-hue="parity" aria-pressed="false">odd / even</button>
+      <button type="button" data-hue="balance" aria-pressed="false">balance</button>
+      <button type="button" data-hue="doubling" aria-pressed="false">doubling</button>
+    </div>
+  </div>
+  <p class="huekey" id="hueKey"></p>
+  <div class="tblwrap">
+    <table class="cmp ends">
+      <thead><tr><th>Family</th><th>Odd or even</th><th>Last digit loop</th><th>Stay-put digit</th><th>Digital roots</th></tr></thead>
+      <tbody id="ends"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Every cell in this table is worked out on the spot from the rule in the table above, not typed in.</p>
+</section>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">The rules</h2>
+  <p>Eight things that hold in all eight families. <b>Exact</b> means it follows from the arithmetic and can't break. <b>Measured</b> means I counted it as far as 100,000 numbers of each family and it held, but nobody has proved it goes on forever.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">1 &middot; exact</span>
+      <h3>A family is all odd or all even</h3>
+      <p>Bits only ever get added on the left, so the right-hand end never changes. End in a binary 1 and every number is odd. End in a binary 0 and every number is even. Five of the eight are odd and three are even.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">2 &middot; exact</span>
+      <h3>The last digit runs in a loop</h3>
+      <p>The last digit of a new number only depends on the last digit before it, so it has to repeat. Grow one bit at a time and the loop is four digits long. Grow two bits at a time and it's two. The three-on, three-off families run three threads at once, which makes a loop of six.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">3 &middot; exact</span>
+      <h3>One digit stays put, and the family goes around it</h3>
+      <p>Each building rule has exactly one last digit that it sends back to itself. Times 2, take away 1 turns a 1 into a 1. Times 2, plus 2 turns an 8 into 18. Six families never touch their stay-put digit. That's why, once they get going, the 97s and 101s never end in 1, the 67s never end in 3 and the 010s never end in 8.</p>
+      <p>The other two start a thread right on it: the 000111s on 1 and the 111000s on 8. That thread can never leave, which is why 1 and 8 are their anchors.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">4 &middot; exact</span>
+      <h3>One-bit families always miss a trio of digital roots</h3>
+      <p>Sort the digits by what's left after dividing by 3 and you get three trios: 3 6 9, 1 4 7 and 2 5 8. Doubling can only move a number between two of them at most, so a family that grows one bit at a time misses at least one whole trio. The 67s never have a root of 3, 6 or 9. The 101s and 010s never have 1, 4 or 7. The 97s only ever land on 4 and 7.</p>
+      <p>Families that grow two or six bits at a time reach all nine roots, unless the block they add is a multiple of 3. That's the 010101 block on the <a href="../signal/">signal page</a>: it adds 21 each time, so it's locked onto 3, 6 and 9.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">5 &middot; measured</span>
+      <h3>The first digit follows Benford's law</h3>
+      <p>In every family about 30.1% of the numbers start with 1, and about 4.6% start with 9. The eight families agree to within 0.02 of a percentage point.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">6 &middot; measured</span>
+      <h3>Count every digit and it evens out</h3>
+      <p>Tally all the digits of the first 100,000 numbers and each of the ten digits lands between 9.998% and 10.003%, in all eight families. Any lead a digit has early on is gone by then.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">7 &middot; exact to nine places</span>
+      <h3>The pattern lives at the end of the number</h3>
+      <p>Whatever is uneven about a family's digits is in the last few places. How deep it goes depends on how the family grows, and the table below shows it.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">8 &middot; exact</span>
+      <h3>The families come in linked pairs</h3>
+      <p>Each page has two families because each family has a partner it's tied to by plain arithmetic. The links are listed further down.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-deep">
+  <h2 id="h-deep">How deep the pattern goes</h2>
+  <p>The gap between the most and least common digit at each place counted from the end, in percentage points. 0 means that place is perfectly even.</p>
+  <div class="places">
+    <div class="plwrap"><table class="pl deep" id="deep"></table></div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>One bit at a time: flat by the third place</h3>
+      <p>The 97s, 67s, 101s and 010s have nothing past the second place from the end. Three of them have nothing past the first.</p>
+    </div>
+    <div class="fact">
+      <h3>Two or six bits at a time: a fading echo</h3>
+      <p>The 0101 and 1010 families echo on every second place, 25 times weaker each time. The 000111s and 111000s echo again at the 4th place and faintly around the 7th.</p>
+    </div>
+    <div class="fact">
+      <h3>Why the difference</h3>
+      <p>It's about how many endings a rule can reach. The last five digits of a doubling family run through 2,500 different endings before they repeat. A times-4 family only gets through 1,250, and so does each thread of a times-64 family, apart from the anchor thread, which only manages 250. Fewer endings means a lean is left over.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-links">
+  <h2 id="h-links">How the pairs are linked</h2>
+  <ul class="links">
+    <li><b>1010 is double 0101.</b> 2, 10, 42 are twice 1, 5, 21. And on the same row they add up to all ones: 21 + 42 = 63, which is 111111.</li>
+    <li><b>The 97s are the 67s read backwards.</b> 67 is 1000011 and 97 is 1100001. That holds on every row.</li>
+    <li><b>The 111000s are 8 times the 000111s.</b> Three zeros on the end is the same as multiplying by 8.</li>
+    <li><b>The 010s are the 101s minus 3.</b> 129 and 126, 257 and 254. Every digit except the last is the same. They also add up to all ones: 17 + 14 = 31, which is 11111.</li>
+    <li><b>The 97s and the 101s follow the same rule.</b> Both are times 2, take away 1. They just start in different places, which is why they share the same last-digit loop and the same stay-put digit.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What isn't a rule</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>No digit wins in the long run</h3>
+      <p>At 50 numbers every family has a favourite digit. By 100,000 none of them does. The early leads are a streak, not a pattern.</p>
+    </div>
+    <div class="fact">
+      <h3>My groups aren't in the maths</h3>
+      <p>God, good, evil, best, neutral and the gate are my names. What the maths does back up is the trios: 3 6 9 really are cut off from the other six when you double.</p>
+    </div>
+    <div class="fact">
+      <h3>Eight families isn't every family</h3>
+      <p>Rules 1 to 4 follow from the arithmetic, so any family that grows one or two bits at a time would obey them too. Rules 5 to 7 are what these eight do. A ninth family could be the one that breaks them.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The two tables at the top are worked out in your browser from each family's rule. The nine-place table and the 100,000-number counts were worked out ahead of time by the scripts in the tools folder of this site's code.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
