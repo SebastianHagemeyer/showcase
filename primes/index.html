@@ -48,12 +48,50 @@
       <div class="seg" role="group" aria-label="How to write the primes">
         <button type="button" data-shown="dec" aria-pressed="true">ordinary digits</button>
         <button type="button" data-shown="bin" aria-pressed="false">binary</button>
+        <button type="button" data-shown="b3" aria-pressed="false">base 3</button>
       </div>
-      <a class="muted small" href="primes-to-100000.txt" download>Download the full list (both forms)</a>
+      <a class="muted small" href="primes-to-100000.txt" download>Download the full list (all three forms)</a>
     </div>
     <div class="plist" id="plist" tabindex="0" role="region" aria-label="The list of primes. Scroll for more."></div>
     <p class="muted small" id="plistStatus" aria-live="polite"></p>
   </div>
+</section>
+
+<section aria-labelledby="h-b3">
+  <h2 id="h-b3">The primes in base 3</h2>
+  <p>Base 3 counts in threes, with only the digits 0, 1 and 2. The first primes read 2, 10, 12, 21, 102, 111, 122, 201, 212. Switch the list above to <b>base 3</b> to see them all. Three patterns show up.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every prime past 2 has an odd number of 1s</h3>
+      <p>In base 3 a number is odd exactly when it has an odd number of 1s, because a 2 adds an even amount and a 1 adds an odd amount. Every prime past 2 is odd, so every one of them has an odd count of 1s: 111 has three, 21 has one, 10121 has three.</p>
+      <p class="muted small" id="b3ones"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The last digit is 1 or 2, split almost evenly</h3>
+      <p id="b3last"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Primes don't like to repeat their last digit</h3>
+      <p id="b3switch"></p>
+      <p>This is the real surprise, and it was only noticed in 2016. It fades slowly: I counted on to 10 million and repeats were still only 43%.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Special shapes are rare</h3>
+      <p id="b3shapes"></p>
+    </div>
+  </div>
+  <h3>One prime, then the next</h3>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th></th><th>Next prime ends in 1</th><th>Next prime ends in 2</th></tr></thead>
+      <tbody id="b3pairs"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Each pair of neighbouring primes past 3, sorted by their last digits in base 3. The two "switch" boxes are much fuller than the two "repeat" boxes.</p>
 </section>
 
 <section aria-labelledby="h-small">

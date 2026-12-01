@@ -97,9 +97,9 @@ function bars(box,rows,label){
       if(mode==="fam"&&!fam)return;
       if(mode==="happy"&&!hp)return;
       n++;
-      const s=h("span",fam?"pf":null,base==="bin"?p.toString(2):String(p),frag);
-      if(base==="bin"&&!fam)s.title=p+" in ordinary digits";
-      if(fam)s.title=(base==="bin"?p+" in ordinary digits. It":p)+" is in "+(fam.length>1?"these families: ":"the family ")+fam.join(", ");
+      const s=h("span",fam?"pf":null,base==="bin"?p.toString(2):base==="b3"?p.toString(3):String(p),frag);
+      if(base!=="dec"&&!fam)s.title=p+" in ordinary digits";
+      if(fam)s.title=(base!=="dec"?p+" in ordinary digits. It":p)+" is in "+(fam.length>1?"these families: ":"the family ")+fam.join(", ");
       frag.appendChild(document.createTextNode(" "));
     });
     box.appendChild(frag);box.scrollTop=0;
@@ -233,5 +233,30 @@ const TOP=100000;
     });
     svg.setAttribute("aria-label","Gaps between prime rows in the "+name+". The gaps grow in step with the row number and stay mostly below the dashed line, where the gap equals the row.");
   });
+})();
+/* ---------- the primes in base 3 ---------- */
+// Base 3 counts in threes, so the last digit is the prime modulo 3. Everything here is counted
+// from the list of primes up to 100,000 made at the top of this file.
+(function(){
+  const tb=$("#b3pairs");if(!tb)return;
+  const odd=PRIMES.filter(p=>p>3),last={1:0,2:0},pair={11:0,12:0,21:0,22:0};
+  odd.forEach((p,i)=>{last[p%3]++;if(i)pair[(odd[i-1]%3)*10+p%3]++;});
+  const total=odd.length-1,pc=v=>(v/total*100).toFixed(1)+"%";
+  [["ends in 1",11,12],["ends in 2",21,22]].forEach(r=>{
+    const tr=h("tr",null,null,tb);h("th",null,"This prime "+r[0],tr);
+    h("td",null,fmt(pair[r[1]])+" ("+pc(pair[r[1]])+")",tr);h("td",null,fmt(pair[r[2]])+" ("+pc(pair[r[2]])+")",tr);
+  });
+  const same=pair[11]+pair[22];
+  $("#b3switch").textContent="Up to 100,000 the next prime repeats the last digit "+pc(same)+" of the time and switches "+pc(total-same)+" of the time. If the endings were independent it would be 50 and 50.";
+  $("#b3last").textContent="Past 3, "+fmt(last[1])+" primes end in 1 and "+fmt(last[2])+" end in 2. None can end in 0, because that would make it a multiple of 3.";
+  let oddOnes=0,pal=0;const allOnes=[];
+  PRIMES.forEach(p=>{
+    const t=p.toString(3);
+    if(p>2&&(t.split("1").length-1)%2===1)oddOnes++;
+    if(t===t.split("").reverse().join(""))pal++;
+    if(/^1+$/.test(t))allOnes.push(p);
+  });
+  $("#b3ones").textContent="Checked on this list: "+fmt(oddOnes)+" of the "+fmt(PRIMES.length-1)+" primes past 2 have an odd number of 1s.";
+  $("#b3shapes").textContent=pal+" of the primes up to 100,000 read the same backwards in base 3. Only "+allOnes.length+" are made of nothing but 1s: "+allOnes.map(p=>fmt(p)+" ("+p.toString(3)+")").join(" and ")+".";
 })();
 })();
