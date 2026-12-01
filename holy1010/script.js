@@ -11,22 +11,33 @@ const CAT={0:"none",1:"evil",2:"evil",4:"evil",3:"good",6:"good",9:"good",7:"bes
 const root=n=>{const r=Number(n%9n);return r===0?9:r;};
 
 /* ---------- the count ---------- */
-const NMAX=400,CUM={a:{all:[],last:[]},b:{all:[],last:[]}};
-[["a",1n,1n],["b",2n,2n]].forEach(function(q){
-  let x=q[1];const all=new Array(10).fill(0),last=new Array(10).fill(0);
-  for(let i=0;i<NMAX;i++){
-    const s=x.toString();
-    for(let j=0;j<s.length;j++)all[s.charCodeAt(j)-48]++;
-    last[s.charCodeAt(s.length-1)-48]++;
-    CUM[q[0]].all.push(all.slice());CUM[q[0]].last.push(last.slice());
-    x=4n*x+q[2];
-  }
-});
+// Slider stops. Counting is done lazily, only as far as the slider has been dragged,
+// because the numbers get long: the 5,000th has about 3,000 digits.
+// Each number is kept as a list of 7-digit chunks (lowest first), so the next one
+// (4x + 1 or 4x + 2) and its digit count are plain arithmetic. BigInt-to-text was far too slow here.
+const STOPS=[10,20,30,40,50,60,70,80,90,100,150,200,250,300,400,500,750,1000,1500,2000,3000,4000,5000];
+const FAM={a:{add:1,q:[1]},b:{add:2,q:[2]}};
+["a","b"].forEach(k=>{const f=FAM[k];f.all=new Array(10).fill(0);f.last=new Array(10).fill(0);f.A=[];f.L=[];});
+function need(n){
+  ["a","b"].forEach(k=>{
+    const f=FAM[k],q=f.q;
+    while(f.A.length<n){
+      const top=q.length-1;
+      for(let i=0;i<top;i++){let v=q[i];for(let j=0;j<7;j++){f.all[v%10]++;v=(v/10)|0;}}
+      let v=q[top];do{f.all[v%10]++;v=(v/10)|0;}while(v>0);
+      f.last[q[0]%10]++;
+      f.A.push(f.all.slice());f.L.push(f.last.slice());
+      let c=f.add;
+      for(let i=0;i<q.length;i++){const t=q[i]*4+c;q[i]=t%10000000;c=(t/10000000)|0;}
+      if(c)q.push(c);
+    }
+  });
+}
 let dMode="all";
 const sgn=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v);
-function counts(k,n){const A=CUM[k].all[n-1],L=CUM[k].last[n-1];return dMode==="all"?A:dMode==="last"?L:A.map((v,i)=>v-L[i]);}
+function counts(k,n){const A=FAM[k].A[n-1],L=FAM[k].L[n-1];return dMode==="all"?A:dMode==="last"?L:A.map((v,i)=>v-L[i]);}
 function drawDiff(){
-  const n=Number($("#terms").value);$("#termsN").textContent=n;
+  const n=STOPS[Number($("#terms").value)];need(n);$("#termsN").textContent=fmt(n);
   const a=counts("a",n),b=counts("b",n),rows=[];
   for(let d=0;d<10;d++)rows.push({d:d,a:a[d],b:b[d],v:b[d]-a[d]});
   rows.sort((p,q)=>q.v-p.v||p.d-q.d);
@@ -34,7 +45,7 @@ function drawDiff(){
   rows.forEach(r=>{
     const row=h("div","drow",null,box);
     h("span","d c-"+CAT[r.d],String(r.d),row);
-    const tr=h("div","track c-"+CAT[r.d],null,row),w=(Math.abs(r.v)/mx*34).toFixed(2);
+    const tr=h("div","track c-"+CAT[r.d],null,row),w=(Math.abs(r.v)/mx*28).toFixed(2);
     if(r.v){const bar=h("div","bar "+(r.v>0?"pos":"neg"),null,tr);bar.style.width=w+"%";}
     const val=h("span","val",sgn(r.v),tr);
     if(r.v>=0)val.style.left="calc(50% + "+w+"% + 7px)";else val.style.right="calc(50% + "+w+"% + 7px)";
@@ -42,9 +53,10 @@ function drawDiff(){
     row.title="Digit "+r.d+": "+r.a+" in the 0101 family, "+r.b+" in the 1010 family, difference "+sgn(r.v);
   });
   const names=v=>rows.filter(r=>r.v===v).map(r=>r.d).join(" and ");
+  const sh=mx/Math.max(1,a.reduce((x,y)=>x+y,0))*100;
   const top=rows[0].v,bot=rows[9].v,ta=a.reduce((x,y)=>x+y,0),tb=b.reduce((x,y)=>x+y,0);
   $("#diffSum").textContent=(top>0?"Biggest rise: "+names(top)+" ("+sgn(top)+"). ":"")+(bot<0?"Biggest drop: "+names(bot)+" ("+sgn(bot)+"). ":"")+
-    "Counted "+fmt(ta)+" digits in the 0101 family and "+fmt(tb)+" in the 1010 family.";
+    "Counted "+fmt(ta)+" digits in the 0101 family and "+fmt(tb)+" in the 1010 family. The biggest gap is "+(sh>=0.1?sh.toFixed(2):sh.toFixed(3))+"% of the digits counted.";
 }
 $("#terms").addEventListener("input",drawDiff);
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
