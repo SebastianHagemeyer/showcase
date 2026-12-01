@@ -192,4 +192,40 @@ const TOP=100000;
     });
   });
 })();
+/* ---------- the gaps between prime rows ---------- */
+// For each family with plenty of primes: how many rows from one prime to the next.
+// Rows past my search come from the published lists (PUBLISHED above).
+(function(){
+  const tb=$("#gaps"),box=$("#gapcharts");if(!tb||!box)return;
+  const TOPV=100000,W=250,H=236,L=44,R=20,T=14,B=30;
+  const sx=v=>L+(Math.log10(v)/5)*(W-L-R),sy=v=>H-B-(Math.log10(v)/5)*(H-T-B);
+  ["67s","97s","000111s"].forEach((name,fi)=>{
+    const rows=FOUND.families[name].primes.map(p=>p.index).concat(PUBLISHED[name]||[]);
+    const gaps=rows.slice(1).map((r,i)=>r-rows[i]),ratio=rows.slice(1).map((r,i)=>r/rows[i]).sort((a,b)=>a-b);
+    const med=ratio.length%2?ratio[(ratio.length-1)/2]:(ratio[ratio.length/2-1]+ratio[ratio.length/2])/2;
+    const tr=h("tr",null,null,tb);h("th",null,name,tr);
+    h("td",null,String(rows.length),tr);
+    h("td",null,"× "+med.toFixed(2),tr);
+    h("td",null,ratio.filter(v=>v<2).length+" of "+ratio.length,tr);
+    h("td",null,fmt(Math.max.apply(null,gaps)),tr);
+    h("td","nums",gaps.map(g=>fmt(g)).join(", "),tr);
+    // one small chart per family: where a prime is (across) against how far to the next one (up)
+    const fig=h("figure","gapfig "+(fi%2?"pB":"pA"),null,box);h("figcaption",null,name,fig);
+    const svg=el("svg",{viewBox:"0 0 "+W+" "+H,"class":"gapsvg",role:"img"},null);fig.appendChild(svg);
+    [1,10,100,1000,10000,100000].forEach(t=>{
+      el("line",{x1:sx(t),y1:T,x2:sx(t),y2:H-B,"class":"sgrid"},svg);
+      el("line",{x1:L,y1:sy(t),x2:W-R,y2:sy(t),"class":"sgrid"},svg);
+      const short=t>=1000?(t/1000)+"k":String(t);
+      el("text",{x:sx(t),y:H-B+14,"class":"stick"},svg).textContent=short;
+      el("text",{x:L-6,y:sy(t)+3,"class":"stick yt"},svg).textContent=short;
+    });
+    el("line",{x1:sx(1),y1:sy(1),x2:sx(TOPV),y2:sy(TOPV),"class":"gdiag"},svg);
+    el("text",{x:(L+W-R)/2,y:H-3,"class":"stick"},svg).textContent="row of a prime";
+    rows.slice(0,-1).forEach((r,i)=>{
+      const c=el("circle",{cx:sx(r).toFixed(1),cy:sy(gaps[i]).toFixed(1),r:4,"class":"gdot"},svg);
+      el("title",{},c).textContent=name+": prime on row "+fmt(r)+", next one "+fmt(gaps[i])+" row"+(gaps[i]===1?"":"s")+" later";
+    });
+    svg.setAttribute("aria-label","Gaps between prime rows in the "+name+". The gaps grow in step with the row number and stay mostly below the dashed line, where the gap equals the row.");
+  });
+})();
 })();

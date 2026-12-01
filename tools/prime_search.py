@@ -1,6 +1,6 @@
 # Searches every family on the showcase pages for prime numbers.
 #
-#   python prime_search.py [max_bits] > primes_found.json
+#   python prime_search.py [max_bits] [family,family...] > primes_found.json
 #
 # Every member of each family up to max_bits binary digits (default 20,000, about 6,000
 # decimal digits) is tested. Needs numpy and gmpy2.
@@ -32,6 +32,9 @@ FAMS = {
     "010s":    dict(pre=[0], seeds=[0], mul=2, add=2),
     "000111s": dict(pre=[], seeds=[1, 3, 7], mul=64, add=7),
     "111000s": dict(pre=[], seeds=[8, 24, 56], mul=64, add=56),
+    # bits: one bit added on the right per number, following a repeating pattern
+    "666s":    dict(bits="1010011010"),
+    "357s":    dict(bits="0101100101"),
 }
 
 
@@ -67,6 +70,22 @@ def search(name):
         if v >= 2 and bool(sieve[v]):
             note(gmpy2.mpz(v))
 
+    if "bits" in f:
+        bits, n = [int(c) for c in f["bits"]], len(f["bits"])
+        x, r = gmpy2.mpz(0), np.zeros(len(P), dtype=np.int64)
+        while True:
+            x = 2 * x + bits[idx % n]
+            if x.bit_length() > BITS or idx >= BITS:
+                break
+            r = (2 * r + bits[idx % n]) % P
+            idx += 1; tested += 1
+            if x <= SIEVE:
+                check_small(int(x))
+            elif not (r == 0).any():
+                heavy += 1
+                if gmpy2.powmod(2, x - 1, x) == 1 and gmpy2.is_prime(x, 10):
+                    note(x)
+        return name, dict(tested=tested, heavy=heavy, seconds=round(time.time() - t0, 1), primes=found)
     for v in f["pre"]:
         idx += 1; tested += 1
         check_small(v)
@@ -95,6 +114,7 @@ def search(name):
 
 
 if __name__ == "__main__":
-    with Pool(min(8, len(FAMS))) as pool:
-        out = dict(pool.map(search, list(FAMS)))
+    names = sys.argv[2].split(",") if len(sys.argv) > 2 else list(FAMS)  # optional: just these families
+    with Pool(min(8, len(names))) as pool:
+        out = dict(pool.map(search, names))
     json.dump(dict(max_bits=BITS, sieve=SIEVE, families=out), sys.stdout)

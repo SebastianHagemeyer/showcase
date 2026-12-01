@@ -11,6 +11,8 @@ FAMS = {
     "111000s": dict(seeds=[8, 24, 56], mul=64, add=56, chain=False),
     "101s":  dict(seeds=[1, 3], mul=2, add=-1, chain=True),
     "0110s": dict(seeds=[0, 0], mul=2, add=2, chain=True),
+    "666s":  dict(bits="1010011010"),
+    "357s":  dict(bits="0101100101"),
 }
 PLACES = 9
 
@@ -18,6 +20,23 @@ def gaps(f):
     out = []
     for pos in range(1, PLACES + 1):
         M = 10 ** pos
+        if "bits" in f:
+            # one bit added on the right per number, following a repeating pattern: the last digits
+            # repeat after a whole number of pattern lengths and doubling cycles
+            bits, n = [int(c) for c in f["bits"]], len(f["bits"])
+            cyc = 4 * 5 ** (pos - 1)
+            while cyc % n:
+                cyc += 4 * 5 ** (pos - 1)
+            p, x, i, counts = 10 ** (pos - 1), 0, 0, [0] * 10
+            skip = ((60 + 4 * pos) // n + 1) * n
+            while i < skip:
+                x = (2 * x + bits[i % n]) % M; i += 1
+            for _ in range(cyc):
+                x = (2 * x + bits[i % n]) % M; i += 1
+                counts[(x // p) % 10] += 1
+            sh = [c / cyc * 100 for c in counts]
+            out.append(round(max(sh) - min(sh), 7))
+            continue
         order, base = 1, f["mul"] % 5 ** pos
         v = base
         while v != 1:

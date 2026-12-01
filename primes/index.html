@@ -100,6 +100,42 @@
   </div>
 </section>
 
+<section aria-labelledby="h-gaps">
+  <h2 id="h-gaps">The gaps between them</h2>
+  <p>Take the rows where each family has a prime and measure how many rows it is from one to the next. Each dot below is one prime: how far along it is, against how long the wait was for the next one. The dashed line is where the wait equals the row, which would mean the next prime doesn't come until the row number has doubled.</p>
+  <div class="gapgrid" id="gapcharts"></div>
+  <p class="muted small">Both scales are squeezed, so each mark is ten times the one before. Up the side is the gap to the next prime, in rows.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Primes</th><th>Typical jump</th><th>Next one before the row doubles</th><th>Longest wait</th><th>Every gap, in order</th></tr></thead>
+      <tbody id="gaps"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Typical jump is the middle value of "next prime row divided by this prime row". The 97s and 67s include the published rows up to 100,000. The 000111s stop at row 10,001.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The gaps grow with the row</h3>
+      <p>Early on the primes are a row or two apart. By row 1,000 they're hundreds apart, and by row 10,000 they're thousands apart. The wait keeps pace with how far along you are: the next prime row is typically about 1.2 times the current one, and it nearly always turns up before the row number doubles.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Half the rows can never hold one</h3>
+      <p>In the 67s, every row that's 2 more than a multiple of 4 ends in 5, and every row that's a multiple of 3 divides by 7. In the 97s it's rows 1 more than a multiple of 4, and again every third row. Either way that rules out exactly half the rows, so the gaps can only land on the other half. In the 000111s every third row is a multiple of 7.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The 101s have the one perfect pattern</h3>
+      <p>Their primes are on rows 2, 3, 5, 9 and 17, so the gaps are 1, 2, 4, 8. Each gap is double the last. Then it stops: the next three places it could continue, rows 33, 65 and 129, have all been shown not to be prime.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Past that, the sizes look random</h3>
+      <p>Inside the allowed rows I couldn't find a rule for how big the next gap is. Short and long waits are mixed together, and the spread is about as big as the average, which is what waiting for a random event looks like. The longest wait is in the 97s: nothing between row 59,975 and row 80,192.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-pattern">
   <h2 id="h-pattern">Is there a predictable pattern?</h2>
   <p>Partly. You can predict where primes can't be, and roughly how many to expect. Nobody knows a rule for exactly where the next one lands.</p>
