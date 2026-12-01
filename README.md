@@ -19,8 +19,12 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   000111 family ends in every odd digit and the 111000 family in every even
   digit, each in a fixed loop of six.
 
+- **The 101 Families** (`101/`): the weakest signal. A 1 at each end with zeros
+  between (1, 3, 5, 9, 17...) and its mirror image (0, 0, 2, 6, 14...). Only the
+  last digit has a pattern.
+
 `tools/count_families.js` is the Node script that counted the digit totals for
-20,000, 50,000 and 100,000 numbers (`node count_families.js holy`, `67` or `111000`).
+20,000, 50,000 and 100,000 numbers (`node count_families.js holy`, `67`, `111000` or `101`).
 Those sizes are too slow to count in a browser, so the results are stored in
 each page's `script.js`.
 

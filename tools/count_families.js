@@ -6,12 +6,15 @@
 //   node count_families.js holy > counts.json      the Holy 1010 page
 //   node count_families.js 67   > counts.json      the 67 families page
 //   node count_families.js 111000 > counts.json    the 111000 families page
+//   node count_families.js 101  > counts.json     the 101 families page
 //
 // A family is a few starting numbers, then a rule "multiply by mul, add add" (add can be negative).
 //   0101:  1, then x -> 4x + 1        1, 5, 21, 85, 341...
 //   1010:  2, then x -> 4x + 2        2, 10, 42, 170, 682...
 //   97s:   1, 3, 7, then x -> 2x - 1  13, 25, 49, 97, 193...   binary 11 0...0 1
 //   67s:   1, 3, 7, then x -> 2x - 3  11, 19, 35, 67, 131...   binary 1 0...0 11
+//   101s:  1, 3, then x -> 2x - 1     5, 9, 17, 33, 65...      binary 1 0...0 1
+//   0110s: 0, 0, then x -> 2x + 2     2, 6, 14, 30, 62...      binary 0 1...1 0
 // A family can also be several threads taken in turn (seeds), each following the same rule:
 //   000111s: seeds 1, 3, 7,   x -> 64x + 7    1, 3, 7, 71, 199, 455, 4551...
 //   111000s: seeds 8, 24, 56, x -> 64x + 56   8, 24, 56, 568, 1592, 3640...
@@ -23,6 +26,7 @@ const SETS = {
   holy: { a: { start: [1], mul: 4, add: 1 }, b: { start: [2], mul: 4, add: 2 } },
   67: { a: { start: [1, 3, 7], mul: 2, add: -1 }, b: { start: [1, 3, 7], mul: 2, add: -3 } },
   111000: { a: { seeds: [1, 3, 7], mul: 64, add: 7 }, b: { seeds: [8, 24, 56], mul: 64, add: 56 } },
+  101: { a: { start: [1, 3], mul: 2, add: -1 }, b: { start: [0, 0], mul: 2, add: 2 } },
 };
 const MARKS = [10000, 20000, 50000, 100000];
 const N = MARKS[MARKS.length - 1];

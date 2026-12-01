@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 101 Families</title>
+<meta name="description" content="The weakest signal: a 1 at each end and nothing in between, and its mirror image. Two walls of bits, how their numbers end, and whether their digits pile up differently.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 101 Families</p>
+  <h1>The weakest <em>signal</em></h1>
+  <p class="lede">101010 flips on every tick. This is the other end of the scale: a 1 at each end and nothing in between. Beside it is its mirror image, a 0 at each end and all ones in between.</p>
+</header>
+
+<section aria-labelledby="h-wall">
+  <h2 id="h-wall">The two walls</h2>
+  <p>Laid out like my spreadsheet. Each row is one bit wider than the last. On the left the two ends are 1 and everything between is 0. On the right every bit is swapped. Beside each row is the number it spells.</p>
+  <div class="walls">
+    <div class="wallcol wA">
+      <p class="wlabel">1 at each end: the 101s</p>
+      <div class="wall" id="wallA" tabindex="0" role="region" aria-label="The wall of numbers with a 1 at each end and zeros between. Scroll for more rows."></div>
+    </div>
+    <div class="wallcol wB">
+      <p class="wlabel">0 at each end: the 010s</p>
+      <div class="wall" id="wallB" tabindex="0" role="region" aria-label="The wall of numbers with a 0 at each end and ones between. Scroll for more rows."></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" id="wallMore">More rows</button>
+    <span class="muted small" id="wallStatus" aria-live="polite"></span>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Double it, then nudge it</h3>
+      <p>On the left, each number is double the last, take away 1: 9, 17, 33, 65. On the right it's double the last, add 2: 6, 14, 30, 62.</p>
+    </div>
+    <div class="fact">
+      <h3>Each pair fills the row</h3>
+      <p>Add the two numbers on any row and every bit is on. 9 + 6 = 15, which is 1111. 17 + 14 = 31, which is 11111. It's the same trick as 21 + 42 = 63 on the <a href="../signal/">signal page</a>.</p>
+    </div>
+    <div class="fact">
+      <h3>The shaded rows are prime</h3>
+      <p>3, 5, 17, 257 and 65,537. Those are the only primes anyone has found in the left wall, and nobody has proved there are no more. They sit on rows 2, 3, 5, 9 and 17, which are left-wall numbers themselves.</p>
+    </div>
+    <div class="fact">
+      <h3>Only the last digit differs</h3>
+      <p>From row 2 on, the number on the right is the number on the left minus 3: 129 and 126, 257 and 254, 65,537 and 65,534. The left one always ends in 3, 5, 7 or 9, so taking 3 away never disturbs the digits in front. Every digit except the last is the same in both walls.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-weak">
+  <h2 id="h-weak">Why it's the weakest</h2>
+  <p>Count how many times the signal changes as you read across eight bits.</p>
+  <pre class="bin" aria-label="10101010 flips 7 times. 10000001 flips twice. 01111110 flips twice. 11111111 never flips.">10101010   7 flips   the busiest signal (170)
+10000001   2 flips   a 101 number (129)
+01111110   2 flips   its mirror image (126)
+11111111   0 flips   a flat line (255)</pre>
+  <p>The 101s and 010s flip twice, however long they get: once going in and once coming out. A flat line doesn't flip at all, but then nothing has been sent. Two flips is the least a signal can do and still show where it starts and where it stops.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Real links use it as a fence</h3>
+      <p>01111110, which is 126, is the flag that marks the start and the end of every frame on HDLC and PPP links. Whatever data is being sent gets adjusted on the way so it can never look like the flag.</p>
+    </div>
+    <div class="fact">
+      <h3>65,537 turns up in encryption</h3>
+      <p>Row 17 of the left wall is 65,537: a 1, fifteen zeros and a 1. It's the usual public number in RSA encryption. It gets picked because it only has two 1 bits, which keeps the sums short.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">How they end</h2>
+  <p>Once the walls get going, the last digit of each family runs in a fixed loop of four.</p>
+  <div class="loops2">
+    <div class="loopbox wA">
+      <p class="wlabel">The 101s</p>
+      <div class="loopchips" id="loopA"></div>
+      <p class="muted small">3, 5, 9, 17, 33, 65, 129, 257, 513...</p>
+    </div>
+    <div class="loopbox wB">
+      <p class="wlabel">The 010s</p>
+      <div class="loopchips" id="loopB"></div>
+      <p class="muted small">0, 2, 6, 14, 30, 62, 126, 254, 510...</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>1 and 8 are the ones left out</h3>
+      <p>After the first row, no 101 number ends in 1. No 010 number ever ends in 8. In my groups those two are god and the gate, the mirror pair that adds to 9.</p>
+    </div>
+    <div class="fact">
+      <h3>Odds on one side, evens on the other</h3>
+      <p>Every 101 number ends in a binary 1, so it's odd. Every 010 number ends in a binary 0, so it's even. One loop is all odd digits and the other is all even.</p>
+    </div>
+    <div class="fact">
+      <h3>Digital roots skip 1, 4 and 7</h3>
+      <p>Add up each number's digits until one is left. From row 2 the left wall goes 3, 5, 9, 8, 6, 2 and round again. From row 3 the right wall goes 2, 6, 5, 3, 8, 9. Both use the same six digits, and 1, 4 and 7 never appear.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Do their digits pile up differently?</h2>
+  <p>Write the numbers out in ordinary decimal and tally every digit you see. 129 adds one 1, one 2 and one 9. The chart is that tally: how often each digit from 0 to 9 has turned up so far.</p>
+  <div class="tool">
+    <div class="row">
+      <label for="terms">First <b id="termsN">50</b> <span id="termsWhat">numbers of each family, tallied together</span></label>
+      <input type="range" id="terms" min="0" max="27" step="1" value="4" aria-label="How many numbers to count">
+    </div>
+    <div class="row">
+      <span class="ctl">Show</span>
+      <div class="seg" role="group" aria-label="Which numbers to tally">
+        <button type="button" data-view="both" aria-pressed="true">both families</button>
+        <button type="button" data-view="a" aria-pressed="false">101s only</button>
+        <button type="button" data-view="b" aria-pressed="false">010s only</button>
+        <button type="button" data-view="diff" aria-pressed="false">difference</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="ctl">Count</span>
+      <div class="seg" role="group" aria-label="Which part of each number to count">
+        <button type="button" data-mode="all" aria-pressed="true">whole numbers</button>
+        <button type="button" data-mode="first" aria-pressed="false">first digit only</button>
+        <button type="button" data-mode="second" aria-pressed="false">second-last digit only</button>
+        <button type="button" data-mode="last" aria-pressed="false">last digit only</button>
+        <button type="button" data-mode="mid" aria-pressed="false">middle digits only</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="ctl">Colour</span>
+      <div class="seg" role="group" aria-label="How to colour the digits">
+        <button type="button" data-hue="groups" aria-pressed="true">my groups</button>
+        <button type="button" data-hue="parity" aria-pressed="false">odd / even</button>
+        <button type="button" data-hue="balance" aria-pressed="false">balance</button>
+        <button type="button" data-hue="doubling" aria-pressed="false">doubling</button>
+      </div>
+    </div>
+    <p class="huekey" id="hueKey"></p>
+    <label class="check" for="zoom"><input type="checkbox" id="zoom"> Zoom in on the gaps from an even 10%</label>
+    <div class="dhead" aria-hidden="true"><span>digit</span><span class="mid"><span></span><span></span></span><span class="r"></span></div>
+    <div class="diff" id="diff"></div>
+    <p id="diffSum"></p>
+    <p class="muted small">The Colour setting repaints every digit on this page, not just this chart. The number on the right is how many times that digit turned up. Sizes above 10,000 were counted ahead of time. The right wall starts with two zeros, and each one counts as a single 0.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Only the last digit holds</h3>
+      <p>Pick <b>last digit only</b> and switch between the two families. The 101s split evenly over 3, 5, 7 and 9. The 010s split evenly over 0, 2, 4 and 6. Then try <b>second-last digit only</b>: it's already flat.</p>
+    </div>
+    <div class="fact">
+      <h3>The first digit is Benford again</h3>
+      <p>About 30% of the numbers in both families start with 1, and under 5% start with 9. Same split as every other family on this site.</p>
+    </div>
+    <div class="fact">
+      <h3>Everything else flattens out</h3>
+      <p>Counting whole numbers, by 100,000 of each family every digit sits between 9.998% and 10.003%. Pick <b>difference</b> and <b>middle digits only</b> and every bar is zero: apart from the last digit, the two families are the same numbers.</p>
+    </div>
+  </div>
+  <div class="places">
+    <h3>Place by place, counting from the end</h3>
+    <p>Each row is one place in the number: the last digit, the one before it, and so on. Each cell is how often that digit lands there, as a percentage. An even split is 10 in every cell.</p>
+    <div class="plgrid" id="places"></div>
+    <p id="placesNote"></p>
+    <p class="muted small">These are exact, not estimates. The last five digits of each family run in a cycle, so tallying whole cycles gives the true long-run split.</p>
+    <h4 class="deeph">How far in does it carry?</h4>
+    <p>The gap between the most and least common digit at each place, in percentage points. 0 means that place is perfectly even.</p>
+    <div class="plwrap"><table class="pl deep" id="deep"></table></div>
+    <p>It doesn't carry at all. Past the last digit, every place is exactly even, all the way to the 9th. The quietest signal has the quietest digits. Only the 97s on this site are as plain.</p>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The endings are exact and never change: they follow from the rule that builds each family. The whole-number counts are exact up to 100,000 numbers of each family, about 1.5 billion digits a family. That they keep heading for 10% beyond that is what the counts suggest, not something anyone has proved.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

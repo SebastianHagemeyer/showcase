@@ -9,6 +9,8 @@ FAMS = {
     "67s":   dict(seeds=[1, 3, 7], mul=2, add=-3, chain=True),
     "000111s": dict(seeds=[1, 3, 7], mul=64, add=7, chain=False),
     "111000s": dict(seeds=[8, 24, 56], mul=64, add=56, chain=False),
+    "101s":  dict(seeds=[1, 3], mul=2, add=-1, chain=True),
+    "0110s": dict(seeds=[0, 0], mul=2, add=2, chain=True),
 }
 PLACES = 9
 
