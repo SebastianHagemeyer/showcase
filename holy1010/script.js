@@ -41,7 +41,7 @@ function need(n){
   });
 }
 let dMode="all",dView="both",dZoom=false;
-const who=()=>dView==="both"?"the whole succession":"the "+(dView==="a"?"0101":"1010")+" family";
+const who=()=>dView==="both"?"both families together":"the "+(dView==="a"?"0101":"1010")+" family";
 function setHead(l,r,c){const s=document.querySelectorAll(".dhead .mid span");s[0].textContent=l;s[1].textContent=r;$(".dhead .r").textContent=c;}
 // One family on its own: each digit's share of all the digits counted so far, against an even 10%.
 // The scale is fixed (3 percentage points fills a bar), so the bars visibly shrink as the counts even out.
@@ -81,20 +81,20 @@ function drawFreq(n){
     row.title="Digit "+d+": "+fmt(c[d])+" of "+fmt(tot)+" digits";
   }
   const pick=v=>sh.map((s,d)=>s===v?d:-1).filter(d=>d>=0).join(" and ");
-  $("#diffSum").textContent="Counted "+fmt(tot)+" digits across the first "+fmt(dView==="both"?2*n:n)+" numbers of "+who()+". Most common: "+pick(hi)+" ("+hi.toFixed(dp)+"%). Least common: "+pick(lo)+" ("+lo.toFixed(dp)+"%). An even split would be 10% each."+
-    (dMode==="first"?" First digits never even out: this is Benford's law.":dMode==="last"?" Last digits never even out: the rule that builds the succession fixes them.":"");
+  $("#diffSum").textContent="Counted "+fmt(tot)+" digits across the first "+fmt(n)+" numbers of "+(dView==="both"?"each family":who())+". Most common: "+pick(hi)+" ("+hi.toFixed(dp)+"%). Least common: "+pick(lo)+" ("+lo.toFixed(dp)+"%). An even split would be 10% each."+
+    (dMode==="first"?" First digits never even out: this is Benford's law.":dMode==="last"?" Last digits never even out: the rule that builds each family fixes them.":"");
 }
 const sgn=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v);
 function counts(k,n){
-  if(k==="both"){const a=counts("a",n),b=counts("b",n);return a.map((v,i)=>v+b[i]);} // the whole succession is the two families together
+  if(k==="both"){const a=counts("a",n),b=counts("b",n);return a.map((v,i)=>v+b[i]);} // both families tallied together
   const p=PRE[n],A=p?p[k].all:FAM[k].A[n-1],F=p?p[k].first:FAM[k].F[n-1],L=p?p[k].last:FAM[k].L[n-1];
   if(dMode==="all")return A;if(dMode==="first")return F;if(dMode==="last")return L;
   const one=SINGLE[k](n);return A.map((v,i)=>v-F[i]-L[i]+one[i]); // the middle: everything between the first and last digit
 }
 function drawDiff(){
   const n=STOPS[Number($("#terms").value)];need(n);
-  $("#termsN").textContent=fmt(dView==="both"?2*n:n);
-  $("#termsWhat").textContent=dView==="both"?"numbers of the succession":dView==="diff"?"numbers of each family":"numbers of "+who();
+  $("#termsN").textContent=fmt(n);
+  $("#termsWhat").textContent=dView==="both"?"numbers of each family, tallied together":dView==="diff"?"numbers of each family":"numbers of "+who();
   $("#zoom").disabled=dView==="diff";
   if(dView!=="diff"){(dZoom?drawShare:drawFreq)(n);return;}
   setHead("← fewer","more →","0101 → 1010");

@@ -43,34 +43,53 @@ const race=$("#raceScope");
 });
 
 /* ---------- the signal wall ---------- */
-// Row k is k alternating bits. Left starts with 0, right starts with 1.
-// Adding a bit doubles the number; adding a 1 also adds one. Values are BigInt, so they never round.
+// Two walls laid out like a spreadsheet: place values across the top, one row per extra bit.
+// Each row adds the opposite bit on the LEFT, so the last bit never changes:
+// wall A always ends in 1 (1, 5, 21, 85...), wall B always ends in 0 (2, 10, 42, 170...).
+// Bits are right-aligned text in 4-character fields, so they line up under the headings.
 (function(){
-  const wall=$("#wall"),body=$("#wallRows"),status=$("#wallStatus"),more=$("#wallMore"),CAP=2000;
-  const TAGS={6:"Row 6: my sketch, 21 and 42",8:"Row 8: 55 and AA in hex, the memory test pair"};
-  let k=0,lb="",rb="",lv=0n,rv=0n;
-  function cell(row,bits,val,cls){
-    const c=h("div","wc "+cls,null,row);
-    h("span","wb",bits,c);h("span","wv","= "+val.toLocaleString("en-US"),c);
+  const more=$("#wallMore"),status=$("#wallStatus"),CAP=2000,COLS=40; // only the lowest COLS bits are drawn; the rest is off the left edge
+  const SUP="⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const head=e=>(e<10?String(Math.pow(2,e)):"2"+String(e).split("").map(d=>SUP[d]).join("")).padStart(4," ");
+  // Up to 12 digits are shown in full. Past that the number is shortened, with the full value in the tooltip.
+  function show(v){
+    const t=v.toString();
+    return t.length<=12?v.toLocaleString("en-US"):"≈ "+t[0]+"."+t.slice(1,4)+" × 10^"+(t.length-1);
   }
+  const W=[{el:$("#wallA"),end:1,v:0n,bits:""},{el:$("#wallB"),end:0,v:0n,bits:""}];
+  W.forEach(w=>{
+    const hd=h("div","wr whead",null,w.el);w.hbits=h("span",null,"",h("div","wbits",null,hd));h("span","wv","number",hd);
+    w.rows=h("div",null,null,w.el);w.end_=h("div",null,null,w.el);
+  });
+  let k=0,heads="";
   function add(n){
     for(let i=0;i<n&&k<CAP;i++){
-      k++;const odd=k%2===1;
-      lb+=odd?"0":"1";rb+=odd?"1":"0";
-      lv=2n*lv+(odd?0n:1n);rv=2n*rv+(odd?1n:0n);
-      const row=h("div","wr"+(TAGS[k]?" mark":""),null,body);
-      h("span","wn",String(k),row);cell(row,lb,lv,"t21");cell(row,rb,rv,"t42");
-      if(TAGS[k])h("span","wt",TAGS[k],row);
+      const e=k;k++; // this row adds the bit worth 2^e
+      if(e<COLS)heads=head(e)+heads;
+      W.forEach(w=>{
+        const bit=(e%2===0)===(w.end===1)?1:0; // the bits alternate, and bit 0 is the wall's ending
+        if(bit)w.v+=1n<<BigInt(e);
+        w.bits=("   "+bit+w.bits).slice(-4*COLS);
+        const row=h("div","wr",null,w.rows);
+        h("span",null,w.bits,h("div","wbits",null,row));
+        const val=h("span","wv",show(w.v),row);val.title=w.v.toLocaleString("en-US");
+      });
     }
+    W.forEach(w=>{w.hbits.textContent=heads;});
     const done=k>=CAP;
     status.textContent=done?"That's "+CAP.toLocaleString("en-US")+" rows. The pattern never ends, but this page has to."
-      :"Rows 1 to "+k+". Scroll the wall and it keeps going.";
+      :"Rows 1 to "+k+". Scroll either wall and they both keep going.";
     more.hidden=done;
   }
   add(12);
   more.addEventListener("click",()=>add(24));
+  // scrolling one wall scrolls the other, so the same row stays level in both
+  let lock=false;
+  W.forEach((w,i)=>w.el.addEventListener("scroll",()=>{
+    if(lock)return;lock=true;W[1-i].el.scrollTop=w.el.scrollTop;requestAnimationFrame(()=>{lock=false;});
+  }));
   if("IntersectionObserver" in window){
-    new IntersectionObserver(es=>{if(es[0].isIntersecting)add(24);},{root:wall,rootMargin:"300px"}).observe($("#wallEnd"));
+    W.forEach(w=>new IntersectionObserver(es=>{if(es[0].isIntersecting)add(24);},{root:w.el,rootMargin:"300px"}).observe(w.end_));
   }
 })();
 

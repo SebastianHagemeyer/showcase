@@ -22,18 +22,18 @@
 
 <section aria-labelledby="h-count">
   <h2 id="h-count">The count that started it</h2>
-  <p>Take the succession from the signal wall: 1, 10, 101, 1010, 10101... Each step adds one more alternating bit. As ordinary numbers that's <span class="mono">1, 2, 5, 10, 21, 42, 85, 170, 341, 682</span> and on forever.</p>
-  <p>Write those numbers out and tally every digit you see. 170 adds one 1, one 7 and one 0. The chart is that tally: how often each digit from 0 to 9 has turned up so far.</p>
-  <p>The succession is two families woven together. Every second number ends in binary 1 (<span class="mono">1, 5, 21, 85</span>: the 0101 family). The ones in between end in binary 0 (<span class="mono">2, 10, 42, 170</span>: the 1010 family), and each is double the number before it. You can tally them all together, one family at a time, or see the difference between the two.</p>
+  <p>There are two families of alternating-bit numbers. Build each one by starting with a single bit and adding the opposite bit on the left, over and over. Start from 1 and you get <span class="mono">1, 5, 21, 85, 341</span> (binary 1, 101, 10101...). That's the 0101 family, and it always ends in 1. Start from 0 and you get <span class="mono">2, 10, 42, 170, 682</span> (binary 10, 1010, 101010...). That's the 1010 family, and it always ends in 0.</p>
+  <p>Write the numbers out and tally every digit you see. 170 adds one 1, one 7 and one 0. The chart is that tally: how often each digit from 0 to 9 has turned up so far.</p>
+  <p>You can tally both families together, one family at a time, or see the difference between the two.</p>
   <div class="tool">
     <div class="row">
-      <label for="terms">First <b id="termsN">100</b> <span id="termsWhat">numbers of the succession</span></label>
+      <label for="terms">First <b id="termsN">50</b> <span id="termsWhat">numbers of each family, tallied together</span></label>
       <input type="range" id="terms" min="0" max="27" step="1" value="4" aria-label="How many numbers to count">
     </div>
     <div class="row">
       <span class="ctl">Show</span>
       <div class="seg" role="group" aria-label="Which numbers to tally">
-        <button type="button" data-view="both" aria-pressed="true">all together</button>
+        <button type="button" data-view="both" aria-pressed="true">both families</button>
         <button type="button" data-view="a" aria-pressed="false">0101 only</button>
         <button type="button" data-view="b" aria-pressed="false">1010 only</button>
         <button type="button" data-view="diff" aria-pressed="false">difference</button>

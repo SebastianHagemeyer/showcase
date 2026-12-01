@@ -22,11 +22,16 @@
 
 <section aria-labelledby="h-wall">
   <h2 id="h-wall">The signal wall</h2>
-  <p>Start with a single bit and keep adding the opposite one. The left wall starts with 0, the right wall starts with 1. Beside each row is the number it spells.</p>
-  <div class="wall" id="wall" tabindex="0" role="region" aria-label="The signal wall. Scroll to add more rows.">
-    <div class="wr whead"><span class="wn">bits</span><span>starts with 0</span><span>starts with 1</span></div>
-    <div id="wallRows"></div>
-    <div id="wallEnd"></div>
+  <p>Two walls, built the same way. Start with one bit on the right and keep adding the opposite bit on the left. One wall starts from 1, the other from 0. Beside each row is the number it spells.</p>
+  <div class="walls">
+    <div class="wallcol t21">
+      <p class="wlabel">Ends in 1</p>
+      <div class="wall" id="wallA" tabindex="0" role="region" aria-label="The wall of numbers that end in 1. Scroll for more rows."></div>
+    </div>
+    <div class="wallcol t42">
+      <p class="wlabel">Ends in 0</p>
+      <div class="wall" id="wallB" tabindex="0" role="region" aria-label="The wall of numbers that end in 0. Scroll for more rows."></div>
+    </div>
   </div>
   <div class="row">
     <button type="button" class="btn" id="wallMore">More rows</button>
@@ -34,16 +39,20 @@
   </div>
   <div class="facts">
     <div class="fact">
-      <h3>One row apart</h3>
-      <p>A 0 at the front changes nothing, so every number on the left is the one from the row above on the right. It's the same wall, one row late.</p>
+      <h3>Two families that never meet</h3>
+      <p>Everything on the left ends in 1, so it's odd: 1, 5, 21, 85. Everything on the right ends in 0, so it's even: 2, 10, 42, 170. No number is on both walls.</p>
     </div>
     <div class="fact">
-      <h3>Double, then double and add one</h3>
-      <p>Each new bit doubles the number, and a new 1 adds one more. So the right wall goes 1, 2, 5, 10, 21, 42: times 2, then times 2 plus 1, over and over.</p>
+      <h3>Every number shows up twice</h3>
+      <p>A new 1 on the front makes a new number. A new 0 on the front changes nothing, so the next row repeats the one above it.</p>
+    </div>
+    <div class="fact">
+      <h3>Times 4, plus the ending</h3>
+      <p>Each new number is 4 times the last one with the same ending put back. On the left that's times 4 plus 1: 5, 21, 85. On the right it's times 4 plus 2: 10, 42, 170.</p>
     </div>
     <div class="fact">
       <h3>Row 6 is my sketch</h3>
-      <p>Six bits wide, the wall reads 21 on the left and 42 on the right. Two rows later it reads 85 and 170, which are 55 and AA in hex: the memory test pair from further down.</p>
+      <p>Six bits wide, the walls read 21 and 42. Two rows later they read 85 and 170, which are 55 and AA in hex: the memory test pair from further down.</p>
     </div>
   </div>
 </section>
