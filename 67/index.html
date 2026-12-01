@@ -113,6 +113,49 @@
   </div>
 </section>
 
+<section aria-labelledby="h-block">
+  <h2 id="h-block">Swap the 11 for another block</h2>
+  <p>Nothing here needs the block to be 11. Put any block of bits at the front or at the back, widen the gap of zeros, and you get another pair of families. Pick a block and see how its numbers end.</p>
+  <div class="tool">
+    <form class="row" id="bform">
+      <span class="ctl">Block</span>
+      <span class="row" id="bpresets"></span>
+      <label for="bin" class="small muted">or type bits</label>
+      <input class="inp binp" id="bin" type="text" inputmode="numeric" autocomplete="off" value="111" maxlength="12">
+      <button type="submit" class="btn">Build</button>
+    </form>
+    <p id="bmsg" class="muted small"></p>
+    <div class="pair" id="pair"></div>
+    <p class="muted small">Shares are the long-run split, and they're exact: the last two digits of these families repeat every 20 numbers, so whole cycles give the true figure. First digits follow Benford's law for every block.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>111 behaves like 11</h3>
+      <p>At the front it ends in 3, 5, 7 or 9, with an even spread in the tens place. At the back it ends in 1, 3, 5 or 9 and the tens digit leans odd, three times in four, exactly like the 67s.</p>
+    </div>
+    <div class="fact">
+      <h3>A block worth 5 freezes the ending</h3>
+      <p>101 is 5. Put it at the front and every number is 10 times a power of two, plus 1: 11, 21, 41, 81, 161, 321. It always ends in 1, and after the first one the digit before it is always 2, 4, 8 or 6.</p>
+    </div>
+    <div class="fact">
+      <h3>Each extra 5 freezes one more digit</h3>
+      <p>11001 is 25. At the front it gives 51, then 101, 201, 401, 801, 1601: from the second number on it always ends in 01. A block worth 125 settles into always ending in 001. Of every block I tried, these pin their endings down the hardest.</p>
+    </div>
+    <div class="fact">
+      <h3>The back never freezes</h3>
+      <p>Whatever block you put at the back, four last digits stay possible. All it can do is tilt the tens place: 11 and 111 tilt it odd, 1101 tilts it even, and most blocks leave it flat.</p>
+    </div>
+  </div>
+  <h3 class="tblhead">Ranked by how tightly the ending is pinned down</h3>
+  <div class="tblwrap">
+    <table class="cmp" id="rank">
+      <thead><tr><th>Family</th><th>First numbers</th><th>Last digit</th><th>Tens digit</th><th>Two-digit endings</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="muted small">"Two-digit endings" is how many of the 100 possible endings from 00 to 99 the family ever uses. Fewer means its numbers are more alike.</p>
+</section>
+
 <section aria-labelledby="h-cmp">
   <h2 id="h-cmp">Four families side by side</h2>
   <p>The two here, next to the two from the <a href="../holy1010/">digit families page</a>.</p>

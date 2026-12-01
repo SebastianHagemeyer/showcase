@@ -184,4 +184,78 @@ document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",(
   draw();
 }));
 draw();
+
+/* ---------- other blocks ---------- */
+// A block of bits (it has to start and end with 1) worth p, with a growing gap of zeros:
+//   at the front:  block, gap, 1      p x 2^(gap+1) + 1
+//   at the back:   1, gap, block      2^(block length + gap) + p
+// The last two digits of both repeat every 20 numbers, so 400 numbers taken well past the start
+// (20 whole cycles) give the exact long-run split, not an estimate.
+function blockFamily(bits,where,n){
+  const p=BigInt("0b"+bits),L=BigInt(bits.length),out=[];
+  for(let g=0n;g<BigInt(n);g++)out.push(where==="front"?p*(1n<<(g+1n))+1n:(1n<<(L+g))+p);
+  return out;
+}
+function holyFamily(start,add,n){const out=[start];while(out.length<n)out.push(4n*out[out.length-1]+add);return out;}
+function signature(seq){
+  const s=seq.slice(40,440),last=new Array(10).fill(0),tens=new Array(10).fill(0),two=new Set();
+  s.forEach(x=>{const m=Number(x%100n);last[m%10]++;tens[(m/10)|0]++;two.add(m);});
+  const pc=a=>a.map(v=>v/s.length*100);
+  return{last:pc(last),tens:pc(tens),two:two.size};
+}
+const listDigits=a=>{const d=a.map((v,i)=>v>0?i:-1).filter(i=>i>=0);return d.length===1?"always "+d[0]:d.slice(0,-1).join(", ")+" or "+d[d.length-1];};
+function tensWords(t){
+  const one=t.findIndex(v=>v>99.9);if(one>=0)return"always "+one;
+  const odd=t[1]+t[3]+t[5]+t[7]+t[9];
+  if(odd<0.1)return"always even";if(odd>99.9)return"always odd";
+  if(odd>70)return"odd 3 times in 4";if(odd<30)return"even 3 times in 4";
+  return"even spread";
+}
+function famPanel(box,cls,title,seq){
+  const sg=signature(seq),f=h("div","fam "+cls,null,box);
+  h("h3",null,title,f);
+  h("p","nums",seq.slice(0,8).map(fmt).join(", ")+"...",f);
+  h("p","bits","binary: "+seq.slice(0,4).map(x=>x.toString(2)).join(", ")+"...",f);
+  const r1=h("div","sigrow",null,f);h("span","lab","last digit",r1);
+  const ends=h("div","ends",null,r1);
+  sg.last.forEach((v,d)=>{if(v>0){const e=h("span",null,null,ends);h("span","d c-"+CAT[d],String(d),e);e.appendChild(document.createTextNode(Math.round(v)+"%"));}});
+  const r2=h("div","sigrow",null,f);h("span","lab","tens digit",r2);
+  const mini=h("div","mini",null,r2),mx=Math.max.apply(null,sg.tens);
+  sg.tens.forEach((v,d)=>{
+    const m=h("div","mb c-"+CAT[d],null,mini);
+    h("b",null,v>0?Math.round(v)+"%":"",m);h("i",null,null,m).style.height=(v/mx*100).toFixed(1)+"%";h("span",null,String(d),m);
+  });
+  mini.setAttribute("role","img");
+  mini.setAttribute("aria-label","Tens digit shares: "+sg.tens.map((v,d)=>d+" "+Math.round(v)+"%").join(", "));
+  h("p","verdict2","Last digit: "+listDigits(sg.last)+". Tens digit: "+tensWords(sg.tens)+". Uses "+sg.two+" of the 100 two-digit endings.",f);
+}
+function buildBlock(){
+  const bits=$("#bin").value.trim(),msg=$("#bmsg"),box=$("#pair");
+  if(!/^1[01]{0,10}1$/.test(bits)){msg.textContent="A block is 2 to 12 bits and has to start and end with 1, like 11, 101 or 11001.";return;}
+  msg.textContent="The block "+bits+" is worth "+fmt(BigInt("0b"+bits))+".";
+  box.textContent="";
+  famPanel(box,"wA",bits+" at the front",blockFamily(bits,"front",440));
+  famPanel(box,"wB",bits+" at the back",blockFamily(bits,"back",440));
+}
+$("#bform").addEventListener("submit",e=>{e.preventDefault();buildBlock();});
+["11","111","101","1111","1001","1101","11001","1111101"].forEach(b=>{
+  const c=h("button","chip",b,$("#bpresets"));c.type="button";
+  c.addEventListener("click",()=>{$("#bin").value=b;buildBlock();});
+});
+buildBlock();
+
+// The ranking: fewest two-digit endings first, then the most lopsided tens place.
+(function(){
+  const rows=[["0101 family",holyFamily(1n,1n,440)],["1010 family",holyFamily(2n,2n,440)]];
+  [["1111101","front"],["11001","front"],["101","front"],["1111","front"],["11","front"],["11","back"],["111","front"],["111","back"],["1101","back"],["101","back"]]
+    .forEach(r=>rows.push([r[0]+" at the "+r[1]+(r[0]==="11"?(r[1]==="front"?" (the 97s)":" (the 67s)"):""),blockFamily(r[0],r[1],440)]));
+  const data=rows.map(r=>{const sg=signature(r[1]);return{name:r[0],seq:r[1],sg:sg,tilt:Math.max.apply(null,sg.tens)-Math.min.apply(null,sg.tens)};});
+  data.sort((p,q)=>p.sg.two-q.sg.two||q.tilt-p.tilt);
+  const tb=$("#rank tbody");
+  data.forEach(r=>{
+    const tr=h("tr",null,null,tb);
+    h("th",null,r.name,tr);h("td",null,r.seq.slice(0,5).map(fmt).join(", "),tr);
+    h("td",null,listDigits(r.sg.last),tr);h("td",null,tensWords(r.sg.tens),tr);h("td",null,r.sg.two+" of 100",tr);
+  });
+})();
 })();
