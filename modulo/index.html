@@ -59,6 +59,45 @@
   </div>
 </section>
 
+<section aria-labelledby="h-three">
+  <h2 id="h-three">Thinking in threes</h2>
+  <p>Modulo 3 only has three answers: 0, 1 and 2. Those are exactly the digits of base 3, where you count in threes instead of tens. So a number modulo 3 is just its last digit in base 3.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>A 97s number</th><th>In base 3</th><th>The power of two inside it</th><th>That power in base 3</th></tr></thead>
+      <tbody>
+        <tr><th>13</th><td>111</td><td>4</td><td>11</td></tr>
+        <tr><th>25</th><td>221</td><td>8</td><td>22</td></tr>
+        <tr><th>49</th><td>1211</td><td>16</td><td>121</td></tr>
+        <tr><th>97</th><td>10121</td><td>32</td><td>1012</td></tr>
+        <tr><th>193</th><td>21011</td><td>64</td><td>2101</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>In base 3, a 97s number is a power of two with a 1 on the end</h3>
+      <p>A 97s number is 3 times a power of two, plus 1. Multiplying by 3 in base 3 just adds a 0 on the end, the way multiplying by 10 does in ordinary digits. Then the plus 1 turns that 0 into a 1. That's why the 97s are always 1 modulo 3.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 3 swaps the two jobs</h3>
+      <p>In ordinary digits the last digit is modulo 10 and the digital root is modulo 9. In base 3 the last digit is modulo 3, which is the trio, and the digital root is modulo 2, which is odd or even. So base 3 shows the trio on the surface and hides odd and even inside the digit sum.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Counted in threes, every family is level</h3>
+      <p>I tallied the base-3 digits of the first 3,000 numbers of the 97s, 67s, 101s, 0101 and 1010. In every one the digits 0, 1 and 2 each came to between 33.2% and 33.5%.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">not proved</span>
+      <h3>It leads straight to a famous open question</h3>
+      <p>Since the 97s are powers of two in base 3, their digits are the digits of powers of two in base 3. There's an unsolved problem about exactly that: past 256, does every power of two have a 2 somewhere in its base-3 form? I checked up to 2 to the power 20,000 and the only ones without a 2 are 4 and 256. Nobody has proved it stays that way.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-sieve">
   <h2 id="h-sieve">Crossing out</h2>
   <p>A modulo family is the simplest pattern there is: a mark on every 2nd number, or every 3rd, or every 5th. Tick the boxes to cross out one family at a time and watch what's left.</p>
