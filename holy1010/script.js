@@ -80,7 +80,7 @@ function drawFreq(n){
     h("span","cnt",fmt(c[d]),row);
     row.title="Digit "+d+": "+fmt(c[d])+" of "+fmt(tot)+" digits";
   }
-  const pick=v=>sh.map((s,d)=>s===v?d:-1).filter(d=>d>=0).join(" and ");
+  const pick=v=>{const a=sh.map((s,d)=>s===v?d:-1).filter(d=>d>=0);return a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:String(a[0]);};
   $("#diffSum").textContent="Counted "+fmt(tot)+" digits across the first "+fmt(n)+" numbers of "+(dView==="both"?"each family":who())+". Most common: "+pick(hi)+" ("+hi.toFixed(dp)+"%). Least common: "+pick(lo)+" ("+lo.toFixed(dp)+"%). An even split would be 10% each."+
     (dMode==="first"?" First digits never even out: this is Benford's law.":dMode==="last"?" Last digits never even out: the rule that builds each family fixes them.":"");
 }
