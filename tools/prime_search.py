@@ -28,8 +28,8 @@ FAMS = {
     "1010":    dict(pre=[], seeds=[2], mul=4, add=2),
     "97s":     dict(pre=[1, 3], seeds=[7], mul=2, add=-1),
     "67s":     dict(pre=[1, 3], seeds=[7], mul=2, add=-3),
-    "101s":    dict(pre=[1], seeds=[3], mul=2, add=-1),
-    "010s":    dict(pre=[0], seeds=[0], mul=2, add=2),
+    "1null1s":    dict(pre=[1], seeds=[3], mul=2, add=-1),
+    "null1nulls":    dict(pre=[0], seeds=[0], mul=2, add=2),
     "000111s": dict(pre=[], seeds=[1, 3, 7], mul=64, add=7),
     "111000s": dict(pre=[], seeds=[8, 24, 56], mul=64, add=56),
     # bits: one bit added on the right per number, following a repeating pattern

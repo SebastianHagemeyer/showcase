@@ -66,12 +66,12 @@ $("#tallyNote").textContent="\"Length\" is the number of strokes. Every tally fr
 /* ---------- the families tallied in base 8 ---------- */
 const ob=$("#octRows");
 const pc=v=>v===0?"0":v<0.00005?"<0.01%":(v*100).toFixed(2)+"%";
-["0101","1010","000111s","111000s","97s","67s","101s","010s","666s","357s","Fibonacci","Prime"].filter(k=>D.families[k]).forEach(name=>{
+["0101","1010","000111s","111000s","97s","67s","1null1s","null1nulls","666s","357s","Fibonacci","Prime"].filter(k=>D.families[k]).forEach(name=>{
   const f=D.families[name],tr=h("tr",null,null,ob);
   h("th",null,name==="Prime"?"Prime family":name==="Fibonacci"?"Fibonacci family":name,tr);
   "01234567".split("").forEach(d=>{const v=f.share[d];h("td",v===0?"z":v>=0.2?"hi":null,pc(v),tr);});
 });
-$("#octNote").textContent="Share of all the base 8 digits in the first "+fmt(D.rows)+" numbers of each family. A plain 0 means the digit never turns up at all. The small shares in the single-digit families are the odd digit at the front or back of each number. The 357s and 010s begin with the number 0 itself, which is their only 0.";
+$("#octNote").textContent="Share of all the base 8 digits in the first "+fmt(D.rows)+" numbers of each family. A plain 0 means the digit never turns up at all. The small shares in the single-digit families are the odd digit at the front or back of each number. The 357s and null1nulls begin with the number 0 itself, which is their only 0.";
 /* ---------- the digital root of a prime, base by base ---------- */
 // Roots are worked out the long way here: add the digits, then the digits of that, until one digit is left.
 (function(){

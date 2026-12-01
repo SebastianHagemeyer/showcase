@@ -1,6 +1,6 @@
 # Shift a family by a fixed amount and count the primes.
 #   python shift_search.py [max_k]
-# Two base shapes: a power of two (the 101s are +1, the 67s are +3) and three times a power of
+# Two base shapes: a power of two (the 1null1s are +1, the 67s are +3) and three times a power of
 # two (the 97s are +1). For each shift c it counts the k from 1 to max_k for which
 # 2^k + c, or 3 * 2^k + c, is prime. Prints one line per shift.
 # Each number is checked against every prime under 200,000 at once (a gcd with their product),

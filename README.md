@@ -19,7 +19,7 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   000111 family ends in every odd digit and the 111000 family in every even
   digit, each in a fixed loop of six.
 
-- **The 101 Families** (`101/`): the weakest signal. A 1 at each end with zeros
+- **The 1null1 Families** (`101/`): the weakest signal. A 1 at each end with zeros
   between (1, 3, 5, 9, 17...) and its mirror image (0, 0, 2, 6, 14...). Only the
   last digit has a pattern.
 

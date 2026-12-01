@@ -26,11 +26,11 @@ document.querySelectorAll(".d").forEach(e=>{const t=e.textContent.trim();if(/^[0
 document.querySelectorAll("button[data-hue]").forEach(b=>b.addEventListener("click",()=>setHue(b.dataset.hue)));
 {let m="groups";try{m=localStorage.getItem("showcase-hue")||"groups";}catch(e){}setHue(m);}
 
-// The 101s are a 1 at each end with zeros between: 1, 3, then double and take away 1 (5, 9, 17...).
-// The 010s are the same rows with every bit swapped: 0, 0, then double and add 2 (2, 6, 14...).
+// The 1null1s are a 1 at each end with zeros between: 1, 3, then double and take away 1 (5, 9, 17...).
+// The null1nulls are the same rows with every bit swapped: 0, 0, then double and add 2 (2, 6, 14...).
 const START={a:[1,3],b:[0,0]},ADD={a:-1,b:2};
-const NAME={a:"the 101s",b:"the 010s"};
-// Rows of the 101 wall that are prime: 3, 5, 17, 257 and 65,537, the only ones ever found.
+const NAME={a:"the 1null1s",b:"the null1nulls"};
+// Rows of the 1null1 wall that are prime: 3, 5, 17, 257 and 65,537, the only ones ever found.
 const PRIME_ROWS=[2,3,5,9,17];
 
 /* ---------- the two walls ---------- */
@@ -104,7 +104,7 @@ const LIVE_MAX=10000;
 const PRE={"20000":{"a":{"all":[6017749,6021606,6017118,6028315,6019126,6021814,6020033,6025008,6017927,6024294],"first":[0,6021,3522,2498,1938,1585,1339,1158,1023,916],"second":[1998,2000,2000,2000,2000,1999,2000,1999,2000,2000],"last":[0,1,0,5000,0,5000,0,4999,0,5000]},"b":{"all":[6022750,6021605,6022118,6023315,6024125,6016814,6025033,6020009,6017927,6019294],"first":[2,6020,3523,2497,1938,1584,1340,1158,1023,915],"second":[1998,2000,2000,2000,2000,1999,2000,1999,2000,2000],"last":[5001,0,5000,0,4999,0,5000,0,0,0]}},"50000":{"a":{"all":[37627710,37630465,37621811,37646648,37621699,37630983,37628482,37633851,37618664,37644656],"first":[0,15052,8803,6248,4845,3959,3347,2900,2557,2289],"second":[4998,5000,5000,5000,5000,4999,5000,4999,5000,5000],"last":[0,1,0,12500,0,12500,0,12499,0,12500]},"b":{"all":[37640211,37630464,37634311,37634148,37634198,37618483,37640982,37621352,37618664,37632156],"first":[2,15051,8804,6247,4845,3958,3348,2900,2557,2288],"second":[4998,5000,5000,5000,5000,4999,5000,4999,5000,5000],"last":[12501,0,12500,0,12499,0,12500,0,0,0]}},"100000":{"a":{"all":[150533974,150525648,150516680,150539352,150499533,150526505,150511528,150515412,150493592,150522704],"first":[0,30103,17610,12493,9691,7920,6695,5797,5115,4576],"second":[9998,10000,10000,10000,10000,9999,10000,9999,10000,10000],"last":[0,1,0,25000,0,25000,0,24999,0,25000]},"b":{"all":[150558975,150525647,150541680,150514352,150524532,150501505,150536528,150490413,150493592,150497704],"first":[2,30102,17611,12492,9691,7919,6696,5797,5115,4575],"second":[9998,10000,10000,10000,10000,9999,10000,9999,10000,10000],"last":[25001,0,25000,0,24999,0,25000,0,0,0]}}};
 const FAM={a:{q:[0]},b:{q:[0]}};
 ["a","b"].forEach(k=>{const f=FAM[k];["all","first","second","last"].forEach(m=>{f[m]=new Array(10).fill(0);});f.A=[];f.F=[];f.S=[];f.L=[];});
-// The one-digit numbers are 1, 3, 5, 9 in the 101s and 0, 0, 2, 6 in the 010s. Their single digit is both first and last.
+// The one-digit numbers are 1, 3, 5, 9 in the 1null1s and 0, 0, 2, 6 in the null1nulls. Their single digit is both first and last.
 const ONES={a:[1,3,5,9],b:[0,0,2,6]};
 const SINGLE=(k,n)=>{const o=new Array(10).fill(0);ONES[k].slice(0,n).forEach(d=>{o[d]++;});return o;};
 function need(n){
@@ -180,9 +180,9 @@ function drawShare(n){
   $("#diffSum").textContent="In "+who()+", "+rows[0].d+" is the most common digit ("+rows[0].s.toFixed(dp)+"%) and "+rows[9].d+" the least ("+rows[9].s.toFixed(dp)+"%). An even split would be 10% each."+(ENDS[dMode]||" The bars use a fixed scale, so they shrink as the counts even out.");
 }
 const sgn=v=>(v>0?"+":v<0?"−":"")+fmt(Math.abs(v));
-// The 010s count minus the 101s count, digit by digit, biggest rise first.
+// The null1nulls count minus the 1null1s count, digit by digit, biggest rise first.
 function drawGap(n){
-  setHead("← fewer in the 010s","more in the 010s →","101s → 010s");
+  setHead("← fewer in the null1nulls","more in the null1nulls →","1null1s → null1nulls");
   const a=counts("a",n),b=counts("b",n),rows=[];
   for(let d=0;d<10;d++)rows.push({d:d,a:a[d],b:b[d],v:b[d]-a[d]});
   rows.sort((p,q)=>q.v-p.v||p.d-q.d);
@@ -198,9 +198,9 @@ function drawGap(n){
   });
   const names=v=>rows.filter(r=>r.v===v).map(r=>r.d).join(", ");
   const top=rows[0].v,bot=rows[9].v,ta=a.reduce((x,y)=>x+y,0),tb=b.reduce((x,y)=>x+y,0),sh=mx/Math.max(1,ta)*100;
-  if(top===0&&bot===0){$("#diffSum").textContent="No difference at all. Every digit turns up exactly as often in the 101s as in the 010s ("+fmt(ta)+" digits each).";return;}
-  $("#diffSum").textContent=(top>0?"More in the 010s: "+names(top)+" ("+sgn(top)+"). ":"")+(bot<0?"Fewer in the 010s: "+names(bot)+" ("+sgn(bot)+"). ":"")+
-    "Counted "+fmt(ta)+" digits in the 101s and "+fmt(tb)+" in the 010s. The biggest gap is "+(sh>=0.1?sh.toFixed(2):sh.toFixed(3))+"% of the digits counted.";
+  if(top===0&&bot===0){$("#diffSum").textContent="No difference at all. Every digit turns up exactly as often in the 1null1s as in the null1nulls ("+fmt(ta)+" digits each).";return;}
+  $("#diffSum").textContent=(top>0?"More in the null1nulls: "+names(top)+" ("+sgn(top)+"). ":"")+(bot<0?"Fewer in the null1nulls: "+names(bot)+" ("+sgn(bot)+"). ":"")+
+    "Counted "+fmt(ta)+" digits in the 1null1s and "+fmt(tb)+" in the null1nulls. The biggest gap is "+(sh>=0.1?sh.toFixed(2):sh.toFixed(3))+"% of the digits counted.";
 }
 function draw(){
   const n=STOPS[Number($("#terms").value)];need(n);
@@ -230,8 +230,8 @@ draw();
 (function(){
   const box=$("#places");if(!box)return;
   const M=100000,SKIP=60,CYCLE=2500,ROWS=["last","2nd last","3rd last","4th last","5th last"];
-  const fams=[{cls:"pA",title:"The 101s",seeds:[1,3],chain:true,step:x=>(2*x-1+M)%M},
-    {cls:"pB",title:"The 010s",seeds:[0,0],chain:true,step:x=>(2*x+2)%M}];
+  const fams=[{cls:"pA",title:"The 1null1s",seeds:[1,3],chain:true,step:x=>(2*x-1+M)%M},
+    {cls:"pB",title:"The null1nulls",seeds:[0,0],chain:true,step:x=>(2*x+2)%M}];
   const notes=[];
   fams.forEach(f=>{
     const t=f.seeds.slice();
@@ -264,7 +264,7 @@ draw();
 // ninth place needs whole cycles of up to 2.3 million numbers.
 (function(){
   const tb=$("#deep");if(!tb)return;
-  const DEEP=[["The 101s",[25.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],["The 010s",[25.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]]];
+  const DEEP=[["The 1null1s",[25.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],["The null1nulls",[25.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]]];
   const hr=h("tr",null,null,h("thead",null,null,tb));h("th","rl","place from the end",hr);
   for(let i=1;i<=9;i++)h("th",null,String(i),hr);
   const body=h("tbody",null,null,tb);

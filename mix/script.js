@@ -16,8 +16,8 @@ const FAMS=[
   {id:"1010",f:n=>alt(n,0)},
   {id:"97s",f:n=>n<3?[1n,3n][n-1]:3n*(1n<<big(n-2))+1n},
   {id:"67s",f:n=>n<3?[1n,3n][n-1]:(1n<<big(n-1))+3n},
-  {id:"101s",f:n=>n<2?1n:(1n<<big(n-1))+1n},
-  {id:"010s",f:n=>n<2?0n:(1n<<big(n-1))-2n},
+  {id:"1null1s",f:n=>n<2?1n:(1n<<big(n-1))+1n},
+  {id:"null1nulls",f:n=>n<2?0n:(1n<<big(n-1))-2n},
   {id:"000111s",f:n=>blk(n,1)},
   {id:"111000s",f:n=>blk(n,0)},
   {id:"666s",f:n=>pat(n,"1010011010")},
@@ -136,7 +136,7 @@ document.querySelectorAll("[data-mix]").forEach(b=>b.addEventListener("click",()
   if(p[3])width.value=p[3];
   draw();$("#mixer").scrollIntoView({behavior:"smooth",block:"start"});
 }));
-setMix("1010","101s","xor");
+setMix("1010","1null1s","xor");
 
 /* ---------- every pair ---------- */
 // All 45 pairs under "inverted by" and "minus": which ones land on something already known.
@@ -159,7 +159,7 @@ setMix("1010","101s","xor");
   count.textContent=known+" of the "+total+" mixes land exactly on something already known. The other "+(total-known)+" make something new.";
 })();
 
-/* ---------- primes in the 1010 inverted by 101 family ---------- */
+/* ---------- primes in the 1010 inverted by 1null1 family ---------- */
 // Worked out ahead of time by tools/wagstaff_search.py: the odd powers p up to MAX_P for which
 // (2^p + 1) / 3 is prime.
 const WAG={max:20000,p:[3,5,7,11,13,17,19,23,31,43,61,79,101,127,167,191,199,313,347,701,1709,2617,3539,5807,10501,10691,11279,12391,14479],bigDigits:4359};

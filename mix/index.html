@@ -55,12 +55,12 @@
   <p>New to this site, that is. Several of them are famous.</p>
   <div class="newfam">
     <div class="nf">
-      <p class="recipe">1010 inverted by the 101s</p>
+      <p class="recipe">1010 inverted by the 1null1s</p>
       <h3>The in-between Holy numbers</h3>
       <p class="seq">3, 11, 43, 171, 683, 2,731...</p>
       <p>Flip the first and last bit of 10101010 and you get 00101011. These slot in between the 0101 numbers: 1, 3, 5, 11, 21, 43, 85, 171. Each one is the number before it, plus twice the one before that. Together they're called the Jacobsthal numbers, and 0101 minus 1010 gives the whole run in one go.</p>
       <p class="muted small">In the mixer this one shows two threads taking turns: 3, 11, 43 on the even rows and 7, 27, 107 on the odd rows.</p>
-      <button type="button" class="btn sm" data-mix="1010,101s,xor,8">try it</button>
+      <button type="button" class="btn sm" data-mix="1010,1null1s,xor,8">try it</button>
     </div>
     <div class="nf">
       <p class="recipe">111000s inverted by 1010</p>
@@ -70,31 +70,31 @@
       <button type="button" class="btn sm" data-mix="111000s,1010,xor,9">try it</button>
     </div>
     <div class="nf">
-      <p class="recipe">97s inverted by the 010s</p>
+      <p class="recipe">97s inverted by the null1nulls</p>
       <h3>The Thabit numbers</h3>
       <p class="seq">5, 11, 23, 47, 95, 191, 383...</p>
       <p>Three times a power of two, minus 1. In binary that's 10 followed by all ones: 95 is 1011111. They're named after Thabit ibn Qurra, who used them in the 800s.</p>
-      <button type="button" class="btn sm" data-mix="97s,010s,xor,7">try it</button>
+      <button type="button" class="btn sm" data-mix="97s,null1nulls,xor,7">try it</button>
     </div>
     <div class="nf">
-      <p class="recipe">67s inverted by the 010s</p>
+      <p class="recipe">67s inverted by the null1nulls</p>
       <h3>A power of two, minus 3</h3>
       <p class="seq">5, 13, 29, 61, 125, 253, 509...</p>
-      <p>All ones with a single 0 in the second-last place: 61 is 111101. The 67s are a power of two plus 3, and inverting by the 010s turns the plus into a minus.</p>
-      <button type="button" class="btn sm" data-mix="67s,010s,xor,6">try it</button>
+      <p>All ones with a single 0 in the second-last place: 61 is 111101. The 67s are a power of two plus 3, and inverting by the null1nulls turns the plus into a minus.</p>
+      <button type="button" class="btn sm" data-mix="67s,null1nulls,xor,6">try it</button>
     </div>
     <div class="nf">
-      <p class="recipe">97s inverted by the 101s</p>
+      <p class="recipe">97s inverted by the 1null1s</p>
       <h3>One bit left</h3>
       <p class="seq">2, 4, 8, 16, 32, 64...</p>
       <p>The 97s are the weakest signal with one extra bit next to the front. Take the weakest signal back out and that bit is all that's left: a pure power of two.</p>
-      <button type="button" class="btn sm" data-mix="97s,101s,xor,8">try it</button>
+      <button type="button" class="btn sm" data-mix="97s,1null1s,xor,8">try it</button>
     </div>
     <div class="nf">
       <p class="recipe">any family inverted by its mirror</p>
       <h3>All ones</h3>
       <p class="seq">1, 3, 7, 15, 31, 63, 127...</p>
-      <p>0101 by 1010, the 101s by the 010s, the 000111s by the 111000s, the 666s by the 357s: every pair fills the row. These are the Mersenne numbers. The biggest prime anyone knows is one of them, 136,279,841 ones long.</p>
+      <p>0101 by 1010, the 1null1s by the null1nulls, the 000111s by the 111000s, the 666s by the 357s: every pair fills the row. These are the Mersenne numbers. The biggest prime anyone knows is one of them, 136,279,841 ones long.</p>
       <button type="button" class="btn sm" data-mix="0101,1010,xor,8">try it</button>
     </div>
     <div class="nf">
@@ -105,11 +105,11 @@
       <button type="button" class="btn sm" data-mix="666s,357s,sub,10">try it</button>
     </div>
     <div class="nf">
-      <p class="recipe">101s inverted by the 111000s, row 9</p>
+      <p class="recipe">1null1s inverted by the 111000s, row 9</p>
       <h3>313 falls out</h3>
       <p class="seq">257 inverted by 56 = 313</p>
       <p>Row 9 of the weakest signal is 257: 100000001. Row 9 of the 111000 wall is 56: 000111000. Invert one by the other and you get 100111001, which is 313, the happy prime. That's why 313 reads the same backwards in binary: it's the weakest signal with three ones dropped in the middle.</p>
-      <button type="button" class="btn sm" data-mix="101s,111000s,xor,9">try it</button>
+      <button type="button" class="btn sm" data-mix="1null1s,111000s,xor,9">try it</button>
     </div>
   </div>
 </section>
@@ -172,12 +172,12 @@
 
 <section aria-labelledby="h-shift">
   <h2 id="h-shift">Shifting by Fibonacci</h2>
-  <p>The gaps between three of the families are 2, 3 and 5, which are Fibonacci numbers. So what happens if you keep going and shift a family by each Fibonacci number in turn? The 101s are a power of two plus 1 and the 67s are a power of two plus 3. The 97s are three times a power of two, plus 1. This table swaps that last number for each Fibonacci number and counts the primes in the first 3,000 rows.</p>
+  <p>The gaps between three of the families are 2, 3 and 5, which are Fibonacci numbers. So what happens if you keep going and shift a family by each Fibonacci number in turn? The 1null1s are a power of two plus 1 and the 67s are a power of two plus 3. The 97s are three times a power of two, plus 1. This table swaps that last number for each Fibonacci number and counts the primes in the first 3,000 rows.</p>
   <div class="tblwrap">
     <table class="cmp">
       <thead><tr><th>Shift</th><th>Power of two, plus the shift</th><th>3 &times; a power of two, plus the shift</th></tr></thead>
       <tbody>
-        <tr><th>+1</th><td>5 (the 101s)</td><td>21 (the 97s)</td></tr>
+        <tr><th>+1</th><td>5 (the 1null1s)</td><td>21 (the 97s)</td></tr>
         <tr><th>+2</th><td>0</td><td>0</td></tr>
         <tr><th>+3</th><td>25 (the 67s)</td><td>0</td></tr>
         <tr><th>+5</th><td>11</td><td>39</td></tr>
@@ -228,7 +228,7 @@
         <tr><th>67 shape, that many zeros in the gap</th><td>1, 2, 5, 13</td><td>11, 19, 131, 32,771</td></tr>
         <tr><th>97 shape, front pair slid that many places</th><td>1, 2, 5, 8</td><td>7, 13, 97, 769</td></tr>
         <tr><th>97 shape, that many zeros in the gap</th><td>1, 5</td><td>13, 193</td></tr>
-        <tr><th>101 shape, top bit slid that many places</th><td>1, 2, 8</td><td>3, 5, 257</td></tr>
+        <tr><th>1null1 shape, top bit slid that many places</th><td>1, 2, 8</td><td>3, 5, 257</td></tr>
         <tr><th>A 1 bit at every Fibonacci place</th><td>after 2, 3 and 5 bits</td><td>3, 7, 47</td></tr>
       </tbody>
     </table>
@@ -289,12 +289,12 @@
     <div class="fact">
       <span class="kind">measured</span>
       <h3>The signal survives almost everything</h3>
-      <p>Subtract the 97s, 67s, 101s or 010s and the middle of the answer still reads 10101010. Those families only have a bit or two at each end, so that's all they can change.</p>
+      <p>Subtract the 97s, 67s, 1null1s or null1nulls and the middle of the answer still reads 10101010. Those families only have a bit or two at each end, so that's all they can change.</p>
     </div>
     <div class="fact">
       <span class="kind">measured</span>
       <h3>No jackpot of primes</h3>
-      <p>Half the subtractions are always even. The best of the rest is 0101 minus the 010s, with 27 primes in 2,000 rows where ordinary numbers that size would give about 19. Everything else is at or below chance.</p>
+      <p>Half the subtractions are always even. The best of the rest is 0101 minus the null1nulls, with 27 primes in 2,000 rows where ordinary numbers that size would give about 19. Everything else is at or below chance.</p>
     </div>
   </div>
   <p class="muted small">From tools/signal_minus.py in this site's code.</p>

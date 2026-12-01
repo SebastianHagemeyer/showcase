@@ -33,8 +33,8 @@ const FAMS=[
   {name:"1010",href:"../holy1010/",shape:"10101...10",starts:"2, 10, 42, 170",rule:"times 4, plus 2",step:"2 bits",pre:[],seeds:[2],mul:4,add:2},
   {name:"97s",href:"../67/",shape:"11000...01",starts:"13, 25, 49, 97",rule:"times 2, take away 1",step:"1 bit",pre:[1,3],seeds:[7],mul:2,add:-1},
   {name:"67s",href:"../67/",shape:"10000...11",starts:"11, 19, 35, 67",rule:"times 2, take away 3",step:"1 bit",pre:[1,3],seeds:[7],mul:2,add:-3},
-  {name:"101s",href:"../101/",shape:"10000...01",starts:"5, 9, 17, 33",rule:"times 2, take away 1",step:"1 bit",pre:[1],seeds:[3],mul:2,add:-1},
-  {name:"010s",href:"../101/",shape:"01111...10",starts:"2, 6, 14, 30",rule:"times 2, plus 2",step:"1 bit",pre:[0],seeds:[0],mul:2,add:2},
+  {name:"1null1s",href:"../101/",shape:"10000...01",starts:"5, 9, 17, 33",rule:"times 2, take away 1",step:"1 bit",pre:[1],seeds:[3],mul:2,add:-1},
+  {name:"null1nulls",href:"../101/",shape:"01111...10",starts:"2, 6, 14, 30",rule:"times 2, plus 2",step:"1 bit",pre:[0],seeds:[0],mul:2,add:2},
   {name:"000111s",href:"../111000/",shape:"...111000111",starts:"1, 3, 7, 71, 199, 455",rule:"three threads, each times 64, plus 7",step:"6 bits a thread",pre:[],seeds:[1,3,7],mul:64,add:7},
   {name:"111000s",href:"../111000/",shape:"...000111000",starts:"8, 24, 56, 568",rule:"three threads, each times 64, plus 56",step:"6 bits a thread",pre:[],seeds:[8,24,56],mul:64,add:56}
 ];
@@ -92,7 +92,7 @@ const linkName=(f,p)=>{const a=h("a",null,f.name,p);a.href=f.href;return a;};
 (function(){
   const tb=$("#deep");if(!tb)return;
   const DEEP=[["0101",[50,20,0,0.8,0,0.032,0,0.00128,0]],["1010",[50,0,4,0,0.16,0,0.0064,0,0.000256]],
-    ["97s",[25,0,0,0,0,0,0,0,0]],["67s",[25,10,0,0,0,0,0,0,0]],["101s",[25,0,0,0,0,0,0,0,0]],["010s",[25,0,0,0,0,0,0,0,0]],
+    ["97s",[25,0,0,0,0,0,0,0,0]],["67s",[25,10,0,0,0,0,0,0,0]],["1null1s",[25,0,0,0,0,0,0,0,0]],["null1nulls",[25,0,0,0,0,0,0,0,0]],
     ["000111s",[33.3333333,16.6666667,0,1.6,0,0,0.0085333,0.0021333,0]],["111000s",[33.3333333,16.6666667,0,1.0666667,0.2666667,0,0.0128,0,0]]];
   const hr=h("tr",null,null,h("thead",null,null,tb));h("th","rl","place from the end",hr);
   for(let i=1;i<=9;i++)h("th",null,String(i),hr);

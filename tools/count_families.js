@@ -6,7 +6,7 @@
 //   node count_families.js holy > counts.json      the Holy 1010 page
 //   node count_families.js 67   > counts.json      the 67 families page
 //   node count_families.js 111000 > counts.json    the 111000 families page
-//   node count_families.js 101  > counts.json     the 101 families page
+//   node count_families.js 101  > counts.json     the 1null1 families page
 //   node count_families.js 666  > counts.json     the 666 families page
 //   node count_families.js fib  > counts.json     the Fibonacci families page
 //   node count_families.js prime > counts.json    the prime family (a 1 on every prime row) and its mirror
@@ -16,7 +16,7 @@
 //   1010:  2, then x -> 4x + 2        2, 10, 42, 170, 682...
 //   97s:   1, 3, 7, then x -> 2x - 1  13, 25, 49, 97, 193...   binary 11 0...0 1
 //   67s:   1, 3, 7, then x -> 2x - 3  11, 19, 35, 67, 131...   binary 1 0...0 11
-//   101s:  1, 3, then x -> 2x - 1     5, 9, 17, 33, 65...      binary 1 0...0 1
+//   1null1s:  1, 3, then x -> 2x - 1     5, 9, 17, 33, 65...      binary 1 0...0 1
 //   0110s: 0, 0, then x -> 2x + 2     2, 6, 14, 30, 62...      binary 0 1...1 0
 // A family can also be several threads taken in turn (seeds), each following the same rule:
 //   000111s: seeds 1, 3, 7,   x -> 64x + 7    1, 3, 7, 71, 199, 455, 4551...

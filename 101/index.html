@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The 101 Families</title>
+<title>The 1null1 Families</title>
 <meta name="description" content="The weakest signal: a 1 at each end and nothing in between, and its mirror image. Two walls of bits, how their numbers end, and whether their digits pile up differently.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +14,9 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 101 Families</p>
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 1null1 Families</p>
   <h1>The weakest <em>signal</em></h1>
-  <p class="lede">101010 flips on every tick. This is the other end of the scale: a 1 at each end and nothing in between. Beside it is its mirror image, a 0 at each end and all ones in between.</p>
+  <p class="lede">101010 flips on every tick. This is the other end of the scale: a 1 at each end and nothing in between. Beside it is its mirror image, a 0 at each end and all ones in between. I call them the 1null1s and the null1nulls: a 1, then nothing, then a 1. (They used to be called the 101s and 010s, which looked too much like 101010.)</p>
 </header>
 
 <section aria-labelledby="h-wall">
@@ -24,11 +24,11 @@
   <p>Laid out like my spreadsheet. Each row is one bit wider than the last. On the left the two ends are 1 and everything between is 0. On the right every bit is swapped. Beside each row is the number it spells.</p>
   <div class="walls">
     <div class="wallcol wA">
-      <p class="wlabel">1 at each end: the 101s</p>
+      <p class="wlabel">1 at each end: the 1null1s</p>
       <div class="wall" id="wallA" tabindex="0" role="region" aria-label="The wall of numbers with a 1 at each end and zeros between. Scroll for more rows."></div>
     </div>
     <div class="wallcol wB">
-      <p class="wlabel">0 at each end: the 010s</p>
+      <p class="wlabel">0 at each end: the null1nulls</p>
       <div class="wall" id="wallB" tabindex="0" role="region" aria-label="The wall of numbers with a 0 at each end and ones between. Scroll for more rows."></div>
     </div>
   </div>
@@ -60,10 +60,10 @@
   <h2 id="h-weak">Why it's the weakest</h2>
   <p>Count how many times the signal changes as you read across eight bits.</p>
   <pre class="bin" aria-label="10101010 flips 7 times. 10000001 flips twice. 01111110 flips twice. 11111111 never flips.">10101010   7 flips   the busiest signal (170)
-10000001   2 flips   a 101 number (129)
+10000001   2 flips   a 1null1 number (129)
 01111110   2 flips   its mirror image (126)
 11111111   0 flips   a flat line (255)</pre>
-  <p>The 101s and 010s flip twice, however long they get: once going in and once coming out. A flat line doesn't flip at all, but then nothing has been sent. Two flips is the least a signal can do and still show where it starts and where it stops.</p>
+  <p>The 1null1s and null1nulls flip twice, however long they get: once going in and once coming out. A flat line doesn't flip at all, but then nothing has been sent. Two flips is the least a signal can do and still show where it starts and where it stops.</p>
   <div class="facts">
     <div class="fact">
       <h3>Real links use it as a fence</h3>
@@ -81,12 +81,12 @@
   <p>Once the walls get going, the last digit of each family runs in a fixed loop of four.</p>
   <div class="loops2">
     <div class="loopbox wA">
-      <p class="wlabel">The 101s</p>
+      <p class="wlabel">The 1null1s</p>
       <div class="loopchips" id="loopA"></div>
       <p class="muted small">3, 5, 9, 17, 33, 65, 129, 257, 513...</p>
     </div>
     <div class="loopbox wB">
-      <p class="wlabel">The 010s</p>
+      <p class="wlabel">The null1nulls</p>
       <div class="loopchips" id="loopB"></div>
       <p class="muted small">0, 2, 6, 14, 30, 62, 126, 254, 510...</p>
     </div>
@@ -94,11 +94,11 @@
   <div class="facts">
     <div class="fact">
       <h3>1 and 8 are the ones left out</h3>
-      <p>After the first row, no 101 number ends in 1. No 010 number ever ends in 8. In my groups those two are god and the gate, the mirror pair that adds to 9.</p>
+      <p>After the first row, no 1null1 number ends in 1. No null1null number ever ends in 8. In my groups those two are god and the gate, the mirror pair that adds to 9.</p>
     </div>
     <div class="fact">
       <h3>Odds on one side, evens on the other</h3>
-      <p>Every 101 number ends in a binary 1, so it's odd. Every 010 number ends in a binary 0, so it's even. One loop is all odd digits and the other is all even.</p>
+      <p>Every 1null1 number ends in a binary 1, so it's odd. Every null1null number ends in a binary 0, so it's even. One loop is all odd digits and the other is all even.</p>
     </div>
     <div class="fact">
       <h3>Digital roots skip 1, 4 and 7</h3>
@@ -119,8 +119,8 @@
       <span class="ctl">Show</span>
       <div class="seg" role="group" aria-label="Which numbers to tally">
         <button type="button" data-view="both" aria-pressed="true">both families</button>
-        <button type="button" data-view="a" aria-pressed="false">101s only</button>
-        <button type="button" data-view="b" aria-pressed="false">010s only</button>
+        <button type="button" data-view="a" aria-pressed="false">1null1s only</button>
+        <button type="button" data-view="b" aria-pressed="false">null1nulls only</button>
         <button type="button" data-view="diff" aria-pressed="false">difference</button>
       </div>
     </div>
@@ -153,7 +153,7 @@
   <div class="facts">
     <div class="fact">
       <h3>Only the last digit holds</h3>
-      <p>Pick <b>last digit only</b> and switch between the two families. The 101s split evenly over 3, 5, 7 and 9. The 010s split evenly over 0, 2, 4 and 6. Then try <b>second-last digit only</b>: it's already flat.</p>
+      <p>Pick <b>last digit only</b> and switch between the two families. The 1null1s split evenly over 3, 5, 7 and 9. The null1nulls split evenly over 0, 2, 4 and 6. Then try <b>second-last digit only</b>: it's already flat.</p>
     </div>
     <div class="fact">
       <h3>The first digit is Benford again</h3>

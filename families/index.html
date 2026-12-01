@@ -70,13 +70,13 @@
     <div class="fact">
       <span class="kind">3 &middot; exact</span>
       <h3>One digit stays put, and the family goes around it</h3>
-      <p>Each building rule has exactly one last digit that it sends back to itself. Times 2, take away 1 turns a 1 into a 1. Times 2, plus 2 turns an 8 into 18. Six families never touch their stay-put digit. That's why, once they get going, the 97s and 101s never end in 1, the 67s never end in 3 and the 010s never end in 8.</p>
+      <p>Each building rule has exactly one last digit that it sends back to itself. Times 2, take away 1 turns a 1 into a 1. Times 2, plus 2 turns an 8 into 18. Six families never touch their stay-put digit. That's why, once they get going, the 97s and 1null1s never end in 1, the 67s never end in 3 and the null1nulls never end in 8.</p>
       <p>The other two start a thread right on it: the 000111s on 1 and the 111000s on 8. That thread can never leave, which is why 1 and 8 are their anchors.</p>
     </div>
     <div class="fact">
       <span class="kind">4 &middot; exact</span>
       <h3>One-bit families always miss a trio of digital roots</h3>
-      <p>Sort the digits by what's left after dividing by 3 and you get three trios: 3 6 9, 1 4 7 and 2 5 8. Doubling can only move a number between two of them at most, so a family that grows one bit at a time misses at least one whole trio. The 67s never have a root of 3, 6 or 9. The 101s and 010s never have 1, 4 or 7. The 97s only ever land on 4 and 7.</p>
+      <p>Sort the digits by what's left after dividing by 3 and you get three trios: 3 6 9, 1 4 7 and 2 5 8. Doubling can only move a number between two of them at most, so a family that grows one bit at a time misses at least one whole trio. The 67s never have a root of 3, 6 or 9. The 1null1s and null1nulls never have 1, 4 or 7. The 97s only ever land on 4 and 7.</p>
       <p>Families that grow two or six bits at a time reach all nine roots, unless the block they add is a multiple of 3. That's the 010101 block on the <a href="../signal/">signal page</a>: it adds 21 each time, so it's locked onto 3, 6 and 9.</p>
     </div>
     <div class="fact">
@@ -111,7 +111,7 @@
   <div class="facts">
     <div class="fact">
       <h3>One bit at a time: flat by the third place</h3>
-      <p>The 97s, 67s, 101s and 010s have nothing past the second place from the end. Three of them have nothing past the first.</p>
+      <p>The 97s, 67s, 1null1s and null1nulls have nothing past the second place from the end. Three of them have nothing past the first.</p>
     </div>
     <div class="fact">
       <h3>Two or six bits at a time: a fading echo</h3>
@@ -143,7 +143,7 @@
     <div class="fact">
       <span class="kind">proved</span>
       <h3>The 97s are flat past the last digit, for ever</h3>
-      <p>A 97s number is three times a power of two, plus 1. Multiplying by 3 only shuffles the same set of endings. Adding 1 to something ending in 2, 4, 6 or 8 never carries. So every place past the last stays exactly as level as it was. The same goes for the 101s and all 800 families of this kind.</p>
+      <p>A 97s number is three times a power of two, plus 1. Multiplying by 3 only shuffles the same set of endings. Adding 1 to something ending in 2, 4, 6 or 8 never carries. So every place past the last stays exactly as level as it was. The same goes for the 1null1s and all 800 families of this kind.</p>
     </div>
     <div class="fact">
       <span class="kind">proved</span>
@@ -179,8 +179,8 @@
     <li><b>1010 is double 0101.</b> 2, 10, 42 are twice 1, 5, 21. And on the same row they add up to all ones: 21 + 42 = 63, which is 111111.</li>
     <li><b>The 97s are the 67s read backwards.</b> 67 is 1000011 and 97 is 1100001. That holds on every row.</li>
     <li><b>The 111000s are 8 times the 000111s.</b> Three zeros on the end is the same as multiplying by 8.</li>
-    <li><b>The 010s are the 101s minus 3.</b> 129 and 126, 257 and 254. Every digit except the last is the same. They also add up to all ones: 17 + 14 = 31, which is 11111.</li>
-    <li><b>The 97s and the 101s follow the same rule.</b> Both are times 2, take away 1. They just start in different places, which is why they share the same last-digit loop and the same stay-put digit.</li>
+    <li><b>The null1nulls are the 1null1s minus 3.</b> 129 and 126, 257 and 254. Every digit except the last is the same. They also add up to all ones: 17 + 14 = 31, which is 11111.</li>
+    <li><b>The 97s and the 1null1s follow the same rule.</b> Both are times 2, take away 1. They just start in different places, which is why they share the same last-digit loop and the same stay-put digit.</li>
   </ul>
 </section>
 
