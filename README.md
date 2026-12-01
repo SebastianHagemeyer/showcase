@@ -48,7 +48,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **The Counters** (`counters/`): mixed radix counters named by their lane tops (4 2 1,
   9 6 3, 3 6 9, 8 4 2 1 repeating for ever, the primes for ever), with a lamp for
   "lane not empty" and "lane full", and the primes tallied by lamp pattern. All worked
-  out in the browser.
+  out in the browser. Also: Fibonacci tops, the primes as tops, two counters added,
+  the lamps read as a binary number against the nth prime, and how many steps it takes
+  to make each prime. Cross-checked by `tools/counter_mix.py`.
 
 - **The Clock in Base 60** (`clock/`): every known prime in the 67s and 97s with its
   power in base 60, the prime's own base 60 ending, bigger clocks (3,600 and 216,000

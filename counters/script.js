@@ -4,16 +4,18 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n.toLocaleString("en-US");
 const N=100000;
 // a plain sieve for the primes up to N
-const comp=new Uint8Array(N+1),PR=[];
-for(let i=2;i<=N;i++){if(!comp[i]){PR.push(i);for(let j=i*i;j<=N;j+=i)comp[j]=1;}}
-const isP=n=>n>1&&!comp[n];
+const TOP=1300000,comp=new Uint8Array(TOP+1),PR=[];
+for(let i=2;i<=TOP;i++){if(!comp[i]){PR.push(i);for(let j=i*i;j<=TOP;j+=i)comp[j]=1;}}
+const isP=n=>n>1&&n<=TOP&&!comp[n];
+const FIB=[1,2];while(FIB.length<40)FIB.push(FIB[FIB.length-1]+FIB[FIB.length-2]);
 
 // A counter is its lane tops, listed from the right. "forever" repeats them leftwards. "primes" uses 1, 2, 4, 6, 10...
 function make(def){
-  const right=def.primes?null:def.tops.slice().reverse();
-  const top=i=>def.primes?PR[i]-1:(def.forever?right[i%right.length]:(i<right.length?right[i]:null));
-  const endless=!!(def.forever||def.primes);
-  const lanesFor=max=>{if(!endless)return right.length;let v=1,i=0;while(v<=max){v*=top(i)+1;i++;}return Math.max(i,def.primes?3:right.length);};
+  const rule=def.primes?(i=>PR[i]-1):def.rule||null;
+  const right=rule?null:def.tops.slice().reverse();
+  const top=rule||(i=>def.forever?right[i%right.length]:(i<right.length?right[i]:null));
+  const endless=!!(def.forever||rule);
+  const lanesFor=max=>{if(!endless)return right.length;let v=1,i=0;while(v<=max){v*=top(i)+1;i++;}return Math.max(i,rule?3:right.length);};
   let cycle=null;
   if(!endless){cycle=1n;right.forEach(t=>{cycle*=BigInt(t+1);});}
   function digits(n,lanes){const d=new Array(lanes);for(let i=0;i<lanes;i++){const b=top(i)+1;d[i]=n%b;n=Math.floor(n/b);}return d;}
@@ -27,7 +29,10 @@ const PRESETS=[
   {label:"...8 4 2 1 for ever",tops:[8,4,2,1],forever:true},
   {label:"...9 6 3 for ever",tops:[9,6,3],forever:true},
   {label:"1 8 4 2 1 8 4 2 1 8 4 2 1",tops:[1,8,4,2,1,8,4,2,1,8,4,2,1]},
-  {label:"...10 6 4 2 1 (primes, for ever)",primes:true,tops:[10,6,4,2,1]}
+  {label:"...10 6 4 2 1 (primes, for ever)",primes:true,tops:[10,6,4,2,1]},
+  {label:"...8 5 3 2 1 (Fibonacci tops)",rule:i=>FIB[i],tops:[8,5,3,2,1]},
+  {label:"...7 5 3 2 (the primes as tops)",rule:i=>PR[i],tops:[7,5,3,2]},
+  {label:"...11 13 8 4 (8 4 2 1 plus 9 6 3)",rule:i=>[1,2,4,8][i%4]+[3,6,9][i%3],tops:[11,13,8,4]}
 ];
 
 function lanesHTML(d){let lead=true,h='<span class="lanes">';for(let i=d.length-1;i>=0;i--){if(d[i]!==0||i===0)lead=false;h+='<span'+(lead?' class="z"':'')+'>'+d[i]+'</span>';}return h+'</span>';}
@@ -86,7 +91,7 @@ const pre=$("#presets"),topsIn=$("#tops"),fv=$("#forever");
 function press(b){[...pre.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));}
 PRESETS.forEach((p,i)=>{
   const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=p.label;b.setAttribute("aria-pressed",i===0?"true":"false");
-  b.addEventListener("click",()=>{press(b);topsIn.value=p.tops.join(" ");fv.checked=!!(p.forever||p.primes);fv.disabled=!!p.primes;draw(p);});
+  b.addEventListener("click",()=>{press(b);topsIn.value=p.tops.join(" ");fv.checked=!!(p.forever||p.primes||p.rule);fv.disabled=!!(p.primes||p.rule);draw(p);});
   pre.appendChild(b);
 });
 function custom(){
@@ -118,5 +123,51 @@ $("#s8421").textContent="So it leaves "+(e.live*100).toFixed(1)+"% standing, exa
   });
   $("#cmpSay").textContent="On the short counters here (4 2 1, 9 6 3 and 3 6 9), the share of primes on each lamp pattern stays within "+worst.toFixed(1)+" percentage points of the share of all allowed numbers. No pattern is favoured beyond what the lanes already rule out.";
 }
+{
+  const say=(id,label,extra)=>{const C=make(PRESETS.find(p=>p.label===label)),S=R[label],sizes=[];for(let i=0;i<S.lanes;i++)sizes.push(C.top(i)+1);
+    $(id).textContent="From the right its lanes hold "+sizes.join(", ")+" values. It sees "+S.seen.join(", ")+" and leaves "+(S.live*100).toFixed(1)+"% standing. "+extra;};
+  say("#sfib","...8 5 3 2 1 (Fibonacci tops)","It keeps finding new primes as it grows, but slowly, and it never sees 5 in its first seven lanes.");
+  say("#spt","...7 5 3 2 (the primes as tops)","A lane with a prime as its top holds one more than a prime, so it's the wrong size to see that prime. The primes work as lane sizes, not as tops.");
+  say("#ssum","...11 13 8 4 (8 4 2 1 plus 9 6 3)","Adding the tops makes new lane sizes. The first three (5, 9 and 14) happen to cover 2, 3, 5 and 7, as good as four lanes of the primes counter. The lanes after that add nothing new up to 100,000.");
+}
+
+// ---- reading the lamps as a binary number ----
+function lampNumber(C,n,which){
+  // finite counters wrap; endless ones use as many lanes as n needs
+  let lanes=C.endless?0:C.lanesFor(0),v=0,i=0,m=n;
+  if(C.endless){while(m>0){const b=C.top(i)+1,d=m%b;m=Math.floor(m/b);const on=which[0]==="g"||which==="ig"?d!==0:d===b-1;if(on)v+=Math.pow(2,i);i++;}lanes=i;}
+  else{for(i=0;i<lanes;i++){const b=C.top(i)+1,d=m%b;m=Math.floor(m/b);const on=which==="g"||which==="ig"?d!==0:d===b-1;if(on)v+=Math.pow(2,i);}}
+  if(which==="ig"||which==="io")v=Math.pow(2,lanes)-1-v;
+  return v;
+}
+const selA=$("#mixA"),selB=$("#mixB"),lampA=$("#lampA"),lampB=$("#lampB"),how=$("#mixHow");
+PRESETS.forEach((p,i)=>{[selA,selB].forEach(s=>{const o=document.createElement("option");o.value=i;o.textContent=p.label;s.appendChild(o);});});
+{const o=document.createElement("option");o.value=-1;o.textContent="nothing (one counter only)";selB.insertBefore(o,selB.firstChild);}
+selA.value=3;selB.value=4;
+const LNAME={g:"green",o:"orange",ig:"inverted green",io:"inverted orange"};
+function mixDraw(){
+  const A=make(PRESETS[+selA.value]),B=+selB.value<0?null:make(PRESETS[+selB.value]),la=lampA.value,lb=lampB.value,xor=how.value==="xor";
+  lampB.disabled=how.disabled=!B;
+  const val=n=>{const a=lampNumber(A,n,la);if(!B)return a;const b=lampNumber(B,n,lb);return xor?(a^b):a+b;};
+  let max=0,primes=0,odd=0,match=[];const vals=new Array(N+1);
+  for(let n=1;n<=N;n++){const v=val(n);vals[n]=v;if(v>max)max=v;if(isP(v))primes++;if(v%2)odd++;if(v===PR[n-1])match.push(n);}
+  let h="";
+  for(let n=1;n<=200;n++){const v=vals[n],a=lampNumber(A,n,la),b=B?lampNumber(B,n,lb):null;
+    h+='<tr'+(isP(v)?' class="isp"':'')+'><th>'+n+'</th><td>'+a+'</td><td>'+(B?b:"")+'</td><td>'+v+'</td><td>'+(isP(v)?'<span class="pm">prime</span>':'')+'</td><td>'+PR[n-1]+'</td></tr>';}
+  $("#mixRows").innerHTML=h;
+  let oddP=0,oddAll=0;for(let x=1;x<=max;x+=2){oddAll++;if(isP(x))oddP++;}
+  const guess=oddAll?odd/N*oddP/oddAll*100:0;
+  $("#mixSay").textContent="Feeding in every count from 1 to "+fmt(N)+": the biggest lamp number is "+fmt(max)+", while the "+fmt(N)+"th prime is "+fmt(PR[N-1])+". The lamp number equals the nth prime "+(match.length?"only at n = "+match.slice(0,6).join(", ")+(match.length>6?" and "+(match.length-6)+" more":""):"at no n at all")+".";
+  $("#mixPrime").textContent=(primes/N*100).toFixed(1)+"% of the lamp numbers are prime. They're odd "+(odd/N*100).toFixed(0)+"% of the time and never bigger than "+fmt(max)+", and odd numbers that small are prime "+(oddAll?(oddP/oddAll*100).toFixed(0):0)+"% of the time. That alone predicts about "+guess.toFixed(1)+"%.";
+  // steps to make each prime, for counter A's own lamps
+  const pv=[1];for(let i=0;i<20;i++)pv.push(pv[i]*(A.top(A.endless?i:Math.min(i,A.lanesFor(0)-1))+1));
+  let t="";const lanesA=A.endless?99:A.lanesFor(0);
+  PR.slice(0,14).forEach(p=>{const bits=p.toString(2);let g=0,o=0,fits=bits.length<=lanesA;
+    for(let i=0;i<bits.length&&fits;i++){if((p>>i)&1){g+=pv[i];o+=pv[i]*A.top(i);}}
+    t+='<tr><th>'+p+'</th><td>'+bits+'</td><td>'+(fits?fmt(g):"can't: too few lanes")+'</td><td>'+(fits?fmt(o):"")+'</td></tr>';});
+  $("#stepRows").innerHTML=t;
+  $("#stepSay").textContent="For "+PRESETS[+selA.value].label+", a 1 in each lane is worth "+pv.slice(0,7).map(fmt).join(", ")+" steps, reading from the right. To light the green lamps in the shape of a prime, add up the worth of the lanes where the prime has a 1 in binary.";
+}
+[selA,selB,lampA,lampB,how].forEach(e=>e.addEventListener("change",mixDraw));mixDraw();
 draw(PRESETS[0]);
 })();

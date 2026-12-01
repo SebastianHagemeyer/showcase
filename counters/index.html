@@ -113,6 +113,93 @@
       <h3>...8 4 2 1 8 4 2 1, for ever</h3>
       <p>The lanes hold 2, 3, 5 and 9 values, over and over. However many lanes are added, the sizes only ever divide by 2, 3 and 5. <span id="s8421"></span></p>
     </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Fibonacci tops: ...8 5 3 2 1</h3>
+      <p>Each lane's top is the next Fibonacci number. <span id="sfib"></span></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The primes as tops: ...7 5 3 2</h3>
+      <p><span id="spt"></span></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>8 4 2 1 and 9 6 3 added together</h3>
+      <p>Lane by lane, the two tops are added: 1 + 3, 2 + 6, 4 + 9, 8 + 3 and so on. <span id="ssum"></span></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-mix">
+  <h2 id="h-mix">Reading the lamps as a number</h2>
+  <p>Feed a count into a counter, then read its row of lamps as a binary number: lit is 1, off is 0. Two counters can be overlaid by feeding both the same count and adding their lamp numbers. The idea to test: feed in n, and see whether the lamps give the nth prime, or any prime.</p>
+  <div class="tool">
+    <div class="row">
+      <label class="ctl" for="mixA">Counter</label>
+      <select class="pick" id="mixA"></select>
+      <select class="pick" id="lampA" aria-label="Lamps of the first counter"><option value="g">green lamps</option><option value="o">orange lamps</option><option value="ig">green, inverted</option><option value="io">orange, inverted</option></select>
+    </div>
+    <div class="row">
+      <label class="ctl" for="mixB">Overlaid with</label>
+      <select class="pick" id="mixB"></select>
+      <select class="pick" id="lampB" aria-label="Lamps of the second counter"><option value="g">green lamps</option><option value="o">orange lamps</option><option value="ig">green, inverted</option><option value="io">orange, inverted</option></select>
+      <select class="pick" id="mixHow" aria-label="How to combine"><option value="add">added</option><option value="xor">lit in one but not both</option></select>
+    </div>
+    <p id="mixSay" aria-live="polite"></p>
+    <p id="mixPrime"></p>
+  </div>
+  <div class="tblwrap countbox">
+    <table class="cmp">
+      <thead><tr><th>Count fed in</th><th>First lamps</th><th>Second lamps</th><th>Lamp number</th><th></th><th>The nth prime</th></tr></thead>
+      <tbody id="mixRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The lamps can't keep up with the primes</h3>
+      <p>A lane gives one lamp, so one bit. But a lane holds more than two values, so the count runs ahead of the lamps. After 100,000 steps the lamps of ...8 4 2 1 have only reached 511. The 100,000th prime is 1,299,709. Adding two, three or four lamp numbers doesn't close a gap that size, so past the first couple of counts no mix here can equal the nth prime.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>How often a lamp number is prime</h3>
+      <p>Across fourteen single counters and eight overlays, between 9% and 50% of lamp numbers were prime. Two things decide it: how often the right-hand lamp is lit (that makes the number odd) and how small the numbers stay. The line under the tool shows that sum for whatever you pick.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Some primes can never be made by an overlay</h3>
+      <p>Adding the green lamps of ...8 4 2 1 and ...9 6 3 never gives 5, 11 or 79, however long the counters run. A small lamp number needs a small count, and I tried every count small enough.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-steps">
+  <h2 id="h-steps">How many steps to make each prime</h2>
+  <p>Turn the idea round. Pick a prime, and ask how many steps the counter needs before its lamps first show that prime in binary. This uses the first counter chosen above.</p>
+  <p id="stepSay"></p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Prime</th><th>In binary</th><th>Steps until the green lamps show it</th><th>Steps until the orange lamps show it</th></tr></thead>
+      <tbody id="stepRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The step count has an exact formula</h3>
+      <p>Every prime can be made on a counter with enough lanes, and the number of steps is exact. On ...8 4 2 1 the lanes are worth 1, 2, 6, 30 and 270. 13 is 1101 in binary, so it takes 1 + 6 + 30 = 37 steps. For orange, each lane has to be full, so multiply each worth by the lane's top first.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>But the formula needs the prime first</h3>
+      <p>The step count is the prime's own binary digits read in the counter's place values. It's a translation of the prime, and it works the same for every number that isn't prime: 15 is 1111, so it takes 1 + 2 + 6 + 30 = 39 steps. The steps grow fast because the lanes do, not because of anything about primes.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Are these sequences known?</h3>
+      <p>Partly. "Read a number's binary digits in the primes counter" is in the public sequence database as <a href="https://oeis.org/A276156">A276156</a>. The green lamp number for a counter with tops 1, 2, 3, 4, 5 is there as <a href="https://oeis.org/A275727">A275727</a>. I didn't find the lamp numbers for ...8 4 2 1, the primes counter or the Fibonacci tops, or the step counts for the primes alone. Not finding them isn't proof they're new.</p>
+    </div>
   </div>
 </section>
 
@@ -164,7 +251,7 @@
 </section>
 
 <footer>
-  <p class="muted small">Everything on this page is worked out in your browser, on the numbers up to 100,000. None of it has been reviewed by a mathematician.</p>
+  <p class="muted small">Everything on this page is worked out in your browser, on the numbers up to 100,000. The lamp-number results were also run separately by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/counter_mix.py">tools/counter_mix.py</a>. None of it has been reviewed by a mathematician.</p>
 </footer>
 
 </div>
