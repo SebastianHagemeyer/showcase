@@ -293,3 +293,23 @@ table.pl.deep td{min-width:3.3rem}
 .rootlab{font:400 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.2rem 0 0}
 .kind{justify-self:start;font:400 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.1rem .55rem}
 .cmp td.nums{font-family:var(--mono);font-size:.85rem;overflow-wrap:anywhere}
+
+/* the fraction: one bar per row, and the fraction's two numbers as bits */
+.frows{display:grid;gap:.3rem}
+.frow{display:grid;grid-template-columns:3.4rem 1.5rem 9.5rem minmax(0,1fr) 5.4rem;gap:.6rem;align-items:center;font:400 .8rem var(--mono);font-variant-numeric:tabular-nums}
+.frow .fn{color:var(--muted)}
+.frow .fb{text-align:center;border:1px solid var(--edge);border-radius:4px;color:var(--muted)}
+.frow .fb.on{background:var(--best);border-color:var(--best);color:var(--on-cat)}
+.frow .fq{white-space:nowrap;color:var(--muted)}
+.frow .fp{text-align:right}
+.ftrack{position:relative;height:.9rem;background:var(--bg);border-left:1px solid var(--edge);border-radius:0 4px 4px 0}
+.ffill{height:100%;background:var(--best);border-radius:0 4px 4px 0}
+.fmark{position:absolute;top:-.3rem;bottom:-.3rem;width:0;border-left:2px dashed var(--fg)}
+@media (max-width:640px){.frow{grid-template-columns:3rem 1.4rem minmax(0,1fr) 4.9rem;gap:.45rem;font-size:.74rem}.frow .fq{display:none}}
+.fbits{display:grid;gap:.35rem;justify-content:start}
+.fbrow{display:grid;grid-template-columns:3.6rem repeat(10,1.55rem);align-items:center;gap:.25rem;font:400 .85rem var(--mono)}
+.fbrow .lab{text-align:right;padding-right:.4rem}
+.fbit{width:1.55rem;height:1.55rem;border-radius:50%;display:grid;place-items:center;font-size:.75rem;border:1px solid var(--edge);color:var(--muted)}
+.fbit.on{background:var(--c);border-color:transparent;color:var(--on-cat);font-weight:500}
+.fdiv{font:400 .78rem var(--mono);color:var(--muted);padding:.2rem 0 .2rem 3.85rem}
+@media (max-width:420px){.fbrow{grid-template-columns:3rem repeat(10,1.3rem);gap:.18rem}.fbit{width:1.3rem;height:1.3rem}.fdiv{padding-left:3.2rem}}

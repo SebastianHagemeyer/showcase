@@ -301,4 +301,37 @@ const FOUND666={"a":{"tested":20000,"primes":[{"index":2,"digits":1,"value":"2"}
   });
   $("#primeLede").textContent="I tested the first "+fmt(FOUND666.a.tested)+" rows of each family for primes, out to numbers about 6,000 digits long. The 666s have "+FOUND666.a.primes.length+" and the 357s have "+FOUND666.b.primes.length+".";
 })();
+/* ---------- the fraction ---------- */
+// Row n is the first n bits of 1010011010 repeated, so row n divided by 2^n homes in on
+// 0.1010011010 1010011010... in binary, which is exactly 666/1023 = 222/341.
+(function(){
+  const box=$("#fracRows"),bitsBox=$("#fracBits");if(!box||!bitsBox)return;
+  const TARGET=666/1023*100,SHOW=14;
+  let x=0n;
+  for(let n=1;n<=SHOW;n++){
+    const bit=bitAt("a",n-1);x=2n*x+BigInt(bit);
+    const pct=Number(x)/Math.pow(2,n)*100,row=h("div","frow",null,box);
+    h("span","fn","row "+n,row);
+    h("span","fb"+(bit?" on":""),String(bit),row).title="This row adds a "+bit;
+    h("span","fq",fmt(Number(x))+" / "+fmt(Math.pow(2,n)),row);
+    const tr=h("div","ftrack",null,row);
+    h("div","ffill",null,tr).style.width=pct.toFixed(3)+"%";
+    h("div","fmark",null,tr).style.left=TARGET.toFixed(3)+"%";
+    h("span","fp",pct.toFixed(4)+"%",row);
+    row.title="Row "+n+": "+fmt(Number(x))+" is "+pct.toFixed(4)+"% of "+fmt(Math.pow(2,n));
+  }
+  box.setAttribute("aria-label","The first "+SHOW+" rows as a share of the power of two above them. They start at 50% and close in on "+TARGET.toFixed(4)+"%.");
+  // further down the wall, worked out exactly with whole numbers
+  let y=0n;for(let n=1;n<=40;n++)y=2n*y+BigInt(bitAt("a",n-1));
+  const at40=Number(y*10n**14n/(1n<<40n))/1e12;
+  $("#fracSum").textContent="The target is "+TARGET.toFixed(10)+"%. Row "+SHOW+" is already at "+(Number(x)/Math.pow(2,SHOW)*100).toFixed(4)+"%, and row 40 is at "+at40.toFixed(10)+"%. What's left of the gap is always smaller than one step of the row you're on, and a step halves with every row. The bar never overshoots.";
+  // the two numbers of the fraction as bits, before and after dividing by 3
+  const line=(label,n,cls)=>{
+    const r=h("div","fbrow "+cls,null,bitsBox);h("span","lab",label,r);
+    n.toString(2).padStart(10,"0").split("").forEach(b=>h("span","fbit"+(b==="1"?" on":""),b,r));
+  };
+  line("666",666,"pA");line("1,023",1023,"pB");
+  h("div","fdiv","divide both by 3",bitsBox);
+  line("222",222,"pA");line("341",341,"pB");
+})();
 })();

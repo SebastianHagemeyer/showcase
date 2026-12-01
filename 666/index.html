@@ -59,6 +59,18 @@
       <p>Every row is about 65.1% of the power of two just above it. The exact fraction is 666 over 1,023, which cancels down to 222 over 341. And 341 is a 0101 number: 101010101.</p>
     </div>
   </div>
+  <div class="tool" id="fracTool">
+    <h3>Homing in on the fraction</h3>
+    <p>Each bar is one row: how much of the power of two above it the number fills. The dashed line is 222 over 341. A 1 bit nudges the bar up. A 0 bit leaves it where it is.</p>
+    <div class="frows" id="fracRows" role="img"></div>
+    <p id="fracSum"></p>
+    <h3>Why it's a fraction at all</h3>
+    <p>It works like recurring decimals. 0.666... going on for ever is 6 over 9. In binary, 1010011010 going on for ever is 666 over 1,023, and 1,023 is ten ones in a row: the binary version of 999.</p>
+    <h3>Cancelling it down</h3>
+    <p>Both numbers divide by 3. Ten ones divided by 3 leaves the 0101 pattern, because 3 times 0101010101 fills every gap.</p>
+    <div class="fbits" id="fracBits" role="img" aria-label="666 is 1010011010 and 1,023 is 1111111111. Divide both by 3: 222 is 0011011110 and 341 is 0101010101."></div>
+    <p class="muted small">Same trick as 3 &times; 21 = 63 on the <a href="../signal/">signal page</a>, where 010101 times 3 becomes 111111.</p>
+  </div>
 </section>
 
 <section aria-labelledby="h-ends">
