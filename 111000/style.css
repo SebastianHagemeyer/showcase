@@ -258,3 +258,16 @@ a{color:inherit;text-underline-offset:.2em}
 .loopchips{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .45rem;font:400 .95rem var(--mono);color:var(--muted)}
 .loopchips .d{font-size:1.15rem}
 @media (max-width:820px){.loops2{grid-template-columns:minmax(0,1fr)}}
+
+/* place by place */
+.places{display:grid;gap:1rem;min-width:0}
+.plgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem 2.5rem}
+.plbox{display:grid;gap:.5rem;min-width:0}
+.plbox h4{margin:0;font:500 .82rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.pA{--c:var(--best)} .pB{--c:var(--good)}
+.plwrap{overflow-x:auto}
+table.pl{border-collapse:separate;border-spacing:2px;width:100%;min-width:21rem;font:400 .78rem var(--mono);font-variant-numeric:tabular-nums}
+table.pl th{font-weight:400;color:var(--muted);text-align:center;padding:.2rem .1rem}
+table.pl th.rl{text-align:left;white-space:nowrap;padding-right:.5rem}
+table.pl td{text-align:center;padding:.4rem .1rem;border-radius:4px;color:var(--fg);background:color-mix(in srgb,var(--c) var(--k,0%),transparent)}
+@media (max-width:820px){.plgrid{grid-template-columns:minmax(0,1fr)}}

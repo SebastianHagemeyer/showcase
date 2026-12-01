@@ -202,4 +202,39 @@ document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",(
   draw();
 }));
 draw();
+
+/* ---------- place by place ---------- */
+// How often each digit lands in each place, counted from the end. Only the last five digits
+// matter here, so the numbers are tracked modulo 100,000, where every family runs in a cycle.
+// Tallying whole cycles (CYCLE numbers, after skipping the start) gives the exact long-run split.
+(function(){
+  const box=$("#places");if(!box)return;
+  const M=100000,SKIP=60,CYCLE=7500,ROWS=["last","2nd last","3rd last","4th last","5th last"];
+  const fams=[{cls:"pA",title:"The 000111s",seeds:[1,3,7],chain:false,step:x=>(64*x+7)%M},
+    {cls:"pB",title:"The 111000s",seeds:[8,24,56],chain:false,step:x=>(64*x+56)%M}];
+  const notes=[];
+  fams.forEach(f=>{
+    const t=f.seeds.slice();
+    while(t.length<SKIP+CYCLE)t.push(f.step(f.chain?t[t.length-1]:t[t.length-f.seeds.length]));
+    const cyc=t.slice(SKIP),wrap=h("div","plbox "+f.cls,null,box);
+    h("h4",null,f.title,wrap);
+    const tb=h("table","pl",null,h("div","plwrap",null,wrap)),hr=h("tr",null,null,h("thead",null,null,tb));
+    h("th","rl","place",hr);for(let d=0;d<10;d++)h("th",null,String(d),hr);
+    const body=h("tbody",null,null,tb),uneven=[];
+    ROWS.forEach((name,i)=>{
+      const c=new Array(10).fill(0),p=Math.pow(10,i);
+      cyc.forEach(x=>{c[Math.floor(x/p)%10]++;});
+      const sh=c.map(v=>v/cyc.length*100),mx=Math.max.apply(null,sh);
+      if(mx-Math.min.apply(null,sh)>0.005)uneven.push(name);
+      const tr=h("tr",null,null,body);h("th","rl",name,tr);
+      sh.forEach(v=>{const td=h("td",null,String(Number(v.toFixed(2))),tr);td.style.setProperty("--k",(v/Math.max(mx,25)*70).toFixed(1)+"%");});
+    });
+    // say only what the five rows show: deeper places are not worked out here
+    const list=uneven.length>1?uneven.slice(0,-1).join(", ")+" and "+uneven[uneven.length-1]:uneven[0];
+    notes.push(f.title+": "+(!uneven.length?"exactly even in all five places."
+      :"uneven in the "+list+" place"+(uneven.length>1?"s":"")+(uneven.length<5?", and exactly 10% each in the other"+(uneven.length<4?"s":"")+" shown.":".")
+       +(uneven[uneven.length-1]==="5th last"?" It fades as you go in, but it hasn't stopped by the fifth place.":"")));
+  });
+  $("#placesNote").textContent=notes.join(" ");
+})();
 })();
