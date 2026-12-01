@@ -12,10 +12,10 @@ const root=n=>{const r=Number(n%9n);return r===0?9:r;};
 
 /* ---------- the count ---------- */
 // Slider stops. Counting is done lazily, only as far as the slider has been dragged,
-// because the numbers get long: the 5,000th has about 3,000 digits.
+// because the numbers get long: the 10,000th has about 6,000 digits.
 // Each number is kept as a list of 7-digit chunks (lowest first), so the next one
 // (4x + 1 or 4x + 2) and its digit count are plain arithmetic. BigInt-to-text was far too slow here.
-const STOPS=[10,20,30,40,50,60,70,80,90,100,150,200,250,300,400,500,750,1000,1500,2000,3000,4000,5000];
+const STOPS=[10,20,30,40,50,60,70,80,90,100,150,200,250,300,400,500,750,1000,1500,2000,3000,4000,5000,7500,10000];
 const FAM={a:{add:1,q:[1]},b:{add:2,q:[2]}};
 ["a","b"].forEach(k=>{const f=FAM[k];f.all=new Array(10).fill(0);f.last=new Array(10).fill(0);f.A=[];f.L=[];});
 function need(n){
@@ -41,6 +41,7 @@ function drawShare(n){
   const c=counts(dView,n),tot=Math.max(1,c.reduce((x,y)=>x+y,0)),rows=[];
   for(let d=0;d<10;d++)rows.push({d:d,c:c[d],s:c[d]/tot*100});
   rows.sort((p,q)=>q.s-p.s||p.d-q.d);
+  const dp=rows[0].s-rows[9].s<0.5?3:2; // show a third decimal once the digits are this close
   const box=$("#diff");box.textContent="";
   setHead("← under 10%","over 10% →","count");
   rows.forEach(r=>{
@@ -48,12 +49,12 @@ function drawShare(n){
     h("span","d c-"+CAT[r.d],String(r.d),row);
     const v=r.s-10,tr=h("div","track c-"+CAT[r.d],null,row),w=(Math.min(1,Math.abs(v)/3)*28).toFixed(2);
     if(Math.abs(v)>0.004){const bar=h("div","bar "+(v>0?"pos":"neg"),null,tr);bar.style.width=w+"%";}
-    const val=h("span","val",r.s.toFixed(2)+"%",tr);
+    const val=h("span","val",r.s.toFixed(dp)+"%",tr);
     if(v>=0)val.style.left="calc(50% + "+w+"% + 7px)";else val.style.right="calc(50% + "+w+"% + 7px)";
     h("span","cnt",String(r.c),row);
     row.title="Digit "+r.d+": "+r.c+" of "+tot+" digits";
   });
-  $("#diffSum").textContent="In the "+(dView==="a"?"0101":"1010")+" family, "+rows[0].d+" is the most common digit ("+rows[0].s.toFixed(2)+"%) and "+rows[9].d+" the least ("+rows[9].s.toFixed(2)+"%). An even split would be 10% each. The bars use a fixed scale, so they shrink as the counts even out.";
+  $("#diffSum").textContent="In the "+(dView==="a"?"0101":"1010")+" family, "+rows[0].d+" is the most common digit ("+rows[0].s.toFixed(dp)+"%) and "+rows[9].d+" the least ("+rows[9].s.toFixed(dp)+"%). An even split would be 10% each. The bars use a fixed scale, so they shrink as the counts even out.";
 }
 const sgn=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v);
 function counts(k,n){const A=FAM[k].A[n-1],L=FAM[k].L[n-1];return dMode==="all"?A:dMode==="last"?L:A.map((v,i)=>v-L[i]);}
