@@ -88,7 +88,7 @@ function bars(box,rows,label){
 /* ---------- the full list ---------- */
 (function(){
   const box=$("#plist"),status=$("#plistStatus");if(!box)return;
-  let mode="all";
+  let mode="all",base="dec";
   function draw(){
     box.textContent="";
     const frag=document.createDocumentFragment();let n=0;
@@ -97,8 +97,9 @@ function bars(box,rows,label){
       if(mode==="fam"&&!fam)return;
       if(mode==="happy"&&!hp)return;
       n++;
-      const s=h("span",fam?"pf":null,String(p),frag);
-      if(fam)s.title=p+" is in "+(fam.length>1?"these families: ":"the family ")+fam.join(", ");
+      const s=h("span",fam?"pf":null,base==="bin"?p.toString(2):String(p),frag);
+      if(base==="bin"&&!fam)s.title=p+" in ordinary digits";
+      if(fam)s.title=(base==="bin"?p+" in ordinary digits. It":p)+" is in "+(fam.length>1?"these families: ":"the family ")+fam.join(", ");
       frag.appendChild(document.createTextNode(" "));
     });
     box.appendChild(frag);box.scrollTop=0;
@@ -106,6 +107,11 @@ function bars(box,rows,label){
       :mode==="fam"?fmt(n)+" primes up to 100,000 that are in at least one family."
       :fmt(n)+" happy primes up to 100,000. The highlighted ones are in a family.";
   }
+  document.querySelectorAll("[data-shown]").forEach(b=>b.addEventListener("click",()=>{
+    base=b.dataset.shown;
+    document.querySelectorAll("[data-shown]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    draw();
+  }));
   document.querySelectorAll("[data-list]").forEach(b=>b.addEventListener("click",()=>{
     mode=b.dataset.list;
     document.querySelectorAll("[data-list]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));

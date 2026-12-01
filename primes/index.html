@@ -43,6 +43,14 @@
         <button type="button" data-list="happy" aria-pressed="false">happy primes</button>
       </div>
     </div>
+    <div class="row">
+      <span class="ctl">Write as</span>
+      <div class="seg" role="group" aria-label="How to write the primes">
+        <button type="button" data-shown="dec" aria-pressed="true">ordinary digits</button>
+        <button type="button" data-shown="bin" aria-pressed="false">binary</button>
+      </div>
+      <a class="muted small" href="primes-to-100000.txt" download>Download the full list (both forms)</a>
+    </div>
     <div class="plist" id="plist" tabindex="0" role="region" aria-label="The list of primes. Scroll for more."></div>
     <p class="muted small" id="plistStatus" aria-live="polite"></p>
   </div>
