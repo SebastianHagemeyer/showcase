@@ -253,6 +253,53 @@
   <p class="muted small">Counts are from tools/shift_search.py in this site's code.</p>
 </section>
 
+<section aria-labelledby="h-minus">
+  <h2 id="h-minus">Subtracting from the strongest signal</h2>
+  <p>I took the two strongest signals, 0101 and 1010, and subtracted every other family from them, row by row, for the first 2,000 rows. Most of it comes out ordinary. Four things don't.</p>
+  <div class="tool">
+    <div class="mixbits"><div class="fbits" role="img" aria-label="1010101010 is 682. 1010011010 is 666. Take one from the other and 0000010000 is left, which is 16.">
+      <div class="fbrow pA"><span class="lab">1010</span><span class="cells"><span class="fbit on">1</span><span class="fbit">0</span><span class="fbit on">1</span><span class="fbit">0</span><span class="fbit on">1</span><span class="fbit">0</span><span class="fbit on">1</span><span class="fbit">0</span><span class="fbit on">1</span><span class="fbit">0</span></span><span class="bval">682</span></div>
+      <div class="fbrow pB"><span class="lab">666s</span><span class="cells"><span class="fbit on">1</span><span class="fbit">0</span><span class="fbit on">1</span><span class="fbit">0</span><span class="fbit">0</span><span class="fbit on">1</span><span class="fbit on">1</span><span class="fbit">0</span><span class="fbit on">1</span><span class="fbit">0</span></span><span class="bval">666</span></div>
+      <div class="fdiv">take the bottom row away from the top row</div>
+      <div class="fbrow pR"><span class="lab">result</span><span class="cells"><span class="fbit">0</span><span class="fbit">0</span><span class="fbit">0</span><span class="fbit">0</span><span class="fbit">0</span><span class="fbit on">1</span><span class="fbit">0</span><span class="fbit">0</span><span class="fbit">0</span><span class="fbit">0</span></span><span class="bval">16</span></div>
+    </div></div>
+    <p class="muted small">Row 10 of each wall. On row 20 the answer is 00000100000000010000, and on row 30 it's the same again with one more copy.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>666 is the strongest signal, minus 16</h3>
+      <p>Ten bits of 1010 make 682, and 682 take away 666 is 16. That's one single bit. Carry on down the walls and the 1010 signal minus the 666s is one 1 bit every ten places and nothing else. So the 666 family is the strongest signal with one small dent in every ten bits.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>357 is the other signal, plus 16</h3>
+      <p>Ten bits of 0101 make 341, and 341 plus 16 is 357. The same single bit, the other way round. As fractions it's two thirds take away 16 over 1,023, and one third plus 16 over 1,023.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Take the weakest from the strongest and the strongest is still there</h3>
+      <p>10101 minus 10001 is 00100. 1010101 minus 1000001 is 0010100. Knock the two end bits off the signal and what's left is the same signal, four bits shorter, sitting in the middle: 4, 20, 84, 340, which is 4 times 1, 5, 21, 85.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Thirds minus ninths are still ninths</h3>
+      <p>Subtract the three-on, three-off walls from the signal and the answer is three on, three off again: row 16 comes out as 11100011100011. Two thirds minus one ninth is five ninths, and one third minus one ninth is two ninths.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The signal survives almost everything</h3>
+      <p>Subtract the 97s, 67s, 101s or 010s and the middle of the answer still reads 10101010. Those families only have a bit or two at each end, so that's all they can change.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>No jackpot of primes</h3>
+      <p>Half the subtractions are always even. The best of the rest is 0101 minus the 010s, with 27 primes in 2,000 rows where ordinary numbers that size would give about 19. Everything else is at or below chance.</p>
+    </div>
+  </div>
+  <p class="muted small">From tools/signal_minus.py in this site's code.</p>
+</section>
+
 <section aria-labelledby="h-proof">
   <h2 id="h-proof">What can actually be proved</h2>
   <p>The endings of these families clearly aren't random, so it's fair to ask whether that gives a proof of something. It does. Here's what can be proved, and where it stops.</p>
