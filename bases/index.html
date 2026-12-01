@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bases 0, 1, 2 and 8</title>
+<meta name="description" content="Tally marks, binary and base 8: how a row of strokes read in another base turns into the families, and which base 8 digits each family can ever use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Bases 0, 1, 2 and 8</p>
+  <h1>Nothing, strokes, bits <em>and eights</em></h1>
+  <p class="lede">A base is how many different digits you're allowed. This page takes the four that matter most here: base 0, which can't write anything, base 1, which is tally marks, base 2, where every family on this site lives, and base 8, which reads those families straight off.</p>
+</header>
+
+<section aria-labelledby="h-four">
+  <h2 id="h-four">Four bases</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 0 doesn't exist</h3>
+      <p>Base 10 has ten digits, base 2 has two. Base 0 would have none. With no digits you can't write any number, not even zero. It's the blank page before the first mark.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 1 is tally marks</h3>
+      <p>One digit: a stroke. There's no zero and no places, so nothing carries. The number is simply how many strokes there are. Seven is |||||||.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 2 is the first base with a zero</h3>
+      <p>Two digits, on and off. This is the first base where the position of a digit matters, and it's where all the families are built: 0101, 000111 and the rest are patterns of bits.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 8 is base 2, read three bits at a time</h3>
+      <p>8 is 2 &times; 2 &times; 2, so each base 8 digit stands for exactly three bits. Nothing gets mixed up on the way. 8 itself is written 10.</p>
+    </div>
+  </div>
+
+  <div class="tool">
+    <h3>One number, four ways</h3>
+    <div class="row">
+      <label class="ctl" for="num">Number</label>
+      <input class="inp" id="num" type="number" min="1" max="144" value="21" inputmode="numeric">
+      <button type="button" class="btn sm" data-n="7">7</button>
+      <button type="button" class="btn sm" data-n="21">21</button>
+      <button type="button" class="btn sm" data-n="42">42</button>
+      <button type="button" class="btn sm" data-n="73">73</button>
+      <button type="button" class="btn sm" data-n="97">97</button>
+      <button type="button" class="btn sm" data-n="144">144</button>
+    </div>
+    <dl class="ways">
+      <div><dt>Base 0</dt><dd id="w0">can't be written</dd></div>
+      <div><dt>Base 1</dt><dd><span class="tally" id="w1"></span></dd></div>
+      <div><dt>Base 2</dt><dd id="w2"></dd></div>
+      <div><dt>Base 8</dt><dd id="w8"></dd></div>
+      <div><dt>Base 10</dt><dd id="w10"></dd></div>
+    </dl>
+    <h3>The same strokes, laid out as rectangles</h3>
+    <div class="rects" id="rects"></div>
+    <p id="rectSay" aria-live="polite"></p>
+    <p class="muted small">Numbers from 1 to 144.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>In base 1, a prime is a tally that won't make a rectangle</h3>
+      <p>Twelve strokes can be stacked as 2 rows of 6 or 3 rows of 4. Seven strokes can only sit in one line. That's the whole meaning of "prime", and it's the only pattern base 1 has: with a single digit there's nothing to look at except the length.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Every other base hides that picture</h3>
+      <p>Write 91 in ordinary digits and nothing about it says 7 rows of 13. Bigger bases make numbers short to write and hard to see into. That trade is why primes are easy to define and hard to find.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-tally">
+  <h2 id="h-tally">Read the tally in another base and the families appear</h2>
+  <p>Take a row of strokes and, instead of counting them, read them as digits. Three strokes, 111, is 3 in base 1. Read in base 2 it's 7. Read in base 4 it's 21. Read in base 8 it's 73. Several of the families turn out to be nothing more than a tally read in the right base.</p>
+  <div class="tblwrap">
+    <table class="cmp" id="tallyTable">
+      <thead><tr><th>Read in</th><th>1, 11, 111, 1111, 11111 become</th><th>Which is</th><th>Lengths that give a prime</th></tr></thead>
+      <tbody id="tallyRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="tallyNote"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>0101 is a tally read in base 4</h3>
+      <p>1, 5, 21, 85, 341 are 1, 11, 111, 1111, 11111 in base 4. The 1010 family is the same thing doubled. So the strongest signals on this site are base 1 wearing a base 4 coat.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The same shape at every scale</h3>
+      <p>A tally read in base 64 gives 1, 65, 4161. Written in base 8 those are 1, 101, 10101: the 0101 pattern again, one level up. Multiply by 7 and you get 7, 707, 70707, a thread of the 000111s.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">known result</span>
+      <h3>Bases that are powers of two get one prime at most</h3>
+      <p>Base 4 gives only 5. Base 8 gives only 73. Base 16 gives only 17. Base 32 and base 64 give none. In these bases any longer tally splits into smaller pieces, the way a 0101 number splits in two. Base 9 gives none for the same reason, because 9 is 3 &times; 3. Base 2 itself is the exception, and its primes are the record holders.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Other bases keep producing primes, rarely</h3>
+      <p>Base 10 gives a prime at lengths 2, 19, 23, 317 and 1,031. Base 3 and base 5 are a little more generous. Nobody knows whether any of these lists ends.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-oct">
+  <h2 id="h-oct">The first 100,000 numbers of each family, counted in base 8</h2>
+  <p>On the other pages the first 100,000 numbers of every family are written in ordinary digits and tallied, and each digit comes out within a whisker of 10%. Here is the same count with the numbers written in base 8.</p>
+  <div class="tblwrap">
+    <table class="cmp" id="octTally">
+      <thead><tr><th>Family</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+      <tbody id="octRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="octNote"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 10 flattens everything. Base 8 flattens nothing.</h3>
+      <p>In ordinary digits every family looks the same from a distance: ten digits, 10% each. In base 8 each family has its own fingerprint, and most use only one or two digits.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The 666s are 2 and 5 at 30% each</h3>
+      <p>The ten bits of 666, sent three times, read 5152465232 in base 8. That's three 5s, three 2s and one each of 1, 3, 4 and 6. The balance pair 2 and 5 carry 60% of it, and 0 and 7 never appear.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The 67s, 97s and 101s are almost all zeros</h3>
+      <p>Each is a power of two with a small number added, so in base 8 it's one digit at the front, one at the back and zeros between. The 010s are the reverse: almost all 7s.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Why base 10 hides it</h3>
+      <p>10 is 2 &times; 5. The 2 fits the bits. The 5 doesn't, and it stirs every digit except the last few. All the loops, endings and fading echoes on the other pages come from that 5. The <a href="../proofs/">proofs</a> are really proofs about powers of 5.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-can">
+  <h2 id="h-can">Which base 8 digits a family can ever use</h2>
+  <p>A base 8 digit is three bits, so the question is which groups of three bits the pattern can produce.</p>
+  <div class="tblwrap">
+    <table class="cmp plain">
+      <thead><tr><th>Family</th><th>Digits past the front</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><th>0101 and 1010</th><td class="nums">2 5</td><td>The bits take turns, so three in a row are 010 or 101.</td></tr>
+        <tr><th>000111s and 111000s</th><td class="nums">0 7</td><td>Three off is 0 and three on is 7.</td></tr>
+        <tr><th>101s, 67s and 97s</th><td class="nums">0, then one last digit</td><td>A power of two is a single bit, and the small number added only reaches the last digit.</td></tr>
+        <tr><th>010s</th><td class="nums">7, then a 6</td><td>A power of two minus 2 is a run of ones ending in a zero.</td></tr>
+        <tr><th>666s and 357s</th><td class="nums">1 2 3 4 5 6</td><td>The pattern never has three equal bits in a row, so 000 and 111 can't happen. Never a 0, never a 7.</td></tr>
+        <tr><th>Fibonacci family</th><td class="nums">0 1 2 4</td><td>Past 5, Fibonacci numbers are at least three apart, so no group of three bits holds two 1s.</td></tr>
+        <tr><th>Prime family</th><td class="nums">0 1 2 4 5</td><td>Past 3, primes are never next-door neighbours, so no 3, 6 or 7. A 5 is 101: a pair of twin primes caught in one digit.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Each row is checked against the first 100,000 numbers of the family: these are the only digits found past the first four.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>1, 2 and 4 are single bits</h3>
+      <p>In base 8 the digits 1, 2 and 4 are 001, 010 and 100: one bit each. Any family whose 1s are spread thin, like the Fibonacci family, ends up written in nothing but 0, 1, 2 and 4.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>7 is three bits on, and 0 is three bits off</h3>
+      <p>They're the two extremes, full and empty. The 666s avoid both for ever. The 000111s use nothing else.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">The primes, base by base</h2>
+  <div class="tblwrap">
+    <table class="cmp plain">
+      <thead><tr><th>Base</th><th>What a prime looks like</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><th>1</th><td>A tally that can't be laid out as a rectangle.</td><td>the definition</td></tr>
+        <tr><th>2</th><td>Past 2, it ends in 1. Nothing more can be read off the bits.</td><td>proved</td></tr>
+        <tr><th>3</th><td>Past 3, it ends in 1 or 2 and has an odd number of 1s.</td><td>proved</td></tr>
+        <tr><th>8</th><td>Past 2, it ends in 1, 3, 5 or 7. Past 7, its digits never add up to a multiple of 7.</td><td>proved</td></tr>
+        <tr><th>10</th><td>Past 5, it ends in 1, 3, 7 or 9. Past 3, its digital root is never 3, 6 or 9.</td><td>proved</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>The digital root of a prime, base by base</h3>
+  <p>Add up a number's digits, then add up the digits of the answer, and keep going until one digit is left. That's the digital root, and it can be done in any base.</p>
+  <div class="tblwrap">
+    <table class="cmp plain" id="rootTable">
+      <thead><tr><th>Base</th><th>Roots a prime can have</th><th>How the primes up to 100,000 split</th><th>The odd ones out</th></tr></thead>
+      <tbody id="rootRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="rootNote"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>In base 3, every prime past 2 boils down to 1</h3>
+      <p>In base 3 the digital root only says whether a number is odd or even: odd numbers come to 1 and even numbers come to 2. Every prime past 2 is odd. So the whole list of primes, written in base 3 and added up, is 1, 1, 1, 1 without end. The single exception is 2.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The rule for every base</h3>
+      <p>In base b the digital root is what's left after dividing by b &minus; 1. A prime can't share a factor with b &minus; 1, so its root can't either. Base 10 has 9, so no 3, 6 or 9. Base 8 has 7, so no 7. Base 3 has 2, so no 2. Base 7 has 6, so only 1 and 5.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>7 does in base 8 what 9 does in base 10</h3>
+      <p>In ordinary digits, adding up the digits tells you whether a number divides by 9 or 3. In base 8 the same trick tells you whether it divides by 7. So a prime past 7 never has base 8 digits adding to a multiple of 7.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>No base makes the primes easy</h3>
+      <p>Each base rules out a few endings and a few digit sums, and that's all. Base 1 shows exactly what a prime is and takes for ever to write. The others are quick to write and show almost nothing. The <a href="../primes/">primes page</a> has the full lists in base 2, 3, 8 and 10.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The counts on this page come from base8_study.py in the tools folder of the site's code. Tallies were tried up to 2,000 strokes long in each base, and the primes found are probable primes, each passing ten rounds of a standard test.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

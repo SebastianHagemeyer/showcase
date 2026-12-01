@@ -45,6 +45,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **The Formulas** (`formulas/`): a closed formula for every family and mix,
   each one checked in the browser against the pattern built bit by bit.
 
+- **Bases 0, 1, 2 and 8** (`bases/`): tally marks, binary and base 8. A tally read
+  in base 4 is the 0101 family, the families counted in base 8, and which base 8
+  digits each family can ever use. Data from `tools/base8_study.py`.
+
 - **The Proofs** (`proofs/`): the written-out, dated proofs: the 97s are level
   past the last digit, the 67s past the second place, every "power of two plus c"
   family stops at the bit length of c, and the 0101 and 1010 echo never stops.
