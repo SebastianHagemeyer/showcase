@@ -104,6 +104,51 @@
       <p>It says where a prime can't be, and how many to expect among the hours left. It doesn't say which live hour gets the next one. On the live hours the primes land with no pattern I can find: I tested counting, registers, groups of two, three and four, and mirrored blocks on the order of the two families, and each one failed on fresh data.</p>
     </div>
   </div>
+  <h3 id="h-clockoct">The dead hours, seen in base 8</h3>
+  <p>A base 8 digit is three bits. So a power of two is a 1, a 2 or a 4 followed by zeros, and a 67s number is that with a 3 on the end: 67 is 103, 131 is 203, 259 is 403. The front digit goes round 1, 2, 4 as the power climbs.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Front digit 4 means a multiple of 7</h3>
+      <p>In base 8, adding up the digits keeps the remainder by 7, the way adding digits in base 10 keeps the remainder by 9. A 67s number starting with 4 has digits adding to 4 + 3 = 7, so it divides by 7. That is every &divide;7 box on the clock above, a third of all the hours. 259 is 403, and 259 is 7 &times; 37.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Every known prime starts with 1 or 2</h3>
+      <p>Of the 58 known 67s primes, 37 start with 1 in base 8 and 20 start with 2. The one left over is 7 itself, which is just the digit 7. The live hours split 13 to 9 the same way, which forecasts about 34 and 23, so the lean towards 1 is roughly what the clock predicts.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The 97s do the same thing</h3>
+      <p>A 97s number in base 8 starts 3, 6 or 14, then zeros, then a 1. Front digit 6 gives 6 + 1 = 7, so those are its &divide;7 hours. 49 is 61 in base 8.</p>
+    </div>
+  </div>
+  <p>The other dead hours work the same way. Group the bits in a different size and look at the front digit.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Divides by</th><th>Group the bits in</th><th>Front digit that kills it</th><th>Because</th><th>Hours removed</th></tr></thead>
+      <tbody>
+        <tr><th>7</th><td>threes (base 8)</td><td>4</td><td>4 + 3 = 7</td><td>1 in 3</td></tr>
+        <tr><th>5</th><td>fours (base 16)</td><td>2</td><td>2 + 3 = 5</td><td>1 in 4</td></tr>
+        <tr><th>11</th><td>tens (base 1,024)</td><td>8</td><td>8 + 3 = 11</td><td>1 in 10</td></tr>
+        <tr><th>13</th><td>twelves (base 4,096)</td><td>1,024</td><td>1,024 + 3 = 1,027 = 13 &times; 79</td><td>1 in 12</td></tr>
+        <tr><th>61</th><td>sixties</td><td>2<sup>36</sup></td><td>2<sup>36</sup> + 3 = 61 &times; 523 &times; 2,154,013</td><td>1 in 60</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The family rules out its own later members</h3>
+      <p>5, 7 and 11 are the first three 67s: 2 + 3, 4 + 3 and 8 + 3. Each one divides a whole lane of the numbers that come after it. The next members do it too, on longer cycles: 19 divides every 18th one from power 4, and 67 divides every 66th from power 6. None of the 58 known primes sits on a lane started by an earlier one.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The whole clock in one line</h3>
+      <p>Hour h is dead exactly when 2<sup>h</sup> + 3 shares a factor with 2<sup>60</sup> &minus; 1. I ran that for all 60 hours and it gives the same 22 live hours as the boxes above.</p>
+    </div>
+  </div>
+  <p class="muted small">This explains the dead hours completely. It doesn't pick out which live hour holds the next prime. Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/clock_octal.py">tools/clock_octal.py</a>.</p>
 </section>
 
 <section aria-labelledby="h-b3">
