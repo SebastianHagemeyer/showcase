@@ -74,8 +74,8 @@ const pct=v=>(v*100).toFixed(1)+"%";
   $("#eq5").textContent="primes among the first N rows  ≈  N ÷ log2(0.35 × N)        bits added per step  ≈  log2(0.35 × row)";
   g.marks.forEach(m=>{const tr=h("tr",null,null,tb);h("th",null,fmt(m.rows),tr);h("td",null,fmt(m.primes),tr);h("td",null,fmt(Math.round(m.predicted)),tr);h("td",null,String(m.sixty7),tr);});
   $("#n5").textContent="It begins "+g.first.slice(0,9).map(fmt).join(", ")+". In bits: "+g.start.slice(0,48)+"... Grown to "+fmt(g.top)+" bits it has "+fmt(g.primes)+" primes, found with "+fmt(g.tests)+" primality tests. The formula column adds up one prime per log2(0.35 × row) rows.";
-  const b=g.bands.filter(x=>x.steps>=20);
-  $("#c5").textContent="A number with n bits is prime about once in every 0.35 × n odd tries, so about log2(0.35 × n) bits have to be added each time. "+b.map(x=>"Between rows "+fmt(x.lo)+" and "+fmt(x.hi)+" the family added "+x.mean_added.toFixed(1)+" bits a step where the formula says "+x.predicted.toFixed(1)).join(". ")+". It runs a little under the formula because it takes the first prime it meets, not an average one.";
+  const b=g.bands.filter(x=>[100,1000,3000].includes(x.lo));
+  $("#c5").textContent="A number with n bits is prime about once in every 0.35 × n odd tries, so about log2(0.35 × n) bits have to be added each time. "+b.map(x=>"Between rows "+fmt(x.lo)+" and "+fmt(x.hi)+" the family added "+x.mean_added.toFixed(1)+" bits a step where the formula says "+x.predicted.toFixed(1)).join(". ")+". It runs a touch under the formula because it stops at the first prime it meets.";
 })();
 
 /* ---------- 6. the mirror ---------- */
