@@ -335,4 +335,50 @@ const TOP=100000;
   $("#clockEven").textContent="Of the "+la+" live hours on each clock, 14 are even and 8 are odd. So primes should favour even powers about 64 to 36. They do: "+a.even+" of the "+a.known+" known 67s primes have an even power, and "+b.even+" of the "+b.known+" 97s primes.";
   $("#clockCast").textContent="Sieving every power from 40 to "+fmt(C.limit)+" with all the primes under "+fmt(C.sieve)+" leaves "+(a.survivors/a.rows*100).toFixed(1)+"% of them standing. Those survivors should hold about "+a.expected+" primes for the 67s, and they hold "+a.found+". For the 97s it's "+b.expected+" expected and "+b.found+" found, which is on the low side: about a 1 in 20 shortfall.";
 })();
+
+// How many bits the nth prime has. PI2[b] is how many primes are below 2 to the b (from tools/prime_bits.py).
+(function(){
+  // PI2[1] is 0 here, not 1: the prime 2 is itself 2 to the 1, and it has two bits.
+  const PI2=[0,0,2,4,6,11,18,31,54,97,172,309,564,1028,1900,3512,6542,12251,23000,43390,82025,155611,295947,564163,1077871,2063689,3957809,7603553,14630843,28192750,54400028,105097565,203280221,393615806,762939111,1480206279,2874398515];
+  const TOP=2097152,cr=new Uint8Array(TOP+1),BP=[];
+  for(let i=2;i<=TOP;i++){if(!cr[i]){BP.push(i);for(let j=i*i;j<=TOP;j+=i)cr[j]=1;}}
+  const N=100000,bl=x=>x.toString(2).length;
+  const guess=n=>n<6?[2,3,5,7,11][n-1]:n*(Math.log(n)+Math.log(Math.log(n))-1);
+  const bandOf=n=>{for(let b=2;b<PI2.length;b++)if(n<=PI2[b])return b;return 0;};
+  // the table
+  const rows=$("#bitRows");
+  for(let b=2;b<PI2.length;b++){
+    const from=PI2[b-1]+1,to=PI2[b],cnt=to-from+1,prev=PI2[b-1]-PI2[b-2];
+    const tr=document.createElement("tr");
+    const ends=to<=BP.length?fmt(BP[from-1])+" to "+fmt(BP[to-1]):"";
+    tr.innerHTML="<th>"+b+"</th><td>"+fmt(from)+" to "+fmt(to)+"</td><td>"+fmt(cnt)+"</td><td>"+(b>4?(cnt/prev).toFixed(2):"")+"</td><td>"+ends+"</td>";
+    rows.appendChild(tr);
+  }
+  // live checks on the first 100,000
+  let table=0,right=0,ex={},lastOdd=0;
+  for(let n=1;n<=N;n++){
+    const b=bl(BP[n-1]);
+    if(bandOf(n)===b)table++;
+    if(bl(Math.floor(guess(n)))===b)right++;
+    const e=b-bl(n);ex[e]=(ex[e]||0)+1;if(e!==3&&e!==4)lastOdd=n;
+  }
+  let five=0;for(let b=6;b<PI2.length&&!five;b++)if(PI2[b]<Math.pow(2,b-4))five=PI2[b]+1;
+  const r=b=>((PI2[b]-PI2[b-1])/(PI2[b-1]-PI2[b-2])).toFixed(2);
+  $("#bitRatio").textContent="There are "+fmt(PI2[20]-PI2[19])+" primes with 20 bits and "+fmt(PI2[21]-PI2[20])+" with 21. The step is "+r(10)+" times at 10 bits, "+r(20)+" at 20, "+r(30)+" at 30 and "+r(36)+" at 36. It creeps towards 2 and never arrives, because primes thin out as numbers grow.";
+  $("#bitForm").textContent="Checked here on the first "+fmt(N)+" primes: the formula gives the right bit count for "+fmt(right)+" of them. The "+fmt(N-right)+" misses all sit at the edge of a band, where the guess falls just the wrong side of a power of two. The band table is right for "+fmt(table)+" of "+fmt(N)+".";
+  $("#bitExtra").textContent="Write the position in binary too. In the first "+fmt(N)+" primes the prime is 3 bits longer "+fmt(ex[3]||0)+" times and 4 bits longer "+fmt(ex[4]||0)+" times. Only "+fmt(N-(ex[3]||0)-(ex[4]||0))+" early ones differ, the last at position "+fmt(lastOdd)+". The extra grows very slowly: the first prime 5 bits longer than its position is number "+fmt(five)+".";
+  // the lookup
+  const inp=$("#bitN"),out=$("#bitOut"),gs=$("#bitGuess");
+  function show(){
+    const n=Math.floor(Number(inp.value));
+    if(!(n>=1)||n>PI2[PI2.length-1]){out.textContent="Pick a position from 1 to "+fmt(PI2[PI2.length-1])+".";gs.textContent="";return;}
+    const b=bandOf(n);
+    let t="Prime number "+fmt(n)+" has "+b+" bits. Its band runs from position "+fmt(PI2[b-1]+1)+" to "+fmt(PI2[b])+".";
+    if(n<=BP.length){const p=BP[n-1];t+=" It is "+fmt(p)+", which is "+p.toString(2)+" in binary.";}
+    out.textContent=t;
+    const g=Math.floor(guess(n)),gb=bl(g);
+    gs.textContent="The formula guesses a prime near "+fmt(g)+", which has "+gb+" bits: "+(gb===b?"right.":"wrong, because this position is close to the edge of its band.");
+  }
+  inp.addEventListener("input",show);show();
+})();
 })();

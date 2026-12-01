@@ -57,6 +57,8 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   (the reading and the prime always differ by a multiple of 7).
 - `tools/clock_octal.py`: the clock's dead hours read off the front digit in base 8
   (and base 16, 1,024, 4,096): front digit plus 3 gives the small prime.
+- `tools/prime_bits.py`: how many bits the nth prime has (the bands between powers of
+  two, counted to 36 bits, and how well a formula from the position alone does).
 - `tools/family_clock.py`: the 60-hour clocks for the 67s and 97s (which powers can
   never give a prime) and a check of the prime forecast against the known primes.
 - `tools/converge.py`: whether last-digit shares settle, for every repeating block of

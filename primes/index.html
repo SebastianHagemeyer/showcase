@@ -151,6 +151,56 @@
   <p class="muted small">This explains the dead hours completely. It doesn't pick out which live hour holds the next prime. Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/clock_octal.py">tools/clock_octal.py</a>.</p>
 </section>
 
+<section aria-labelledby="h-bits">
+  <h2 id="h-bits">How many bits does each prime have?</h2>
+  <p>Count the primes in order: 2 is the 1st, 3 is the 2nd, 229 is the 50th. The number of bits a prime needs can be read straight off its position, with no need to know the prime. I checked the first 100,000 primes, which run up to 1,299,709.</p>
+  <div class="tool">
+    <h3>Look up any position</h3>
+    <div class="row">
+      <label class="ctl" for="bitN">Prime number</label>
+      <input class="inp" id="bitN" type="number" min="1" max="2874398515" value="50" inputmode="numeric">
+    </div>
+    <p class="calcout" id="bitOut" aria-live="polite"></p>
+    <p class="muted small" id="bitGuess"></p>
+    <p class="muted small">Exact up to position 2,874,398,515, the last prime with 36 bits. The prime itself is shown for the first 100,000.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The primes sit in bands, one for each bit count</h3>
+      <p>The 32nd to the 54th primes all have 8 bits, so the 50th does: it's 229, which is 11100101. The 55th to the 97th have 9 bits. The table below has every band. To find the bits for any position, find its band.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Each band is a little under twice the one before</h3>
+      <p id="bitRatio"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>A formula gets it right 99.4% of the time</h3>
+      <p>Take the position n and work out <span class="fx">n &times; (ln n + ln ln n &minus; 1)</span>, where ln is the natural log button on a calculator. That lands close to the prime. Count its bits and you have the answer.</p>
+      <p id="bitForm"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>A prime has 3 or 4 more bits than its position</h3>
+      <p id="bitExtra"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>What this does and doesn't tell you</h3>
+      <p>The bit count is just the size of the prime, and size is the part of the primes that is well understood: it was proved in 1896 that the nth prime is close to n &times; ln n. The count says how many bits. It says nothing about which bits, and the band edges themselves have no formula. They have to be counted.</p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Bits</th><th>Positions</th><th>How many primes</th><th>Times the band before</th><th>Smallest and largest</th></tr></thead>
+      <tbody id="bitRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Positions 1 and 2 are the primes 2 and 3, the only ones with 2 bits. The band edges come from counting the primes below each power of two, done by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/prime_bits.py">tools/prime_bits.py</a>. The smallest and largest prime are shown where this page works them out itself, up to 21 bits.</p>
+</section>
+
 <section aria-labelledby="h-b3">
   <h2 id="h-b3">The primes in base 3</h2>
   <p>Base 3 counts in threes, with only the digits 0, 1 and 2. The first primes read 2, 10, 12, 21, 102, 111, 122, 201, 212. Switch the list above to <b>base 3</b> to see them all. Three patterns show up.</p>
