@@ -326,3 +326,7 @@ table.pl.deep td{min-width:3.3rem}
 .gapsvg .yt{text-anchor:end}
 .gdot{fill:var(--c);stroke:var(--bg);stroke-width:1.5}
 .gdiag{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}
+
+/* base 8 tables */
+.cmp td.yes{font-weight:600}
+.cmp td.dim{color:var(--muted)}

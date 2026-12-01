@@ -49,8 +49,9 @@
         <button type="button" data-shown="dec" aria-pressed="true">ordinary digits</button>
         <button type="button" data-shown="bin" aria-pressed="false">binary</button>
         <button type="button" data-shown="b3" aria-pressed="false">base 3</button>
+        <button type="button" data-shown="b8" aria-pressed="false">base 8</button>
       </div>
-      <a class="muted small" href="primes-to-100000.txt" download>Download the full list (all three forms)</a>
+      <a class="muted small" href="primes-to-100000.txt" download>Download the full list (all four forms)</a>
     </div>
     <div class="plist" id="plist" tabindex="0" role="region" aria-label="The list of primes. Scroll for more."></div>
     <p class="muted small" id="plistStatus" aria-live="polite"></p>
@@ -92,6 +93,55 @@
     </table>
   </div>
   <p class="muted small">Each pair of neighbouring primes past 3, sorted by their last digits in base 3. The two "switch" boxes are much fuller than the two "repeat" boxes.</p>
+</section>
+
+<section aria-labelledby="h-b8">
+  <h2 id="h-b8">The primes in base 8</h2>
+  <p>Base 8 uses the digits 0 to 7, and 8 itself is written 10. The first primes read 2, 3, 5, 7, 13, 15, 21, 23, 27, 35, 37, 45, 51. Switch the list above to <b>base 8</b> to see them all. Here the last digit turns out to say a lot about the prime.</p>
+  <h3>What the last digit tells you</h3>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th></th><th>How many</th><th>Two squares added</th><th>A square plus twice a square</th><th>A square minus twice a square</th><th>Example</th></tr></thead>
+      <tbody id="b8last"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Every prime past 2 up to 100,000, sorted by its last digit in base 8, and whether it can be made each of three ways out of square numbers. The table is counted in your browser.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">known theorem</span>
+      <h3>The last digit decides how a prime is built from squares</h3>
+      <p>Primes ending in 1 can be made all three ways. Each of the others can be made exactly one way: 3 as a square plus twice a square, 5 as two squares added, 7 as a square minus twice a square. This goes back to Fermat in the 1600s and has been proved for all primes. The table shows it holding on every prime in the list.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Only four endings, shared almost evenly</h3>
+      <p>A prime past 2 is odd, so it can only end in 1, 3, 5 or 7. Up to 100,000 each ending gets about 2,400 primes.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Primes don't like to repeat their last digit here either</h3>
+      <p id="b8switch"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The record primes are a 1 or a 3, then all 7s</h3>
+      <p>The biggest known primes are all a power of two minus 1. In base 8 those read 3, 7, 37, 177, 17777, 377777, 1777777. Past 7, it's always a 1 or a 3 followed by nothing but 7s.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>73 is the only prime that's one digit repeated</h3>
+      <p>73 is 111 in base 8. No other prime, however large, is a single digit written over and over. A run of 1s splits into two factors once it's longer than three digits, and a run of any other digit divides by that digit.</p>
+      <p class="muted small" id="b8shapes"></p>
+    </div>
+  </div>
+  <h3>One prime, then the next</h3>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th></th><th>Next ends in 1</th><th>Next ends in 3</th><th>Next ends in 5</th><th>Next ends in 7</th></tr></thead>
+      <tbody id="b8pairs"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Share of all neighbouring pairs of primes. If the endings were independent every box would be about 6.3%. The four boxes on the diagonal, where the ending repeats, are about half that.</p>
 </section>
 
 <section aria-labelledby="h-small">

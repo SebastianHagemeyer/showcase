@@ -97,7 +97,7 @@ function bars(box,rows,label){
       if(mode==="fam"&&!fam)return;
       if(mode==="happy"&&!hp)return;
       n++;
-      const s=h("span",fam?"pf":null,base==="bin"?p.toString(2):base==="b3"?p.toString(3):String(p),frag);
+      const s=h("span",fam?"pf":null,base==="bin"?p.toString(2):base==="b3"?p.toString(3):base==="b8"?p.toString(8):String(p),frag);
       if(base!=="dec"&&!fam)s.title=p+" in ordinary digits";
       if(fam)s.title=(base!=="dec"?p+" in ordinary digits. It":p)+" is in "+(fam.length>1?"these families: ":"the family ")+fam.join(", ");
       frag.appendChild(document.createTextNode(" "));
@@ -258,5 +258,35 @@ const TOP=100000;
   });
   $("#b3ones").textContent="Checked on this list: "+fmt(oddOnes)+" of the "+fmt(PRIMES.length-1)+" primes past 2 have an odd number of 1s.";
   $("#b3shapes").textContent=pal+" of the primes up to 100,000 read the same backwards in base 3. Only "+allOnes.length+" are made of nothing but 1s: "+allOnes.map(p=>fmt(p)+" ("+p.toString(3)+")").join(" and ")+".";
+})();
+/* ---------- the primes in base 8 ---------- */
+// The last base-8 digit is the prime modulo 8. Counted from the same list of primes up to 100,000.
+(function(){
+  const tb=$("#b8last");if(!tb)return;
+  const MAX=100000,ENDS=[1,3,5,7],odd=PRIMES.filter(p=>p>2);
+  // every number up to 100,000 that is: two squares added, a square plus twice a square, a square minus twice a square
+  const two=new Set(),plus=new Set(),minus=new Set();
+  for(let x=0;x*x<=MAX;x++)for(let y=0;x*x+y*y<=MAX;y++)two.add(x*x+y*y);
+  for(let x=0;x*x<=MAX;x++)for(let y=0;x*x+2*y*y<=MAX;y++)plus.add(x*x+2*y*y);
+  for(let y=0;y<=320;y++)for(let x=0;x*x-2*y*y<=MAX;x++){const v=x*x-2*y*y;if(v>0)minus.add(v);}
+  const EX={1:"17 is 21. It's 1 + 16, and 9 + 8, and 25 − 8",3:"11 is 13. It's 9 + 2",5:"13 is 15. It's 4 + 9",7:"23 is 27. It's 25 − 2"};
+  const say=(n,of)=>n===of?"every one":n===0?"none":fmt(n)+" of "+fmt(of);
+  ENDS.forEach(d=>{
+    const ps=odd.filter(p=>p%8===d),tr=h("tr",null,null,tb);
+    h("th",null,"Ends in "+d,tr);h("td",null,fmt(ps.length),tr);
+    [two,plus,minus].forEach(set=>{const n=ps.filter(p=>set.has(p)).length;h("td",n===ps.length?"yes":null,say(n,ps.length),tr);});
+    h("td",null,EX[d],tr);
+  });
+  const pair={},total=odd.length-1;
+  odd.forEach((p,i)=>{if(i){const k=(odd[i-1]%8)*10+p%8;pair[k]=(pair[k]||0)+1;}});
+  const pc=v=>(v/total*100).toFixed(1)+"%",pb=$("#b8pairs");let same=0;
+  ENDS.forEach(a=>{
+    const tr=h("tr",null,null,pb);h("th",null,"This prime ends in "+a,tr);
+    ENDS.forEach(b=>{const v=pair[a*10+b]||0;if(a===b)same+=v;h("td",a===b?"dim":null,pc(v),tr);});
+  });
+  $("#b8switch").textContent="Up to 100,000 the next prime repeats the last base-8 digit only "+pc(same)+" of the time. With four endings to choose from, chance would give 25%.";
+  let pal=0;const oneDigit=[];
+  PRIMES.forEach(p=>{const t=p.toString(8);if(t===t.split("").reverse().join(""))pal++;if(t.length>1&&/^(.)\1+$/.test(t))oneDigit.push(p);});
+  $("#b8shapes").textContent="Checked on this list: the only prime up to 100,000 written with one digit repeated is "+oneDigit.map(p=>fmt(p)+" ("+p.toString(8)+")").join(", ")+". "+pal+" primes read the same backwards.";
 })();
 })();
