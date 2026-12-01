@@ -15,8 +15,12 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   (1100001), each stretched into a family by widening the gap of zeros. Two
   walls of bits and a digit tally for each.
 
+- **The 111000 Families** (`111000/`): three bits on, three bits off. The
+  000111 family ends in every odd digit and the 111000 family in every even
+  digit, each in a fixed loop of six.
+
 `tools/count_families.js` is the Node script that counted the digit totals for
-20,000, 50,000 and 100,000 numbers (`node count_families.js holy` or `67`).
+20,000, 50,000 and 100,000 numbers (`node count_families.js holy`, `67` or `111000`).
 Those sizes are too slow to count in a browser, so the results are stored in
 each page's `script.js`.
 

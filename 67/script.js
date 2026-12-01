@@ -244,6 +244,16 @@ $("#bform").addEventListener("submit",e=>{e.preventDefault();buildBlock();});
 });
 buildBlock();
 
+// Blocks of all ones, 2 to 9 bits: the same three columns repeat every four rows.
+(function(){
+  const tb=$("#ones tbody");
+  for(let L=2;L<=9;L++){
+    const bits="1".repeat(L),f=signature(blockFamily(bits,"front",440)),b=signature(blockFamily(bits,"back",440)),tr=h("tr",null,null,tb);
+    h("th",null,bits,tr);h("td",null,fmt(Math.pow(2,L)-1),tr);
+    h("td",null,listDigits(f.last),tr);h("td",null,listDigits(b.last),tr);h("td",null,tensWords(b.tens),tr);
+  }
+})();
+
 // The ranking: fewest two-digit endings first, then the most lopsided tens place.
 (function(){
   const rows=[["0101 family",holyFamily(1n,1n,440)],["1010 family",holyFamily(2n,2n,440)]];

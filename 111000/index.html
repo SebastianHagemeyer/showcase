@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 111000 Families</title>
+<meta name="description" content="Three bits on, three bits off: the 000111 and 111000 families, how their numbers end, and whether their digits pile up differently.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 111000 Families</p>
+  <h1>Three on, <em>three off</em></h1>
+  <p class="lede">The 0101 and 1010 families flip on every bit. Slow that down to three bits on, three bits off, and you get two new families: one that always ends in 111, and one that always ends in 000.</p>
+</header>
+
+<section aria-labelledby="h-wall">
+  <h2 id="h-wall">The two walls</h2>
+  <p>Same build as before. Start on the right and keep adding bits on the left, three the same, then three of the other. One wall starts with 111, the other with 000. Beside each row is the number it spells.</p>
+  <div class="walls">
+    <div class="wallcol wA">
+      <p class="wlabel">Ends in 111: the 000111s</p>
+      <div class="wall" id="wallA" tabindex="0" role="region" aria-label="The wall of numbers that end in 111. Scroll for more rows."></div>
+    </div>
+    <div class="wallcol wB">
+      <p class="wlabel">Ends in 000: the 111000s</p>
+      <div class="wall" id="wallB" tabindex="0" role="region" aria-label="The wall of numbers that end in 000. Scroll for more rows."></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" id="wallMore">More rows</button>
+    <span class="muted small" id="wallStatus" aria-live="polite"></span>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>New numbers come in threes</h3>
+      <p>Adding a 1 makes a new number. Adding a 0 changes nothing. So each wall gives three new numbers, then sits still for three rows: 1, 3, 7, then 71, 199, 455, then 4551, 12743, 29127.</p>
+    </div>
+    <div class="fact">
+      <h3>Three threads, one rule</h3>
+      <p>Jump three numbers ahead and it's always 64 times the number, plus the ending. On the left that's times 64 plus 7: 1, 71, 4551. On the right it's times 64 plus 56: 8, 568, 36408.</p>
+    </div>
+    <div class="fact">
+      <h3>The right wall is 8 times the left</h3>
+      <p>Three zeros on the end is the same as multiplying by 8. So 8, 24, 56 are 8 times 1, 3, 7, and that holds all the way down.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">How they end</h2>
+  <p>This is where these two families stand out. Their last digits don't just avoid some numbers. They run in a fixed loop of six.</p>
+  <div class="loops2">
+    <div class="loopbox wA">
+      <p class="wlabel">The 000111s</p>
+      <div class="loopchips" id="loopA"></div>
+      <p class="muted small">1, 3, 7, 71, 199, 455, 4551, 12743, 29127...</p>
+    </div>
+    <div class="loopbox wB">
+      <p class="wlabel">The 111000s</p>
+      <div class="loopchips" id="loopB"></div>
+      <p class="muted small">8, 24, 56, 568, 1592, 3640, 36408, 101944, 233016...</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Odds on one side, evens on the other</h3>
+      <p>The 000111s end in every odd digit and nothing else. The 111000s end in every even digit and nothing else. Between them they use all ten digits, once each side.</p>
+    </div>
+    <div class="fact">
+      <h3>1 and 8 are the anchors</h3>
+      <p>Every third number on the left ends in 1. Every third number on the right ends in 8. Those two come up twice as often as any other ending, and they're the mirror pair from the digit families page: 1 + 8 = 9.</p>
+    </div>
+    <div class="fact">
+      <h3>The other endings come in pairs</h3>
+      <p>On the left, 3 and 9 take turns, and so do 7 and 5. On the right it's 4 and 2, then 6 and 0. In my groups that puts the two good digits 3 and 9 together, and the two evil digits 4 and 2 together.</p>
+    </div>
+    <div class="fact">
+      <h3>The tens place tilts hard</h3>
+      <p>In the 000111s the second-last digit is a 5 or a 7 nearly half the time, 23% each, with every other digit down at 7%. In the 111000s it's 0 and 6. That's because the anchor thread only ever ends in 71 or 51 on the left, and 68 or 08 on the right.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Do their digits pile up differently?</h2>
+  <p>Write the numbers out in ordinary decimal and tally every digit you see. 455 adds one 4 and two 5s. The chart is that tally: how often each digit from 0 to 9 has turned up so far.</p>
+  <div class="tool">
+    <div class="row">
+      <label for="terms">First <b id="termsN">50</b> <span id="termsWhat">numbers of each family, tallied together</span></label>
+      <input type="range" id="terms" min="0" max="27" step="1" value="4" aria-label="How many numbers to count">
+    </div>
+    <div class="row">
+      <span class="ctl">Show</span>
+      <div class="seg" role="group" aria-label="Which numbers to tally">
+        <button type="button" data-view="both" aria-pressed="true">both families</button>
+        <button type="button" data-view="a" aria-pressed="false">000111s only</button>
+        <button type="button" data-view="b" aria-pressed="false">111000s only</button>
+        <button type="button" data-view="diff" aria-pressed="false">difference</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="ctl">Count</span>
+      <div class="seg" role="group" aria-label="Which part of each number to count">
+        <button type="button" data-mode="all" aria-pressed="true">whole numbers</button>
+        <button type="button" data-mode="first" aria-pressed="false">first digit only</button>
+        <button type="button" data-mode="second" aria-pressed="false">second-last digit only</button>
+        <button type="button" data-mode="last" aria-pressed="false">last digit only</button>
+        <button type="button" data-mode="mid" aria-pressed="false">middle digits only</button>
+      </div>
+    </div>
+    <label class="check" for="zoom"><input type="checkbox" id="zoom"> Zoom in on the gaps from an even 10%</label>
+    <div class="dhead" aria-hidden="true"><span>digit</span><span class="mid"><span></span><span></span></span><span class="r"></span></div>
+    <div class="diff" id="diff"></div>
+    <p id="diffSum"></p>
+    <p class="muted small">Bar colours are my groups from the digit families page (0 has none, so it's grey). The number on the right is how many times that digit turned up. Sizes above 10,000 were counted ahead of time.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>At the ends, completely</h3>
+      <p>Pick <b>last digit only</b> and switch between the two families. One chart is all odd digits, the other all even. Then try <b>second-last digit only</b> to see the tilt toward 5 and 7, or 0 and 6.</p>
+    </div>
+    <div class="fact">
+      <h3>The first digit is Benford again</h3>
+      <p>About 30% of the numbers in both families start with 1, and under 5% start with 9. Same split as every other family on this site.</p>
+    </div>
+    <div class="fact">
+      <h3>Everything in between flattens out</h3>
+      <p>Counting whole numbers, by 100,000 of each family every digit sits between 9.998% and 10.002%. The strong pattern lives in the last two digits and nowhere else.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The endings are exact and never change: they follow from the rule that builds each family. The whole-number counts are exact up to 100,000 numbers of each family, about 3 billion digits a family. That they keep heading for 10% beyond that is what the counts suggest, not something anyone has proved.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

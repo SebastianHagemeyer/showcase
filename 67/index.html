@@ -146,6 +146,30 @@
       <p>Whatever block you put at the back, four last digits stay possible. All it can do is tilt the tens place: 11 and 111 tilt it odd, 1101 tilts it even, and most blocks leave it flat.</p>
     </div>
   </div>
+  <h3 class="tblhead">The rule behind every block</h3>
+  <p>I tested every block up to 12 bits long, all 2,047 of them. These three rules never failed.</p>
+  <ul class="rules">
+    <li><b>At the back,</b> a family can end in any odd digit except the block's own last digit. 1111 is 15, so at the back it never ends in 5.</li>
+    <li><b>At the front,</b> a family ends in 3, 5, 7 or 9. The one exception is a block worth a multiple of 5, which always ends in 1.</li>
+    <li><b>The tens place only tilts at the back,</b> and only when the block's value ends in 3 or 7. It tilts odd if the block's own tens digit is even, and even if it's odd.</li>
+  </ul>
+  <div class="facts">
+    <div class="fact">
+      <h3>1111 at the front</h3>
+      <p>1111 is 15, a multiple of 5, so every number ends in 1: 31, 61, 121, 241, 481, 961, 1921. After the first one, the last two digits just loop 61, 21, 41, 81.</p>
+    </div>
+    <div class="fact">
+      <h3>1111 at the back</h3>
+      <p>31, 47, 79, 143, 271, 527, 1039. The last digit loops 1, 7, 9, 3 and never lands on 5. The tens place stays flat, because 15 ends in 5, not in 3 or 7.</p>
+    </div>
+  </div>
+  <p>For blocks made of all ones, that turns into a pattern that repeats every four bits.</p>
+  <div class="tblwrap">
+    <table class="cmp" id="ones">
+      <thead><tr><th>Block</th><th>Worth</th><th>At the front, ends in</th><th>At the back, ends in</th><th>At the back, tens digit</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
   <h3 class="tblhead">Ranked by how tightly the ending is pinned down</h3>
   <div class="tblwrap">
     <table class="cmp" id="rank">

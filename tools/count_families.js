@@ -5,12 +5,16 @@
 //
 //   node count_families.js holy > counts.json      the Holy 1010 page
 //   node count_families.js 67   > counts.json      the 67 families page
+//   node count_families.js 111000 > counts.json    the 111000 families page
 //
 // A family is a few starting numbers, then a rule "multiply by mul, add add" (add can be negative).
 //   0101:  1, then x -> 4x + 1        1, 5, 21, 85, 341...
 //   1010:  2, then x -> 4x + 2        2, 10, 42, 170, 682...
 //   97s:   1, 3, 7, then x -> 2x - 1  13, 25, 49, 97, 193...   binary 11 0...0 1
 //   67s:   1, 3, 7, then x -> 2x - 3  11, 19, 35, 67, 131...   binary 1 0...0 11
+// A family can also be several threads taken in turn (seeds), each following the same rule:
+//   000111s: seeds 1, 3, 7,   x -> 64x + 7    1, 3, 7, 71, 199, 455, 4551...
+//   111000s: seeds 8, 24, 56, x -> 64x + 56   8, 24, 56, 568, 1592, 3640...
 //
 // Each number is held as 7-digit chunks. Rather than pulling out seven digits per chunk
 // (billions of digit steps at N = 100,000), every chunk is tallied as a 4-digit half and a
@@ -18,24 +22,31 @@
 const SETS = {
   holy: { a: { start: [1], mul: 4, add: 1 }, b: { start: [2], mul: 4, add: 2 } },
   67: { a: { start: [1, 3, 7], mul: 2, add: -1 }, b: { start: [1, 3, 7], mul: 2, add: -3 } },
+  111000: { a: { seeds: [1, 3, 7], mul: 64, add: 7 }, b: { seeds: [8, 24, 56], mul: 64, add: 56 } },
 };
 const MARKS = [10000, 20000, 50000, 100000];
 const N = MARKS[MARKS.length - 1];
 const B = 10000000;
 
 function run(f) {
-  const q = new Int32Array(Math.ceil((N * Math.log10(f.mul) + 4) / 7) + 2);
-  let len = 1;
+  const threads = f.seeds ? f.seeds.length : 1;
+  const size = Math.ceil(((N / threads) * Math.log10(f.mul) + 8) / 7) + 2;
+  const Q = [], LEN = [];
+  for (let t = 0; t < threads; t++) { Q.push(new Int32Array(size)); LEN.push(1); }
   const lo = new Float64Array(10000), hi = new Float64Array(1000); // tallies of full chunks
   const top = new Array(10).fill(0), first = new Array(10).fill(0), last = new Array(10).fill(0), second = new Array(10).fill(0);
+  const opening = f.seeds ? f.seeds : f.start; // the numbers given outright before the rule takes over
   const out = {};
   for (let n = 1; n <= N; n++) {
-    if (n <= f.start.length) { q.fill(0); q[0] = f.start[n - 1]; len = 1; } // the starting numbers are small
+    const ti = (n - 1) % threads, q = Q[ti];
+    let len = LEN[ti];
+    if (n <= opening.length) { q.fill(0); q[0] = opening[n - 1]; len = 1; }
     else {
       let c = f.add;
       for (let i = 0; i < len; i++) { const m = q[i] * f.mul + c; c = Math.floor(m / B); q[i] = m - c * B; }
       if (c > 0) q[len++] = c;
     }
+    LEN[ti] = len;
     const t = len - 1;
     for (let i = 0; i < t; i++) { const v = q[i]; lo[v % 10000]++; hi[(v / 10000) | 0]++; }
     let v = q[t], lead = 0; do { lead = v % 10; top[lead]++; v = (v / 10) | 0; } while (v > 0);
@@ -52,7 +63,7 @@ function run(f) {
   return out;
 }
 const set = SETS[process.argv[2] || "holy"];
-if (!set) { process.stderr.write("usage: node count_families.js holy|67\n"); process.exit(1); }
+if (!set) { process.stderr.write("usage: node count_families.js holy|67|111000\n"); process.exit(1); }
 const t0 = Date.now();
 const res = { a: run(set.a), b: run(set.b) };
 process.stderr.write("took " + (Date.now() - t0) + " ms\n");

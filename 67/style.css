@@ -251,3 +251,5 @@ a{color:inherit;text-underline-offset:.2em}
 .verdict2{font-weight:500}
 .tblhead{margin-top:.5rem}
 @media (max-width:820px){.pair{grid-template-columns:minmax(0,1fr)}}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:.6rem;max-width:66ch}
+.rules li{border-top:1px solid var(--line);padding-top:.6rem}
