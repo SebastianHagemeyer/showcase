@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 666 Families</title>
+<meta name="description" content="666 in binary is 1010011010. Write it out one bit at a time and keep repeating it: a family of numbers that grows on the right, and its mirror image.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 666 Families</p>
+  <h1>666, <em>on repeat</em></h1>
+  <p class="lede">666 in binary is 1010011010. Write it out one bit at a time, and when you run out, start it again. Every row is a number. It's the first family on this site that grows on the right instead of the left.</p>
+</header>
+
+<section aria-labelledby="h-wall">
+  <h2 id="h-wall">The two walls</h2>
+  <p>Each row is the row above with one more bit on the end. On the left the bits follow 1010011010 round and round. On the right every bit is swapped, which gives 0101100101: that's 357. Beside each row is the number it spells.</p>
+  <div class="walls">
+    <div class="wallcol wA">
+      <p class="wlabel">1010011010 repeating: the 666s</p>
+      <div class="wall left" id="wallA" tabindex="0" role="region" aria-label="The wall of numbers made by repeating the bits of 666. Scroll for more rows."></div>
+    </div>
+    <div class="wallcol wB">
+      <p class="wlabel">0101100101 repeating: the 357s</p>
+      <div class="wall left" id="wallB" tabindex="0" role="region" aria-label="The wall of numbers made by repeating the bits of 357. Scroll for more rows."></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" id="wallMore">More rows</button>
+    <span class="muted small" id="wallStatus" aria-live="polite"></span>
+  </div>
+  <p class="muted small">The numbers across the top count the bits from the left. Only the first 40 bits of a row are drawn. The shaded rows are whole copies of the pattern.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Double it, then add the next bit</h3>
+      <p>Putting a bit on the end doubles a number, and adds 1 if the bit is a 1. So 333 becomes 666, then 1,333, then 2,666.</p>
+    </div>
+    <div class="fact">
+      <h3>Every tenth row is a multiple of 666</h3>
+      <p>Row 10 is 666. Row 20 is 682,650, which is 666 &times; 1,025. Row 30 is 699,034,266, which is 666 &times; 1,049,601.</p>
+    </div>
+    <div class="fact">
+      <h3>It keeps saying 333 and 666</h3>
+      <p>Rows 9 to 14 read 333, 666, 1,333, 2,666, 5,333 and 10,666. Then two zeros in a row break the spell and row 15 is 21,332.</p>
+    </div>
+    <div class="fact">
+      <h3>The mirror is 357</h3>
+      <p>Swap every bit of 666 and you get 357. Read 666's bits backwards and you also get 357. On any row the two walls add up to all ones: 666 + 357 = 1,023, which is 1111111111.</p>
+    </div>
+    <div class="fact">
+      <h3>A fraction in disguise</h3>
+      <p>Every row is about 65.1% of the power of two just above it. The exact fraction is 666 over 1,023, which cancels down to 222 over 341. And 341 is a 0101 number: 101010101.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">How they end</h2>
+  <p>The last digit of each family runs in a loop of twenty.</p>
+  <div class="loops2">
+    <div class="loopbox wA">
+      <p class="wlabel">The 666s</p>
+      <div class="loopchips" id="loopA"></div>
+      <p class="rootlab">Digital roots</p>
+      <div class="loopchips" id="rootA"></div>
+    </div>
+    <div class="loopbox wB">
+      <p class="wlabel">The 357s</p>
+      <div class="loopchips" id="loopB"></div>
+      <p class="rootlab">Digital roots</p>
+      <div class="loopchips" id="rootB"></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>3 and 6 take turns for eight rows</h3>
+      <p>83, 166, 333, 666, 1,333, 2,666, 5,333, 10,666. The last digits go 3, 6, 3, 6, 3, 6, 3, 6, and that run comes back every twenty rows. 3 and 6 are the commonest endings in the family, at 20% each.</p>
+    </div>
+    <div class="fact">
+      <h3>The two families split the digits between them</h3>
+      <p>Both end in 0, 1, 2 and 5 exactly 15% of the time each. Those are the numbers of balance from the digit families page. Of the other six digits, the 666s only ever use 3 and 6, and the 357s only ever use 4, 7, 8 and 9.</p>
+    </div>
+    <div class="fact">
+      <h3>Odd and even, mixed</h3>
+      <p>Every other family here is all odd or all even. This one can't be, because the last bit keeps changing. In every ten rows, five are odd and five are even.</p>
+    </div>
+    <div class="fact">
+      <h3>The 666s never have a digital root of 3 or 6</h3>
+      <p>Add up each number's digits until one is left. The 666s go 1, 2, 5, 1, 2, 5, 2, 4, 9, 9 and round again, every ten rows, from the very first row. 3, 6, 7 and 8 never appear. The 333 row and the 666 row always come out as 9. The 357s take thirty rows to repeat and use all nine.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Do their digits pile up differently?</h2>
+  <p>Write the numbers out in ordinary decimal and tally every digit you see. 666 adds three 6s. The chart is that tally: how often each digit from 0 to 9 has turned up so far.</p>
+  <div class="tool">
+    <div class="row">
+      <label for="terms">First <b id="termsN">50</b> <span id="termsWhat">numbers of each family, tallied together</span></label>
+      <input type="range" id="terms" min="0" max="27" step="1" value="4" aria-label="How many numbers to count">
+    </div>
+    <div class="row">
+      <span class="ctl">Show</span>
+      <div class="seg" role="group" aria-label="Which numbers to tally">
+        <button type="button" data-view="both" aria-pressed="true">both families</button>
+        <button type="button" data-view="a" aria-pressed="false">666s only</button>
+        <button type="button" data-view="b" aria-pressed="false">357s only</button>
+        <button type="button" data-view="diff" aria-pressed="false">difference</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="ctl">Count</span>
+      <div class="seg" role="group" aria-label="Which part of each number to count">
+        <button type="button" data-mode="all" aria-pressed="true">whole numbers</button>
+        <button type="button" data-mode="first" aria-pressed="false">first digit only</button>
+        <button type="button" data-mode="second" aria-pressed="false">second-last digit only</button>
+        <button type="button" data-mode="last" aria-pressed="false">last digit only</button>
+        <button type="button" data-mode="mid" aria-pressed="false">middle digits only</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="ctl">Colour</span>
+      <div class="seg" role="group" aria-label="How to colour the digits">
+        <button type="button" data-hue="groups" aria-pressed="true">my groups</button>
+        <button type="button" data-hue="parity" aria-pressed="false">odd / even</button>
+        <button type="button" data-hue="balance" aria-pressed="false">balance</button>
+        <button type="button" data-hue="doubling" aria-pressed="false">doubling</button>
+      </div>
+    </div>
+    <p class="huekey" id="hueKey"></p>
+    <label class="check" for="zoom"><input type="checkbox" id="zoom"> Zoom in on the gaps from an even 10%</label>
+    <div class="dhead" aria-hidden="true"><span>digit</span><span class="mid"><span></span><span></span></span><span class="r"></span></div>
+    <div class="diff" id="diff"></div>
+    <p id="diffSum"></p>
+    <p class="muted small">The Colour setting repaints every digit on this page, not just this chart. The number on the right is how many times that digit turned up. Sizes above 10,000 were counted ahead of time.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>The last two digits hold a strong pattern</h3>
+      <p>Pick <b>last digit only</b>, then <b>second-last digit only</b>, and switch between the two families. In the 666s the second-last digit is a 6 nearly a third of the time and a 3 a quarter of the time. It's never a 7 or a 9.</p>
+    </div>
+    <div class="fact">
+      <h3>The first digit is Benford again</h3>
+      <p>About 30.1% of the numbers in both families start with 1, and under 5% start with 9. Growing on the right makes no difference.</p>
+    </div>
+    <div class="fact">
+      <h3>Counted whole, it's as even as any family</h3>
+      <p>By 100,000 numbers of each family every digit sits between 9.997% and 10.003%. For all the sixes in its name, 666 on repeat doesn't favour 6.</p>
+    </div>
+  </div>
+  <div class="places">
+    <h3>Place by place, counting from the end</h3>
+    <p>Each row is one place in the number: the last digit, the one before it, and so on. Each cell is how often that digit lands there, as a percentage. An even split is 10 in every cell.</p>
+    <div class="plgrid" id="places"></div>
+    <p id="placesNote"></p>
+    <p class="muted small">These are exact, not estimates. The last five digits of each family run in a cycle, so tallying whole cycles gives the true long-run split.</p>
+    <h4 class="deeph">How far in does it carry?</h4>
+    <p>The gap between the most and least common digit at each place, in percentage points. 0 means that place is perfectly even.</p>
+    <div class="plwrap"><table class="pl deep" id="deep"></table></div>
+    <p>It never stops, and from the third place on the two families are identical: 4, then 0.8, then 0.16, each echo 5 times weaker than the last. That's the 0101 echo and the 1010 echo from the digit families page woven together, one on the even places and one on the odd. It fits: this family takes turns being odd and even.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">Does it follow the eight rules?</h2>
+  <p>The <a href="../families/">all the families page</a> has eight rules that hold for the other eight families. This is the first family built a different way, so it's a fair test.</p>
+  <div class="tblwrap">
+    <table class="cmp rules8">
+      <thead><tr><th>Rule</th><th>Here</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><th>1. All odd or all even</th><td>No</td><td>The last bit keeps changing, so it's half and half.</td></tr>
+        <tr><th>2. The last digit runs in a loop</th><td>Yes</td><td>A loop of twenty, the longest on the site.</td></tr>
+        <tr><th>3. One stay-put digit the family goes around</th><td>No</td><td>Two rules take turns here: double, and double plus 1. Each has its own stay-put digit, 0 and 9. The 666s never end in 9, but they do land on 0.</td></tr>
+        <tr><th>4. One-bit families miss a trio of digital roots</th><td>No</td><td>The 666s' roots touch all three trios: 1 and 4, 2 and 5, and 9.</td></tr>
+        <tr><th>5. First digits follow Benford's law</th><td>Yes</td><td>30.1% start with 1, the same as every other family.</td></tr>
+        <tr><th>6. Whole-number counts even out</th><td>Yes</td><td>9.997% to 10.003% at 100,000 numbers.</td></tr>
+        <tr><th>7. The pattern lives at the end of the number</th><td>Yes</td><td>Strong in the last two places, then a fading echo.</td></tr>
+        <tr><th>8. Families come in linked pairs</th><td>Yes</td><td>The 357s are its mirror, and each pair of rows adds up to all ones.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Five hold and three break. The three that break are the ones that depended on the last bit never changing.</p>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">Primes in the 666s</h2>
+  <p id="primeLede"></p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Rows tested</th><th>Primes found</th><th>Biggest one</th><th>Rows they're on</th></tr></thead>
+      <tbody id="primeRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Seven rows in ten are ruled out</h3>
+      <p>In the 666s, five rows in every ten are even. Of the odd rows, the 333 row in each block of ten has a digital root of 9, so it divides by 9, and two rows in every twenty end in 5. Past row 3, a prime can only sit on a row that's 1, 6, 7, 11, 13 or 17 more than a multiple of 20.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Rows 333, 341 and 357 all hold primes</h3>
+      <p>Three of the 22 prime rows in the 666s are numbers that already turned up on this page: 333, the mirror 357, and 341 from the fraction. That's a coincidence as far as I can tell, but it's a good one.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>666 itself is never prime, and nor are its copies</h3>
+      <p>Every tenth row is a multiple of 666. The row before it is always a multiple of 333.</p>
+    </div>
+  </div>
+  <p class="muted small">Small numbers were checked for certain. The big ones passed the standard tests that a number which isn't prime fails almost every time, which isn't a formal proof.</p>
+</section>
+
+<footer>
+  <p class="muted small">The endings are exact and never change: they follow from the rule that builds each family. The whole-number counts are exact up to 100,000 numbers of each family, about 1.5 billion digits a family. That they keep heading for 10% beyond that is what the counts suggest, not something anyone has proved.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -23,6 +23,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   between (1, 3, 5, 9, 17...) and its mirror image (0, 0, 2, 6, 14...). Only the
   last digit has a pattern.
 
+- **The 666 Families** (`666/`): the bits of 666 (1010011010) written out one at
+  a time and repeated, plus the mirror family from 357. Grows on the right, so it
+  breaks three of the eight rules.
+
 - **All the Families** (`families/`): all eight families in two tables, and the
   rules that hold for every one of them.
 
@@ -31,7 +35,7 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   for primes (`tools/prime_search.py`, results in `tools/primes_found.json`).
 
 `tools/count_families.js` is the Node script that counted the digit totals for
-20,000, 50,000 and 100,000 numbers (`node count_families.js holy`, `67`, `111000` or `101`).
+20,000, 50,000 and 100,000 numbers (`node count_families.js holy`, `67`, `111000`, `101` or `666`).
 Those sizes are too slow to count in a browser, so the results are stored in
 each page's `script.js`.
 
