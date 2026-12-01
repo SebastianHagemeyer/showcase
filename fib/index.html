@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Fibonacci Family</title>
+<meta name="description" content="A 1 on every Fibonacci row and a 0 everywhere else: a binary family that never repeats, with primes on rows 2, 3, 5, 8 and 13.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Fibonacci Family</p>
+  <h1>Switched on <em>by Fibonacci</em></h1>
+  <p class="lede">Write a 1 on rows 1, 2, 3, 5, 8, 13, 21 and every other Fibonacci number, and a 0 on every row in between. Each row adds one bit on the right. It's the first family on this site whose pattern never repeats.</p>
+</header>
+
+<section aria-labelledby="h-wall">
+  <h2 id="h-wall">The two walls</h2>
+  <p>On the left, each row is the row above with one more bit on the end: a 1 if the row number is a Fibonacci number, a 0 if it isn't. On the right every bit is swapped. The shaded rows are the Fibonacci rows.</p>
+  <div class="walls">
+    <div class="wallcol wA">
+      <p class="wlabel">1 on Fibonacci rows: the Fibonacci family</p>
+      <div class="wall left" id="wallA" tabindex="0" role="region" aria-label="The wall of numbers with a 1 on every Fibonacci row. Scroll for more rows."></div>
+    </div>
+    <div class="wallcol wB">
+      <p class="wlabel">0 on Fibonacci rows: the mirror</p>
+      <div class="wall left" id="wallB" tabindex="0" role="region" aria-label="The mirror wall, with a 0 on every Fibonacci row. Scroll for more rows."></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" id="wallMore">More rows</button>
+    <span class="muted small" id="wallStatus" aria-live="polite"></span>
+  </div>
+  <p class="muted small">The numbers across the top count the bits from the left. Only the first 40 bits of a row are drawn.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Mostly, it just doubles</h3>
+      <p>A 0 on the end doubles the number and nothing else. A 1 doubles it and adds 1. The Fibonacci rows get further and further apart, so the stretches of pure doubling keep getting longer: 29, 58, 116, then a 1 arrives and it's 233.</p>
+    </div>
+    <div class="fact">
+      <h3>233 lands on row 8</h3>
+      <p>Row 8 spells 11101001, which is 233. That's a Fibonacci number itself, the thirteenth one. And 8 and 13 are both Fibonacci numbers too.</p>
+    </div>
+    <div class="fact">
+      <h3>It closes in on a number that isn't a fraction</h3>
+      <p>Every row is about 91.03% of the power of two above it. The 666 family closed in on a fraction, 222 over 341, because its pattern repeats. This one can't, because the gaps between the 1s keep growing and never settle into a repeat.</p>
+    </div>
+    <div class="fact">
+      <h3>The mirror fills the gaps</h3>
+      <p>The right wall starts 0, 0, 0, 1, 2, 5, 11, 22, 45. On every row the two walls add up to all ones: 233 + 22 = 255, which is 11111111.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">How they end</h2>
+  <p>Every other family's last digit runs in a loop. This one's can't, because the pattern never repeats. So instead, here is how often each ending turned up in the first 100,000 rows.</p>
+  <div class="loops2">
+    <div class="loopbox wA">
+      <p class="wlabel">The Fibonacci family</p>
+      <div class="sharegrid">
+        <div><p class="rootlab">Last digit</p><div class="shares" id="endsA"></div></div>
+        <div><p class="rootlab">Digital root</p><div class="shares" id="rootsA"></div></div>
+      </div>
+    </div>
+    <div class="loopbox wB">
+      <p class="wlabel">The mirror</p>
+      <div class="sharegrid">
+        <div><p class="rootlab">Last digit</p><div class="shares" id="endsB"></div></div>
+        <div><p class="rootlab">Digital root</p><div class="shares" id="rootsB"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>It's odd only on Fibonacci rows</h3>
+      <p>A row is odd when its last bit is 1, and that only happens on a Fibonacci row. In the first 100,000 rows that's 24 odd numbers and 99,976 even ones.</p>
+    </div>
+    <div class="fact">
+      <h3>0 is the commonest ending</h3>
+      <p>The family ends in 0 for 26% of rows, and in 2, 4, 6 and 8 for 18% each. Doubling a number that ends in 0 leaves a 0, so once it lands there it's stuck until the next Fibonacci row knocks it off.</p>
+    </div>
+    <div class="fact">
+      <h3>It lives on the doubling loop</h3>
+      <p>Its digital root is 1, 2, 4, 5, 7 or 8 for nine rows in ten, about 15% each. That's the doubling loop from the dial on the digit families page. 3 and 6 get under 4% each, and 9 under 3%. Doubling keeps a number inside its loop, and this family does almost nothing but double.</p>
+    </div>
+    <div class="fact">
+      <h3>The mirror sticks to 9 and 8</h3>
+      <p>The mirror mostly doubles and adds 1. That rule sends a last digit of 9 back to 9, and a digital root of 8 back to 8. So the mirror ends in 9 a third of the time, and has a root of 8 a quarter of the time.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Do their digits pile up differently?</h2>
+  <p>Write the numbers out in ordinary decimal and tally every digit you see. 233 adds one 2 and two 3s. The chart is that tally: how often each digit from 0 to 9 has turned up so far.</p>
+  <div class="tool">
+    <div class="row">
+      <label for="terms">First <b id="termsN">50</b> <span id="termsWhat">numbers of each family, tallied together</span></label>
+      <input type="range" id="terms" min="0" max="27" step="1" value="4" aria-label="How many numbers to count">
+    </div>
+    <div class="row">
+      <span class="ctl">Show</span>
+      <div class="seg" role="group" aria-label="Which numbers to tally">
+        <button type="button" data-view="both" aria-pressed="true">both families</button>
+        <button type="button" data-view="a" aria-pressed="false">Fibonacci only</button>
+        <button type="button" data-view="b" aria-pressed="false">mirror only</button>
+        <button type="button" data-view="diff" aria-pressed="false">difference</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="ctl">Count</span>
+      <div class="seg" role="group" aria-label="Which part of each number to count">
+        <button type="button" data-mode="all" aria-pressed="true">whole numbers</button>
+        <button type="button" data-mode="first" aria-pressed="false">first digit only</button>
+        <button type="button" data-mode="second" aria-pressed="false">second-last digit only</button>
+        <button type="button" data-mode="last" aria-pressed="false">last digit only</button>
+        <button type="button" data-mode="mid" aria-pressed="false">middle digits only</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="ctl">Colour</span>
+      <div class="seg" role="group" aria-label="How to colour the digits">
+        <button type="button" data-hue="groups" aria-pressed="true">my groups</button>
+        <button type="button" data-hue="parity" aria-pressed="false">odd / even</button>
+        <button type="button" data-hue="balance" aria-pressed="false">balance</button>
+        <button type="button" data-hue="doubling" aria-pressed="false">doubling</button>
+      </div>
+    </div>
+    <p class="huekey" id="hueKey"></p>
+    <label class="check" for="zoom"><input type="checkbox" id="zoom"> Zoom in on the gaps from an even 10%</label>
+    <div class="dhead" aria-hidden="true"><span>digit</span><span class="mid"><span></span><span></span></span><span class="r"></span></div>
+    <div class="diff" id="diff"></div>
+    <p id="diffSum"></p>
+    <p class="muted small">The Colour setting repaints every digit on this page, not just this chart. The number on the right is how many times that digit turned up. Sizes above 10,000 were counted ahead of time.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Counted whole, it evens out like the rest</h3>
+      <p>By 100,000 numbers of each family every digit sits between 9.997% and 10.003%. A pattern that never repeats makes no difference to that.</p>
+    </div>
+    <div class="fact">
+      <h3>The first digit is Benford again</h3>
+      <p>30.1% of the numbers start with 1 and 4.6% start with 9, in both families.</p>
+    </div>
+    <div class="fact">
+      <h3>The pattern is in the last two digits</h3>
+      <p>Pick <b>last digit only</b> and then <b>second-last digit only</b>. In the Fibonacci family the second-last digit is even about 63% of the time.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">Does it follow the eight rules?</h2>
+  <p>The <a href="../families/">all the families page</a> has eight rules. The <a href="../666/">666 family</a> broke three of them. This one goes further.</p>
+  <div class="tblwrap">
+    <table class="cmp rules8">
+      <thead><tr><th>Rule</th><th>Here</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><th>1. All odd or all even</th><td>Nearly</td><td>Even on every row except the Fibonacci rows.</td></tr>
+        <tr><th>2. The last digit runs in a loop</th><td>No</td><td>The pattern never repeats, so there's no loop. The shares still settle.</td></tr>
+        <tr><th>3. One stay-put digit the family goes around</th><td>Reversed</td><td>Doubling's stay-put digit is 0, and this family lands on it more than on anything else.</td></tr>
+        <tr><th>4. One-bit families miss a trio of digital roots</th><td>No</td><td>It reaches all nine, but spends nine rows in ten on the doubling loop.</td></tr>
+        <tr><th>5. First digits follow Benford's law</th><td>Yes</td><td>30.1% start with 1.</td></tr>
+        <tr><th>6. Whole-number counts even out</th><td>Yes</td><td>9.997% to 10.003% at 100,000 numbers.</td></tr>
+        <tr><th>7. The pattern lives at the end of the number</th><td>Yes</td><td>In the last two digits.</td></tr>
+        <tr><th>8. Families come in linked pairs</th><td>Yes</td><td>The mirror, and each pair of rows adds up to all ones.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Benford, the even tally and the pattern at the end have now held for twelve families built several different ways. Those three look like the real rules.</p>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">Primes in the Fibonacci family</h2>
+  <p>Only a Fibonacci row can hold a prime, because every other row is even. So there are very few rows to check, and they thin out fast.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Row</th><th>Number</th><th>Prime?</th></tr></thead>
+      <tbody>
+        <tr><th>1</th><td>1</td><td>no (1 doesn't count)</td></tr>
+        <tr><th>2</th><td>3</td><td>prime</td></tr>
+        <tr><th>3</th><td>7</td><td>prime</td></tr>
+        <tr><th>5</th><td>29</td><td>prime</td></tr>
+        <tr><th>8</th><td>233</td><td>prime</td></tr>
+        <tr><th>13</th><td>7,457</td><td>prime</td></tr>
+        <tr><th>21</th><td>1,908,993</td><td>no</td></tr>
+        <tr><th>34, 55</th><td></td><td>no</td></tr>
+        <tr><th>89</th><td>563,435,284,988,077,103,288,156,161</td><td>prime</td></tr>
+        <tr><th>144 to 75,025</th><td>14 more Fibonacci rows</td><td>none</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Five in a row, then one more</h3>
+      <p>Rows 2, 3, 5, 8 and 13 are all prime: 3, 7, 29, 233 and 7,457. Then row 89 gives a 27-digit prime. After that, nothing on any Fibonacci row up to 75,025.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every prime in this family sits on a Fibonacci row</h3>
+      <p>Off the Fibonacci rows the last bit is 0, so the number is even. The only even prime is 2, and 2 never appears in this wall.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Why it dries up</h3>
+      <p>Small numbers are often prime, which is why the first five all hit. After that the Fibonacci rows are so far apart that there are hardly any chances left. It's the same thing that happened when I slid the 67s by Fibonacci amounts on the <a href="../mix/">mixing page</a>.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The mirror has far more</h3>
+      <p id="mirrorPrimes">The mirror is odd on nearly every row, so it has far more chances.</p>
+    </div>
+  </div>
+  <p class="muted small">Small numbers were checked for certain. The big ones passed the standard tests that a number which isn't prime fails almost every time, which isn't a formal proof.</p>
+</section>
+
+<footer>
+  <p class="muted small">The ending shares are counted in your browser over the first 100,000 rows. The whole-number counts are exact up to 100,000 numbers of each family, about 1.5 billion digits a family, and were worked out ahead of time. That the counts keep heading for 10% beyond that is what they suggest, not something anyone has proved.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

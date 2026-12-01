@@ -35,6 +35,9 @@ FAMS = {
     # bits: one bit added on the right per number, following a repeating pattern
     "666s":    dict(bits="1010011010"),
     "357s":    dict(bits="0101100101"),
+    # fib: a 1 on every Fibonacci row (fib=1), or on every other row (fib=0)
+    "fib":     dict(fib=1),
+    "fibmirror": dict(fib=0),
 }
 
 
@@ -70,6 +73,23 @@ def search(name):
         if v >= 2 and bool(sieve[v]):
             note(gmpy2.mpz(v))
 
+    if "fib" in f:
+        fibs, x1, x2 = set(), 1, 2
+        while x1 <= BITS + 5:
+            fibs.add(x1); x1, x2 = x2, x1 + x2
+        x, r = gmpy2.mpz(0), np.zeros(len(P), dtype=np.int64)
+        while idx < BITS:
+            b = f["fib"] if (idx + 1) in fibs else 1 - f["fib"]
+            x = 2 * x + b
+            r = (2 * r + b) % P
+            idx += 1; tested += 1
+            if x <= SIEVE:
+                check_small(int(x))
+            elif not (r == 0).any():
+                heavy += 1
+                if gmpy2.powmod(3, x - 1, x) == 1 and gmpy2.is_prime(x, 10):
+                    note(x)
+        return name, dict(tested=tested, heavy=heavy, seconds=round(time.time() - t0, 1), primes=found)
     if "bits" in f:
         bits, n = [int(c) for c in f["bits"]], len(f["bits"])
         x, r = gmpy2.mpz(0), np.zeros(len(P), dtype=np.int64)

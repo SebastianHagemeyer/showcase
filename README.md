@@ -27,6 +27,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   a time and repeated, plus the mirror family from 357. Grows on the right, so it
   breaks three of the eight rules.
 
+- **The Fibonacci Family** (`fib/`): a 1 on every Fibonacci row, a 0 on every
+  other row, one bit added on the right each time. The pattern never repeats.
+
 - **Mixing the Families** (`mix/`): invert one family by another or subtract
   them, row by row. A live mixer, the new families that come out (Jacobsthal,
   Thabit, the sevenths...), and what can be proved about them.
@@ -39,7 +42,7 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   for primes (`tools/prime_search.py`, results in `tools/primes_found.json`).
 
 `tools/count_families.js` is the Node script that counted the digit totals for
-20,000, 50,000 and 100,000 numbers (`node count_families.js holy`, `67`, `111000`, `101` or `666`).
+20,000, 50,000 and 100,000 numbers (`node count_families.js holy`, `67`, `111000`, `101`, `666` or `fib`).
 Those sizes are too slow to count in a browser, so the results are stored in
 each page's `script.js`.
 
