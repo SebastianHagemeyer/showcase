@@ -53,6 +53,8 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   in base 4 is the 0101 family, the families counted in base 8, and which base 8
   digits each family can ever use. Data from `tools/base8_study.py`.
 
+- `tools/base3_as_base10.py`: each prime's base 3 digits read as an ordinary number
+  (the reading and the prime always differ by a multiple of 7).
 - `tools/family_clock.py`: the 60-hour clocks for the 67s and 97s (which powers can
   never give a prime) and a check of the prime forecast against the known primes.
 - `tools/converge.py`: whether last-digit shares settle, for every repeating block of

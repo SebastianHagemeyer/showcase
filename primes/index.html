@@ -146,6 +146,54 @@
     </table>
   </div>
   <p class="muted small">Each pair of neighbouring primes past 3, sorted by their last digits in base 3. The two "switch" boxes are much fuller than the two "repeat" boxes.</p>
+  <h3 id="h-b3read">The same digits, read as ordinary numbers</h3>
+  <p>Take the base 3 digits of a prime and read them as a normal number instead: 102 as one hundred and two, not eleven. That gives a new list: 2, 10, 12, 21, 102, 111, 122, 201, 212. I ran it for every prime below a million.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Prime</th><th>In base 3</th><th>Read as a normal number</th><th>Reading minus prime</th><th>Which is</th><th>The reading is</th></tr></thead>
+      <tbody>
+        <tr><th>2</th><td>2</td><td>2</td><td>0</td><td>7 &times; 0</td><td>prime</td></tr>
+        <tr><th>3</th><td>10</td><td>10</td><td>7</td><td>7 &times; 1</td><td>even</td></tr>
+        <tr><th>5</th><td>12</td><td>12</td><td>7</td><td>7 &times; 1</td><td>even</td></tr>
+        <tr><th>7</th><td>21</td><td>21</td><td>14</td><td>7 &times; 2</td><td>3 &times; 7</td></tr>
+        <tr><th>11</th><td>102</td><td>102</td><td>91</td><td>7 &times; 13</td><td>even</td></tr>
+        <tr><th>13</th><td>111</td><td>111</td><td>98</td><td>7 &times; 14</td><td>3 &times; 37</td></tr>
+        <tr><th>17</th><td>122</td><td>122</td><td>105</td><td>7 &times; 15</td><td>even</td></tr>
+        <tr><th>19</th><td>201</td><td>201</td><td>182</td><td>7 &times; 26</td><td>3 &times; 67</td></tr>
+        <tr><th>23</th><td>212</td><td>212</td><td>189</td><td>7 &times; 27</td><td>even</td></tr>
+        <tr><th>67</th><td>2111</td><td>2,111</td><td>2,044</td><td>7 &times; 292</td><td>prime</td></tr>
+        <tr><th>79</th><td>2221</td><td>2,221</td><td>2,142</td><td>7 &times; 306</td><td>prime</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The reading is always a multiple of 7 away from the prime</h3>
+      <p>Each digit is worth a power of 3 in the prime and a power of 10 in the reading. 10 and 3 differ by 7, and so do their powers, up to a multiple of 7: 100 &minus; 9 is 91, 1,000 &minus; 27 is 973. So the reading and the prime leave the same remainder when divided by 7. It held for all 78,498 primes below a million.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>So the reading is never a multiple of 7</h3>
+      <p>A prime isn't a multiple of 7, so its reading isn't either. The one exception is 7 itself, which reads 21. The same trick works for any two bases: write in one, read in the other, and the remainder by the gap between them survives.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Half the readings are even</h3>
+      <p>Past 3, the reading ends in 1 or 2, the prime's last base 3 digit. So it's even exactly when the prime is 2 more than a multiple of 3, which is half the time (39,266 of them, against 39,231 odd). It never ends in 5, and past 2 its digits always add to an odd number.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Some readings are prime, but no more than the 7 rule explains</h3>
+      <p>5,301 of the readings are prime, starting 2, 2111 (from 67) and 2221 (from 79). Among odd readings that's 13.5%. Doing the same to non-primes gives 10.8%, and 13.3% once the multiples of 7 are taken out. The gap left over is small enough to be chance (about one time in five).</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Almost none are multiples of 11</h3>
+      <p>Only 24 of 78,498. This one isn't about primes. It happens to any odd number, because the digits are all 0, 1 and 2 and the numbers are short. It wears off as they get longer.</p>
+    </div>
+  </div>
+  <p class="muted small">The 7 rule is exact, but it only carries over what was already known: a prime isn't a multiple of 7. It doesn't say which numbers are prime. Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/base3_as_base10.py">tools/base3_as_base10.py</a>.</p>
 </section>
 
 <section aria-labelledby="h-b8">
