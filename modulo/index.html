@@ -98,6 +98,59 @@
   </div>
 </section>
 
+<section aria-labelledby="h-eight">
+  <h2 id="h-eight">Counting in eights</h2>
+  <p>In base 8 you count 1, 2, 3, 4, 5, 6, 7 and then roll over. So 8 itself is written 10: a 1 and a 0. Every base-8 digit stands for exactly three bits, which is why binary patterns come out so clean in it.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Its numbers in base 8</th><th>What you see</th><th>Last digit</th></tr></thead>
+      <tbody>
+        <tr><th>Powers of two</th><td class="nums">1, 2, 4, 10, 20, 40, 100, 200, 400</td><td>only ever a 1, a 2 or a 4, then zeros</td><td>0</td></tr>
+        <tr><th>0101</th><td class="nums">25, 125, 525, 2525, 12525</td><td>2s and 5s taking turns</td><td>always 5</td></tr>
+        <tr><th>1010</th><td class="nums">52, 252, 1252, 5252, 25252</td><td>5s and 2s taking turns</td><td>always 2</td></tr>
+        <tr><th>000111s</th><td class="nums">7, 107, 307, 707, 10707, 30707</td><td>7s and 0s</td><td>always 7</td></tr>
+        <tr><th>111000s</th><td class="nums">70, 1070, 3070, 7070, 107070</td><td>7s and 0s</td><td>always 0</td></tr>
+        <tr><th>101s</th><td class="nums">11, 21, 41, 101, 201, 401</td><td>a 1, 2 or 4, zeros, then 1</td><td>always 1</td></tr>
+        <tr><th>67s</th><td class="nums">13, 23, 43, 103, 203, 403</td><td>a 1, 2 or 4, zeros, then 3</td><td>always 3</td></tr>
+        <tr><th>97s</th><td class="nums">15, 31, 61, 141, 301, 601</td><td>3, 6 or 14, zeros, then 1</td><td>always 1</td></tr>
+        <tr><th>010s</th><td class="nums">6, 16, 36, 76, 176, 376, 776</td><td>a 1 or 3, then 7s, then 6</td><td>always 6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>In base 8, the powers of two are 4, 2 and 1</h3>
+      <p>Every power of two is a 1, a 2 or a 4 followed by zeros. Nothing else. Doubling just walks 1, 2, 4 and then the rollover adds a zero and starts again.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>21 and 42 are each other backwards</h3>
+      <p>21 is 25 in base 8 and 42 is 52. The whole 0101 and 1010 families are 2s and 5s taking turns, and 2 and 5 are a mirror pair here: they add up to 7.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>My groups are the base-8 doubling loops</h3>
+      <p>Add up digits in base 8 and double, the way the dial on the <a href="../holy1010/">digit families page</a> does in base 10. The loops are 1, 2, 4, then 3, 6, 5, and 7 on its own. That's my evil trio as one closed loop, 7 standing alone the way 9 does in base 10, and 8 as the rollover. In base 10 the same trio gets tangled into a loop of six with 8, 7 and 5.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The last digit is the family's gate, and it never changes</h3>
+      <p>The last base-8 digit is the last three bits, and every family that grows on the left keeps those fixed. So each family has one last digit for ever: 5, 2, 7, 0, 1, 3, 1 and 6. Between them they use all eight digits except 4.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Digital roots loop in threes</h3>
+      <p>In base 8 the digital root is the number modulo 7. For every family that grows on the left it runs in a loop of three: 1, 5, 7 for 0101, and 4, 5, 7 for the 67s. In base 10 the same families needed loops of two, six or nine.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Primes in base 8</h3>
+      <p>Up to 100,000 the primes end in 1, 3, 5 and 7 almost equally, about 2,400 each. And the next prime repeats the last digit only 14% of the time, where chance would give 25%. It's the same reluctance to repeat that showed up in base 3.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-sieve">
   <h2 id="h-sieve">Crossing out</h2>
   <p>A modulo family is the simplest pattern there is: a mark on every 2nd number, or every 3rd, or every 5th. Tick the boxes to cross out one family at a time and watch what's left.</p>
