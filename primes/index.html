@@ -134,6 +134,41 @@
       <p>Inside the allowed rows I couldn't find a rule for how big the next gap is. Short and long waits are mixed together, and the spread is about as big as the average, which is what waiting for a random event looks like. The longest wait is in the 97s: nothing between row 59,975 and row 80,192.</p>
     </div>
   </div>
+  <h3>Is there a function for the gaps?</h3>
+  <p>I checked three ways. There's a rule for the average gap, and it works. There's no formula for the individual gaps, and they pass the tests for being random.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Rule for a typical gap</th><th>Rows</th><th>Primes the rule predicts</th><th>Primes found</th></tr></thead>
+      <tbody>
+        <tr><th>67s</th><td>the row divided by 3.6</td><td>20 to 100,000</td><td>30.6</td><td>35</td></tr>
+        <tr><th>97s</th><td>the row divided by 3.6</td><td>20 to 100,000</td><td>30.7</td><td>27</td></tr>
+        <tr><th>000111s</th><td>the row divided by 2.3</td><td>20 to 10,001</td><td>14.3</td><td>15</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>A rule for the average: yes</h3>
+      <p>At row 3,600 of the 67s, expect to wait about 1,000 rows for the next prime. Put another way, every time the rows multiply by 10, expect about 8 more primes in the 67s and 97s, and about 5 in the 000111s. The 3.6 isn't fitted to the primes. It comes from counting how many rows survive division by every prime under 2 million, which measures how much likelier a family number is to be prime than an ordinary number its size.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>A formula for each gap: no</h3>
+      <p>The best smooth curve through the prime rows looks close on a chart but misses the real rows by a factor of 1.4 to 1.9 on average, and by up to 3.7. Fitted on the first half of the 67s and asked for the second half, it's out by a factor of 8.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The gaps behave like random waits</h3>
+      <p>If primes turned up by chance at the rate the rule gives, the gaps would have a particular spread, and one gap would tell you nothing about the next. Both held in every family I tested. With only 14 to 34 gaps per family, that can't rule out a faint pattern, but nothing showed.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">not proved</span>
+      <h3>Nobody has proved any of this</h3>
+      <p>Mathematicians expect families like these to behave randomly in exactly this way. But nobody has proved it, or even proved that the 67s or the 97s go on producing primes for ever.</p>
+    </div>
+  </div>
+  <p class="muted small">The check is tools/gap_check.py in this site's code.</p>
 </section>
 
 <section aria-labelledby="h-pattern">
