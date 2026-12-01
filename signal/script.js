@@ -138,12 +138,14 @@ function stats(n){
   return{b:b,ones:ones,zeros:b.length-ones,flips:flips,max:b.length-1,run:best};
 }
 let flipTo=null;
+const readNum=()=>{const raw=$("#num").value.replace(/[\s,]/g,"");return /^\d{1,5}$/.test(raw)&&Number(raw)<=65535?Number(raw):null;};
 function show(){
-  const raw=$("#num").value.replace(/[\s,]/g,""),msg=$("#mmsg");
-  if(!/^\d{1,5}$/.test(raw)||Number(raw)<1||Number(raw)>65535){msg.textContent="Type a whole number from 1 to 65,535.";return;}
-  const n=Number(raw),s=stats(n),pct=s.max?Math.round(s.flips/s.max*100):0;
+  const n=readNum(),msg=$("#mmsg");
+  if(n===null){msg.textContent="Type a whole number from 0 to 65,535.";return;}
+  const s=stats(n),pct=s.max?Math.round(s.flips/s.max*100):0;
   let verdict;
-  if(!s.max)verdict="A single bit. There's nothing to flip.";
+  if(n===0)verdict="Every switch is off. A flat line.";
+  else if(!s.max)verdict="A single bit. There's nothing to flip.";
   else if(s.flips===s.max)verdict="A perfect square wave. It can't be any busier.";
   else if(s.flips===0)verdict="A flat line. No beat at all.";
   else if(pct<40)verdict="Lopsided. Mostly flat.";
@@ -151,13 +153,36 @@ function show(){
   else verdict="Busy, but not perfect.";
   const rev=s.b.split("").reverse().join(""),rv=parseInt(rev,2);
   flipTo=rv;
-  msg.textContent=n+" is "+s.b+" in binary. "+verdict+(rv===n?" It reads the same flipped.":" Flipped, it's "+rev+", which is "+rv+".");
+  msg.textContent=n+" is "+s.b+" in binary. "+verdict+(n<2?"":rv===n?" It reads the same flipped.":" Flipped, it's "+rev+", which is "+rv+".");
+
+  // One switch per bit: 8 of them, or 16 once the number passes 255.
+  const N=n<256?8:16,box=$("#switches");
+  if(box.childElementCount!==N){
+    box.textContent="";box.style.setProperty("--n",N);box.classList.toggle("wide",N>8);
+    for(let i=0;i<N;i++){
+      const place=Math.pow(2,N-1-i),b=h("button","sw",null,box);
+      b.type="button";b.setAttribute("role","switch");
+      h("span","pvl",String(place),b);h("span","knob",null,b);h("span","bv",null,b);
+      b.addEventListener("click",()=>{$("#num").value=String((readNum()||0)^place);show();});
+    }
+  }
+  const pad=s.b.padStart(N,"0");
+  Array.prototype.forEach.call(box.children,(b,i)=>{
+    const on=pad[i]==="1";
+    b.setAttribute("aria-checked",String(on));
+    b.setAttribute("aria-label","The "+b.firstChild.textContent+" bit");
+    b.lastChild.textContent=pad[i];
+  });
+
+  // The wave sits directly above the switches, one tick per switch. Leading zeros are drawn faint.
   const svg=$("#mwave");svg.textContent="";
-  const W=720,T=Math.min(110,W/s.b.length),x0=(W-T*s.b.length)/2;
-  for(let i=0;i<=s.b.length;i++)el("line",{x1:x0+i*T,y1:6,x2:x0+i*T,y2:74,"class":"gridl"},svg);
-  const g=el("g",{"class":s.flips===s.max&&s.max?"t42":pct<40?"t67":"tfg"},svg);
-  el("path",{d:wavePath(s.b,x0,T,16,64),"class":"wave"},g);
-  s.b.split("").forEach((b,i)=>{el("text",{x:x0+i*T+T/2,y:102,"class":"bitl"},svg).textContent=b;});
+  const W=720,T=W/N,lead=n===0?N:N-s.b.length;
+  for(let i=0;i<=N;i++)el("line",{x1:i*T,y1:6,x2:i*T,y2:74,"class":"gridl"},svg);
+  if(lead>0)el("path",{d:"M0,64 H"+(lead*T),"class":"wave lead"},svg);
+  if(n>0){
+    const g=el("g",{"class":s.flips===s.max&&s.max?"t42":pct<40?"t67":"tfg"},svg);
+    el("path",{d:wavePath(s.b,lead*T,T,16,64),"class":"wave"},g);
+  }
   const dl=$("#mstats");dl.textContent="";
   const tile=(k,v)=>{const d=h("div",null,null,dl);h("dt",null,k,d);return h("dd",null,v,d);};
   tile("Ones to zeros",s.ones+" : "+s.zeros);

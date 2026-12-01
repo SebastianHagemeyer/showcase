@@ -113,17 +113,21 @@
 
 <section aria-labelledby="h-67">
   <h2 id="h-67">Then there's 67</h2>
-  <p>The other meme number. In binary, 67 is 1000011: one pulse, four ticks of nothing, then a double pulse. It's lopsided.</p>
+  <p>The other meme number. In binary, 67 is 1000011: one pulse, four ticks of nothing, then a double pulse. It's lopsided. Flip the switches below to build any number and see its wave.</p>
   <div class="tool">
     <form class="row" id="mform">
-      <label for="num" class="small muted">Any number</label>
+      <label for="num" class="small muted">Number</label>
       <input class="inp" id="num" type="text" inputmode="numeric" autocomplete="off" value="67">
       <button type="submit" class="btn">Show its wave</button>
       <button type="button" class="btn" id="flip">Flip it</button>
       <span class="row" id="presets" aria-label="Examples"></span>
     </form>
     <p id="mmsg"></p>
-    <svg id="mwave" class="mwave" viewBox="0 0 720 110" role="img" aria-label="The number as a square wave"></svg>
+    <div class="board">
+      <svg id="mwave" class="mwave" viewBox="0 0 720 80" preserveAspectRatio="none" role="img" aria-label="The number as a square wave"></svg>
+      <div class="switches" id="switches" role="group" aria-label="One switch per bit"></div>
+    </div>
+    <p class="muted small">Tap a switch to turn that bit on or off. Up is 1. The number above each switch is what the bit is worth.</p>
     <dl class="stats" id="mstats"></dl>
     <p class="muted small">For comparison, 42 is 101010: 3 ones to 3 zeros, 5 flips out of 5, no flat stretch longer than one tick.</p>
   </div>
