@@ -142,25 +142,44 @@ function lampNumber(C,n,which){
   if(which==="ig"||which==="io")v=Math.pow(2,lanes)-1-v;
   return v;
 }
+function lampsOf(C,n){
+  let g=0,o=0,i=0,m=n;const fixed=C.endless?-1:C.lanesFor(0);
+  while(C.endless?m>0:i<fixed){const b=C.top(i)+1,d=m%b;m=Math.floor(m/b);if(d!==0)g+=Math.pow(2,i);if(d===b-1)o+=Math.pow(2,i);i++;}
+  return {g,o,L:i};
+}
+const pickLamp=(x,which)=>which==="g"?x.g:which==="o"?x.o:Math.pow(2,x.L)-1-(which==="ig"?x.g:x.o);
+const COMBINE={
+  add:(a,b)=>a+b,
+  ab:(a,b)=>a-b,
+  ba:(a,b)=>b-a,
+  xor:(a,b)=>a^b,
+  and:(a,b)=>a&b,
+  or:(a,b)=>a|b,
+  ifab:(a,b,la,lb)=>(Math.pow(2,Math.max(la,lb))-1-a)|b,
+  ifba:(a,b,la,lb)=>(Math.pow(2,Math.max(la,lb))-1-b)|a,
+  stackab:(a,b,la,lb)=>a*Math.pow(2,lb)+b,
+  stackba:(a,b,la,lb)=>b*Math.pow(2,la)+a
+};
+function isPrimeAny(v){v=Math.abs(v);if(v<=TOP)return isP(v);if(v%2===0)return false;for(const p of PR){if(p*p>v)return true;if(v%p===0)return false;}return true;}
 const selA=$("#mixA"),selB=$("#mixB"),lampA=$("#lampA"),lampB=$("#lampB"),how=$("#mixHow");
 PRESETS.forEach((p,i)=>{[selA,selB].forEach(s=>{const o=document.createElement("option");o.value=i;o.textContent=p.label;s.appendChild(o);});});
 {const o=document.createElement("option");o.value=-1;o.textContent="nothing (one counter only)";selB.insertBefore(o,selB.firstChild);}
 selA.value=3;selB.value=4;
 const LNAME={g:"green",o:"orange",ig:"inverted green",io:"inverted orange"};
 function mixDraw(){
-  const A=make(PRESETS[+selA.value]),B=+selB.value<0?null:make(PRESETS[+selB.value]),la=lampA.value,lb=lampB.value,xor=how.value==="xor";
+  const A=make(PRESETS[+selA.value]),B=+selB.value<0?null:make(PRESETS[+selB.value]),la=lampA.value,lb=lampB.value,op=COMBINE[how.value];
   lampB.disabled=how.disabled=!B;
-  const val=n=>{const a=lampNumber(A,n,la);if(!B)return a;const b=lampNumber(B,n,lb);return xor?(a^b):a+b;};
-  let max=0,primes=0,odd=0,match=[];const vals=new Array(N+1);
-  for(let n=1;n<=N;n++){const v=val(n);vals[n]=v;if(v>max)max=v;if(isP(v))primes++;if(v%2)odd++;if(v===PR[n-1])match.push(n);}
+  const val=n=>{const x=lampsOf(A,n),a=pickLamp(x,la);if(!B)return a;const y=lampsOf(B,n);return op(a,pickLamp(y,lb),x.L,y.L);};
+  let max=0,min=0,primes=0,odd=0,match=[];const vals=new Array(N+1);
+  for(let n=1;n<=N;n++){const v=val(n);vals[n]=v;if(v>max)max=v;if(v<min)min=v;if(isPrimeAny(v))primes++;if(v%2)odd++;if(v===PR[n-1])match.push(n);}
   let h="";
   for(let n=1;n<=200;n++){const v=vals[n],a=lampNumber(A,n,la),b=B?lampNumber(B,n,lb):null;
-    h+='<tr'+(isP(v)?' class="isp"':'')+'><th>'+n+'</th><td>'+a+'</td><td>'+(B?b:"")+'</td><td>'+v+'</td><td>'+(isP(v)?'<span class="pm">prime</span>':'')+'</td><td>'+PR[n-1]+'</td></tr>';}
+    h+='<tr'+(isPrimeAny(v)?' class="isp"':'')+'><th>'+n+'</th><td>'+a+'</td><td>'+(B?b:"")+'</td><td>'+v+'</td><td>'+(isPrimeAny(v)?'<span class="pm">prime</span>':'')+'</td><td>'+PR[n-1]+'</td></tr>';}
   $("#mixRows").innerHTML=h;
-  let oddP=0,oddAll=0;for(let x=1;x<=max;x+=2){oddAll++;if(isP(x))oddP++;}
+  let oddP=0,oddAll=0;const cap=Math.min(Math.max(max,-min),TOP);for(let x=1;x<=cap;x+=2){oddAll++;if(isP(x))oddP++;}
   const guess=oddAll?odd/N*oddP/oddAll*100:0;
-  $("#mixSay").textContent="Feeding in every count from 1 to "+fmt(N)+": the biggest lamp number is "+fmt(max)+", while the "+fmt(N)+"th prime is "+fmt(PR[N-1])+". The lamp number equals the nth prime "+(match.length?"only at n = "+match.slice(0,6).join(", ")+(match.length>6?" and "+(match.length-6)+" more":""):"at no n at all")+".";
-  $("#mixPrime").textContent=(primes/N*100).toFixed(1)+"% of the lamp numbers are prime. They're odd "+(odd/N*100).toFixed(0)+"% of the time and never bigger than "+fmt(max)+", and odd numbers that small are prime "+(oddAll?(oddP/oddAll*100).toFixed(0):0)+"% of the time. That alone predicts about "+guess.toFixed(1)+"%.";
+  $("#mixSay").textContent="Feeding in every count from 1 to "+fmt(N)+": the biggest lamp number is "+fmt(max)+(min<0?" and the lowest is "+fmt(min):"")+", while the "+fmt(N)+"th prime is "+fmt(PR[N-1])+". The lamp number equals the nth prime "+(match.length?"only at n = "+match.slice(0,6).join(", ")+(match.length>6?" and "+(match.length-6)+" more":""):"at no n at all")+".";
+  $("#mixPrime").textContent=(primes/N*100).toFixed(1)+"% of the lamp numbers are prime. They're odd "+(odd/N*100).toFixed(0)+"% of the time and never bigger than "+fmt(Math.max(max,-min))+", and odd numbers that small are prime "+(oddAll?(oddP/oddAll*100).toFixed(0):0)+"% of the time. That alone predicts about "+guess.toFixed(1)+"%.";
   // steps to make each prime, for counter A's own lamps
   const pv=[1];for(let i=0;i<20;i++)pv.push(pv[i]*(A.top(A.endless?i:Math.min(i,A.lanesFor(0)-1))+1));
   let t="";const lanesA=A.endless?99:A.lanesFor(0);
@@ -181,6 +200,25 @@ function mixDraw(){
     h+='<tr'+(isP(n)?' class="isp"':'')+'><th>'+n+'</th><td>'+s6+'</td><td>'+s7+'</td><td>'+lampNumber(B6,n,"g")+' + '+lampNumber(B7,n,"g")+' = '+g+'</td><td>'+lampNumber(B6,n,"o")+' + '+lampNumber(B7,n,"o")+' = '+o+'</td><td>'+read+(isP(read)?' <span class="pm">prime</span>':'')+'</td></tr>';
   }
   $("#b67Rows").innerHTML=h;
+  const T6=[],T7=[];for(let n=0;n<=N;n++){T6.push(lampsOf(B6,n));T7.push(lampsOf(B7,n));}
+  const OPS=[["add","added"],["ab","6 minus 7"],["ba","7 minus 6"],["xor","xor (lit in one, not both)"],["and","and (lit in both)"],["or","or (lit in either)"],["ifab","if 6 is lit, 7 must be"],["ifba","if 7 is lit, 6 must be"],["stackab","6 above 7"],["stackba","7 above 6"]];
+  const stats={};
+  [["g","#opsG"],["o","#opsO"]].forEach(([w,box])=>{
+    let t="";stats[w]={};
+    OPS.forEach(([k,label])=>{
+      const f=COMBINE[k],seen=new Set();let pc=0,mn=Infinity,mx=-Infinity,first=[],zero=0,neg=0;
+      for(let n=1;n<=N;n++){const v=f(T6[n][w],T7[n][w],T6[n].L,T7[n].L);seen.add(v);if(isPrimeAny(v))pc++;if(v<mn)mn=v;if(v>mx)mx=v;if(v===0)zero++;if(v<0)neg++;if(n<=12)first.push(v);}
+      let can=0,all=0;for(let x=2;x<=mx;x++){if(isP(x)){all++;if(seen.has(x))can++;}}
+      stats[w][k]={pc:pc/N,zero:zero/N,neg:neg/N,size:seen.size,mn,mx,can,all};
+      t+='<tr><th>'+label+'</th><td>'+first.join(", ")+'</td><td>'+fmt(seen.size)+'</td><td>'+fmt(mn)+' to '+fmt(mx)+'</td><td>'+(pc/N*100).toFixed(1)+'%</td><td>'+fmt(can)+' of '+fmt(all)+'</td></tr>';
+    });
+    $(box).innerHTML=t;
+  });
+  const G=stats.g,O=stats.o;
+  $("#opsOr").textContent="Lit-in-either on the green lamps gives a prime "+(G.or.pc*100).toFixed(0)+"% of the time, the highest of any mix. But look at what it makes: nearly always every lamp lit, which is 3, 7, 15, 31, 63 or 127, one less than a power of two. Four of those six are prime, and counts up to 100,000 spend most of their time on 127. Stop at a different count and the share swings wildly.";
+  $("#opsMinus").textContent="Subtracting goes below zero: 6 minus 7 is negative "+(G.ab.neg*100).toFixed(0)+"% of the time on green, and 7 minus 6 is negative "+(G.ba.neg*100).toFixed(0)+"%. The two are the same numbers with the sign flipped. Counting a negative as prime when its size is prime, both come to "+(G.ab.pc*100).toFixed(0)+"%.";
+  $("#opsAnd").textContent="Lit-in-both on the orange lamps is 0 for "+(O.and.zero*100).toFixed(0)+"% of counts, because both counters rarely have the same lane full at once. On green it's the other way round: lanes are rarely empty, so most lamps stay lit.";
+  $("#opsStack").textContent="Putting one row of lamps above the other makes the biggest numbers, up to "+fmt(G.stackab.mx)+" on green. It reaches "+G.stackab.can+" of the "+fmt(G.stackab.all)+" primes below that, where adding reaches all "+G.add.all+" below its top of "+G.add.mx+".";
   // primes in, primes out, against numbers with no small factor
   let pin=0,pout=0,cin=0,cout=0;const by=[[0,0],[0,0],[0,0],[0,0],[0,0]];
   for(let n=8;n<N;n++){

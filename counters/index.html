@@ -144,7 +144,7 @@
       <label class="ctl" for="mixB">Overlaid with</label>
       <select class="pick" id="mixB"></select>
       <select class="pick" id="lampB" aria-label="Lamps of the second counter"><option value="g">green lamps</option><option value="o">orange lamps</option><option value="ig">green, inverted</option><option value="io">orange, inverted</option></select>
-      <select class="pick" id="mixHow" aria-label="How to combine"><option value="add">added</option><option value="xor">lit in one but not both</option></select>
+      <select class="pick" id="mixHow" aria-label="How to combine"><option value="add">added</option><option value="ab">first minus second</option><option value="ba">second minus first</option><option value="xor">xor: lit in one, not both</option><option value="and">and: lit in both</option><option value="or">or: lit in either</option><option value="ifab">if first is lit, second must be</option><option value="ifba">if second is lit, first must be</option><option value="stackab">first above second</option><option value="stackba">second above first</option></select>
     </div>
     <p id="mixSay" aria-live="polite"></p>
     <p id="mixPrime"></p>
@@ -238,6 +238,50 @@
       <span class="kind">measured</span>
       <h3>What does matter is the count's remainder by 5</h3>
       <p id="b67Five"></p>
+    </div>
+  </div>
+  <h3 id="h-ops">Every way of combining the two</h3>
+  <p>The same count goes into both counters, and their lamp numbers are combined ten ways: added, subtracted each way, compared lamp by lamp with xor, and, or and if, and stacked one above the other each way. Once using the green rule (a lane counts as 1 when it isn't empty) and once using the orange rule (a lane counts as 1 only when it's full). Counts run from 1 to 100,000.</p>
+  <h3>Green rule: 1 means the lane isn't empty</h3>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Combined by</th><th>First twelve numbers</th><th>Different numbers made</th><th>Range</th><th>Share that are prime</th><th>Primes it can make</th></tr></thead>
+      <tbody id="opsG"></tbody>
+    </table>
+  </div>
+  <h3>Orange rule: 1 means the lane is full</h3>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Combined by</th><th>First twelve numbers</th><th>Different numbers made</th><th>Range</th><th>Share that are prime</th><th>Primes it can make</th></tr></thead>
+      <tbody id="opsO"></tbody>
+    </table>
+  </div>
+  <p class="muted small">"Primes it can make" counts the primes up to the biggest number that mix reaches. "6 above 7" writes the base 6 lamps to the left of the base 7 lamps and reads the lot as one binary number. "If 6 is lit, 7 must be" gives a 1 in every lane except where the base 6 lamp is lit and the base 7 lamp isn't.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The mix with the most primes is a mirage</h3>
+      <p id="opsOr"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Minus each way is one list, mirrored</h3>
+      <p id="opsMinus"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Green keeps lamps lit, orange keeps them dark</h3>
+      <p id="opsAnd"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Stacking reaches furthest but skips the most</h3>
+      <p id="opsStack"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>What decides the prime share</h3>
+      <p>The same two things every time: how often the right-hand lamp ends up lit, which makes the number odd, and how small the numbers stay. None of the twenty mixes puts the primes in order or picks them out ahead of other odd numbers the same size.</p>
     </div>
   </div>
 </section>
