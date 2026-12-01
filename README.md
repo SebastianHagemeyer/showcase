@@ -26,6 +26,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **All the Families** (`families/`): all eight families in two tables, and the
   rules that hold for every one of them.
 
+- **Primes in the Families** (`primes/`): every prime up to 100,000, which of
+  them are family members, and a search of every family number up to 20,000 bits
+  for primes (`tools/prime_search.py`, results in `tools/primes_found.json`).
+
 `tools/count_families.js` is the Node script that counted the digit totals for
 20,000, 50,000 and 100,000 numbers (`node count_families.js holy`, `67`, `111000` or `101`).
 Those sizes are too slow to count in a browser, so the results are stored in

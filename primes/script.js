@@ -1,0 +1,195 @@
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+const fmt=n=>n.toLocaleString("en-US");
+// Commas into a number held as text, for values too big for ordinary arithmetic.
+const group=t=>t.replace(/\B(?=(\d{3})+(?!\d))/g,",");
+
+/* ---------- every prime up to 100,000 ---------- */
+// A plain sieve: cross out the multiples of each prime in turn. Whatever is left is prime.
+const LIMIT=100000;
+const crossed=new Uint8Array(LIMIT+1),PRIMES=[];
+for(let i=2;i<=LIMIT;i++){
+  if(crossed[i])continue;
+  PRIMES.push(i);
+  for(let j=i*i;j<=LIMIT;j+=i)crossed[j]=1;
+}
+const isPrime=n=>n>=2&&n<=LIMIT&&!crossed[n];
+// Happy numbers: square each digit and add them up, over and over. Happy ones reach 1.
+// Every other number falls into the loop 4, 16, 37, 58, 89, 145, 42, 20.
+function happy(n){
+  while(n!==1&&n!==4){let s=0;for(;n>0;n=Math.floor(n/10)){const d=n%10;s+=d*d;}n=s;}
+  return n===1;
+}
+
+// Every family on the site. pre: numbers given outright. seeds: the start of each thread.
+// Then each thread follows "times mul, plus add".
+const FAMS=[
+  {name:"0101",href:"../holy1010/",pre:[],seeds:[1],mul:4,add:1},
+  {name:"1010",href:"../holy1010/",pre:[],seeds:[2],mul:4,add:2},
+  {name:"97s",href:"../67/",pre:[1,3],seeds:[7],mul:2,add:-1},
+  {name:"67s",href:"../67/",pre:[1,3],seeds:[7],mul:2,add:-3},
+  {name:"101s",href:"../101/",pre:[1],seeds:[3],mul:2,add:-1},
+  {name:"010s",href:"../101/",pre:[0],seeds:[0],mul:2,add:2},
+  {name:"000111s",href:"../111000/",pre:[],seeds:[1,3,7],mul:64,add:7},
+  {name:"111000s",href:"../111000/",pre:[],seeds:[8,24,56],mul:64,add:56}
+];
+// The members of a family that are no bigger than max, in order.
+function membersUpTo(f,max){
+  const out=f.pre.slice(),th=f.seeds.slice();
+  th.forEach(v=>out.push(v));
+  for(let t=0;;t=(t+1)%th.length){const v=f.mul*th[t]+f.add;if(v>max)break;th[t]=v;out.push(v);}
+  return out;
+}
+const inFam=new Map(); // prime -> names of the families it belongs to
+FAMS.forEach(f=>{
+  f.small=membersUpTo(f,LIMIT);
+  f.smallPrimes=Array.from(new Set(f.small.filter(isPrime)));
+  f.smallPrimes.forEach(p=>{if(!inFam.has(p))inFam.set(p,[]);inFam.get(p).push(f.name);});
+});
+const HAPPY=PRIMES.filter(happy);
+
+/* ---------- the headline numbers ---------- */
+(function(){
+  const box=$("#tiles");if(!box)return;
+  const tile=(n,l)=>{const d=h("div",null,null,box);h("dt",null,l,d);h("dd",null,n,d);};
+  tile(fmt(PRIMES.length),"primes up to 100,000");
+  tile((PRIMES.length/LIMIT*100).toFixed(1)+"%","of all the numbers");
+  tile(fmt(inFam.size),"of them are in a family");
+  tile(fmt(HAPPY.length),"of them are happy");
+})();
+
+/* ---------- small bar charts ---------- */
+function bars(box,rows,label){
+  const mx=Math.max.apply(null,rows.map(r=>r[1]));
+  rows.forEach(r=>{
+    const row=h("div","brow",null,box);
+    h("span","bl",r[0],row);
+    const tr=h("div","btrack",null,row);
+    if(r[1])h("div","bbar",null,tr).style.width=(r[1]/mx*100).toFixed(1)+"%";
+    h("span","bn",fmt(r[1]),row);
+    row.title=r[0]+": "+fmt(r[1])+" primes";
+  });
+  box.setAttribute("role","img");box.setAttribute("aria-label",label+": "+rows.map(r=>r[0]+" "+r[1]).join(", "));
+}
+(function(){
+  const a=$("#byBlock"),b=$("#byEnd");if(!a||!b)return;
+  const blocks=[];
+  for(let i=0;i<10;i++)blocks.push([(i?fmt(i*10000):"0")+" to "+fmt((i+1)*10000),0]);
+  PRIMES.forEach(p=>{blocks[Math.min(9,Math.floor(p/10000))][1]++;});
+  bars(a,blocks,"Primes in each block of 10,000");
+  const ends=[1,2,3,5,7,9].map(d=>["ends in "+d,PRIMES.filter(p=>p%10===d).length]);
+  bars(b,ends,"Primes by last digit");
+})();
+
+/* ---------- the full list ---------- */
+(function(){
+  const box=$("#plist"),status=$("#plistStatus");if(!box)return;
+  let mode="all";
+  function draw(){
+    box.textContent="";
+    const frag=document.createDocumentFragment();let n=0;
+    PRIMES.forEach(p=>{
+      const fam=inFam.get(p),hp=happy(p);
+      if(mode==="fam"&&!fam)return;
+      if(mode==="happy"&&!hp)return;
+      n++;
+      const s=h("span",fam?"pf":null,String(p),frag);
+      if(fam)s.title=p+" is in "+(fam.length>1?"these families: ":"the family ")+fam.join(", ");
+      frag.appendChild(document.createTextNode(" "));
+    });
+    box.appendChild(frag);box.scrollTop=0;
+    status.textContent=mode==="all"?"All "+fmt(n)+" primes up to 100,000. The highlighted ones are in a family. Scroll the box for more."
+      :mode==="fam"?fmt(n)+" primes up to 100,000 that are in at least one family."
+      :fmt(n)+" happy primes up to 100,000. The highlighted ones are in a family.";
+  }
+  document.querySelectorAll("[data-list]").forEach(b=>b.addEventListener("click",()=>{
+    mode=b.dataset.list;
+    document.querySelectorAll("[data-list]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    draw();
+  }));
+  draw();
+})();
+
+/* ---------- family members up to 100,000 ---------- */
+(function(){
+  const tb=$("#small");if(!tb)return;
+  FAMS.forEach(f=>{
+    const tr=h("tr",null,null,tb),th=h("th",null,null,tr),a=h("a",null,f.name,th);a.href=f.href;
+    h("td",null,String(f.small.length),tr);
+    h("td",null,String(f.smallPrimes.length),tr);
+    const td=h("td","nums",null,tr);
+    if(!f.smallPrimes.length)td.textContent="none";
+    f.smallPrimes.forEach((p,i)=>{
+      if(i)td.appendChild(document.createTextNode(", "));
+      const s=h("span",happy(p)?"hp":null,fmt(p),td);if(happy(p))s.title=p+" is a happy prime";
+    });
+  });
+})();
+
+/* ---------- the big search ---------- */
+// Worked out ahead of time by tools/prime_search.py: every member of every family up to
+// MAX_BITS binary digits, tested for primality. index is the row in the family's wall.
+const FOUND={"max_bits":20000,"sieve":2000000,"families":{"0101":{"tested":10000,"heavy":490,"primes":[{"index":2,"bits":3,"digits":1,"value":"5","happy":false}]},"1010":{"tested":10000,"heavy":0,"primes":[{"index":1,"bits":2,"digits":1,"value":"2","happy":false}]},"97s":{"tested":20000,"heavy":1934,"primes":[{"index":2,"bits":2,"digits":1,"value":"3","happy":false},{"index":3,"bits":3,"digits":1,"value":"7","happy":true},{"index":4,"bits":4,"digits":2,"value":"13","happy":true},{"index":7,"bits":7,"digits":2,"value":"97","happy":true},{"index":8,"bits":8,"digits":3,"value":"193","happy":true},{"index":10,"bits":10,"digits":3,"value":"769","happy":false},{"index":14,"bits":14,"digits":5,"value":"12289","happy":false},{"index":20,"bits":20,"digits":6,"value":"786433","happy":false},{"index":32,"bits":32,"digits":10,"value":"3221225473","happy":false},{"index":38,"bits":38,"digits":12,"value":"206158430209","happy":false},{"index":43,"bits":43,"digits":13,"value":"6597069766657","happy":false},{"index":68,"bits":68,"digits":21,"value":null,"happy":false},{"index":191,"bits":191,"digits":58,"value":null,"happy":true},{"index":203,"bits":203,"digits":61,"value":null,"happy":false},{"index":211,"bits":211,"digits":64,"value":null,"happy":false},{"index":278,"bits":278,"digits":84,"value":null,"happy":false},{"index":355,"bits":355,"digits":107,"value":null,"happy":false},{"index":410,"bits":410,"digits":124,"value":null,"happy":false},{"index":440,"bits":440,"digits":133,"value":null,"happy":false},{"index":536,"bits":536,"digits":162,"value":null,"happy":true},{"index":2210,"bits":2210,"digits":666,"value":null,"happy":false},{"index":2818,"bits":2818,"digits":849,"value":null,"happy":false},{"index":3170,"bits":3170,"digits":955,"value":null,"happy":false},{"index":3191,"bits":3191,"digits":961,"value":null,"happy":false},{"index":3914,"bits":3914,"digits":1179,"value":null,"happy":false}]},"67s":{"tested":20000,"heavy":1927,"primes":[{"index":2,"bits":2,"digits":1,"value":"3","happy":false},{"index":3,"bits":3,"digits":1,"value":"7","happy":true},{"index":4,"bits":4,"digits":2,"value":"11","happy":false},{"index":5,"bits":5,"digits":2,"value":"19","happy":true},{"index":7,"bits":7,"digits":2,"value":"67","happy":false},{"index":8,"bits":8,"digits":3,"value":"131","happy":false},{"index":13,"bits":13,"digits":4,"value":"4099","happy":false},{"index":16,"bits":16,"digits":5,"value":"32771","happy":false},{"index":17,"bits":17,"digits":5,"value":"65539","happy":true},{"index":19,"bits":19,"digits":6,"value":"262147","happy":false},{"index":29,"bits":29,"digits":9,"value":"268435459","happy":false},{"index":31,"bits":31,"digits":10,"value":"1073741827","happy":false},{"index":56,"bits":56,"digits":17,"value":"36028797018963971","happy":false},{"index":68,"bits":68,"digits":21,"value":null,"happy":false},{"index":85,"bits":85,"digits":26,"value":null,"happy":false},{"index":229,"bits":229,"digits":69,"value":null,"happy":true},{"index":391,"bits":391,"digits":118,"value":null,"happy":false},{"index":785,"bits":785,"digits":237,"value":null,"happy":false},{"index":1111,"bits":1111,"digits":335,"value":null,"happy":false},{"index":1705,"bits":1705,"digits":513,"value":null,"happy":false},{"index":2009,"bits":2009,"digits":605,"value":null,"happy":false},{"index":2140,"bits":2140,"digits":644,"value":null,"happy":true},{"index":2192,"bits":2192,"digits":660,"value":null,"happy":true},{"index":2368,"bits":2368,"digits":713,"value":null,"happy":false},{"index":2371,"bits":2371,"digits":714,"value":null,"happy":false},{"index":4003,"bits":4003,"digits":1205,"value":null,"happy":false},{"index":4061,"bits":4061,"digits":1223,"value":null,"happy":false},{"index":4063,"bits":4063,"digits":1223,"value":null,"happy":false},{"index":4553,"bits":4553,"digits":1371,"value":null,"happy":false},{"index":5548,"bits":5548,"digits":1670,"value":null,"happy":false},{"index":8740,"bits":8740,"digits":2631,"value":null,"happy":false},{"index":17188,"bits":17188,"digits":5174,"value":null,"happy":false},{"index":17221,"bits":17221,"digits":5184,"value":null,"happy":false},{"index":17935,"bits":17935,"digits":5399,"value":null,"happy":false}]},"101s":{"tested":20000,"heavy":79,"primes":[{"index":2,"bits":2,"digits":1,"value":"3","happy":false},{"index":3,"bits":3,"digits":1,"value":"5","happy":false},{"index":5,"bits":5,"digits":2,"value":"17","happy":false},{"index":9,"bits":9,"digits":3,"value":"257","happy":false},{"index":17,"bits":17,"digits":5,"value":"65537","happy":false}]},"010s":{"tested":20001,"heavy":0,"primes":[{"index":3,"bits":2,"digits":1,"value":"2","happy":false}]},"000111s":{"tested":10001,"heavy":1233,"primes":[{"index":2,"bits":2,"digits":1,"value":"3","happy":false},{"index":3,"bits":3,"digits":1,"value":"7","happy":true},{"index":4,"bits":7,"digits":2,"value":"71","happy":false},{"index":5,"bits":8,"digits":3,"value":"199","happy":false},{"index":8,"bits":14,"digits":5,"value":"12743","happy":true},{"index":10,"bits":19,"digits":6,"value":"291271","happy":false},{"index":13,"bits":25,"digits":8,"value":"18641351","happy":false},{"index":17,"bits":32,"digits":10,"value":"3340530119","happy":false},{"index":31,"bits":61,"digits":19,"value":null,"happy":false},{"index":32,"bits":62,"digits":19,"value":null,"happy":false},{"index":35,"bits":68,"digits":21,"value":null,"happy":true},{"index":44,"bits":86,"digits":26,"value":null,"happy":false},{"index":140,"bits":278,"digits":84,"value":null,"happy":false},{"index":158,"bits":314,"digits":95,"value":null,"happy":false},{"index":469,"bits":937,"digits":282,"value":null,"happy":false},{"index":575,"bits":1148,"digits":346,"value":null,"happy":false},{"index":680,"bits":1358,"digits":409,"value":null,"happy":false},{"index":1232,"bits":2462,"digits":742,"value":null,"happy":false},{"index":2447,"bits":4892,"digits":1473,"value":null,"happy":true},{"index":2888,"bits":5774,"digits":1739,"value":null,"happy":false},{"index":3191,"bits":6380,"digits":1921,"value":null,"happy":false},{"index":3416,"bits":6830,"digits":2056,"value":null,"happy":false},{"index":8159,"bits":16316,"digits":4912,"value":null,"happy":false}]},"111000s":{"tested":9999,"heavy":0,"primes":[]}}};
+// Rows past my search where a prime is already known, from searches other people have published
+// (the On-Line Encyclopedia of Integer Sequences, entries A002253 and A057732), up to row 100,000.
+const PUBLISHED={"97s":[20911,34352,42296,42667,44687,48152,54794,55184,59975,80192],
+  "67s":[20725,22733,25928,31855,33029,35755,38245,39797,40348,55457,58313]};
+// How many primes there are in the first 100,000 numbers of each family, and how that is known.
+const FIRST100K={"0101":["1","proved"],"1010":["1","proved"],"97s":["35","published searches"],"67s":["45","published searches"],
+  "101s":["5","proved"],"010s":["1","proved"],"000111s":["not known","nobody has looked past my search"],"111000s":["0","proved"]};
+const TOP=100000;
+(function(){
+  const tb=$("#deep"),chart=$("#strip");if(!tb||!chart)return;
+  FAMS.forEach(f=>{
+    const r=FOUND.families[f.name],ps=r.primes;
+    const tr=h("tr",null,null,tb),th=h("th",null,null,tr),a=h("a",null,f.name,th);a.href=f.href;
+    h("td",null,fmt(r.tested),tr);
+    h("td",null,String(ps.length),tr);
+    const big=ps.length?ps[ps.length-1]:null;
+    h("td",null,big?(big.value?group(big.value):fmt(big.digits)+" digits long"):"none",tr);
+    h("td","nums",ps.length?ps.map(p=>p.index).join(", "):"none",tr);
+    const k=FIRST100K[f.name],td=h("td",null,k[0],tr);h("span","muted small"," ("+k[1]+")",td);
+  });
+  // Where the primes fall, one strip per family. The scale is squeezed (each mark is ten times
+  // further along than the last), because primes thin out as the numbers get longer.
+  const W=720,L=78,R=40,ROW=26,T0=26,H=T0+FAMS.length*ROW+8;
+  const x=b=>L+(Math.log10(Math.max(1,b))/Math.log10(TOP))*(W-L-R);
+  chart.setAttribute("viewBox","0 0 "+W+" "+H);
+  [1,10,100,1000,10000,100000].forEach(t=>{
+    el("line",{x1:x(t),y1:T0-6,x2:x(t),y2:H-6,"class":"sgrid"},chart);
+    el("text",{x:x(t),y:T0-11,"class":"stick"},chart).textContent="row "+fmt(t);
+  });
+  let total=0;
+  FAMS.forEach((f,i)=>{
+    const y=T0+i*ROW+ROW/2;
+    el("text",{x:L-10,y:y+4,"class":"sname"},chart).textContent=f.name;
+    el("line",{x1:L,y1:y,x2:W-R,y2:y,"class":"sline"},chart);
+    FOUND.families[f.name].primes.forEach(p=>{
+      total++;
+      const c=el("circle",{cx:x(p.index).toFixed(1),cy:y,r:4.5,"class":"sdot "+(i%2?"sB":"sA")},chart);
+      el("title",{},c).textContent=f.name+", row "+fmt(p.index)+": "+(p.value?group(p.value):"a prime "+fmt(p.digits)+" digits long");
+    });
+    (PUBLISHED[f.name]||[]).forEach(row=>{
+      const c=el("circle",{cx:x(row).toFixed(1),cy:y,r:4,"class":"sring "+(i%2?"sB":"sA")},chart);
+      el("title",{},c).textContent=f.name+", row "+fmt(row)+": a prime found by published searches";
+    });
+  });
+  chart.setAttribute("aria-label","Where the primes fall in each family, by row. "+total+" found by my search, plus 21 further ones from published searches. They bunch at the start and thin out as the rows go on.");
+
+  // Primes in each tenfold stretch of rows, for the three families that have plenty.
+  const st=$("#stretch");if(!st)return;
+  const EDGES=[[1,10],[11,100],[101,1000],[1001,10000],[10001,100000]];
+  ["97s","67s","000111s"].forEach(name=>{
+    const rows=FOUND.families[name].primes.map(p=>p.index).concat(PUBLISHED[name]||[]);
+    const tr=h("tr",null,null,st);h("th",null,name,tr);
+    EDGES.forEach((e,i)=>{
+      const n=rows.filter(r=>r>=e[0]&&r<=e[1]).length;
+      h("td",null,name==="000111s"&&i===4?"not searched":String(n),tr);
+    });
+  });
+})();
+})();

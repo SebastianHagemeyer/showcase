@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Primes in the Families</title>
+<meta name="description" content="Every prime up to 100,000, which of them sit in the binary families, and a search of 120,001 family numbers for more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Primes in the Families</p>
+  <h1>Hunting primes <em>in the families</em></h1>
+  <p class="lede">A prime is a number nothing divides except 1 and itself. I listed every prime up to 100,000, then searched all eight binary families for primes, out to numbers 6,000 digits long.</p>
+</header>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">Every prime up to 100,000</h2>
+  <dl class="ptiles" id="tiles"></dl>
+  <div class="two">
+    <div>
+      <h3>They thin out as you go</h3>
+      <div class="bchart" id="byBlock"></div>
+      <p class="muted small">The first 10,000 numbers hold 1,229 primes. The last 10,000 hold 879.</p>
+    </div>
+    <div>
+      <h3>Their last digits are nearly even</h3>
+      <div class="bchart" id="byEnd"></div>
+      <p class="muted small">Past 5, a prime can only end in 1, 3, 7 or 9. Each gets close to a quarter. 2 and 5 are the only primes with their endings.</p>
+    </div>
+  </div>
+  <div class="tool">
+    <div class="row">
+      <span class="ctl">List</span>
+      <div class="seg" role="group" aria-label="Which primes to list">
+        <button type="button" data-list="all" aria-pressed="true">all of them</button>
+        <button type="button" data-list="fam" aria-pressed="false">in a family</button>
+        <button type="button" data-list="happy" aria-pressed="false">happy primes</button>
+      </div>
+    </div>
+    <div class="plist" id="plist" tabindex="0" role="region" aria-label="The list of primes. Scroll for more."></div>
+    <p class="muted small" id="plistStatus" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-small">
+  <h2 id="h-small">Which of them are in a family?</h2>
+  <p>Not many. The families grow fast, so each one only has a handful of numbers under 100,000. Between them the eight families hold 22 of the 9,592 primes.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Numbers up to 100,000</th><th>Primes among them</th><th>Which ones</th></tr></thead>
+      <tbody id="small"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Underlined primes are happy primes. 3 and 7 turn up in several families, because several families start 1, 3, 7.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Twins across two families</h3>
+      <p>The 101s are a power of two plus 1. The 67s are a power of two plus 3. On rows 3, 5 and 17 both are prime, which makes twin primes two apart: 5 and 7, 17 and 19, 65,537 and 65,539.</p>
+    </div>
+    <div class="fact">
+      <h3>Three families give almost nothing</h3>
+      <p>The 1010 and 010 families each contain a single prime, which is 2. The 111000s contain none at all. The 0101 family contains only 5.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-deep">
+  <h2 id="h-deep">The big search</h2>
+  <p>Then I kept going past 100,000. I tested every number in every family up to 20,000 binary digits long, which is about 6,000 ordinary digits. That's 120,001 numbers. 83 different primes turned up. A few small ones, like 3 and 7, are in more than one family, so the table adds up to 90.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Numbers tested</th><th>Primes found</th><th>Biggest one</th><th>Rows they're on</th><th>In the first 100,000 rows</th></tr></thead>
+      <tbody id="deep"></tbody>
+    </table>
+  </div>
+  <p class="muted small">A row is a number's place in its family: row 8 of the 67s is 131. The last column is the answer for the first 100,000 numbers of each family. I couldn't test that far myself, so it comes from proofs where there is one and from searches other people have published where there isn't.</p>
+  <h3>Where they fall</h3>
+  <svg id="strip" class="strip" role="img"></svg>
+  <p class="keyrow"><span><i></i>found by my search</span><span><i class="ring"></i>known from published searches</span></p>
+  <p class="muted small">Each mark along the top is ten times further on than the last. The 000111s have only been searched to row 10,001.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>My search matches the published ones</h3>
+      <p>The 97s and 67s are shapes mathematicians have already searched. My 25 and 34 primes are exactly the ones on their lists, row for row, which is a good sign the search is sound.</p>
+    </div>
+    <div class="fact">
+      <h3>Why I stopped at 20,000 binary digits</h3>
+      <p>Testing gets slower fast as the numbers get longer. The 100,000th number in a one-bit family is 30,000 digits long, and by my estimate testing that far would take my PC a couple of days per family.</p>
+    </div>
+    <div class="fact">
+      <h3>The big ones aren't formally proved</h3>
+      <p>Anything up to 2 million was checked for certain. The bigger primes passed the standard tests that a number which isn't prime fails almost every time. That's the usual standard for a search like this, but it isn't a proof.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pattern">
+  <h2 id="h-pattern">Is there a predictable pattern?</h2>
+  <p>Partly. You can predict where primes can't be, and roughly how many to expect. Nobody knows a rule for exactly where the next one lands.</p>
+  <h3>How many to expect</h3>
+  <p>Count the primes in each tenfold stretch of rows. The stretches get ten times longer, but the count stays in the same range.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Rows 1 to 10</th><th>11 to 100</th><th>101 to 1,000</th><th>1,001 to 10,000</th><th>10,001 to 100,000</th></tr></thead>
+      <tbody id="stretch"></tbody>
+    </table>
+  </div>
+  <p>That's what you'd expect if primes thin out in step with how long the numbers are. Each row is one bit longer than the last, so the chance of a prime keeps falling, and a stretch ten times longer makes up for it. With counts this small it's a rough fit, not a law: the 67s swing between 3 and 14.</p>
+  <h3>Where primes can't be</h3>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Even families have one prime at most</h3>
+      <p>2 is the only even prime. The 1010 and 010 families both contain 2 and nothing else. The 111000s start at 8, so they have none.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Every 0101 number splits in two</h3>
+      <p>A 0101 number is always the number just below a power of two, times the number just above it, divided by 3. 85 is 15 &times; 17 &divide; 3, which leaves 5 &times; 17. 341 is 31 &times; 33 &divide; 3, which leaves 31 &times; 11. Only 5 escapes, because 3 &times; 5 &divide; 3 leaves 5 on its own.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The 101s need a power-of-two gap</h3>
+      <p>A power of two plus 1 can only be prime when the power is itself a power of two. That leaves rows 2, 3, 5, 9, 17, 33, 65 and so on. The first five give 3, 5, 17, 257 and 65,537. Every later one that's been checked, row 33 included, has turned out not to be prime.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Every fourth number ends in 5</h3>
+      <p>The 97s, 67s and 101s each end in 5 once every four rows, and anything bigger than 5 that ends in 5 divides by 5. That's a quarter of each family ruled out by the last digit alone. In the 000111s it's one in six.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Small primes strike on a beat</h3>
+      <p>In the 67s, 7 divides every third row and 11 divides every tenth. Every small prime has a beat like that, or never divides the family at all: 3 never divides a 97 or a 67 past the start. In the 101s it divides every second row.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Most numbers fall to a small prime</h3>
+      <p>Only 1,934 of the 20,000 numbers in the 97s got past every prime under 2 million, and just 17 of those turned out to be prime. The 67s were almost the same: 1,927 got through and 24 were prime.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-happy">
+  <h2 id="h-happy">Happy primes, 313 and 131</h2>
+  <p>Take a number, square each digit and add them up. Keep doing it. A happy number ends up at 1. Every other number falls into the same loop: 4, 16, 37, 58, 89, 145, 42, 20 and back to 4.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>313 is a happy prime</h3>
+      <p>313 goes to 19, then 82, 68, 100 and 1. It also reads the same backwards in ordinary digits and in binary, where it's 100111001. It isn't in any of the eight families.</p>
+    </div>
+    <div class="fact">
+      <h3>131 is in the 67s, and it isn't happy</h3>
+      <p>131 is row 8 of the 67s: 10000011. It's prime, it reads the same backwards, and every way of arranging its digits is prime too: 113, 131 and 311. But it goes 131, 11, 2, 4 and then round the loop for good.</p>
+    </div>
+    <div class="fact">
+      <h3>Seven happy primes in the families</h3>
+      <p>Of the 22 family primes under 100,000, seven are happy: 7, 13, 19, 97, 193, 12,743 and 65,539. There are 1,465 happy primes under 100,000 altogether.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The list of primes and the small table are worked out in your browser. The big search was run ahead of time by tools/prime_search.py in this site's code, and its full results are in tools/primes_found.json. The published lists I checked against are entries A002253 and A057732 in the On-Line Encyclopedia of Integer Sequences.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
