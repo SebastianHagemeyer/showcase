@@ -87,6 +87,18 @@
     </div>
   </div>
   <p id="pFit" aria-live="polite"></p>
+  <div class="tool">
+    <h3>A rule from the lamps</h3>
+    <p>Keep a number only when enough lamps are lit, and see how many of the kept numbers are prime. A full lane is never empty, so an orange lamp always has a green one with it.</p>
+    <div class="row">
+      <label class="ctl" for="ruleG">Green lamps lit, at least</label>
+      <input class="inp" id="ruleG" type="number" min="0" max="16" value="2" inputmode="numeric" style="width:5rem">
+      <label class="ctl" for="ruleO">Orange lamps lit, at least</label>
+      <input class="inp" id="ruleO" type="number" min="0" max="16" value="2" inputmode="numeric" style="width:5rem">
+    </div>
+    <p id="ruleFirst" aria-live="polite"></p>
+    <p id="ruleSay"></p>
+  </div>
   <p class="muted small">"Allowed numbers" are all the numbers up to 100,000 that the counter can't rule out: the ones that don't divide by any prime it can see. If the lamps knew something extra about primes, the two share columns would disagree.</p>
 </section>
 

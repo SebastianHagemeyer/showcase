@@ -61,8 +61,30 @@ function study(C){
   return {lanes,seen,og,gg,allowed,primes,live,gap,full};
 }
 
+let CUR=null,CURS=null;
+const factor=n=>{const f=[];let m=n;for(const p of PR){if(p*p>m)break;while(m%p===0){f.push(p);m/=p;}}if(m>1)f.push(m);return f.join(" × ");};
+function ruleDraw(){
+  if(!CUR)return;
+  const C=CUR,G=Math.max(0,Math.floor(Number($("#ruleG").value)||0)),O=Math.max(0,Math.floor(Number($("#ruleO").value)||0));
+  const lanes=C.lanesFor(N);let kept=0,pr=0,run=0,broken=false,miss=0;const first=[];
+  for(let n=2;n<=N;n++){
+    const d=C.digits(n,lanes);let g=0,o=0;
+    for(let i=0;i<lanes;i++){if(d[i]!==0)g++;if(d[i]===C.top(i))o++;}
+    if(g<G||o<O)continue;
+    kept++;const p=isP(n);if(p)pr++;
+    if(!broken){if(p)run++;else{broken=true;miss=n;}}
+    if(first.length<16)first.push(n);
+  }
+  const box=$("#ruleFirst");box.textContent="";
+  if(!kept){box.textContent="No number up to 100,000 has that many lamps lit on this counter.";$("#ruleSay").textContent="";return;}
+  box.appendChild(document.createTextNode("Kept numbers start: "));
+  first.forEach((n,i)=>{const e=document.createElement(isP(n)?"b":"span");e.textContent=n;if(!isP(n))e.className="muted";box.appendChild(e);if(i<first.length-1)box.appendChild(document.createTextNode(", "));});
+  box.appendChild(document.createTextNode(". Primes are in bold."));
+  $("#ruleSay").textContent="It starts with "+run+" prime"+(run===1?"":"s")+" in a row"+(miss?", then lets in "+fmt(miss)+", which is "+factor(miss):"")+". Up to 100,000 it keeps "+fmt(kept)+" numbers and "+(pr/kept*100).toFixed(1)+"% of them are prime. For comparison, 9.6% of all numbers that size are prime, and "+(CURS.primes/CURS.allowed*100).toFixed(1)+"% of the numbers this counter can't rule out.";
+}
+["#ruleG","#ruleO"].forEach(q=>$(q).addEventListener("input",ruleDraw));
 function draw(def){
-  const C=make(def),S=study(C);
+  const C=make(def),S=study(C);CUR=C;CURS=S;
   const rows=C.endless?400:Number(C.cycle<400n?C.cycle:400n);
   const lanes=C.endless?C.lanesFor(rows-1):C.lanesFor(0);
   // the count
@@ -85,6 +107,7 @@ function draw(def){
   };
   fill($("#orRows"),S.og,"o","full");fill($("#grRows"),S.gg,"g","not empty");
   $("#pFit").textContent="Across every lamp pattern, the biggest gap between the two share columns is "+S.gap.toFixed(1)+" percentage points."+(!C.endless&&Number(C.cycle)<N?" That's the size luck gives: the lamps follow the allowed numbers, not the primes.":" On a long counter the left-hand lanes track how big the number is, and smaller numbers are slightly richer in primes, so a small gap like this is expected. It isn't the lamps knowing anything.")+(!C.endless&&Number(C.cycle)<N?" Every lane full happens for "+fmt(S.full[1])+" primes.":"");
+  ruleDraw();
   return S;
 }
 
