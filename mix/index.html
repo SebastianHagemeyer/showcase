@@ -129,8 +129,31 @@
 <section aria-labelledby="h-wag">
   <h2 id="h-wag">Primes in the in-between Holy numbers</h2>
   <p>The 0101 family has exactly one prime, which is 5. Its in-between partner, made by inverting 1010 by the weakest signal, is full of them. The numbers are a power of two plus 1, divided by 3.</p>
+  <h3>Even rows: 3, 11, 43, 171, 683...</h3>
   <p id="wagLede"></p>
   <p class="seq" id="wagList"></p>
+  <h3>Odd rows: 7, 27, 107, 427, 1,707...</h3>
+  <p>The other thread of the same mix. Each number is 5 times a power of two, plus 1, divided by 3, and every one of them ends in 7.</p>
+  <p id="oddLede"></p>
+  <p class="seq" id="oddList"></p>
+  <p id="mixTotal"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Even prime rows are always a prime plus 1</h3>
+      <p>4, 6, 8, 12, 14, 18, 20, 24, 32, 44, 62: take 1 off each and you get 3, 5, 7, 11, 13, 17, 19, 23, 31, 43, 61. No other even row can ever hold a prime.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Odd prime rows are always a multiple of 6, plus 1</h3>
+      <p>7, 13, 25, 31, 37, 73, 145: all one more than a multiple of 6. Past row 3, the other odd rows are dead: one in three divides by 3 and another one in three divides by 7.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">not a rule</span>
+      <h3>Passing the test doesn't make a row prime</h3>
+      <p>Rows 30, 38 and 42 are each a prime plus 1, and none of them holds a prime. Rows 19, 43 and 49 are each a multiple of 6 plus 1, and they don't either. The two rules say where to look. They don't say what you'll find.</p>
+    </div>
+  </div>
   <div class="facts">
     <div class="fact">
       <h3>313 is on the list</h3>

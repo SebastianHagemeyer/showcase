@@ -168,5 +168,12 @@ const WAG={max:20000,p:[3,5,7,11,13,17,19,23,31,43,61,79,101,127,167,191,199,313
   const fmt=n=>n.toLocaleString("en-US");
   $("#wagLede").textContent="Up to the power "+fmt(WAG.max)+", "+WAG.p.length+" give a prime. Only prime powers can work, so those are the ones I tested. The biggest is "+fmt(WAG.bigDigits)+" digits long. The powers that work:";
   list.textContent=WAG.p.map(fmt).join(", ");
+  // The odd rows of the same mix (7, 27, 107, 427...), from tools/odd_thread_search.py:
+  // every odd row up to ODD.max, and the rows that turned out prime.
+  const ODD={max:20001,rows:[3,7,13,25,31,37,73,145,163,169,235,1045,2047,2167,2413,7351,13339,15007],bigDigits:4518};
+  const ol=$("#oddList");if(!ol)return;
+  $("#oddLede").textContent="I tested every odd row up to "+fmt(ODD.max)+". "+ODD.rows.length+" are prime. The biggest is "+fmt(ODD.bigDigits)+" digits long. The rows that work:";
+  ol.textContent=ODD.rows.map(fmt).join(", ");
+  $("#mixTotal").textContent="Even and odd rows together, that's "+(WAG.p.length+ODD.rows.length)+" primes in the first "+fmt(ODD.max)+" rows. The 67s have 34 in their first 20,000 and the 97s have 25, so this is the richest family on the site.";
 })();
 })();
