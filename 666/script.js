@@ -348,4 +348,32 @@ const FOUND666={"a":{"tested":20000,"primes":[{"index":2,"digits":1,"value":"2"}
     row.title="6".repeat(k)+" is "+b.length+" bits long. The bottom "+tail+" alternate.";
   }
 })();
+/* ---------- every repeated digit, 1 to 99999 ---------- */
+// Data from tools/repdigit_families.py (repdigits.js).
+(function(){
+  const R=window.REPD,tb=document.querySelector("#repRows"),sel=document.querySelector("#repDigit");if(!R||!tb)return;
+  const el=(t,c,x,p)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e;};
+  const pct=v=>(v*100).toFixed(v*100%1?1:0)+"%";
+  for(let d=1;d<=9;d++){const o=el("option",null,"the "+d+"s",sel);o.value=String(d);}
+  function draw(){
+    const want=Number(sel.value);tb.textContent="";let prev=0;
+    R.families.forEach(f=>{
+      if(want&&f.digit!==want)return;
+      const tr=el("tr",!want&&f.digit!==prev&&prev?"gap":null,null,tb);prev=f.digit;
+      el("th",null,f.number.toLocaleString("en-US"),tr);
+      el("td",null,f.bits,tr);
+      el("td",null,String(f.loop_two),tr);
+      const order=f.last.map((v,i)=>[v,i]).filter(x=>x[0]>0).sort((x,y)=>y[0]-x[0]||x[1]-y[1]);
+      const level=order.every(x=>Math.abs(x[0]-order[0][0])<1e-9);
+      el("td",null,level?(order.length===10?"all ten level":order.map(x=>x[1]).join(" ")+" at "+pct(order[0][0])+" each"):order.slice(0,3).map(x=>x[1]+" "+pct(x[0])).join(", "),tr);
+      el("td",null,f.gaps[1]<1e-9?"level":"uneven by "+f.gaps[1].toFixed(1),tr);
+      el("td",null,f.deep===0?"nowhere":f.deep===1?"last digit only":f.deep>=R.places?"echoes":f.deep+" places",tr);
+      el("td",null,String(f.big),tr);el("td",null,f.expected.toFixed(1),tr);
+    });
+  }
+  sel.addEventListener("change",draw);draw();
+  const s=R.summary;
+  document.querySelector("#repNote").textContent="\"Loop\" is how many rows before the last two digits repeat. \"Uneven by\" is the gap between the most and least common digit, in percentage points. \"Echoes\" means all "+R.places+" places looked at were still uneven. Primes are counted from row 40 to row "+R.rows.toLocaleString("en-US")+", and \"expected\" comes from sieving with every prime under "+R.sieve.toLocaleString("en-US")+". The families from 1, 3 and 7 are the same one, because their bits are all 1s.";
+  document.querySelector("#repSay").textContent="Across "+s.families+" of these families the search found "+s.found+" primes where "+s.expected+" were expected, and the spread between families is ordinary. I then checked whether the families with the most uneven last digits had more primes than expected, or fewer. The link is "+s.corr_last.toFixed(2)+" for the last digit and "+s.corr_second.toFixed(2)+" for the second-last, where 1 would be a perfect link and 0 is none. The two perfectly level families got about the number of primes they were due, and so did the lopsided ones.";
+})();
 })();

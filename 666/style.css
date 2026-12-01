@@ -320,3 +320,9 @@ table.pl.deep td{min-width:3.3rem}
 .sixrow .sk{color:var(--muted)}
 .sixrow .sbits{text-align:right;letter-spacing:.14em;white-space:nowrap}
 .sixrow .stail{background:color-mix(in srgb,var(--good) 32%,transparent);border-radius:3px;font-weight:500;padding-inline:.1em}
+
+/* repeated-digit families */
+.cmp.rep td{font-family:var(--mono);font-size:.84rem}
+.cmp.rep tbody th{font-family:var(--mono)}
+.cmp.rep tr.gap td,.cmp.rep tr.gap th{border-top:2px solid var(--edge)}
+.pick{font:500 .95rem var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;max-width:100%}

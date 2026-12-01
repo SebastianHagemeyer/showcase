@@ -53,6 +53,8 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   never give a prime) and a check of the prime forecast against the known primes.
 - `tools/converge.py`: whether last-digit shares settle, for every repeating block of
   bits up to ten long and for the two patterns that never repeat.
+- `tools/repdigit_families.py`: the 45 families made from 1, 11, 111 ... 99999 (bits on
+  repeat, like the 666s): last-digit loops and shares, and primes against expectation.
 - `tools/base_sweep.py`: the stale-or-echoing count repeated in bases 3 to 14 (and a
   quick look at bigger even bases).
 - `tools/block_search.py` and `tools/block_spread.py`: primes on every thread of the
