@@ -45,6 +45,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **The Formulas** (`formulas/`): a closed formula for every family and mix,
   each one checked in the browser against the pattern built bit by bit.
 
+- **The Proofs** (`proofs/`): the written-out, dated proofs: the 97s are level
+  past the last digit, the 67s past the second place, every "power of two plus c"
+  family stops at the bit length of c, and the 0101 and 1010 echo never stops.
+
 - **All the Families** (`families/`): all eight families in two tables, and the
   rules that hold for every one of them.
 

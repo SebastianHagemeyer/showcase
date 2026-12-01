@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Proofs</title>
+<meta name="description" content="Written-out proofs, with dates, that the digit patterns of the 97s and 67s hold for ever and that the 0101 and 1010 echo never stops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Proofs</p>
+  <h1>The proofs, <em>written out</em></h1>
+  <p class="lede">Most of this site is counting. These are the results that don't depend on counting: arguments that settle a pattern for every place and every row, for ever. Each one is dated and linked to the public record of when it was first posted.</p>
+</header>
+
+<section aria-labelledby="h-toc">
+  <h2 id="h-toc">What's proved here</h2>
+  <ul class="toc">
+    <li><a href="#p0">The endings of a power of two are perfectly level</a><span class="when">1 Dec 2026</span></li>
+    <li><a href="#p1">The 97s are flat past the last digit, for ever</a><span class="when">1 Dec 2026</span></li>
+    <li><a href="#p2">The 67s are flat past the second place, for ever</a><span class="when">1 Dec 2026</span></li>
+    <li><a href="#p3">Every cousin of the 67s stops at the bit length of the number added</a><span class="when">1 Dec 2026</span></li>
+    <li><a href="#p4">The 0101 and 1010 echo never stops</a><span class="when">1 Dec 2026</span></li>
+  </ul>
+  <p class="muted small">A caution that belongs at the top. These are my own write-ups. Every step has been checked against exact computer counts, listed under each proof. They have not been read by a mathematician, and results this elementary may well be known already. If you find a hole, it's a real one and I'd want to know.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>The words used</h3>
+      <p>"Place 1" is the last digit of a number written in ordinary digits, place 2 is the digit before it, and so on. A place is "level" when each of the ten digits turns up there equally often over a whole cycle of the family. An "ending" is the last few digits of a number.</p>
+    </div>
+    <div class="fact">
+      <h3>The one fact borrowed from outside</h3>
+      <p>Take the powers of two and look only at their remainders after dividing by a power of five. They run through every remainder that isn't a multiple of 5, each exactly once, before repeating. That's a standard result about the number 2. Everything else below is built up from scratch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pf" id="p0">
+  <h2>The endings of a power of two are perfectly level</h2>
+  <p class="stamp"><span><b>Written</b> 1 December 2026</span><span><b>First posted</b> 1 Dec 2026, 21:37 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/66759af">public record 66759af</a></span></p>
+  <p class="claim lemma">Fix a number of places, j. Look at the last j digits of 2<sup>k</sup> for every k from j upwards. They run through a fixed set of endings, each once per cycle, and in that set every digit is equally common in every place from the second to the j-th.</p>
+  <ol class="steps">
+    <li><b>What the endings are.</b> Once k is at least j, 2<sup>k</sup> divides by 2<sup>j</sup>, so its last j digits do too. And a power of two never divides by 5. So every ending has the form <span class="mx">2<sup>j</sup> &times; t</span>, where t is below 5<sup>j</sup> and isn't a multiple of 5.</li>
+    <li><b>Every one of them turns up.</b> By the borrowed fact, the remainder of 2<sup>k</sup> after dividing by 5<sup>j</sup> runs through every value that isn't a multiple of 5, once each. An ending is pinned down by two things: that it divides by 2<sup>j</sup>, and its remainder by 5<sup>j</sup>. So each ending of that form appears exactly once per cycle. There are <span class="mx">4 &times; 5<sup>j&minus;1</sup></span> of them.</li>
+    <li><b>The j-th place.</b> The ending 2<sup>j</sup> &times; t has digit d in place j when it lies between <span class="mx">d &times; 10<sup>j&minus;1</sup></span> and <span class="mx">(d + 1) &times; 10<sup>j&minus;1</sup></span>. Dividing through by 2<sup>j</sup>, that means t lies in a stretch of length <span class="mx">5<sup>j&minus;1</sup> &divide; 2</span>.</li>
+    <li><b>Pair the digits up.</b> Digits 0 and 1 share the stretch of t from 0 up to 5<sup>j&minus;1</sup>. Digits 2 and 3 share the next stretch of the same length, and so on. Inside each stretch, write <span class="mx">h = (5<sup>j&minus;1</sup> &minus; 1) &divide; 2</span>. The even digit gets the first h + 1 values of t and the odd digit gets the remaining h.</li>
+    <li><b>Count, leaving out multiples of 5.</b> The even digit's values hold <span class="mx">(5<sup>j&minus;2</sup> + 1) &divide; 2</span> multiples of 5, which leaves <span class="mx">2 &times; 5<sup>j&minus;2</sup></span>. The whole stretch has <span class="mx">4 &times; 5<sup>j&minus;2</sup></span> values that aren't multiples of 5, so the odd digit also gets <span class="mx">2 &times; 5<sup>j&minus;2</sup></span>. Every digit gets the same count, so place j is level.</li>
+    <li><b>The places below it.</b> Cut an ending down to its last i digits and you get one of the endings for i places. Each of those is the cut-down version of exactly <span class="mx">5<sup>j&minus;i</sup></span> longer ones. So place i inherits the level split it had when it was the top place.</li>
+  </ol>
+  <p class="qed">That completes it.</p>
+  <div class="check">
+    <h3>Checked by computer</h3>
+    <p>For 2 to 8 places I listed every ending the powers of two actually reach and compared the list with the description in step 1. They were identical every time, and the digit counts in the top place came out equal: 2 each for two places, up to 31,250 each for eight.</p>
+  </div>
+</section>
+
+<section class="pf" id="p1">
+  <h2>The 97s are flat past the last digit, for ever</h2>
+  <p class="stamp"><span><b>Written</b> 1 December 2026</span><span><b>First posted</b> 1 Dec 2026, 21:37 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/66759af">public record 66759af</a></span></p>
+  <p class="claim">Take any odd number B that isn't a multiple of 5, and the family <span class="mx">B &times; 2<sup>k</sup> + 1</span>. Every place from the second onwards is level. The 97s are the case B = 3, and the 101s are B = 1.</p>
+  <ol class="steps">
+    <li><b>Multiplying by B only shuffles the endings.</b> B shares no factor with 10. So multiplying by B sends multiples of 2<sup>j</sup> to multiples of 2<sup>j</sup>, sends numbers that aren't multiples of 5 to numbers that aren't, and never sends two different endings to the same one. The endings of <span class="mx">B &times; 2<sup>k</sup></span> are therefore the same set as the endings of 2<sup>k</sup>, each still appearing once per cycle.</li>
+    <li><b>So before the plus 1, every place past the last is level.</b> That's the result above.</li>
+    <li><b>Adding 1 never carries.</b> <span class="mx">B &times; 2<sup>k</sup></span> is even and not a multiple of 5, so it ends in 2, 4, 6 or 8. Adding 1 gives 3, 5, 7 or 9 and leaves every other digit alone.</li>
+    <li><b>So after the plus 1, every place past the last is still level.</b></li>
+  </ol>
+  <p class="qed">That completes it.</p>
+  <div class="check">
+    <h3>Checked by computer</h3>
+    <p>All 800 families of this kind with B under 2,000 are exactly level in places 2 to 9, counted over a whole cycle of 1,562,500 numbers each. The 97s, the 101s, B = 7 and B = 1,999 were also counted exactly through place 10.</p>
+  </div>
+</section>
+
+<section class="pf" id="p2">
+  <h2>The 67s are flat past the second place, for ever</h2>
+  <p class="stamp"><span><b>Written</b> 1 December 2026</span><span><b>First posted</b> 1 Dec 2026, 21:37 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/66759af">public record 66759af</a></span></p>
+  <p class="claim">In the family <span class="mx">2<sup>k</sup> + 3</span>, every place from the third onwards is level. In the second place each odd digit turns up 15% of the time and each even digit 5%.</p>
+  <ol class="steps">
+    <li><b>When can the plus 3 change place j?</b> Only if a carry reaches it. That needs the j &minus; 1 digits below it, plus 3, to come to <span class="mx">10<sup>j&minus;1</sup></span> or more. So those lower digits would have to read 99...97, 99...98 or 99...99.</li>
+    <li><b>From the third place on, they can't.</b> For j at least 3, the lower digits of a power of two form a multiple of <span class="mx">2<sup>j&minus;1</sup></span>, which is a multiple of 4. But <span class="mx">10<sup>j&minus;1</sup></span> is itself a multiple of 4, so the three numbers just below it leave remainders 3, 2 and 1 when divided by 4. None of them is a multiple of 4.</li>
+    <li><b>So no carry ever reaches the third place or beyond.</b> Those places hold exactly what they held in 2<sup>k</sup>, and that was level.</li>
+    <li><b>The second place.</b> The two-digit endings of a power of two are the twenty multiples of 4 that aren't multiples of 5: 04, 08, 12, 16, 24 and so on, with each tens digit appearing twice. Adding 3 carries only when the number ends in 8. That happens once for each even tens digit (08, 28, 48, 68, 88) and never for an odd one. Each of those five moves from an even tens digit to the odd one above it.</li>
+    <li><b>The result.</b> Each even tens digit is left with 1 ending out of 20, which is 5%. Each odd one now has 3 out of 20, which is 15%.</li>
+  </ol>
+  <p class="qed">That completes it.</p>
+  <div class="check">
+    <h3>Checked by computer</h3>
+    <p>Counted exactly over a whole cycle of 7,812,500 numbers: the 67s are uneven in places 1 and 2 and exactly level in places 3 to 10. The second place came out at 15% and 5% as stated.</p>
+  </div>
+</section>
+
+<section class="pf" id="p3">
+  <h2>Every cousin of the 67s stops at the bit length of the number added</h2>
+  <p class="stamp"><span><b>Written</b> 1 December 2026</span><span><b>First posted</b> 1 Dec 2026, 21:37 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/66759af">public record 66759af</a></span></p>
+  <p class="claim">Take any positive whole number c and the family <span class="mx">2<sup>k</sup> + c</span>. If <span class="mx">2<sup>j&minus;1</sup></span> is bigger than c, then place j is level. So the pattern never reaches deeper than the number of binary digits in c.</p>
+  <ol class="steps">
+    <li><b>The largest the lower digits can be.</b> The j &minus; 1 digits below place j form a multiple of <span class="mx">2<sup>j&minus;1</sup></span> that is less than <span class="mx">10<sup>j&minus;1</sup></span>. Since <span class="mx">10<sup>j&minus;1</sup></span> is itself a multiple of <span class="mx">2<sup>j&minus;1</sup></span>, the largest they can be is <span class="mx">10<sup>j&minus;1</sup> &minus; 2<sup>j&minus;1</sup></span>.</li>
+    <li><b>So a small c can't make a carry.</b> If c is less than <span class="mx">2<sup>j&minus;1</sup></span>, the lower digits plus c come to less than <span class="mx">10<sup>j&minus;1</sup></span>. Nothing carries into place j.</li>
+    <li><b>And c has no digit of its own there.</b> A c that small is also less than <span class="mx">10<sup>j&minus;1</sup></span>, so it doesn't reach place j.</li>
+    <li><b>So place j is untouched</b> and holds what it held in 2<sup>k</sup>, which was level.</li>
+  </ol>
+  <p class="qed">That completes it. For c = 3 it gives the third place onwards, matching the proof above.</p>
+  <div class="check">
+    <h3>Checked by computer, and what isn't proved</h3>
+    <p>The proof gives a limit, not the exact depth. For all 256 odd c under 512 I measured the deepest uneven place and it equalled the number of binary digits in c every time. I haven't proved it always reaches the limit. The seven cousins that matched the 67s nine places deep, such as c = 637, are ten bits long, and at the tenth place they do go uneven.</p>
+  </div>
+</section>
+
+<section class="pf" id="p4">
+  <h2>The 0101 and 1010 echo never stops</h2>
+  <p class="stamp"><span><b>Written</b> 1 December 2026</span><span><b>First posted</b> 1 Dec 2026, 21:56 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/69b7b62">public record 69b7b62</a></span></p>
+  <p class="claim">In the 0101 family, <span class="mx">(4<sup>k</sup> &minus; 1) &divide; 3</span>, every even place from the second on is uneven by exactly 2 endings, and every odd place from the third on is exactly level. In the 1010 family it's the other way round. The gap at place j is <span class="mx">100 &divide; 5<sup>j&minus;1</sup></span> percent, so it shrinks 25 times every two places and never reaches zero.</p>
+  <ol class="steps">
+    <li><b>The binary end is fixed.</b> Call the number y. Then <span class="mx">3y + 1 = 4<sup>k</sup></span>, which divides by 2<sup>j</sup> once k is big enough. That pins down the last j bits of y: they're the 0101 pattern. Call that j-bit number a.</li>
+    <li><b>Which remainders the powers of 4 reach.</b> The powers of 4 are every second power of 2. So of all the remainders by 5<sup>j</sup> that aren't multiples of 5, they reach exactly half, once each per cycle. Every power of 4 is 1 or 4 modulo 5, because they alternate 4, 1, 4, 1. And exactly half of the allowed remainders are 1 or 4 modulo 5. Two sets of the same size, one inside the other, are the same set: the powers of 4 reach precisely the remainders that are 1 or 4 modulo 5.</li>
+    <li><b>What that makes y.</b> If 4<sup>k</sup> is 1 modulo 5 then y is 0 modulo 5. If it's 4 then y is 1. So y is always 0 or 1 modulo 5, and every remainder by 5<sup>j</sup> of that kind is reached.</li>
+    <li><b>So the endings are known exactly.</b> Putting the last two steps together, the last j digits of the 0101 family are precisely the numbers below <span class="mx">10<sup>j</sup></span> that end in the bit pattern a and are 0 or 1 modulo 5. Each appears once per cycle, and there are <span class="mx">2 &times; 5<sup>j&minus;1</sup></span> of them.</li>
+    <li><b>Count the top place.</b> Write each ending as <span class="mx">a + 2<sup>j</sup> &times; t</span>. As in the first proof, the digits pair up, and each pair shares a stretch of 5<sup>j&minus;1</sup> values of t. With <span class="mx">h = (5<sup>j&minus;1</sup> &minus; 1) &divide; 2</span>, the even digit gets the first h + 1 values when j is even and the first h when j is odd. Which it is comes down to whether a is below or above half of 2<sup>j</sup>, and the 0101 pattern is about a third of it on even j and two thirds on odd j.</li>
+    <li><b>Only t modulo 5 matters.</b> Whether an ending is 0 or 1 modulo 5 depends only on t modulo 5, and exactly two of the five remainders qualify. The number h always leaves remainder 2 when divided by 5. So in the even digit's share, the remainders 0, 1 and 2 each come up one more time than 3 and 4 do (on even j), or just 0 and 1 do (on odd j).</li>
+    <li><b>The difference is 0 or 2.</b> If both qualifying remainders are among the favoured ones, or neither is, one digit of each pair gets exactly 2 more endings than the other. If exactly one is favoured, they tie.</li>
+    <li><b>Which case, for every j.</b> The two qualifying remainders depend only on j modulo 4, so there are four cases to work through. On even j they come out as 0 and 1, both favoured: a gap of 2. On odd j they come out as 0 and 2, and only 0 is favoured: a tie. That's every j from 2 upwards.</li>
+    <li><b>The 1010 family</b> is twice the 0101 family. Its endings carry the 1010 bit pattern and are 0 or 2 modulo 5. The same count gives a gap of 2 on odd places from the third on, and a tie on even places.</li>
+    <li><b>Why it never dies.</b> The gap is always 2 endings, but the number of endings grows five times with each place. Two out of <span class="mx">2 &times; 5<sup>j&minus;1</sup></span> is <span class="mx">100 &divide; 5<sup>j&minus;1</sup></span> percent: 20, then 0.8, then 0.032, for ever smaller and never nothing.</li>
+  </ol>
+  <p class="qed">That completes it.</p>
+  <div class="check">
+    <h3>Checked by computer</h3>
+    <p>For 2 to 8 places I listed every ending both families reach and compared them with the description in step 3: identical each time. Exact counts over whole cycles gave gaps of 20, 0.8, 0.032, 0.00128 and 0.0000512 percent for 0101, and 4, 0.16, 0.0064 and 0.000256 for 1010, which is the formula at every place. Counting straight from the description, the difference is 2, 0, 2, 0 without a break out to 60 places.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-also">
+  <h2 id="h-also">Smaller proved facts elsewhere on the site</h2>
+  <ul class="toc">
+    <li><span>The 0101 family has exactly one prime, 5. <a href="../primes/">Primes page</a></span><span class="when">1 Dec 2026</span></li>
+    <li><span>The in-between Holy numbers can only be prime on prime powers. <a href="../mix/">Mixing page</a></span><span class="when">1 Dec 2026</span></li>
+    <li><span>Every string of sixes ends in the 1010 signal, one bit longer than the number of sixes. <a href="../666/">666 page</a></span><span class="when">1 Dec 2026</span></li>
+    <li><span>666 is ten bits of 1010, minus 16. <a href="../mix/">Mixing page</a></span><span class="when">1 Dec 2026</span></li>
+    <li><span>A shift shields a family from every prime that divides the shift. <a href="../mix/">Mixing page</a></span><span class="when">1 Dec 2026</span></li>
+    <li><span>The 67s' prime rows never have a digital root of 3, 6 or 9. <a href="../primes/">Primes page</a></span><span class="when">1 Dec 2026</span></li>
+    <li><span>Primes bigger than 3 only land on eight hours of the 24-hour clock. <a href="../modulo/">Modulo page</a></span><span class="when">1 Dec 2026</span></li>
+    <li><span>Every prime past 2 has an odd number of 1s in base 3. <a href="../primes/">Primes page</a></span><span class="when">1 Dec 2026</span></li>
+  </ul>
+  <p class="muted small">Several of these are well-known facts met along the way, not new results. They're listed here because the site uses them.</p>
+</section>
+
+<footer>
+  <p class="muted small">Dates are when each argument was first written down and posted. The linked records are entries in this site's public change history, which carry their own timestamps. The counting programs are in the tools folder of the site's code: depth_sweep.py for the sweeps and places_deep.py for the exact gaps.</p>
+</footer>
+
+</div>
+</body>
+</html>
