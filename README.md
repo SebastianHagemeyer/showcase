@@ -68,6 +68,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   formula to plug into its power for every candidate the clock allows, a plot of the
   candidates lap by lap, and how the list thins as more small primes are used.
 
+- **Which Clock?** (`clocks/`): any clock from 2 to 120 hours, its live hours and the primes it
+  knows about; why 24 and 18 are the 6-hour clock stretched; and which families land only on
+  prime hours (doubling families reach two at most, n x n + n + 41 reaches all eight). Worked
+  out in the browser.
+
 - **The Gaps Between Primes** (`gaps/`): the 664,578 gaps between primes up to ten million,
   written in base 2 and base 5: trailing zeros, last base 5 digit, and the boost each small
   prime gives to gaps that are its multiples. Also why the sieve is a loop. Data from

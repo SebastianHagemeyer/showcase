@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Clock?</title>
+<meta name="description" content="On the 24-hour clock the primes sit either side of 0, 6, 12 and 18. Would an 18-hour or 13-hour clock show more? Try any clock, and see which families point only at prime hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Which Clock?</p>
+  <h1>Which clock <em>is the right one?</em></h1>
+  <p class="lede">On the <a href="../modulo/">24-hour clock</a> the primes land on eight hours, and those eight sit either side of 0, 6, 12 and 18. Is 24 the right size, or would an 18-hour or a 13-hour clock show more? This page lets you try any clock, and looks for families that point only at the prime hours.</p>
+</header>
+
+<section aria-labelledby="h-see">
+  <h2 id="h-see">What you spotted</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The prime hours hug the quarter marks</h3>
+      <p>On a 24-hour clock the hours where a prime past 3 can land are 1, 5, 7, 11, 13, 17, 19 and 23. Those are the two hours either side of 0, of 6, of 12 and of 18. It is the <a href="../sixn/">6n &plusmn; 1 rule</a> drawn on a clock face: every prime past 3 is one more or one less than a multiple of 6.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Square any prime and it lands on hour 1</h3>
+      <p>Each of those eight hours, multiplied by itself, comes back to 1 on the 24-hour clock. So the square of every prime past 3 is one more than a multiple of 24. This turns out to matter for the families below.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Try any clock</h2>
+  <div class="tool">
+    <div class="row">
+      <label class="ctl" for="cM">Hours on the clock</label>
+      <input class="inp binp" id="cM" type="number" min="2" max="120" value="24" inputmode="numeric">
+    </div>
+    <div class="row" id="cPre"></div>
+    <div class="row">
+      <label class="ctl" for="cF">Family</label>
+      <select class="pick" id="cF"></select>
+    </div>
+  </div>
+  <div class="clockwrap">
+    <div>
+      <div id="dial"></div>
+      <p class="klegend"><span><i class="kd live"></i>an hour primes can land on</span><span><i class="kd dead"></i>dead hour</span><span><i class="kd hit"></i>the family lands here</span></p>
+    </div>
+    <div>
+      <p class="verdict" id="cSay" aria-live="polite"></p>
+      <p class="readout" id="cFam" aria-live="polite"></p>
+      <p class="readout" id="cHour" aria-live="polite">Touch an hour to see what lands on it.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-same">
+  <h2 id="h-same">Every clock is the same sieve</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Hours on the clock</th><th>Hours a prime can land on</th><th>Share of the clock</th><th>The primes this clock knows about</th></tr></thead>
+      <tbody id="tRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>24 and 18 are the 6-hour clock, stretched</h3>
+      <p>An hour is dead when it shares a factor with the size of the clock. 24 is made of 2s and a 3. So is 18, and so is 6. All three know about the primes 2 and 3 and nothing else, and all three leave exactly a third of their hours alive.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>A 13-hour clock knows only about 13</h3>
+      <p>13 is prime, so the only dead hour is 0. Twelve hours in thirteen stay alive. It rules out the multiples of 13 and says nothing about even numbers or multiples of 3. Prime-sized clocks are the weakest there are.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The best clocks are 6, 30, 210 and 2,310</h3>
+      <p>To kill the most hours, build the clock from as many different small primes as you can, each used once: 2 &times; 3, then &times; 5, then &times; 7, then &times; 11. Each new prime trims the live share a little less than the one before: a third, then 26.7%, then 22.9%, then 20.8%. It never reaches zero.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>A live hour is never all primes</h3>
+      <p>Take any live hour h on any clock of m hours. The number h &times; (m + 1) lands on that same hour and is not prime. So no clock, of any size, has an hour that holds only primes. A clock can say where primes can't be. It can't say where they are.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fam">
+  <h2 id="h-fam">Families that point only at prime hours</h2>
+  <p>You asked for a family that lands on 1, 5, 7, 11, 13, 17, 19 and 23 and nowhere else. Here is what each kind of family does on the 24-hour clock.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Hours it lands on</th><th>Only prime hours?</th><th>How many of the eight</th></tr></thead>
+      <tbody id="fRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Anything built by doubling reaches two hours at most</h3>
+      <p>On the 24-hour clock the powers of two settle into going 8, 16, 8, 16 for ever. So a family made of a power of two times something, plus something, can only ever show two hours. That is why the 67s sit on 11 and 19 and the 97s on 1 alone. No amount of searching among doubling families will find one that covers all eight.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Which doubling families stay on prime hours</h3>
+      <p id="fRule"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>To reach all eight you have to add, not multiply</h3>
+      <p>The plainest family that covers all eight prime hours and no others is the list 5, 7, 11, 13, 17, 19, 23, 25 itself: add 2, add 4, add 2, add 4. A less obvious one is the old formula n &times; n + n + 41, which is famous for giving a prime for every n from 0 to 39. It lands on all eight prime hours and never on a dead one.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Even those only know about 2 and 3</h3>
+      <p>Landing only on prime hours means exactly one thing: the family never produces a multiple of 2 or 3. It is no closer to "only primes" than that. The formula with 41 fails at n = 40, where it gives 41 &times; 41.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">Are we looking in the wrong place?</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The clock size isn't the problem</h3>
+      <p>Swapping 24 for 18 or 13 changes which small primes the clock knows about, and nothing more. There is no size that sees past that. A clock repeats, and anything that repeats can only know about the primes that divide its length.</p>
+    </div>
+    <div class="fact">
+      <h3>What a good family looks like</h3>
+      <p>The useful question isn't which clock, but which families dodge the most small primes. The 67s and 97s dodge 2 and 3 completely, and also dodge 17, 23, 31 and many others. That is measured on the <a href="../wheel/">wheel page</a>: it makes them about two and a half times richer in primes than ordinary numbers.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. A family's hours are found from its first few hundred numbers, which is enough because the hours always repeat. The primes used are those up to 100,000.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
