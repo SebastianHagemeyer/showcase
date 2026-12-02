@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>6n plus or minus 1, in Binary</title>
+<meta name="description" content="Every prime past 3 is one more or one less than a multiple of 6. What that rule looks like in binary, base 4 and base 8, and where the site's families sit on it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / 6n &plusmn; 1 in Binary</p>
+  <h1>6n &plusmn; 1, <em>in binary</em></h1>
+  <p class="lede">Every prime past 3 is one more or one less than a multiple of 6. This page looks for the binary pattern behind that rule. There is one, and it's short. What it can't do is tell the primes from the other numbers of the same shape.</p>
+</header>
+
+<section aria-labelledby="h-what">
+  <h2 id="h-what">What the rule says</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every prime past 3 is 6n + 1 or 6n &minus; 1</h3>
+      <p>Count in sixes and every number is 6n, 6n + 1, 6n + 2, 6n + 3, 6n + 4 or 6n + 5. Three of those are even and 6n + 3 is a multiple of 3. That leaves 6n + 1 and 6n + 5, and 6n + 5 is the same as one less than the next multiple of 6.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>It doesn't work backwards</h3>
+      <p>25 is 6 &times; 4 + 1 and it's 5 &times; 5. 35 is 6 &times; 6 &minus; 1 and it's 5 &times; 7. The rule only says a number isn't a multiple of 2 or 3. It says nothing about 5, 7, 11 or anything bigger.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>How much it narrows things</h3>
+      <p id="cSay"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-mask">
+  <h2 id="h-mask">The pattern along the number line</h2>
+  <p>Mark every number with a 1 if it is 6n &plusmn; 1 and a 0 if it isn't. Starting from 1 the marks go 1 0 0 0 1 0, and then the same six again, for ever.</p>
+  <div class="line6" id="line" role="img" aria-label="The numbers 1 to 48. Those that are one more or one less than a multiple of 6 are filled in, and the primes among them are ringed."></div>
+  <p class="klegend"><span><i class="ksq open"></i>6n &plusmn; 1</span><span><i class="ksq prime6"></i>and prime</span></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The pattern is the six bits 100010</h3>
+      <p id="mSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>It's one of the quiet families</h3>
+      <p id="mEcho"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-test">
+  <h2 id="h-test">The pattern inside one number</h2>
+  <div class="tool">
+    <div class="row">
+      <label class="ctl" for="tN">Number</label>
+      <input class="inp binp" id="tN" type="number" min="1" max="1000000000" value="71" inputmode="numeric">
+    </div>
+    <p class="readout" id="tOut" aria-live="polite"></p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>In binary: drop the last 1 and look at what's left</h3>
+      <p>A number of either kind is odd, so its last bit is 1. Take that bit off. If what's left is a multiple of 3, the number is 6n + 1. If what's left is one short of a multiple of 3, the number is 6n &minus; 1. If it's one over, the number is a multiple of 3. <span id="tCheck"></span></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Multiples of 3 in binary</h3>
+      <p>Number the bits from the right. Add up the bits in the odd places, and take away the bits in the even places. The number is a multiple of 3 exactly when the answer is. It works because 2 is one less than 3, the same way the alternating-digits test for 11 works in base 10.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Base 4 makes it plain adding</h3>
+      <p>Pair the bits up and you have base 4. There the test is the one people know for 3 and 9 in base 10: add the digits. The number and its base 4 digit sum leave the same remainder when divided by 3. So 6n + 1 is "odd, and the base 4 digits add to one more than a multiple of 3".</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Base 8 alternates again</h3>
+      <p>8 is one less than 9, so in base 8 it's back to adding and taking away digits in turn. A number of either kind ends in 1, 3, 5 or 7 in base 8, and its alternating digit sum isn't a multiple of 3.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Counting up in sixes</h2>
+  <p>Adding 6 is adding 110 in binary. Here are the first few of each kind, with their bits lined up.</p>
+  <div class="pair">
+    <div><h3>6n &minus; 1</h3><div class="bitrows" id="rowsM"></div></div>
+    <div><h3>6n + 1</h3><div class="bitrows" id="rowsP"></div></div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Every column repeats</h3>
+      <p>The last bit is always 1. The next one flips every row. The one after repeats every 4 rows, the next every 8, and so on, doubling each time. So any fixed number of final bits is a pattern you could write down once and reuse. The trouble is that the pattern never stops getting longer as you go left.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>6n + 1 is "3n, then a 1"</h3>
+      <p>6n is 3n with a 0 on the end, so 6n + 1 is the bits of 3n with a 1 on the end. And 6n &minus; 1 is the bits of 3n &minus; 1 with a 1 on the end. That's the drop-the-last-bit rule read forwards.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fam">
+  <h2 id="h-fam">The site's families on the wheel</h2>
+  <p>Take any family from the other pages and ask of each row: is it 6n + 1, 6n &minus; 1, or neither? The answers always come round in a loop.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>How it's built</th><th>Remainders by 6, one loop</th><th>Rows that are 6n + 1</th><th>Rows that are 6n &minus; 1</th></tr></thead>
+      <tbody id="fRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every 67s number is 6n &plusmn; 1</h3>
+      <p>A power of two leaves 2 or 4 when divided by 6, turn about. Add 3 and you get 5 or 1. So the 67s go 6n &minus; 1, 6n + 1, 6n &minus; 1, 6n + 1 without a single miss. None of them is ever a multiple of 2 or 3.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every 97s number is 6n + 1</h3>
+      <p>Three times a power of two is a multiple of 6, and the 97s add 1 to that. So all of them are 6n + 1 and none is 6n &minus; 1. This is part of why both families are good places to look for primes: the wheel never rules any of their rows out.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-oct">
+  <h2 id="h-oct">666 and the 107 in base 8</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>666 is a multiple of 6</h3>
+      <p id="o666"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>107 in base 8 is 71, a 6n &minus; 1 prime</h3>
+      <p id="o107"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>In base 8 the wheel is 42, not 107</h3>
+      <p>The pattern 100010 splits into 100 and 010, which read 4 and 2. So the 6n &plusmn; 1 marks, written in base 8, are 42 42 42 for ever. Start one place along and it reads 21 21 21, or 50 50 50. The 07 pattern comes from three 0s and three 1s, which is a different repeat with the same length. They share the six-bit rhythm and nothing else.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-wheel">
+  <h2 id="h-wheel">Bigger wheels</h2>
+  <p>6n &plusmn; 1 is the wheel for 2 and 3. Bring in 5 and the pattern is 30 marks long. Bring in 7 and it's 210.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Small primes used</th><th>Pattern length</th><th>Marks that are 1</th><th>Numbers left</th><th>The pattern as a family</th></tr></thead>
+      <tbody id="wRows"></tbody>
+    </table>
+  </div>
+  <p class="bin muted small" id="w30"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Each wheel is exact, and none of them finishes</h3>
+      <p>Every wheel is a true binary pattern for "not a multiple of these small primes". But each new prime makes the pattern that many times longer and removes a smaller slice than the one before. No pattern of fixed length can pick out the primes, because a pattern that repeats every m numbers only knows about the primes that divide m.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Only the wheel of 6 is a quiet family</h3>
+      <p id="wEcho"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-race">
+  <h2 id="h-race">How many are prime</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Up to</th><th>Numbers that are 6n &plusmn; 1</th><th>Primes among them</th><th>Share</th><th>Primes that are 6n + 1</th><th>Primes that are 6n &minus; 1</th></tr></thead>
+      <tbody id="cRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The two kinds stay level, with 6n &minus; 1 a nose in front</h3>
+      <p id="rSay"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What this is, and what it isn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>There is a binary pattern for 6n &plusmn; 1</h3>
+      <p>Three of them, in fact: the six marks 100010 along the number line, the drop-the-last-bit test inside a number, and the repeating columns when you count up in sixes. All three are exact.</p>
+    </div>
+    <div class="fact">
+      <h3>It isn't a pattern for the primes</h3>
+      <p>6n &plusmn; 1 is the sieve by 2 and 3 and nothing more. It keeps a third of all numbers, and fewer and fewer of those are prime as the numbers grow. The <a href="../counters/">counters</a> and the <a href="../clock/">clock</a> hit the same wall from other directions.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Numbers on this page come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/sixn.py">tools/sixn.py</a>. The tool and the rows of bits are worked out in your browser.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

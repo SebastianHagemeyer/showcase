@@ -68,6 +68,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   formula to plug into its power for every candidate the clock allows, a plot of the
   candidates lap by lap, and how the list thins as more small primes are used.
 
+- **6n plus or minus 1 in Binary** (`sixn/`): the rule that every prime past 3 is 6n + 1 or
+  6n - 1, as a binary pattern: the six marks 100010 along the number line, the
+  drop-the-last-bit test, the same thing in base 4 and base 8, where the site's families
+  sit on the wheel, and bigger wheels. Data from `tools/sixn.py`.
+
 - **Every Repeated Digit** (`repdigits/`): the 45 families made from 1, 11, 111 up to 99999,
   with their loops, digit shares and prime counts. Moved here from the 666 page; it is where
   the eight families with no echo were first noticed. Data `repdigits/data.js` from
