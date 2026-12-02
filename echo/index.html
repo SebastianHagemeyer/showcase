@@ -46,7 +46,7 @@
   <div class="tool">
     <div class="row">
       <label class="ctl" for="eN">Number</label>
-      <input class="inp binp" id="eN" type="number" min="1" max="131071" value="9" inputmode="numeric">
+      <input class="inp binp" id="eN" type="number" min="1" max="2097151" value="9" inputmode="numeric">
     </div>
     <div class="row" id="eQuick"></div>
     <p class="readout" id="eOut" aria-live="polite"></p>
@@ -104,14 +104,19 @@
   <p>"The block" below means the bits that repeat. For 9 that's 1001. For 153, which is 10011001, the block is still 1001.</p>
   <div class="facts">
     <div class="fact">
-      <span class="kind">checked</span>
+      <span class="kind">proved</span>
       <h3>Rule 1: no echo after the last digit</h3>
       <p id="rule1"></p>
     </div>
     <div class="fact">
-      <span class="kind">checked</span>
+      <span class="kind">proved</span>
       <h3>Rule 2: no echo anywhere</h3>
       <p id="rule2"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The general rule: one test for every family</h3>
+      <p id="rule3"></p>
     </div>
     <div class="fact">
       <span class="kind">worked out</span>
@@ -125,10 +130,19 @@
     </div>
     <div class="fact">
       <span class="kind">measured</span>
-      <h3>The awkward ones have a 5 in them</h3>
+      <h3>It covers the awkward ones too</h3>
       <p id="rule5"></p>
     </div>
   </div>
+  <h3>The general rule, checked depth by depth</h3>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Depth</th><th>Families</th><th>Balanced</th><th>Of those, level past the depth</th><th>Unbalanced</th><th>Of those, echo</th><th>Exceptions</th></tr></thead>
+      <tbody id="genRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="genNote"></p>
+  <p>The full statement and its proof are in the write-up: <a href="echo-families.pdf">Echo families (PDF, 5 pages)</a>.</p>
 </section>
 
 <section aria-labelledby="h-census">
@@ -163,8 +177,8 @@
   <h2 id="h-not">What this is, and what it isn't</h2>
   <div class="facts">
     <div class="fact">
-      <h3>It's real, and it's exact</h3>
-      <p>The carry law is ordinary arithmetic and holds for every number. The two rules were worked out from it and then checked against every family in the count above. They are my own working, not a published theorem.</p>
+      <h3>It's real, and it's proved</h3>
+      <p>The carry law is ordinary arithmetic. The general rule has a full proof in the <a href="echo-families.pdf">write-up</a>, built on a standard fact about the powers of 2, and it was checked against every family counted here. I couldn't find it written down anywhere, and nobody else has checked the proof yet.</p>
     </div>
     <div class="fact">
       <h3>It's about base 10</h3>
@@ -178,7 +192,7 @@
 </section>
 
 <footer>
-  <p class="muted small">Every share on this page is counted over one whole loop of the family's last six digits, in your browser, so it is exact. The count of all numbers comes from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/echo_scan.js">tools/echo_scan.js</a> and <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/echo_census.py">tools/echo_census.py</a>. "Level" means level in all six places looked at.</p>
+  <p class="muted small">Every share on this page is counted over one whole loop of the family's last six digits, in your browser, so it is exact. The count of all numbers comes from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/echo_scan.js">tools/echo_scan.js</a> and <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/echo_census.py">tools/echo_census.py</a>. "Level" means level in all six places looked at. The list of numbers with no echo anywhere isn't in the OEIS, the public database of number sequences: here is a <a href="oeis-draft.txt">draft entry</a> and its <a href="b-file.txt">list of terms</a>.</p>
 </footer>
 
 </div>

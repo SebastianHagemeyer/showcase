@@ -41,6 +41,18 @@ H = [f for f in F if f["five"]]
 out["awkward"] = {"total": len(H), "deep0": sum(1 for f in H if f["deep"] == 0), "deep1": sum(1 for f in H if f["deep"] == 1), "deep2": sum(1 for f in H if f["deep"] == 2),
                   "deep3": sum(1 for f in H if f["deep"] == 3), "deep45": sum(1 for f in H if f["deep"] in (4, 5)), "echo": sum(1 for f in H if f["deep"] == PL),
                   "balanced_echo": sum(1 for f in H if f["bal"] and f["deep"] > 1)}
+# the general rule (echo_general.js) and the wider scans for numbers that are level everywhere (echo_level_scan.js)
+gp = os.path.join(HERE, "echo_general.json")
+if os.path.exists(gp):
+    g = json.load(open(gp))
+    out["general"] = {"top": g["top"], "places": g["places"], "fails": sum(v["fails"] for v in g["byW"].values()),
+                      "balanced": sum(v["balanced"] for v in g["byW"].values()), "unbalanced": sum(v["unbalanced"] for v in g["byW"].values()),
+                      "rows": [dict(w=int(k), **{x: v[x] for x in ("total", "balanced", "balanced_level_past_w", "unbalanced", "unbalanced_echo", "fails")}) for k, v in sorted(g["byW"].items(), key=lambda kv: int(kv[0]))]}
+for key, name in (("scan16", "echo_level_scan.json"), ("scan21", "echo_level_scan_21.json")):
+    sp = os.path.join(HERE, name)
+    if os.path.exists(sp):
+        s_ = json.load(open(sp)); out[key] = {"top": s_["top"], "places": s_["places"], "count": s_["count"], "rule_count": s_["rule_count"],
+                                              "first_other": (s_["level_not_rule"] or [None])[0], "by_block_length": s_["by_block_length"]}
 out["deep0"] = sorted(n for n in D0 if n <= LIST_TOP)
 out["deep1"] = sorted(f["n"] for f in F if f["deep"] == 1 and f["n"] <= 1023)
 out["list_top1"] = 1023

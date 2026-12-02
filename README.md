@@ -71,7 +71,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **The Ones That Don't Echo** (`echo/`): which numbers, sent as bits on repeat, leave no
   lopsided decimal digits behind. The carry law (a doubled digit is even unless the digit
   on its right is 5 or more), two rules that pick out the level families, and a count of
-  every number to 16,383. Programs `tools/echo_scan.js` and `tools/echo_census.py`.
+  every number to 16,383. The general rule (a depth for every family and one balance that
+  decides it) is proved in `echo/echo-families.pdf`, built by `tools/echo_pdf.py`. Also a
+  draft OEIS entry (`echo/oeis-draft.txt`, terms in `echo/b-file.txt`). Programs
+  `tools/echo_scan.js`, `tools/echo_general.js`, `tools/echo_level_scan.js`,
+  `tools/echo_census.py` and `tools/echo_oeis.py`.
 
 - **Six Rabbit Holes** (`holes/`): six attempts to find a rule for where primes fall
   in the families, each tested on fresh data. Programs `tools/hole1_forecast.py` to
