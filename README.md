@@ -68,6 +68,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   formula to plug into its power for every candidate the clock allows, a plot of the
   candidates lap by lap, and how the list thins as more small primes are used.
 
+- **Ten Without a Zero** (`nozero/`): two ways to stop a 0 wiping out a digit product: zero-free
+  ten (digits 1 to 9 and A) and ordinary digits with 0 counting as 1. Where every number to a
+  million ends up under each. Data from `tools/nozero.py`.
+
 - **Which Clock?** (`clocks/`): any clock from 2 to 120 hours, its live hours and the primes it
   knows about; why 24 and 18 are the 6-hour clock stretched; and which families land only on
   prime hours (doubling families reach two at most, n x n + n + 41 reaches all eight). Worked

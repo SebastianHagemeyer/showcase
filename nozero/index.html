@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ten Without a Zero</title>
+<meta name="description" content="What happens to the counting numbers if the 0 stops wiping out a multiplication: once by removing zero altogether, and once by letting it count as 1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Ten Without a Zero</p>
+  <h1>Ten, <em>without a zero</em></h1>
+  <p class="lede">In ordinary digits a single 0 wipes out a multiplication: the digits of 507 multiply to nothing. What if the 0 didn't do that? There are two ways to arrange it. One removes zero from the digits altogether. The other keeps it but lets it count as 1. They turn out very differently.</p>
+</header>
+
+<section aria-labelledby="h-a">
+  <h2 id="h-a">Way one: no zero at all</h2>
+  <p>Keep counting in tens, but use the digits 1 to 9 and a new digit A that is worth ten. There is no 0. After 9 comes A, then 11.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Ordinary</th><th>Zero-free</th><th>Ordinary</th><th>Zero-free</th><th>Ordinary</th><th>Zero-free</th></tr></thead>
+      <tbody id="aRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every number still has exactly one spelling</h3>
+      <p>Nothing is lost by dropping the zero. 10 is A, 20 is 1A (one ten and ten more), 100 is 9A and 101 is A1. Mathematicians call this a bijective base.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Numbers with no 0 in them don't change</h3>
+      <p id="aSame"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The round numbers move</h3>
+      <p id="aLen"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Times ten: take one off and put an A on the end</h3>
+      <p id="aTen"></p>
+    </div>
+  </div>
+  <div class="tool">
+    <h3>Try a number</h3>
+    <div class="row">
+      <label class="ctl" for="zN">Number</label>
+      <input class="inp binp" id="zN" type="number" min="1" max="999999999999" value="507" inputmode="numeric">
+    </div>
+    <p class="readout" id="zOut" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-mult">
+  <h2 id="h-mult">Multiplying the digits</h2>
+  <p>Multiply a number's digits together, then the digits of the answer, and keep going until one digit is left. Here is where every number up to a million ends up, under three rules.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Ends at</th><th>Ordinary digits</th><th>Zero-free ten</th><th>Ordinary digits, 0 counts as 1</th></tr></thead>
+      <tbody id="mRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Remove the zero and the ten takes over its job</h3>
+      <p id="mA"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>It just takes longer to fall in</h3>
+      <p id="mLong"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Let 0 count as 1 and the sink is gone</h3>
+      <p id="mB"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Why the even digits win</h3>
+      <p>Each time the digits are multiplied the answer picks up more 2s, and once a product is even it stays even. An odd ending needs every digit along the way to be odd, which gets rarer the longer the number is. And 5 with any even digit gives a multiple of 10, whose 0 now simply drops out.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">Do the primes behave differently?</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Ends at (0 counts as 1)</th><th>All numbers</th><th>Primes</th></tr></thead>
+      <tbody id="pRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The primes look like everything else</h3>
+      <p id="pSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Their last digit doesn't change</h3>
+      <p>In zero-free ten a number ends in A exactly when it is a multiple of ten. Every other last digit is the same as before. So primes past 5 still end only in 1, 3, 7 or 9, and never in A.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-sum">
+  <h2 id="h-sum">Adding the digits</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The digit sum keeps its remainder by 9</h3>
+      <p id="sNine"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>There is a tenth digital root</h3>
+      <p id="sRoot"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What changes, and what doesn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The spelling changes, the numbers don't</h3>
+      <p>Zero-free ten is a different way of writing the same counting numbers. 7 &times; 13 is still 91, and the primes are still the same primes. Only questions about digits can come out differently.</p>
+    </div>
+    <div class="fact">
+      <h3>The zero can't be dodged by renaming it</h3>
+      <p>Taking 0 out of the digits doesn't remove what it did. A number with a 0 in it is a number with a ten hiding in it, and the ten does the same job under a new name. To really stop the wipe-out you have to change the rule, not the digits.</p>
+    </div>
+    <div class="fact">
+      <h3>How I read the question</h3>
+      <p>You asked for the counting numbers in a base where "the 0 behaves as a 1 when multiplying". I've taken that two ways, the two on this page. If you meant something else, such as a true base 11, say so and I'll run that too.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Counts are for every number from 1 to 1,000,000, from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/nozero.py">tools/nozero.py</a>. The tool works in your browser.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
