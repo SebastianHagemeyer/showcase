@@ -34,6 +34,9 @@ out["rule1"] = {"total": len(G),
 A = {f["n"] for f in F if f["L"] % 4 == 0 and 2 * f["ones"] == f["L"] and f["P"] % 5}
 D0 = {f["n"] for f in F if f["deep"] == 0}
 out["rule2"] = {"predicted": len(A), "actual": len(D0), "same": A == D0}
+# one direction of Rule 2 at 16 bits, from echo_rule2_16.js: every block the rule picks should be level
+p16 = os.path.join(HERE, "echo_rule2_16.json")
+if os.path.exists(p16) and os.path.getsize(p16): out["rule2_16"] = json.load(open(p16))
 H = [f for f in F if f["five"]]
 out["awkward"] = {"total": len(H), "deep0": sum(1 for f in H if f["deep"] == 0), "deep1": sum(1 for f in H if f["deep"] == 1), "deep2": sum(1 for f in H if f["deep"] == 2),
                   "deep3": sum(1 for f in H if f["deep"] == 3), "deep45": sum(1 for f in H if f["deep"] in (4, 5)), "echo": sum(1 for f in H if f["deep"] == PL),
