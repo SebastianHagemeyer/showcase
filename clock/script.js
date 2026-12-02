@@ -117,5 +117,49 @@ seg("data-odds",drawOdds);drawOdds("67s");
     $("#nthStep").textContent="Start from the last known prime and ask only about the next. Half the time it should come before "+st.median_factor.toFixed(2)+" times the last power, and nine times in ten before "+st.ninety_factor.toFixed(2)+" times. Checked on the "+st.tested+" steps from the 10th prime on: "+st.under_median+" came before the halfway mark and "+st.under_ninety+" before the nine-in-ten mark. For the next "+name.slice(0,-1)+"s prime that means an even chance before power "+fmt(Math.round(st.next_median/1e4)*1e4)+" and nine in ten before "+fmt(Math.round(st.next_ninety/1e4)*1e4)+".";
   }
   seg("data-nth",drawNth);drawNth("67s");
+
+  // ---- the two families side by side ----
+  {
+    const wrap2=$("#twoChart"),tip2=$("#twoTip"),A=NT["67s"],B=NT["97s"],ca=A.compare,cb=B.compare;
+    const W=560,H=340,L=92,R=16,TP=14,B0=40,nMax=Math.max(A.count,B.count),top=Math.log(5.5);
+    const X=n=>L+(n-1)/(nMax-1)*(W-L-R),Y=f=>TP+(top-Math.log(f))/(2*top)*(H-TP-B0);
+    const svg=E("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"How far each known prime of the 67s and the 97s sits above or below its own family's formula"});
+    [[4,"4× over"],[2,"2× over"],[1,"the line"],[0.5,"2× under"],[0.25,"4× under"]].forEach(([f,t])=>{
+      E("line",{class:f===1?"fit":"grid",x1:L,x2:W-R,y1:Y(f),y2:Y(f)},svg);const tx=E("text",{class:"axis",x:L-8,y:Y(f)+5,"text-anchor":"end"},svg);tx.textContent=t;});
+    for(let n=10;n<=nMax;n+=10){const tx=E("text",{class:"axis",x:X(n),y:H-B0+22,"text-anchor":"middle"},svg);tx.textContent=n;}
+    {const tx=E("text",{class:"axis",x:X(1),y:H-B0+22,"text-anchor":"middle"},svg);tx.textContent="1";}
+    [[A,"67s","s67"],[B,"97s","s97"]].forEach(([F,name,cls])=>{
+      const g0=E("g",{class:cls},svg),T=F.table;
+      E("path",{class:"ser",d:T.map((r,i)=>(i?"L":"M")+X(r.n).toFixed(1)+" "+Y(r.k/r.guess).toFixed(1)).join(" ")},g0);
+      T.forEach(r=>{
+        const g=E("g",{},g0),f=r.k/r.guess,off=times(f),say=off<1.05?"almost on its line":off.toFixed(1)+" times "+(f>1?"above":"below")+" its line";
+        const hit=E("circle",{class:"hit",cx:X(r.n),cy:Y(f),r:9,tabindex:0,"aria-label":"The "+name+", prime number "+r.n+": power "+fmt(r.k)+", "+say},g);
+        E("circle",{class:"pt",cx:X(r.n),cy:Y(f),r:3.2},g);
+        const show=()=>{tip2.textContent="";const b=document.createElement("b");b.textContent="The "+name+", prime number "+r.n;tip2.appendChild(b);tip2.appendChild(document.createElement("br"));tip2.appendChild(document.createTextNode("Power "+fmt(r.k)+", "+say+"."));
+          tip2.hidden=false;const bw=wrap2.clientWidth,sx=bw/W,left=Math.min(Math.max(X(r.n)*sx-90,0),bw-200);tip2.style.left=left+"px";tip2.style.top=(Y(f)*sx+14)+"px";};
+        hit.addEventListener("pointerenter",show);hit.addEventListener("focus",show);hit.addEventListener("pointerleave",()=>{tip2.hidden=true;});hit.addEventListener("blur",()=>{tip2.hidden=true;});
+      });
+      const peak=T.reduce((a,r)=>r.k/r.guess>a.k/a.guess?r:a),tx=E("text",{class:"end",x:X(peak.n),y:Y(peak.k/peak.guess)-10,"text-anchor":"middle"},svg);tx.textContent=name;
+    });
+    wrap2.appendChild(svg);
+    const ga=A.all_geo,gb=B.all_geo,box=$("#twoRows"),ord=n=>n+(n%10===1&&n%100!==11?"st":n%10===2&&n%100!==12?"nd":n%10===3&&n%100!==13?"rd":"th");
+    const share=(a,b)=>a+" of "+b+" ("+pct(a/b,0)+")";
+    [["Known primes",A.count,B.count],
+     ["Each prime is further out by, on average",ga.r.toFixed(2)+" times",gb.r.toFixed(2)+" times"],
+     ["Primes each time the power grows tenfold",ga.per_tenfold.toFixed(1),gb.per_tenfold.toFixed(1)],
+     ["Biggest single step",ca.big.toFixed(1)+" times ("+fmt(ca.big_from)+" to "+fmt(ca.big_to)+")",cb.big.toFixed(1)+" times ("+fmt(cb.big_from)+" to "+fmt(cb.big_to)+")"],
+     ["Steps of more than double, from the 10th prime on",ca.over2+" of "+ca.steps,cb.over2+" of "+cb.steps],
+     ["Typical distance from its line",ga.times_off.toFixed(1)+" times",gb.times_off.toFixed(1)+" times"],
+     ["Within a factor of 2 of its line",share(ga.within_2x,A.count),share(gb.within_2x,B.count)],
+     ["Worst miss",ga.worst_times_off.toFixed(1)+" times",gb.worst_times_off.toFixed(1)+" times"],
+     ["Times it crosses its line",ca.crossings,cb.crossings],
+     ["Longest stretch on one side",ca.run+" primes ("+ord(ca.run_from)+" to "+ord(ca.run_to)+", "+ca.run_side+")",cb.run+" primes ("+ord(cb.run_from)+" to "+ord(cb.run_to)+", "+cb.run_side+")"],
+     ["Dice families that wobble at least as much",pct(A.fake_rms_share_worse,0),pct(B.fake_rms_share_worse,0)],
+     ["How the large ones are known","probable primes","proved"]].forEach(r=>box.appendChild(row(r)));
+    $("#twoStep").textContent="Steps counted from the 10th prime on. The biggest jump between neighbours is "+ca.big.toFixed(1)+" times for the 67s (power "+fmt(ca.big_from)+" to "+fmt(ca.big_to)+") and "+cb.big.toFixed(1)+" times for the 97s ("+fmt(cb.big_from)+" to "+fmt(cb.big_to)+"). The 67s have also had more primes so far: "+ga.per_tenfold.toFixed(1)+" each time the power grows tenfold, against "+gb.per_tenfold.toFixed(1)+". More primes in the same stretch means smaller steps, and that's what makes their dots read as a curve.";
+    $("#twoFit").textContent="The 67s are typically "+ga.times_off.toFixed(1)+" times away from their line and the 97s "+gb.times_off.toFixed(1)+" times. Within a factor of 2: "+share(ga.within_2x,A.count)+" for the 67s, "+share(gb.within_2x,B.count)+" for the 97s. The worst misses are about the same, "+ga.worst_times_off.toFixed(1)+" and "+gb.worst_times_off.toFixed(1)+" times.";
+    $("#twoBend").textContent="The 67s cross their line only "+ca.crossings+" times in "+A.count+" primes, and every prime from the "+ord(ca.run_from)+" to the "+ord(ca.run_to)+" sits "+ca.run_side+" it. A run of small steps can carry a family a long way from a straight line without ever looking rough. The 97s cross "+cb.crossings+" times. Their big jumps look ragged, but they keep landing back near the line.";
+    $("#twoDice").textContent="In made-up families built from dice, the biggest step is typically about "+ca.fake_big_median.toFixed(1)+" times. One as big as the 97s' turns up in "+pct(cb.fake_big_bigger,0)+" of them, and a biggest step as small as the 67s' in "+pct(ca.fake_big_smaller,0)+". As few crossings as the 67s have: "+pct(ca.fake_cross_fewer,0)+". A one-sided stretch as long as theirs: "+pct(ca.fake_run_longer,0)+". So the two families do look different, but no more than two throws of the same dice would.";
+  }
 }
 })();

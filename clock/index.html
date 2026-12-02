@@ -211,6 +211,47 @@
   <p class="muted small">Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/nth_67.py">tools/nth_67.py</a>. The last 67s prime in the published list was found in August 2020. The list doesn't say how far past it anyone has searched, so the next one may already be overdue or may be found tomorrow.</p>
 </section>
 
+<section aria-labelledby="h-two">
+  <h2 id="h-two">The 67s against the 97s</h2>
+  <p>On the chart above the 67s make the smoother curve. Measured against their own line, the 97s are the tighter fit. Both are true, because smooth and close are different things. This chart drops the steep climb and shows only how far each prime sits from its family's line.</p>
+  <p class="klegend"><span><i class="kdot"></i>the 67s</span><span><i class="kdot o"></i>the 97s</span><span><i class="kline"></i>the family's own line</span></p>
+  <div class="chartwrap" id="twoChart"><div class="tip" id="twoTip" hidden></div></div>
+  <p class="muted small">Across: which prime it is, counting from the first. Up: how many times above or below its family's formula the real power is. Touch a dot for its numbers.</p>
+  <div class="tblwrap">
+    <table class="cmp three">
+      <thead><tr><th>Measure</th><th>The 67s</th><th>The 97s</th></tr></thead>
+      <tbody id="twoRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The 67s take smaller, steadier steps</h3>
+      <p id="twoStep"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The 97s stay closer to their line</h3>
+      <p id="twoFit"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Smooth isn't the same as close</h3>
+      <p id="twoBend"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Neither difference is more than dice would give</h3>
+      <p id="twoDice"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">known</span>
+      <h3>The 97s are the better recorded family</h3>
+      <p>Every 97s prime is proved, because numbers of the shape 3 &times; 2<sup>k</sup> + 1 have a fast exact test (Proth's test). The large 67s are probable primes: they pass every test but have no proof. The 97s are also searched in order by a public project, PrimeGrid's 321 search, so that list is unlikely to have holes. Better recorded isn't better understood, though. Nobody has a rule for which powers give a prime in either family.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-not">
   <h2 id="h-not">What base 60 gives, and what it doesn't</h2>
   <div class="facts">

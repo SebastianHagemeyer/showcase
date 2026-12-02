@@ -431,3 +431,14 @@ svg.scatter{width:100%;max-width:34rem;height:auto;display:block}
 .klegend span{display:inline-flex;align-items:center;gap:.45rem}
 .klegend i.kdot{width:10px;height:10px;border-radius:50%;background:var(--lg);display:inline-block}
 .klegend i.kline{width:18px;height:2px;background:var(--muted);display:inline-block}
+:root{--lo:#d9772f}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--lo:#c8621b}}
+:root[data-theme="light"]{--lo:#c8621b}
+.klegend i.kdot.o{background:var(--lo)}
+.chartwrap .s67{--c:var(--lg)} .chartwrap .s97{--c:var(--lo)}
+.chartwrap .ser{stroke:var(--c);stroke-width:2;fill:none;stroke-linejoin:round}
+.chartwrap .pt{fill:var(--c);stroke:var(--bg);stroke-width:1.5}
+.chartwrap .hit:focus-visible+.pt,.chartwrap .hit:hover+.pt{stroke:var(--fg)}
+.chartwrap .end{font:500 15px var(--body);fill:var(--fg)}
+.cmp.three{min-width:0}
+.cmp.three td{white-space:normal}

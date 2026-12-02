@@ -63,6 +63,31 @@ for name, ks in K.items():
     inside90 = sum(1 for i in range(9, N - 1) if ks[i + 1] <= ks[i] * hi90)
     res["step"] = {"median_factor": med, "ninety_factor": hi90, "tested": N - 10, "under_median": inside50, "under_ninety": inside90,
                    "next_median": ks[-1] * med, "next_ninety": ks[-1] * hi90}
+    # side by side: how big are the steps, and how does the family sit against its own line?
+    stp = [ks[i + 1] / ks[i] for i in range(N - 1)]
+    ib = max(range(9, N - 1), key=lambda i: stp[i])
+    def shape(r):
+        sg = r > 0; cr = int(np.sum(sg[1:] != sg[:-1])); best = cur = 1; s0 = bs = 0
+        for j in range(1, len(sg)):
+            if sg[j] == sg[j - 1]: cur += 1
+            else: cur = 1; s0 = j
+            if cur > best: best = cur; bs = s0
+        return cr, best, bs
+    cr, run, rs = shape(resid)
+    fcr = []; frun = []; fbig = []
+    for _ in range(4000):
+        yy2 = np.cumsum(np.random.exponential(1 / A, N)) + y[0]
+        bb, aa = np.polyfit(n, yy2, 1); c_, r_, _s = shape(yy2 - (aa + bb * n)); fcr.append(c_); frun.append(r_)
+        fbig.append(float(np.max(np.diff(yy2[9:]))))
+    big_log = math.log(stp[ib])
+    res["compare"] = {"big": stp[ib], "big_from": ks[ib], "big_to": ks[ib + 1], "big_n": ib + 1,
+                      "over2": int(sum(1 for i in range(9, N - 1) if stp[i] > 2)), "steps": N - 10, "median_step": float(np.median(stp[9:])),
+                      "crossings": cr, "run": run, "run_from": rs + 1, "run_to": rs + run, "run_side": "above" if resid[rs] > 0 else "below",
+                      "fake_cross_median": float(np.median(fcr)), "fake_cross_fewer": float(np.mean(np.array(fcr) <= cr)),
+                      "fake_run_median": float(np.median(frun)), "fake_run_longer": float(np.mean(np.array(frun) >= run)),
+                      "fake_big_bigger": float(np.mean(np.array(fbig) >= big_log)), "fake_big_smaller": float(np.mean(np.array(fbig) <= big_log)),
+                      "fake_big_median": float(math.exp(np.median(fbig)))}
+    print("  compare:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in res["compare"].items()})
     ratios = [ks[i + 1] / ks[i] for i in range(9, N - 1)]
     res["ratios"] = {"smallest": min(ratios), "largest": max(ratios), "median": float(np.median(ratios))}
     out[name] = res
