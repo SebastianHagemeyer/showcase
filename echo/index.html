@@ -173,6 +173,40 @@
   <p class="muted small">The bottom rows are three that do echo, for comparison. 1, 3 and 7 share one family, because their bits are all ones.</p>
 </section>
 
+<section aria-labelledby="h-last">
+  <h2 id="h-last">The ones where only the last digit is noisy</h2>
+  <p id="loLede"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>There is no end to them</h3>
+      <p id="loInf"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Why that family works</h3>
+      <p>The block of such a number is a 1, a row of 0s, and a 1. Its length isn't a multiple of 4 or of 5, and its value isn't a multiple of 5, so its depth is 1 and Rule 1 decides it. Going through the block one position at a time, each position allows two last digits. The two end positions each give one low digit and one high. The positions in between come in fours that give 0, 1, 2 and 1 low digits out of two, which is exactly half. So the last digit is 0 to 4 exactly half the time, for every length of this kind.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>What they all have in common</h3>
+      <p id="loCommon"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Some lengths are nearly empty</h3>
+      <p id="loGaps"></p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp three">
+      <thead><tr><th>Bits in the number</th><th>Last digit only</th><th>Out of</th></tr></thead>
+      <tbody id="loRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="loNote"></p>
+</section>
+
 <section aria-labelledby="h-bases">
   <h2 id="h-bases">The no-echo numbers in other bases</h2>
   <p id="bLede"></p>
@@ -322,6 +356,7 @@
 </div>
 <script src="data.js"></script>
 <script src="extra.js"></script>
+<script src="lastonly.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

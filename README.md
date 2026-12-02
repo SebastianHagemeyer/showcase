@@ -79,7 +79,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   Follow-ups on the same page: the no-echo numbers in other bases (`tools/echo_bases.py`),
   overlaying two families by xor, and, or, plus and minus (`tools/echo_overlay.js`), whether
   their primes line up (`tools/echo_primes.py`), and the families that echo most
-  (`tools/echo_loud.js`, bundled by `tools/echo_extra.py`).
+  (`tools/echo_loud.js`, bundled by `tools/echo_extra.py`). And the numbers that are level in every
+  place except the last (`tools/echo_last_only.py`, list in `echo/last-digit-only.txt`): there
+  are infinitely many, for example 2^m + 1 with m = 1 mod 4 and m + 1 not a multiple of 5.
 - **The Twelve-Slot Register** (`register/`): the powers of the 67s laid twelve to a
   row. 5, 7 and 13 rule out seven of the twelve columns for ever, and every known prime
   from power 3 on sits in the other five. The 97s' register is the same one read

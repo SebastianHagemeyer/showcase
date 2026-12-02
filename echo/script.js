@@ -156,3 +156,20 @@ const pct=(x,d)=>(x*100).toFixed(d==null?1:d).replace(/\.0$/,"")+"%";
   Object.keys(L.by_depth).forEach(k=>box.appendChild(row([k,fmt(L.by_depth[k]),k==="0"?"none: it fades from the last digit":k])));
 }
 })();
+
+// ---- the ones where only the last digit is noisy ----
+(function(){
+"use strict";
+const Z=window.LASTONLY;if(!Z)return;
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("en-US");
+function row(cells){const tr=document.createElement("tr");cells.forEach((c,i)=>{const e=document.createElement(i===0?"th":"td");e.textContent=c;tr.appendChild(e);});return tr;}
+const F=Z.family_2m1,d=Z.by_depth,bb=Z.by_bits;
+$("#loLede").textContent="These are the families that are perfectly level in every place except the last. There is no fixed number of them. Below "+fmt(Z.top+1)+" there are "+fmt(Z.count)+", and they go on for ever.";
+$("#loInf").textContent="Take 2 to the power m, plus 1, where m leaves 1 when divided by 4 and m + 1 isn't a multiple of 5. Every such number is level in every place after the last, and not in the last. The first few are "+F.numbers.map(fmt).join(", ")+". Each has a different block, so each is a different family, and there is one for every such m. "+(F.rule_matches?"Checked directly for every m up to "+F.tested_to_m+": the numbers of this shape that qualify are exactly the ones the rule names.":"The direct check up to m = "+F.tested_to_m+" did not match the rule.");
+$("#loCommon").textContent="By the general rule, a family is level past the last digit only if its depth is small and it is balanced there. Of the "+fmt(Z.count)+", "+fmt(d["1"]||0)+" have depth 1, so they are exactly the families whose last digit is 0 to 4 half the time. The other "+fmt(d["2"]||0)+" have depth 2 and get there by having a level second-last digit as well. None has depth 0: a balanced family of depth 0 is level in the last digit too.";
+$("#loGaps").textContent="The count doesn't climb smoothly. Numbers "+[10,15].map(b=>b+" bits long hold only "+bb[b][0]+" of "+fmt(bb[b][1])).join(", and numbers ")+". A block that is 10 or 15 bits long has a depth of 2 or more, which makes the second-last digit noisy for nearly all of them. The "+fmt(Z.count)+" numbers make "+fmt(Z.families)+" different families, because some numbers share a block: 1, 3, 7, 15 and the other all-ones numbers are one family, and a block written out twice gives the same family as the block once.";
+const box=$("#loRows");
+Object.keys(bb).forEach(b=>box.appendChild(row([b,fmt(bb[b][0]),fmt(bb[b][1])])));
+const note=$("#loNote");note.textContent="Counted exactly with the general rule, and it agrees with the six-place brute-force count up to 16,383 ("+fmt(Z.check_16383.this_method)+" both ways). The full list: ";
+const a=document.createElement("a");a.href="last-digit-only.txt";a.textContent="last-digit-only.txt";note.appendChild(a);note.appendChild(document.createTextNode("."));
+})();
