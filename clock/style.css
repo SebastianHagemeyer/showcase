@@ -442,3 +442,15 @@ svg.scatter{width:100%;max-width:34rem;height:auto;display:block}
 .chartwrap .end{font:500 15px var(--body);fill:var(--fg)}
 .cmp.three{min-width:0}
 .cmp.three td{white-space:normal}
+.klegend i.ksq{width:12px;height:12px;border-radius:3px;display:inline-block;box-sizing:border-box}
+.klegend i.ksq.dead{background:var(--line)}
+.klegend i.ksq.hollow{border:2px solid var(--lg)}
+.klegend i.ksq.open{background:var(--lg)}
+.klegend i.ksq.prime{background:var(--lo);outline:2px solid var(--fg);outline-offset:1px}
+.chartwrap .cell{cursor:pointer}
+.chartwrap .cell.dead{fill:var(--line)}
+.chartwrap .cell.hollow{fill:transparent;stroke:var(--lg);stroke-width:2}
+.chartwrap .cell.open{fill:var(--lg)}
+.chartwrap .cell.prime{fill:var(--lo);stroke:var(--fg);stroke-width:2}
+.chartwrap .cell:hover{stroke:var(--fg);stroke-width:2}
+.chartwrap .axis.sm{font-size:13px}

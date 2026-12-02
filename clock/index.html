@@ -165,6 +165,99 @@
   </div>
 </section>
 
+<section aria-labelledby="h-pot">
+  <h2 id="h-pot">A formula for every power that could still be prime</h2>
+  <p>Start with the formula for the whole family. It has one slot, x, for the power. Then look for a second formula to plug into that slot, so that counting 1, 2, 3 gives only the numbers worth having. There is an exact one for every power that could still be prime, and only a rough one for the primes themselves.</p>
+  <div class="seg" role="group" aria-label="Family for the candidates">
+    <button type="button" data-pot="67s" aria-pressed="true">The 67s</button>
+    <button type="button" data-pot="97s" aria-pressed="false">The 97s</button>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>1. The whole family: one formula, one slot</h3>
+      <p id="potFam"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>2. The candidates: five short rules</h3>
+      <p id="potRules"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The same five rules as one line</h3>
+      <p id="potGcd"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>3. The formula to plug into x</h3>
+      <p id="potPlug"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>4. Plugging in the rough law for the primes</h3>
+      <p id="potTower"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>5. The odds for a survivor</h3>
+      <p id="potOdds"></p>
+    </div>
+  </div>
+  <div class="tool">
+    <h3>Plug in n</h3>
+    <div class="row">
+      <label class="ctl" for="potN">Candidate number n</label>
+      <input class="inp binp" id="potN" type="number" min="1" max="30000000" value="4" inputmode="numeric">
+    </div>
+    <p class="readout" id="potNOut" aria-live="polite"></p>
+  </div>
+  <h3>Every candidate, plotted</h3>
+  <p>Each row is one lap of the clock, 60 powers. Only the 22 live hours are drawn, because the other 38 are dead in every row. Inside the live hours, more small primes (every one under 100,000) cross off more powers. A cell's power is its row's number plus its column's.</p>
+  <div class="tool">
+    <div class="row">
+      <label class="ctl" for="potStart">Start at power</label>
+      <input class="inp binp" id="potStart" type="number" min="0" max="100000000" step="60" value="0" inputmode="numeric">
+    </div>
+    <div class="row">
+      <button type="button" class="chip" id="potPrev">Earlier 1,200</button>
+      <button type="button" class="chip" id="potNext">Later 1,200</button>
+      <button type="button" class="chip" id="potZero">From the start</button>
+      <button type="button" class="chip" id="potLast">Round the last known prime</button>
+    </div>
+  </div>
+  <p class="klegend"><span><i class="ksq dead"></i>ruled out by a small prime</span><span><i class="ksq hollow"></i>passed the small primes, but not prime</span><span><i class="ksq open"></i>still possible</span><span><i class="ksq prime"></i>a known prime</span></p>
+  <div class="chartwrap" id="potChart"><div class="tip" id="potTip" hidden></div></div>
+  <p class="readout" id="potSay" aria-live="polite"></p>
+  <p class="muted small">Touch a cell for its power. "Still possible" means no small prime rules it out and it lies past the end of the published list. The list doesn't say how far past its last prime anyone has searched, so some of those may already have been tested.</p>
+  <h3>How the list thins as more small primes are used</h3>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Small primes used</th><th>Powers left</th><th>Left before the even-chance mark</th><th>Chance each one is prime</th></tr></thead>
+      <tbody id="potRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="potNote"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The rules haven't missed one</h3>
+      <p id="potKnown"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>To halve the list, square the limit</h3>
+      <p id="potThin"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Why no formula finishes the job</h3>
+      <p id="potWhy"></p>
+    </div>
+  </div>
+  <p class="muted small">Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/potential_67.py">tools/potential_67.py</a>. The plot's sieve runs in your browser.</p>
+</section>
+
 <section aria-labelledby="h-nth">
   <h2 id="h-nth">Is there a formula for the nth prime of the family?</h2>
   <p>Number the family's primes in order: the 1st, the 2nd, up to the 58th for the 67s. Is there a formula that takes n and gives the power of the nth one? There is a law for roughly where it is. There isn't one for exactly where, and the tests below say why.</p>
@@ -277,6 +370,7 @@
 </div>
 <script src="data.js"></script>
 <script src="nth.js"></script>
+<script src="pot.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

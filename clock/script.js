@@ -162,4 +162,98 @@ seg("data-odds",drawOdds);drawOdds("67s");
     $("#twoDice").textContent="In made-up families built from dice, the biggest step is typically about "+ca.fake_big_median.toFixed(1)+" times. One as big as the 97s' turns up in "+pct(cb.fake_big_bigger,0)+" of them, and a biggest step as small as the 67s' in "+pct(ca.fake_big_smaller,0)+". As few crossings as the 67s have: "+pct(ca.fake_cross_fewer,0)+". A one-sided stretch as long as theirs: "+pct(ca.fake_run_longer,0)+". So the two families do look different, but no more than two throws of the same dice would.";
   }
 }
+
+// ---- every power that could still be prime ----
+{
+  const PT=window.POT,NS="http://www.w3.org/2000/svg",wrap=$("#potChart"),tip=$("#potTip"),inp=$("#potStart");
+  const E=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+  const LIM=100000,PR=[];{const s=new Uint8Array(LIM);for(let i=2;i<LIM;i++){if(!s[i]){PR.push(i);for(let j=i*i;j<LIM;j+=i)s[j]=1;}}}
+  const mulmod=(a,b,q)=>a*b%q;                       // q is under 100,000, so a*b stays an exact whole number
+  const powmod=(e,q)=>{let r=1,b=2%q;while(e>0){if(e&1)r=mulmod(r,b,q);b=mulmod(b,b,q);e=Math.floor(e/2);}return r;};
+  const fill=(el,...xs)=>{el.textContent="";xs.forEach(x=>el.appendChild(typeof x==="string"?document.createTextNode(x):x));};
+  const sup=t=>{const e=document.createElement("sup");e.textContent=t;return e;};
+  const fx=(name,e)=>{const f=document.createDocumentFragment();f.appendChild(document.createTextNode(name==="67s"?"2":"3 × 2"));f.appendChild(sup(e));f.appendChild(document.createTextNode(name==="67s"?" + 3":" + 1"));return f;};
+  const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+  let cur="67s",start=0;
+  const plugList=F=>F.live60.filter(h=>h>0).concat(F.live60.includes(0)?[60]:[]);
+  const plugX=(F,n)=>{const Ls=plugList(F);return 60*Math.floor((n-1)/Ls.length)+Ls[(n-1)%Ls.length];};
+  const plugN=(F,k)=>{const Ls=plugList(F);return Ls.length*Math.floor((k-1)/60)+Ls.indexOf((k-1)%60+1)+1;};
+  function showPlug(){
+    const F=PT[cur],n=Math.floor(Number($("#potN").value)),out=$("#potNOut");
+    if(!(n>=1)||n>3e7){out.textContent="Pick n from 1 to 30,000,000.";return;}
+    const x=plugX(F,n),hit=D[cur].rows.find(r=>r.k===x),q=sieve(F,x,1)[0];
+    const val=x<=160?(BigInt(F.A)*(1n<<BigInt(x))+BigInt(F.C)).toLocaleString("en-US"):"a number with "+fmt(Math.floor(x*Math.LOG10E*Math.LN2+Math.log10(F.A))+1)+" digits";
+    fill(out,"n = "+fmt(n)+" gives x = "+fmt(x)+". Then ",fx(cur,fmt(x))," is "+val+". "+(hit?"It's a known prime, number "+hit.n+" in the list.":q?"It gets past the clock but divides by "+fmt(q)+", so it isn't prime.":x<F.last?"No prime under 100,000 divides it, but it isn't in the published list of primes.":"No prime under 100,000 divides it. Still possible."));
+  }
+  // smallest prime under 100,000 dividing each number in the window (0 if none)
+  function sieve(F,s,len){
+    const out=new Int32Array(len);
+    for(const q of PR){
+      if(q===2||F.A%q===0||F.C%q===0)continue;
+      let x=mulmod(F.A%q,powmod(s,q),q);
+      for(let i=0;i<len;i++){if(!out[i]&&(x+F.C)%q===0){const k=s+i;if(!(k<40&&F.A*Math.pow(2,k)+F.C===q))out[i]=q;}x=x*2%q;}
+    }
+    return out;
+  }
+  function drawGrid(){
+    const F=PT[cur],live=F.live60,rows=20,known=new Map(D[cur].rows.map(r=>[r.k,r.n])),div=sieve(F,start,rows*60);
+    const W=560,L=104,cw=(W-L-2)/live.length,rh=21,TP=24,H=TP+rows*rh+4;
+    const old=wrap.querySelector("svg");if(old)old.remove();tip.hidden=true;
+    const svg=E("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"The powers from "+fmt(start)+" to "+fmt(start+rows*60-1)+" of the "+cur+" on the live hours of the clock, marked as ruled out, still possible or a known prime"});
+    live.forEach((h,c)=>{const tx=E("text",{class:"axis sm",x:L+c*cw+cw/2-1,y:TP-8,"text-anchor":"middle"},svg);tx.textContent=h;});
+    let alive=0,open=0,primes=0;
+    for(let r=0;r<rows;r++){
+      const base=start+r*60,tx=E("text",{class:"axis sm",x:L-8,y:TP+r*rh+rh/2+4,"text-anchor":"end"},svg);tx.textContent=fmt(base);
+      live.forEach((h,c)=>{
+        const k=base+h;if(k<1)return;
+        const q=div[k-start],n=known.get(k);let cls,say;
+        if(n){cls="prime";say="A known prime, number "+n+" in the list.";primes++;alive++;}
+        else if(q){cls="dead";say="The number divides by "+fmt(q)+", so it can't be prime.";}
+        else if(k<F.last){cls="hollow";say="No prime under 100,000 divides the number, but it isn't in the published list of primes.";alive++;}
+        else{cls="open";say="No prime under 100,000 divides the number. Still possible.";alive++;open++;}
+        const rc=E("rect",{class:"cell "+cls,x:L+c*cw+(cls==="hollow"||cls==="prime"?1:0),y:TP+r*rh+(cls==="hollow"||cls==="prime"?1:0),width:cw-3-(cls==="hollow"||cls==="prime"?2:0),height:rh-3-(cls==="hollow"||cls==="prime"?2:0),rx:3},svg);
+        const show=()=>{tip.textContent="";const b=document.createElement("b");b.textContent="Power "+fmt(k);tip.appendChild(b);tip.appendChild(document.createElement("br"));tip.appendChild(document.createTextNode(say));
+          tip.hidden=false;const bw=wrap.clientWidth,sx=bw/W,left=Math.min(Math.max((L+c*cw)*sx-90,0),bw-200);tip.style.left=left+"px";tip.style.top=((TP+(r+1)*rh)*sx+6)+"px";};
+        rc.addEventListener("pointerenter",show);rc.addEventListener("click",show);rc.addEventListener("pointerleave",()=>{tip.hidden=true;});
+      });
+    }
+    wrap.appendChild(svg);
+    const hid=D[cur].rows.filter(r=>r.k>=start&&r.k<start+rows*60&&!live.includes(r.k%60)).map(r=>r.k);
+    $("#potSay").textContent="Powers "+fmt(Math.max(start,1))+" to "+fmt(start+rows*60-1)+". "+fmt(rows*live.length-(start===0?1:0))+" of them are on live hours and "+alive+" of those get past every prime under 100,000. "+(primes?primes+(primes===1?" is a known prime":" are known primes"):"None is a known prime")+(start+rows*60>F.last?", and "+open+(open===1?" is":" are")+" past the last known prime and still open":"")+"."+(hid.length?" The powers "+list(hid.map(fmt))+" are prime too. Their numbers are the small primes themselves, on hours that are dead for every later lap, so they aren't drawn.":"");
+  }
+  function go(s){start=Math.min(Math.max(Math.floor((Number(s)||0)/60)*60,0),99998760);inp.value=start;drawGrid();}
+  function drawPot(name){
+    cur=name;const F=PT[name],G=D[name],A=BigInt(F.A),C=BigInt(F.C),big=(1n<<60n)-1n;
+    const gcd=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;};
+    const first=[1,2,3,4,5,6].map(k=>fmt(F.A*Math.pow(2,k)+F.C));
+    fill($("#potFam"),"Every number of the "+name+" is ",fx(name,"x"),", with x = 1, 2, 3 and so on: "+first.join(", ")+". Nothing is left out and nothing is uncertain. This part really is smooth: each number is almost exactly double the one before.");
+    $("#potRules").textContent="A power can only give a prime if it "+list(F.rules.map(r=>"doesn't leave "+r.r+" when divided by "+r.m))+". The five rules come from the small primes "+list(F.rules.map(r=>r.q))+", and they leave "+F.live60.length+" powers in every 60. The only exceptions are the first few numbers of the family, which are those small primes themselves.";
+    const liveNow=[];for(let h=0;h<60;h++)if(gcd(A*(1n<<BigInt(h))+C,big)===1n)liveNow.push(h);
+    const same=liveNow.length===G.live60.length&&liveNow.every((h,i)=>h===G.live60[i]);
+    fill($("#potGcd"),"A power x passes all five exactly when ",fx(name,"x")," and 2",sup("60")," − 1 have no factor in common. Worked out in your browser just now: "+liveNow.length+" of the 60 hours pass, "+(same?"the same "+liveNow.length+" as the rules give":"which does not match the rules")+". Swap the 60 for 3,600 and "+fmt(F.gcd_3600.live)+" of 3,600 pass.");
+    const Ls=plugList(F),g=window.NTH[name].all_geo,early=G.rows.filter(r=>!F.live60.includes(r.k%60)).map(r=>r.k);
+    fill($("#potPlug"),"Write the "+Ls.length+" live hours as a list: "+Ls.join(", ")+". Go through the list over and over, adding 60 each time round. As a formula: divide n − 1 by "+Ls.length+", call the whole part a and what's left over b, and then x = 60 × a + (item b + 1 of the list). Plug that x into ",fx(name,"x")," and n = 1, 2, 3 and so on gives every number the clock can't rule out, in order, with none missed"+(early.length?" (after the powers "+list(early.map(fmt))+", whose numbers are the small primes themselves)":"")+". The last known prime is candidate number "+fmt(plugN(F,F.last))+".");
+    fill($("#potTower"),"The rough law from the section below says the nth prime has a power near "+g.C.toFixed(2)+" × "+g.r.toFixed(3),sup("n"),". Plug that into x and the nth prime is roughly 2 to the power ("+g.C.toFixed(2)+" × "+g.r.toFixed(3),sup("n"),"). But that x is only good to within a factor of 2, for "+g.within_2x+" of the "+G.known+". Being a factor of 2 out in the power means guessing the real number's square, or its square root. So this one gives the rough size and never the number.");
+    const deep=F.depth[F.depth.length-1];
+    $("#potOdds").textContent="Averaged over every power, the chance that power x gives a prime is about "+PT.rate+" divided by x. Dead powers have no chance, so the survivors share it out. Near the last known prime (power "+fmt(F.last)+"), a power that gets past every prime under "+fmt(deep.limit)+" is prime about 1 time in "+fmt(Math.round(deep.odds_one_in/1000)*1000)+".";
+    const box=$("#potRows");box.textContent="";
+    let clockLeft=0;const lv=new Uint8Array(60);F.live60.forEach(h=>{lv[h]=1;});for(let k=F.last+1;k<=F.even_mark;k++)clockLeft+=lv[k%60];
+    const cs=F.live60.length/60;
+    box.appendChild(row(["The 60-hour clock ("+F.rules.map(r=>r.q).join(", ")+")",pct(cs),fmt(clockLeft),"1 in "+fmt(Math.round(F.last*cs/PT.rate/1000)*1000)]));
+    F.depth.forEach(d=>box.appendChild(row(["Every prime under "+fmt(d.limit),pct(d.share),fmt(d.to_even),"1 in "+fmt(Math.round(d.odds_one_in/1000)*1000)])));
+    $("#potNote").textContent="The "+name+". The even-chance mark is power "+fmt(F.even_mark)+": the next prime after "+fmt(F.last)+" has an even chance of coming before it. That stretch holds "+fmt(F.span_even)+" powers. Shares counted on every power up to "+fmt(F.counted_to)+".";
+    $("#potKnown").textContent="All "+G.known+" known primes get past every prime under "+fmt(deep.limit)+", apart from the first "+F.known_lost.length+" (powers "+list(F.known_lost.map(fmt))+"). Those numbers are small enough to be one of the small primes themselves, so they divide by themselves and nothing else.";
+    const d3=F.depth.find(d=>d.limit===1000),d5=F.depth.find(d=>d.limit===100000);
+    $("#potThin").textContent="Using every prime under 1,000 leaves "+pct(d3.share)+" of the powers. Going a hundred times further, to 100,000, only gets that down to "+pct(d5.share)+". The share left is close to "+(deep.share*Math.log(deep.limit)).toFixed(2)+" divided by the natural log of the limit, so halving the list means squaring the limit. That's why a bigger clock keeps paying less.";
+    fill($("#potWhy"),"The candidate formula can be made as deep as you like, and every level is exact. Take it all the way and it turns into \"try every prime up to the square root\", which is just what prime means. The largest known prime here has "+fmt(G.rows[G.rows.length-1].digits)+" digits, so that can't be done. The last step is always a full test of each survivor, one at a time.");
+    showPlug();go(0);
+  }
+  $("#potN").addEventListener("input",showPlug);
+  inp.addEventListener("change",()=>go(inp.value));
+  $("#potPrev").addEventListener("click",()=>go(start-1200));
+  $("#potNext").addEventListener("click",()=>go(start+1200));
+  $("#potZero").addEventListener("click",()=>go(0));
+  $("#potLast").addEventListener("click",()=>go(PT[cur].last-180));
+  seg("data-pot",drawPot);drawPot("67s");
+}
 })();
