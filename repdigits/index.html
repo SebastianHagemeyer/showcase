@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every Repeated Digit</title>
+<meta name="description" content="The 45 families made from 1, 11, 111 up to 99999, each written in binary and sent on repeat. The table where eight families with no echo were first noticed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Every Repeated Digit</p>
+  <h1>Every repeated digit, <em>from 1 to 99999</em></h1>
+  <p class="lede">Take every number made of one digit repeated, write it in binary, and send those bits on repeat. That gives 45 families. This is the table where eight of them stood out for leaving no echo in their digits, which is where <a href="../echo/">the echo rule</a> began.</p>
+</header>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">How the table is made</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The 45 numbers</h3>
+      <p>1, 11, 111, 1111, 11111, then 2, 22, 222 and so on up to 99999. Five lengths for each of the nine digits.</p>
+    </div>
+    <div class="fact">
+      <h3>A family from each</h3>
+      <p>Write the number in binary and send those bits over and over, one more bit per row. 9 is 1001, so its rows are 1, 10, 100, 1001, 10011, which in ordinary numbers are 1, 2, 4, 9, 19. The <a href="../666/">666 family</a> is built the same way from 666.</p>
+    </div>
+    <div class="fact">
+      <h3>What was measured</h3>
+      <p>For each family: how many rows before its last two digits repeat, how often each digit turns up in the last place and the second-last, how many places stay uneven, and how many primes are in its first 3,000 rows.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-table">
+  <h2 id="h-table">The table</h2>
+  <div class="row">
+    <label class="ctl" for="repDigit">Show</label>
+    <select class="pick" id="repDigit"><option value="0">all 45</option><option value="-1">the eight with no echo</option></select>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp rep" id="repTable">
+      <thead><tr><th>Number</th><th>Its bits</th><th>Loop</th><th>Favourite last digits</th><th>Second-last digit</th><th>Uneven how deep</th><th>By the echo rule</th><th>Primes found</th><th>Expected</th></tr></thead>
+      <tbody id="repRows"></tbody>
+    </table>
+  </div>
+  <p class="klegend"><span><i class="ksw quiet"></i>no echo: level in every place, or in every place after the last</span></p>
+  <p class="muted small" id="repNote"></p>
+</section>
+
+<section aria-labelledby="h-found">
+  <h2 id="h-found">What the table showed</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>All 45 settle, each to its own shares</h3>
+      <p>Every one of them loops, because the bits repeat. The last two digits come round every 12 to 400 rows. But the shares they settle to are all different: some use four last digits, some use all ten.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Two are perfectly level, even in the last digit</h3>
+      <p>The families from 9 (bits 1001) and from 2222 give every digit exactly 10% in every place looked at. Six more go level straight after the last digit: 1, 3 and 7, which are all the same all-ones family, and 33, 333 and 8888.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>999 ends in 9 four times out of ten</h3>
+      <p>It's the most lopsided of the lot. The 9999 family ends in 9 29% of the time. The bits of 999 are 1111100111: nearly all ones, and a long run of ones keeps a number sitting on the same last digits.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Lopsided digits don't mean more primes</h3>
+      <p id="repSay"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-next">
+  <h2 id="h-next">Where it led</h2>
+  <p>Thirty-seven of the 45 echo: uneven in the last digit, uneven again in the second-last, and so on for ever, a little fainter each time. Eight don't. Asking why turned into a page of its own.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Number</th><th>The block that repeats</th><th>Result</th><th>Why</th></tr></thead>
+      <tbody id="eightRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>The reason is doubling by hand</h3>
+      <p>Each row is the row before, doubled, plus a bit. A doubled digit is even unless the digit on its right was 5 or more. So a lopsided last digit makes a lopsided second-last digit, and that passes up the number. <a href="../echo/#h-carry">The carry law</a>.</p>
+    </div>
+    <div class="fact">
+      <h3>There is a rule for every number</h3>
+      <p>Every family has a depth, set by its block of bits, and one balance that decides whether it echoes. <a href="../echo/#h-rules">The rule</a>, with its <a href="../echo/echo-families.pdf">proof</a>.</p>
+    </div>
+    <div class="fact">
+      <h3>The lists go far beyond these eight</h3>
+      <p>Below 65,536 there are 5,504 numbers with no echo anywhere and 2,998 that are level after the last digit, and both lists go on for ever. <a href="../echo/#h-census">The count</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The loops and shares are exact: they follow from the rule that builds each family. The prime counts come from tools/repdigit_families.py in this site's code. "By the echo rule" is worked out in your browser from one whole loop of each family's last six digits.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

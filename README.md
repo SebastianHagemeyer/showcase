@@ -68,6 +68,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   formula to plug into its power for every candidate the clock allows, a plot of the
   candidates lap by lap, and how the list thins as more small primes are used.
 
+- **Every Repeated Digit** (`repdigits/`): the 45 families made from 1, 11, 111 up to 99999,
+  with their loops, digit shares and prime counts. Moved here from the 666 page; it is where
+  the eight families with no echo were first noticed. Data `repdigits/data.js` from
+  `tools/repdigit_families.py`.
+
 - **The Ones That Don't Echo** (`echo/`): which numbers, sent as bits on repeat, leave no
   lopsided decimal digits behind. The carry law (a doubled digit is even unless the digit
   on its right is 5 or more), two rules that pick out the level families, and a count of
