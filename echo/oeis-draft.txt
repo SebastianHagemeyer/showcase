@@ -1,6 +1,6 @@
 DRAFT ENTRY FOR THE OEIS (not yet submitted)
 ==========================================
-Fill in the author line with the name on your OEIS account before submitting.
+The author line must match the name on your OEIS account.
 Upload b-file.txt (in this folder) as the b-file. It holds all 5504 terms below 2^16.
 
 
@@ -55,7 +55,7 @@ def ok(k):
         x = (2*x + int(b[n % L])) % M; n += 1
         if (x, n % L) == start: break
     return all(len(set(c)) == 1 for c in cnt)
-print([k for k in range(1, 2220) if ok(k)])
+print([k for k in range(1, 2220) if ok(k)]) # _Sebastian Richard Hagemeyer_, Dec 02 2026
 
 CROSSREFS
 Cf. A112765 (5-adic valuation).
@@ -65,7 +65,7 @@ KEYWORD
 nonn,base
 
 AUTHOR
-_[Your name]_, Dec 02 2026
+_Sebastian Richard Hagemeyer_, Dec 02 2026
 
 
 NOTES FOR YOU (not part of the entry)

@@ -53,6 +53,7 @@ def table(rows, widths, head=True):
 
 S = []
 S += [P("Echo families", title), P("Which repeated bit patterns give level decimal digits", sub),
+      P("Sebastian Richard Hagemeyer", ParagraphStyle("author", parent=left, fontSize=11.5, leading=15, spaceAfter=2)),
       P("2 December 2026. Companion to the page at sebastianhagemeyer.github.io/showcase/echo/", small), Spacer(1, 6)]
 
 S += [P("1. In brief", h1),
@@ -223,6 +224,6 @@ def footer(canvas, doc):
     canvas.saveState(); canvas.setFont("Body", 8.5); canvas.setFillColor(MUTE)
     canvas.drawString(22 * mm, 12 * mm, "Echo families"); canvas.drawRightString(A4[0] - 22 * mm, 12 * mm, "Page %d" % doc.page); canvas.restoreState()
 doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=22 * mm, rightMargin=22 * mm, topMargin=20 * mm, bottomMargin=20 * mm,
-                        title="Echo families: which repeated bit patterns give level decimal digits", author="", subject="Decimal digits of repeated binary patterns")
+                        title="Echo families: which repeated bit patterns give level decimal digits", author="Sebastian Richard Hagemeyer", subject="Decimal digits of repeated binary patterns")
 doc.build(S, onFirstPage=footer, onLaterPages=footer)
 print("wrote", os.path.normpath(out))
