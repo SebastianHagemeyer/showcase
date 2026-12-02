@@ -130,6 +130,17 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   copy can be followed inward, the gap from place to place on a log scale, and the
   lanes of 5 and 7 echoing apart and cancelling together. Counted in the browser.
   A switch retallies any family in zero-free ten.
+- **Change the Carry** (`carry/`): long multiplication in base 3 under four carry rules
+  (ordinary, dropped, two places over, split between the next two places). Each rule
+  is a number system: base 3, polynomials mod 3, a + b root 3, and a + b beta where
+  beta + beta squared = 3 (the root 13 field). Every product is checked against its
+  value, and the ordinary primes are shown splitting or not. Credits the known
+  history (golden ratio base, beta-expansions, canonical number systems). Worked out
+  in the browser.
+- **Which Primes Split, Read in Base 3** (`split13/`): 13 is 111 in base 3, so folding a
+  number's base 3 digits in blocks of three gives its remainder mod 13. A prime splits in
+  the root 13 world exactly when the folded block is all 0s and 1s (all 1s and 2s in
+  zero-free base 3). Checked on every prime to 2 million by `tools/split13_ternary.py`.
 - **One Slot, Three Bases** (`translate/`): inside a family, last digits translate
   between bases. Base 13's last digit fixes base 5's and base 7's, and those two
   together fix base 13's, because 4 times 3 is 12. Three rings with one hand, the

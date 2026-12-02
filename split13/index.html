@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Primes Split, Read in Base 3</title>
+<meta name="description" content="13 is 111 in base 3. Fold a prime's base 3 digits in threes, and it splits in the root 13 world exactly when the block that's left is made of 0s and 1s.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Which Primes Split, Read in Base 3</p>
+  <h1>Which primes split, <em>read in base 3</em></h1>
+  <p class="lede">On <a href="../carry/">Change the Carry</a>, splitting the carry makes a number system built on &radic;13, and an ordinary prime splits there when its remainder on dividing by 13 is 1, 3, 4, 9, 10 or 12. You can read that straight off the prime's base 3 digits. Cut them into blocks of three, add the blocks up, and the prime splits exactly when the block that's left is made of nothing but 0s and 1s.</p>
+</header>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Fold a number</h2>
+  <p>Type any whole number. Here are its base 3 digits cut into blocks of three from the right, the blocks added, and the same again until one block is left.</p>
+  <div class="ins">
+    <label for="num">Number<input id="num" value="101" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="chips" role="group" aria-label="Numbers to try"></div>
+  </div>
+  <div class="readout fold" id="fold" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-table">
+  <h2 id="h-table">All thirteen remainders</h2>
+  <p>The block that's left is the number's remainder on dividing by 13, written in base 3. The six remainders where a prime splits are exactly the blocks made of 0s and 1s. In base 3 without a zero (digits 1, 2, 3) they are the blocks made of 1s and 2s.</p>
+  <div class="tblwrap"><table class="cmp" id="table"></table></div>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">The primes up to 300</h2>
+  <p class="klegend"><span><i class="ksq split"></i>block of 0s and 1s: splits</span><span><i class="ksq inert"></i>block with a 2: stays prime</span><span><i class="ksq ram"></i>13 itself</span></p>
+  <div class="strip" id="strip"></div>
+  <p class="readout" id="primeOut" aria-live="polite">Touch a prime for its folded block.</p>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why it works</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>13 is 111 in base 3</h3>
+      <p>27 is one more than 26, which is twice 13. So every block of three base 3 digits is worth the same, mod 13, wherever it sits. Adding the blocks keeps the remainder. It's casting out nines, done in base 3 with 13 in place of 9.</p>
+    </div>
+    <div class="fact">
+      <h3>The six remainders are powers of 3, plus or minus</h3>
+      <p>1, 3 and 9 are the powers of 3 mod 13 (27 comes back to 1). Their negatives are 12, 10 and 4. In base 3 the powers are 001, 010 and 100, and the negatives are 110, 101 and 011: a single 1, or a single 0.</p>
+    </div>
+    <div class="fact">
+      <h3>And those are the squares mod 13</h3>
+      <p>Whether a prime splits depends on whether 13 is a square mod that prime. Gauss's law of quadratic reciprocity turns that round: it's whether the prime is a square mod 13. The squares mod 13 are 1, 3, 4, 9, 10 and 12, the same six.</p>
+    </div>
+    <div class="fact">
+      <h3>Checked on every prime to 2 million</h3>
+      <p>All 148,930 primes from 5 to 2,000,000 (13 left out): the folding gives the right remainder, and "a block of 0s and 1s" agrees with splitting for every one. The zero-free version agrees too. The smallest two follow the same rule: 3 folds to 010 and splits, 2 folds to 002 and doesn't.</p>
+    </div>
+  </div>
+  <p class="muted small">The ingredients are old: repunits and divisibility tests, and quadratic reciprocity (Gauss, 1801). The neat part is that for 13, which is a repunit in base 3, the answer comes out as a digit pattern.</p>
+</section>
+
+<footer>
+  <p class="muted small">Checked by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/split13_ternary.py">tools/split13_ternary.py</a>. The page works its folds out in your browser. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
