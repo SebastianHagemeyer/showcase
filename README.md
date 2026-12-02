@@ -68,6 +68,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   formula to plug into its power for every candidate the clock allows, a plot of the
   candidates lap by lap, and how the list thins as more small primes are used.
 
+- **The Ones That Don't Echo** (`echo/`): which numbers, sent as bits on repeat, leave no
+  lopsided decimal digits behind. The carry law (a doubled digit is even unless the digit
+  on its right is 5 or more), two rules that pick out the level families, and a count of
+  every number to 16,383. Programs `tools/echo_scan.js` and `tools/echo_census.py`.
+
 - **Six Rabbit Holes** (`holes/`): six attempts to find a rule for where primes fall
   in the families, each tested on fresh data. Programs `tools/hole1_forecast.py` to
   `tools/hole6_mirror.py`; `tools/holes_build.py` gathers their results for the page.

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ones That Don't Echo</title>
+<meta name="description" content="Most bit patterns leave an uneven mark on every decimal digit. A few leave none. This page finds every one of them and the rule that picks them out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Ones That Don't Echo</p>
+  <h1>The ones that <em>don't echo</em></h1>
+  <p class="lede">Send a number's bits on repeat and its ordinary digits nearly always come out lopsided, in every place, for ever. A few numbers leave no mark at all. There is a rule that says which, and it comes down to what happens when you double a number by hand.</p>
+</header>
+
+<section aria-labelledby="h-what">
+  <h2 id="h-what">What an echo is</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The family of a number</h3>
+      <p>Write a number in binary and send those bits over and over, one more bit per row. 9 is 1001, so its rows are 1, 10, 100, 1001, 10011 and so on. In ordinary numbers that's 1, 2, 4, 9, 19, 38, 76, 153.</p>
+    </div>
+    <div class="fact">
+      <h3>The tally</h3>
+      <p>Look at one place of those numbers, say the last digit, and count how often each digit from 0 to 9 turns up there. The counts loop for ever, so the shares are exact.</p>
+    </div>
+    <div class="fact">
+      <h3>The echo</h3>
+      <p>For most numbers the shares are uneven in the last digit, and uneven again in the second-last, the third-last and every place after. Each place is about five times closer to level than the one before, but it never gets there. That fading unevenness is the echo.</p>
+    </div>
+    <div class="fact">
+      <h3>The odd ones out</h3>
+      <p>The <a href="../666/#h-rep">table of repeated digits</a> turned up eight families with no echo: 9 and 2222 are level everywhere, and 1, 3, 7, 33, 333 and 8888 are level in every place after the last. This page is about why.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Try any number</h2>
+  <div class="tool">
+    <div class="row">
+      <label class="ctl" for="eN">Number</label>
+      <input class="inp binp" id="eN" type="number" min="1" max="131071" value="9" inputmode="numeric">
+    </div>
+    <div class="row" id="eQuick"></div>
+    <p class="readout" id="eOut" aria-live="polite"></p>
+  </div>
+  <p class="verdict" id="eVerdict" aria-live="polite"></p>
+  <h3>How often each digit turns up, place by place</h3>
+  <div class="tblwrap">
+    <table class="cmp heat" id="eHeat">
+      <thead><tr><th>Place</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+      <tbody id="eHeatRows"></tbody>
+    </table>
+  </div>
+  <p class="klegend"><span><i class="ksw more"></i>more than its fair 10%</span><span><i class="ksw less"></i>less than 10%</span><span><i class="ksw flat"></i>exactly 10%</span></p>
+  <h3>The two splits that matter</h3>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Place</th><th>Digit is 0 to 4</th><th>Digit is even</th><th>Gap between most and least common digit</th></tr></thead>
+      <tbody id="eSplitRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="eSplitNote"></p>
+</section>
+
+<section aria-labelledby="h-carry">
+  <h2 id="h-carry">The reason: doubling by hand</h2>
+  <p>Each row of a family is the row before it, doubled, plus the new bit. So everything about the digits comes from what doubling does to a number.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>A doubled digit is even, unless there's a carry</h3>
+      <p>Twice any digit is even. The only thing that can make it odd is a 1 carried in from the digit on its right. And that digit sends a carry exactly when it is 5 or more. Double 27 and you get 54: the 7 is 5 or more, so it carries, and the 4 becomes an odd 5.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>So each place sets the next one's odds and evens</h3>
+      <p>How often a place holds an even digit is exactly how often the place on its right held 0, 1, 2, 3 or 4 one row earlier. Over a whole loop those are the same share. You can see it in the table above: each "even" share equals the "0 to 4" share one row up.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>An echo is a lopsided carry, passed along</h3>
+      <p>If the last digit is 5 or more too often, the second-last digit is odd too often. That's an uneven second-last digit, which hands on its own lopsided carry to the third-last, and so on up the number.</p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Row</th><th>The number</th><th>Last digit</th><th>Carries?</th><th>Second-last digit of the next row</th></tr></thead>
+      <tbody id="eCarryRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="eCarryNote"></p>
+</section>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">The rule</h2>
+  <p>"The block" below means the bits that repeat. For 9 that's 1001. For 153, which is 10011001, the block is still 1001.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">checked</span>
+      <h3>Rule 1: no echo after the last digit</h3>
+      <p id="rule1"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">checked</span>
+      <h3>Rule 2: no echo anywhere</h3>
+      <p id="rule2"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">worked out</span>
+      <h3>Why one split decides every place</h3>
+      <p>Powers of two stir the digits thoroughly. In these families the five even digits of any place past the last always share equally with each other, and so do the five odd ones. So a place can only be off in its split between even and odd, and the carry law sets that from the 0 to 4 split on its right. Now 0 to 4 holds three even digits and two odd ones, so a lean toward even turns into a lean toward 0 to 4 that is exactly a fifth the size. The lean climbs the number, five times weaker at each place, and never reaches zero. Unless it starts at zero: a last digit that is 0 to 4 exactly half the time.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">worked out</span>
+      <h3>Why a block of 4, 8 or 12 bits is special</h3>
+      <p>A family's rows are powers of two times a fraction: the block over a run of ones as long as the block. For 9 that's 9 &divide; 15, which is 3 &divide; 5. A run of ones divides by 5 exactly when its length is a multiple of 4. That 5 underneath gives the digits one extra stir, enough to level the last digit as well. After that the only tilt left comes from the bits themselves: a 1 leans a place toward odd digits and a 0 toward even ones. Half ones and half zeros cancel exactly.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The awkward ones have a 5 in them</h3>
+      <p id="rule5"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-census">
+  <h2 id="h-census">Every number, counted</h2>
+  <p id="cenLede"></p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>What the family does</th><th>How many</th><th>Share</th><th>Smallest examples</th></tr></thead>
+      <tbody id="cenRows"></tbody>
+    </table>
+  </div>
+  <h3>The numbers with no echo anywhere</h3>
+  <p class="muted small" id="cen0Note"></p>
+  <div class="chips" id="cen0"></div>
+  <h3>The numbers that are level after the last digit</h3>
+  <p class="muted small" id="cen1Note"></p>
+  <div class="chips" id="cen1"></div>
+</section>
+
+<section aria-labelledby="h-eight">
+  <h2 id="h-eight">The eight from the repeated-digit table, explained</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Number</th><th>Its block</th><th>Block length</th><th>Ones in the block</th><th>Last digit is 0 to 4</th><th>Result</th><th>Why</th></tr></thead>
+      <tbody id="eightRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small">The bottom rows are three that do echo, for comparison. 1, 3 and 7 share one family, because their bits are all ones.</p>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What this is, and what it isn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>It's real, and it's exact</h3>
+      <p>The carry law is ordinary arithmetic and holds for every number. The two rules were worked out from it and then checked against every family in the count above. They are my own working, not a published theorem.</p>
+    </div>
+    <div class="fact">
+      <h3>It's about base 10</h3>
+      <p>The 5 in "5 or more" is half of ten, and the multiple of 4 comes from the powers of two going round the digits mod 5 every four steps. In another base the special numbers would be different. The <a href="../bases/">bases page</a> has the wider picture.</p>
+    </div>
+    <div class="fact">
+      <h3>It says nothing about primes</h3>
+      <p>Level digits and lopsided digits got the same number of primes in the <a href="../666/#h-rep">repeated-digit search</a>. An echo is about how a family looks in decimal. It doesn't make its numbers more or less likely to be prime.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Every share on this page is counted over one whole loop of the family's last six digits, in your browser, so it is exact. The count of all numbers comes from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/echo_scan.js">tools/echo_scan.js</a> and <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/echo_census.py">tools/echo_census.py</a>. "Level" means level in all six places looked at.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
