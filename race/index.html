@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Race</title>
+<meta name="description" content="Sort the primes by their remainder and the teams come out almost level, but the remainders that aren't perfect squares stay a nose ahead. Every divisor from 3 to 21, prime by prime to 10 million.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Race</p>
+  <h1>The <em>race</em></h1>
+  <p class="lede">Divide every prime by some number m and sort them by remainder. The teams finish almost level, as they must. But it isn't a fair race: the remainders that aren't perfect squares mod m stay a little ahead nearly all the time. Pick a divisor and watch it, prime by prime, up to 10 million.</p>
+</header>
+
+<section aria-labelledby="h-race">
+  <h2 id="h-race">Watch one race</h2>
+  <div class="chips" id="chips" role="group" aria-label="Divisor"></div>
+  <p class="klegend"><span><i class="ksq up"></i>non-squares ahead</span><span><i class="ksq dn"></i>squares ahead</span></p>
+  <div class="chart" id="cRace"><svg role="img" aria-label="The lead of the non-square remainders over the square ones, as the primes go up to 10 million"></svg></div>
+  <p class="readout" id="raceOut" aria-live="polite">Move along the chart to read the lead.</p>
+  <div class="stats" id="stats"></div>
+  <h3 id="countHead"></h3>
+  <div class="tblwrap"><table class="cmp" id="counts"></table></div>
+  <p class="muted small">Remainders are counted from 1 to m, with m standing where 0 would. The lead is the average count in a non-square remainder minus the average in a square one, so remainders with different numbers of members compare fairly. Across, each mark is 10 times the one before.</p>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">All nineteen at once</h2>
+  <p>Touch one to watch it above.</p>
+  <div class="minis" id="minis"></div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">What's going on</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>In the end it's a tie</h3>
+      <p>Dirichlet proved in 1837 that the primes share out evenly among the remainders that share no factor with m. The leads above are a few hundred out of more than 660,000 primes, a few hundredths of a percent.</p>
+    </div>
+    <div class="fact">
+      <h3>But the squares start behind</h3>
+      <p>Chebyshev noticed the lean in 1853. The usual picture: count the squares of the primes along with the primes and the race comes out fair, but a prime's square always lands on a square remainder. So the primes on their own lean towards the non-squares.</p>
+    </div>
+    <div class="fact">
+      <h3>They do overtake, rarely</h3>
+      <p>Mod 4, the squares first take the lead at 26,861, found by Leech in 1957. Mod 3 it takes until 608,981,813,029 (Bays and Hudson, 1978), far past this chart. Rubinstein and Sarnak worked out in 1994 that, measured the right way, the non-squares lead mod 4 about 99.59% of the time, but not always.</p>
+    </div>
+    <div class="fact">
+      <h3>Bigger divisors race closer</h3>
+      <p>The lean gets weaker as m grows and the remainders multiply. Mod 19 the squares are ahead for about a third of the primes up to 10 million, and the lead changes hands more than 1,800 times.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/race.py">tools/race.py</a>, using every one of the 664,579 primes below 10 million. To find a remainder straight from the digits in zero-free base 3, see <a href="../zfmod/">Remainders Without a Zero</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

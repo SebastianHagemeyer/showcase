@@ -137,6 +137,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   value, and the ordinary primes are shown splitting or not. Credits the known
   history (golden ratio base, beta-expansions, canonical number systems). Worked out
   in the browser.
+- **The Race** (`race/`): Chebyshev's bias for every divisor from 3 to 21. For each,
+  the lead of the non-square remainders over the square ones, prime by prime up to 10
+  million, how often the squares are ahead and how often the lead changes hands, final
+  counts by remainder, and all nineteen races side by side. Data from `tools/race.py`.
 - **Remainders Without a Zero** (`zfmod/`): one remainder rule for any base, with or
   without a zero. Find the shortest k where b^k leaves 1 (add blocks of k digits) or -1
   (alternate them); if every prime of the divisor divides the base, read the last digits.
