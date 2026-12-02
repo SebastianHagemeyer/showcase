@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Base 7 Without a Zero</title>
+<meta name="description" content="Bijective base 7, where every prime above 3 has digital root 5 or 7, carryless base 7 with primes of its own, and 67's address across bases 6, 7, 12 and 13.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Base 7 Without a Zero</p>
+  <h1>Base 7, <em>without a zero</em></h1>
+  <p class="lede">Count in sevens with the digits 1 to 7 and no 0. With the ordinary carry, every prime above 3 has digital root 5 or 7. With the carries dropped, base 7 is as clean as <a href="../carryless3/">base 3</a>, because 7 is prime. And 67, written 124, lands on 7 almost everywhere you look.</p>
+</header>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Counting and the first primes</h2>
+  <p>After 7 comes 11 (one seven and one more), and 67 is 124: 49 + 2 &times; 7 + 4.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Base 7, no zero</th><th>The first 25 primes</th></tr></thead>
+      <tbody id="firstRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every prime above 3 has root 5 or 7</h3>
+      <p id="rootSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 6's last digit, mirrored</h3>
+      <p id="mirrorSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The last digit only catches 7</h3>
+      <p id="lastSay"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-67">
+  <h2 id="h-67">Where 67 sits</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>View</th><th>67 is</th><th>What it shows</th></tr></thead>
+      <tbody id="sixty7Rows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>One remainder explains all of it</h3>
+      <p>67 is 7 more than a multiple of 12. That one fact fixes its base 12 last digit (7), its base 13 root (7), its base 7 root (7, since it is 1 more than a multiple of 6) and its fate in the <a href="../root3/">root 3 world</a> (it stays prime, like 7 itself).</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>67 has company</h3>
+      <p id="classSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Carryless, 67 splits</h3>
+      <p id="f67Say"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-cl">
+  <h2 id="h-cl">Carryless base 7</h2>
+  <p>Drop the carries and wrap each column at 7. The digit 7 becomes the zero, and every digit from 1 to 6 acts like 1, so each prime has six versions. Because 7 is prime, factoring is unique, just as in base 3 and base 13.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Digits</th><th>Carryless primes</th><th>6 &times; Gauss's count with 7</th></tr></thead>
+      <tbody id="lenRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The 3-digit primes multiply to 1s and 7s</h3>
+      <p id="prodSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>x&sup2; &minus; 3 stays prime</h3>
+      <p id="x2Say"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Strings of ones</h3>
+      <p id="onesSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Against the ordinary primes</h3>
+      <p id="statSay"></p>
+    </div>
+  </div>
+  <div class="chips2" id="clChips"></div>
+</section>
+
+<section aria-labelledby="h-fam">
+  <h2 id="h-fam">The 67s in base 7</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every third power is a multiple of 7</h3>
+      <p id="famRule"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>So the known primes end in 4 or 5</h3>
+      <p id="famLast"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Counts from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/bijective7.py">tools/bijective7.py</a>: the first 10,000 primes for the ordinary carry, every number to 100,000 for the carryless counts, and the published list of 67s primes (<a href="https://oeis.org/A057732">A057732</a>). None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

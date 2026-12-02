@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where the Carries Go</title>
+<meta name="description" content="Ordinary multiplication against carryless multiplication in binary, ternary and decimal: where the carries start, how far they travel, how quickly the two answers stop agreeing, and the exact formula for the difference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Where the Carries Go</p>
+  <h1>Where the <em>carries</em> go</h1>
+  <p class="lede">Ordinary and carryless multiplication start from the same column totals. Carryless keeps what fits in each column; ordinary passes the rest to the left. This page follows that difference digit by digit in binary, ternary and decimal, and measures how fast it turns two related answers into two unrelated ones.</p>
+</header>
+
+<section aria-labelledby="h-mul">
+  <h2 id="h-mul">One multiplication, both ways</h2>
+  <p>Ordinary digits here (0 up to one less than the base), as in school; the <a href="../carryless3/">no-zero pages</a> write the 0 as the top digit, and the carryless answer is the same. Red outlines mark the digits where the two answers differ.</p>
+  <div class="tool">
+    <div class="row">
+      <div class="seg" role="group" aria-label="Base">
+        <button type="button" data-b="2" aria-pressed="true">Binary</button>
+        <button type="button" data-b="3" aria-pressed="false">Ternary</button>
+        <button type="button" data-b="10" aria-pressed="false">Decimal</button>
+      </div>
+    </div>
+    <form class="row" id="mulForm" autocomplete="off">
+      <label class="ctl" for="ma">First</label><input class="inp" id="ma" type="number" min="1" max="65535" value="13" inputmode="numeric">
+      <label class="ctl" for="mb">Second</label><input class="inp" id="mb" type="number" min="1" max="65535" value="11" inputmode="numeric">
+      <button class="btn" type="submit">Multiply</button>
+    </form>
+    <div class="tblwrap"><table class="mgrid" id="mgrid"></table></div>
+    <p class="readout" id="mOut" aria-live="polite"></p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The difference is exactly the dropped carries</h3>
+      <p>Call the column totals T<sub>0</sub>, T<sub>1</sub>, &hellip;. Carryless keeps T<sub>i</sub> mod b in column i. Ordinary passes &lfloor;T<sub>i</sub> &divide; b&rfloor; one column left. So, always:<br><strong>ordinary = carryless + the sum of &lfloor;T<sub>i</sub> &divide; b&rfloor; &times; b<sup>i+1</sup></strong>.</p>
+      <p class="readout" id="identSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Why the difference can't be peeled off</h3>
+      <p>A carry lands on the next column, where it can make that column overflow too and carry again. So the digit in any column depends on every column to its right. Carryless has no such chain: each column is settled on its own. That chain is the whole difference.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-scr">
+  <h2 id="h-scr">How fast the two answers stop agreeing</h2>
+  <p>Random pairs of numbers with the same number of digits, 3,000 pairs at each size. The dashed lines are the share two unrelated random numbers would differ by.</p>
+  <div class="chartbox">
+    <div class="lg" id="lg1"></div>
+    <svg class="chart" id="ch1" viewBox="0 0 720 340" role="img" aria-label="Share of digits where ordinary and carryless products differ, by number length, for base 2, 3 and 10"></svg>
+    <div class="tip" id="tip1" hidden></div>
+  </div>
+  <details class="data"><summary>Show the numbers</summary><div class="tblwrap"><table class="cmp" id="tb1"></table></div></details>
+  <div class="stats" id="tiles"></div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>A short tail agrees, then nothing does</h3>
+      <p id="tailSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The carries grow with the numbers</h3>
+      <p id="carrySay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Where base 10's 2 and 5 live</h3>
+      <p>The last k digits of an ordinary product depend only on the last k digits of the factors, and they split exactly into a remainder by 2<sup>k</sup> and a remainder by 5<sup>k</sup>. That is the one place ordinary ten comes apart into 2 and 5, as <a href="../carryless10/">carryless ten</a> does everywhere. It tells you about divisibility by 2 and 5 and nothing else.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-link">
+  <h2 id="h-link">Does a carryless prime say anything about an ordinary prime?</h2>
+  <p>Read an ordinary number's binary (or ternary) digits as a carryless number. Among the ordinary primes of each length, what share are carryless primes, compared with all odd numbers of that length (in ternary: all numbers with no factor of 2 or 3)? A ratio of 1 means no link.</p>
+  <div class="chartbox">
+    <div class="lg" id="lg2"></div>
+    <svg class="chart" id="ch2" viewBox="0 0 720 320" role="img" aria-label="Ratio of carryless-prime share among ordinary primes to the share among comparable numbers, by number length"></svg>
+    <div class="tip" id="tip2" hidden></div>
+  </div>
+  <details class="data"><summary>Show the numbers</summary><div class="tblwrap"><table class="cmp" id="tb2"></table></div></details>
+  <p id="linkSay"></p>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What it shows</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The break is total, and early</h3>
+      <p>The two answers agree on a short tail at the right, a fixed length whatever the size of the numbers, and differ like strangers everywhere else. Bigger numbers don't keep more agreement; they only add more carries.</p>
+    </div>
+    <div class="fact">
+      <h3>Carryless doesn't find ordinary primes</h3>
+      <p>The formula for the difference is exact, but it needs the column totals, which need the factors, which is what finding primes is about in the first place. The carryless world stays a model: proved there, guessed here.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Measured by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/carries.py">tools/carries.py</a>: 3,000 random pairs per size and base, the difference formula checked on every pair, and the prime link on every prime up to 2<sup>20</sup> (sampled above 6,000 per length) and 3<sup>12</sup>. The multiplier works in your browser. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

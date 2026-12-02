@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Root 3 World</title>
+<meta name="description" content="Let 3 carry two columns over instead of one and every number becomes a + b root 3. About half the primes split in two, the remainder by 12 decides which, carryless arithmetic sees the same split, and the 67s and 97s fall on opposite sides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Root 3 World</p>
+  <h1>When 3 carries <em>two columns over</em></h1>
+  <p class="lede">Change one carry rule: a 3 in any column carries 1 two columns to the left instead of one. Every number becomes a + b&radic;3, about half the primes break in two, and a prime's remainder by 12 decides which half it is in. Carryless arithmetic sees exactly the same split, and the 67s and 97s land on opposite sides of it.</p>
+</header>
+
+<section aria-labelledby="h-rule">
+  <h2 id="h-rule">The carry rule</h2>
+  <p>If 3 in one column is worth 1 two columns over, then two columns over is worth 3, and one column over must be worth &radic;3. The columns are worth 1, &radic;3, 3, 3&radic;3, 9, &hellip;. The digits in the even places (counting from 0 on the right) make an ordinary base 3 number a, and the digits in the odd places make b. Using the digits 1, 2, 3 with no zero, as on the <a href="../carryless3/">base 3 page</a>:</p>
+  <div class="tool">
+    <h3>Read a number in the root 3 world</h3>
+    <form class="row" id="rForm" autocomplete="off">
+      <input class="inp" id="rIn" type="text" value="111" spellcheck="false" aria-label="Digits 1 to 3">
+      <button class="btn" type="submit">Read</button>
+    </form>
+    <p class="readout" id="rOut" aria-live="polite"></p>
+    <div class="chips2" id="rChips" role="group" aria-label="Examples"></div>
+  </div>
+  <p>The size of a + b&radic;3 is a&sup2; &minus; 3b&sup2;. Sizes multiply when numbers multiply, so a number whose size is a prime can't be split any further.</p>
+</section>
+
+<section aria-labelledby="h-split">
+  <h2 id="h-split">Which primes split</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>1 or 11 more than a multiple of 12: splits</h3>
+      <p>13 = (4 + &radic;3)(4 &minus; &radic;3), 37 = (7 + 2&radic;3)(7 &minus; 2&radic;3), 11 = &minus;(1 + 2&radic;3)(1 &minus; 2&radic;3). Each of these primes is a&sup2; &minus; 3b&sup2; for some a and b.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>5 or 7 more: stays prime</h3>
+      <p>5, 7, 17, 19, 29, 31, &hellip; can't be written as a&sup2; &minus; 3b&sup2; with either sign, so nothing splits them.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>2 and 3 become squares</h3>
+      <p>3 = &radic;3 &times; &radic;3, and 2 = &minus;(1 + &radic;3)(1 &minus; &radic;3), where the two factors are the same number up to a unit. These are the only two primes that do this.</p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Prime</th><th>Remainder by 12</th><th>Base 13 root</th><th>In the root 3 world</th></tr></thead>
+      <tbody id="splitRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Checked</h3>
+      <p id="lawSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>One split, endless spellings</h3>
+      <p>2 + &radic;3 times 2 &minus; &radic;3 is 1, so 2 + &radic;3 acts like 1 and so do all its powers. That gives every split infinitely many spellings: 13 is also (11 + 6&radic;3)(11 &minus; 6&radic;3), since 11&sup2; &minus; 3 &times; 36 = 13.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Same as the base 13 root</h3>
+      <p>Root D or B in <a href="../bijective13/#h-split">no-zero base 13</a> means the prime splits; root 5 or 7 means it stays. So does the last digit in no-zero base 12 (1 or B splits, 5 or 7 stays).</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-carry">
+  <h2 id="h-carry">The same split in carryless arithmetic</h2>
+  <p>In carryless base p (wrap each column at p, no carries), write x&sup2; &minus; 3, a 1, then the zero digit, then &minus;3 wrapped at p. It factors exactly when the prime p splits in the root 3 world, and it is a square exactly for 2 and 3.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Carryless base</th><th>x&sup2; &minus; 3</th><th>Carryless</th><th>Root 3 world</th></tr></thead>
+      <tbody id="carryRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The split hands you the factor</h3>
+      <p id="abSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Checked</h3>
+      <p id="carrySay"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fam">
+  <h2 id="h-fam">The 67s and the 97s</h2>
+  <p>The 67s are 2<sup>k</sup> + 3 and the 97s are 3 &times; 2<sup>k</sup> + 1 (the <a href="../67/">two families</a> behind the <a href="../register/">register</a>). Their remainders by 12 are fixed by k, so the root 3 world sorts their primes without looking at them.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every 97s prime splits</h3>
+      <p id="f97"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>A 67s prime splits when k is odd</h3>
+      <p id="f67"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Why so few 67s split</h3>
+      <p id="fWhy"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Three 97s primes are a square minus 3</h3>
+      <p id="fSq"></p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>k</th><th>Prime</th><th>In the root 3 world</th></tr></thead>
+      <tbody id="famRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What it does and doesn't do</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>It sorts the primes</h3>
+      <p>Which primes break in the root 3 world is decided by one remainder, and three different views (the root 3 carry, carryless base p, the base 13 root) all agree on it. That agreement is a small case of quadratic reciprocity.</p>
+    </div>
+    <div class="fact">
+      <h3>It doesn't find them</h3>
+      <p>Knowing a number's remainder by 12 says which side it would fall on if it were prime, not whether it is prime. The split comes after primality, not instead of it.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Checked by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/root3.py">tools/root3.py</a>: the split rule by direct search on every prime from 5 to 50,000, the carryless side on every prime to 2,000, the 67s and 97s on the published lists (<a href="https://oeis.org/A057732">A057732</a>, <a href="https://oeis.org/A002253">A002253</a>). The reader works in your browser. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

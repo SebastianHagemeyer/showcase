@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Base 13 Without a Zero</title>
+<meta name="description" content="The primes written in bijective base 13 (digits 1 to 9, A, B, C, D and no zero), their digital roots, the base 12 mirror, and which primes split once 3 carries two columns over.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Base 13 Without a Zero</p>
+  <h1>Base 13, <em>without a zero</em></h1>
+  <p class="lede">Count in thirteens with the digits 1 to 9, then A, B, C and D, and no 0 at all. Every number still gets exactly one spelling, so the primes are the same primes. What changes is what the digits can tell you about them.</p>
+</header>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Counting without a zero</h2>
+  <p>After D (thirteen) comes 11, because 1 thirteen and 1 more is fourteen. When a digit would go past D it wraps back to 1 and carries one. This is the same trick as <a href="../nozero/">ten without a zero</a>, one size up. The <a href="../base13/">register page</a> uses ordinary base 13, with a 0; this page doesn't.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Decimal</th><th>No-zero base 13</th><th>Decimal</th><th>No-zero base 13</th><th>Decimal</th><th>No-zero base 13</th></tr></thead>
+      <tbody id="countRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">The primes, lined up</h2>
+  <p id="primeLede"></p>
+  <div class="row">
+    <div class="seg" role="group" aria-label="Which way to read">
+      <button type="button" id="mDec" aria-pressed="true">Decimal &rarr; base 13</button>
+      <button type="button" id="mB13" aria-pressed="false">Base 13 &rarr; decimal</button>
+    </div>
+    <label class="ctl" for="count">First
+      <select class="sel" id="count">
+        <option value="1000">1,000</option>
+        <option value="10000" selected>10,000</option>
+        <option value="100000">100,000</option>
+      </select>
+      primes
+    </label>
+  </div>
+  <div class="tool">
+    <h3>Look a number up</h3>
+    <form class="row" id="lookup" autocomplete="off">
+      <label class="ctl" for="q" id="qLabel">Decimal number</label>
+      <input class="inp" id="q" type="text" value="2381" spellcheck="false">
+      <button class="btn" type="submit">Check</button>
+    </form>
+    <p class="readout" id="qOut" aria-live="polite"></p>
+  </div>
+  <p class="readout" id="pageHead"></p>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="pager">
+    <button class="btn" type="button" id="pFirst">First</button>
+    <button class="btn" type="button" id="pPrev">Previous</button>
+    <span class="readout" id="pInfo"></span>
+    <button class="btn" type="button" id="pNext">Next</button>
+    <button class="btn" type="button" id="pLast">Last</button>
+  </div>
+</section>
+
+<section aria-labelledby="h-root">
+  <h2 id="h-root">Digital roots: D takes 1's place</h2>
+  <p>Add a number's base 13 digits, then add the digits of the answer, and keep going until one digit is left.</p>
+  <div class="chain" id="chains"></div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The root is the remainder by 12</h3>
+      <p>13 is one more than 12, so adding the digits never changes a number's remainder on dividing by 12. Remainder 0 shows as C. Remainder 1 shows as D, because D is a real digit here and a sum of 13 stops at D instead of going on to 1+3.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Only 1 itself has root 1</h3>
+      <p id="rootOne"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Primes above 3 use four roots</h3>
+      <p>A prime above 3 is never a multiple of 2 or 3, so its remainder by 12 is 1, 5, 7 or 11. Its root is D, 5, 7 or B. The other nine roots rule out two thirds of all numbers. It's the 6n &plusmn; 1 rule, read off the digit sum.</p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Root</th><th>First 10,000 primes</th><th>Every prime to 2,000,000</th><th>Share</th></tr></thead>
+      <tbody id="rootRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small">The four shares stay level, as Dirichlet's theorem says they must. D runs a hair behind the rest, which is the small lag known as Chebyshev's bias.</p>
+</section>
+
+<section aria-labelledby="h-mirror">
+  <h2 id="h-mirror">The base 12 mirror</h2>
+  <p>Write the same primes in no-zero base 12 (digits 1 to 9, A, B, C). Every prime above 3 ends in 1, 5, 7 or B, and the last digit always matches the prime's base 13 root.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Base 12 last digit</th><th>Base 13 root</th><th>Primes (first 10,000)</th></tr></thead>
+      <tbody id="mirrorRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>A base's root is the last digit one base down</h3>
+      <p>Base 12's last digit is the remainder by 12. Base 13's digit sum keeps the remainder by 12. So they carry the same information, in different places. Ordinary ten does the same with nine: casting out nines.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 12 spells it 1, base 13 spells it D</h3>
+      <p>The only difference is remainder 1. A last digit can be 1, but a root of 1 belongs to the number 1 alone, so base 13 shows it as D.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-split">
+  <h2 id="h-split">Which primes split when 3 carries two columns over</h2>
+  <p>Change the carry rule: instead of 3 in one column carrying 1 into the next, let it carry 1 two columns over. Then two columns over is worth 3, one column over is worth &radic;3, and every number becomes a + b&radic;3. In that world some primes break into two.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Prime</th><th>Base 13 root</th><th>Base 12 last digit</th><th>With &radic;3</th></tr></thead>
+      <tbody id="splitRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Root B or D splits, root 5 or 7 stays prime</h3>
+      <p id="splitSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Why 12 and 13</h3>
+      <p>Whether a prime splits depends on whether 3 is a square on its clock, and that comes down to its remainder by 12. 12 also holds 2 and 3. So 12 and 13 are the smallest pair of bases that show both the 6n &plusmn; 1 rule and this split. Base 6 and 7 show the first but not the second.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ddd">
+  <h2 id="h-ddd">DDD and the hidden 3</h2>
+  <div class="chain">
+    <div>DDD = 13 &times; 169 + 13 &times; 13 + 13 = <b>2,379</b></div>
+    <div>2,379 = <b>3 &times; 13 &times; 61</b> = 13 &times; 183, and 183 is <b>111</b> in base 13</div>
+  </div>
+  <p>DDD is the biggest three-digit number, the job 999 does in ten, and 999 = 27 &times; 37 hides a 3 the same way. A number made of the top digit repeated is always a multiple of the base, so it is never prime. The next prime after DDD is 2,381, written 1112.</p>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What changes, and what doesn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The primes don't change</h3>
+      <p>Counting, adding and multiplying in no-zero base 13 step through the same numbers in the same order, so the products are the same and so are the primes. A sieve run entirely in base 13 digits finds the same 352 primes up to DDD as decimal does.</p>
+    </div>
+    <div class="fact">
+      <h3>The digits tell you more</h3>
+      <p>The root gives the remainder by 12 for free: the 6n &plusmn; 1 filter and the &radic;3 split, read off the digits. It doesn't make primes easier to find than the rule it repeats.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Checked by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/bijective13.py">tools/bijective13.py</a>: the root rule on every number to 200,000, the mirror on the first 10,000 primes, the split on every prime to 3,000. The table of primes and the lookup work in your browser. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

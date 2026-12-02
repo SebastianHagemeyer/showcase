@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carryless Base 3</title>
+<meta name="description" content="Bijective base 3 with the carries dropped from multiplication. 3 turns into a zero, every prime gets a mirror twin, and the system has primes of its own. How they compare with the ordinary primes, and why base 13 works the same way but base 12 breaks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Carryless Base 3</p>
+  <h1>Base 3, <em>with the carries dropped</em></h1>
+  <p class="lede">Writing a number differently never changes which numbers are prime. Changing how multiplication works does. Take base 3 without a zero, multiply the school way, and throw the carries away: the result is a number system with primes of its own.</p>
+</header>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Base 3 without a zero</h2>
+  <p>Use the digits 1, 2 and 3. After 3 comes 11, then 12, 13, 21. When a digit would go past 3 it wraps back to 1 and carries one, as in <a href="../bijective13/">base 13 without a zero</a>. With the ordinary carry, this is just another way of writing the counting numbers, and its primes are the ordinary primes.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Decimal</th><th>No-zero base 3</th><th>Decimal</th><th>No-zero base 3</th><th>Decimal</th><th>No-zero base 3</th></tr></thead>
+      <tbody id="countRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-rule">
+  <h2 id="h-rule">Drop the carries</h2>
+  <p>Multiply 12 by 12 (that is, 5 by 5). The column totals are 1, 4, 4.</p>
+  <pre class="longmul" aria-label="12 times 12 worked as long multiplication">      1 2
+    &times; 1 2
+    -----
+      2 4      12 &times; 2
+    1 2        12 &times; 1, shifted
+    -----
+    1 4 4      column totals
+
+  carry them:  2 2 1  = 25   (5 &times; 5, as usual)
+  drop them:   1 1 1  = 13   (each 4 wraps to 1)</pre>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>13 stops being prime</h3>
+      <p>13 is 111 in base 3, and carryless it is 12 &otimes; 12. The ordinary prime 13 splits into 5 &otimes; 5.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>3 turns into a zero</h3>
+      <p>Anything times 3 wraps to 3, and adding 3 changes nothing. The zero that was removed from the digits comes back the moment the carries go. A number that starts with 3 is a shorter number with a leading zero: 311 is just 11.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>2 &times; 2 = 1</h3>
+      <p>4 wraps to 1, so 2 behaves like &minus;1. Swap every 1 and 2 in a number and you get its mirror twin, which factors the same way. 11 and 22 are twins; so are 12 and 21.</p>
+    </div>
+  </div>
+  <div class="tool">
+    <h3>Multiply both ways</h3>
+    <form class="row" id="mulForm" autocomplete="off">
+      <input class="inp" id="mulA" type="text" value="12" spellcheck="false" aria-label="First base 3 number">
+      <span class="readout">&otimes;</span>
+      <input class="inp" id="mulB" type="text" value="12" spellcheck="false" aria-label="Second base 3 number">
+      <button class="btn" type="submit">Multiply</button>
+    </form>
+    <p class="readout" id="mulOut" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">Primes of its own</h2>
+  <p>A carryless prime is a number that can't be written as a carryless product of two shorter numbers. One-digit numbers don't count: 1 and 2 act like 1 and &minus;1, and 3 is the zero.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Digits</th><th>Carryless primes</th><th>Mirror pairs</th></tr></thead>
+      <tbody id="lenRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Factoring is unique</h3>
+      <p>Every number splits into carryless primes in exactly one way, apart from the mirror swap. Carryless base 3 is arithmetic on polynomials whose coefficients wrap at 3, and its primes are the irreducible polynomials.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The counts are exact</h3>
+      <p>Nobody can say how many ordinary primes have 10 digits without finding them. Here there is a formula (Gauss's count of irreducible polynomials), and the table above matches it. Even the Riemann hypothesis has a carryless version, and that one was proved decades ago.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Is it a prime?</h3>
+      <form class="row" id="chkForm" autocomplete="off">
+        <input class="inp" id="chkQ" type="text" value="111" spellcheck="false" aria-label="Base 3 number to check">
+        <button class="btn" type="submit">Check</button>
+      </form>
+      <p class="readout" id="chkOut" aria-live="polite">Building the table&hellip;</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-exact">
+  <h2 id="h-exact">An exact formula</h2>
+  <p>Ordinary primes have no formula that hands you the nth one without a search, and the simple estimates drift. Carryless primes come with exact tools. Put together, they give every carryless prime with no error at all.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>1. Every length is counted exactly</h3>
+      <p>The number of carryless primes with L digits is 2 &times; I(L &minus; 1), where I(d) = (3<sup>d</sup> minus the corrections for each divisor of d) &divide; d. For a prime d it is simply (3<sup>d</sup> &minus; 3) &divide; d. This is Gauss's count of irreducible polynomials.</p>
+      <p class="readout" id="countLine"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>2. Each length multiplies out to 1s and 3s</h3>
+      <p>Multiply together every carryless prime of one length that starts with 1 (one of each mirror pair). The answer is always written in nothing but 1s and 3s. When the length is one more than a prime d, it is 1313&hellip;131 with (3<sup>d</sup> &minus; 1) &divide; 2 ones.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>3. An exact test</h3>
+      <p>A number of that length that starts with 1 is a carryless prime exactly when it carryless-divides that 1s-and-3s number. No composite gets through, unlike the Fermat test for ordinary primes, which 341, 561 and 76 more composites below 100,000 fool. For 3 and 4 digits the test is a digit rule: <strong>the last digit is not 3, and neither the digit sum nor the alternating digit sum is a multiple of 3.</strong></p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Digits</th><th>Primes starting with 1</th><th>Their carryless product</th><th>Checked</th></tr></thead>
+      <tbody id="prodRows"></tbody>
+    </table>
+  </div>
+  <h3>4. The nth carryless prime, exactly</h3>
+  <ol class="steps">
+    <li>Add up the exact counts to find the length L of the nth prime, and its place r among the primes of that length.</li>
+    <li>Count through the L-digit numbers that start with 1 or 2, in order.</li>
+    <li>The r-th one that passes the exact test is the nth carryless prime.</li>
+  </ol>
+  <p id="nthSay"></p>
+  <h3>5. A formula that makes them, with no testing</h3>
+  <p>Steps 3 and 4 still test numbers one by one. This step doesn't test anything. For each length, fix one carryless prime m (the table below gives one for every length up to 11 digits) and call a root of it &alpha;. Then:</p>
+  <ol class="steps">
+    <li>Take a <strong>Lyndon word</strong> of length d = digits &minus; 1: a string of 0s, 1s and 2s that is smaller than every rotation of itself (for d = 3: 001, 002, 011, 012, 021, 022, 112, 122).</li>
+    <li>Read it in base 3 as a number k.</li>
+    <li>The carryless prime is the number whose roots are &alpha;<sup>k</sup>, &alpha;<sup>3k</sup>, &alpha;<sup>9k</sup>, &hellip; (d of them, tripling the power each time).</li>
+  </ol>
+  <p>Every Lyndon word gives a different prime, and together they give every carryless prime of that length that starts with 1. Swap the 1s and 2s to get the other half. The two-digit primes are 11, 12 and 13. To plug in n: find L and r from the counts, take the r-th Lyndon word of length L &minus; 1 (or, if r is past the halfway point, the one that many places into the second half, then swap 1s and 2s).</p>
+  <div class="chips2" id="genChips"></div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Digits</th><th>Fixed prime m</th><th>Lyndon words</th><th>Primes made</th><th>Every prime of that length, once</th></tr></thead>
+      <tbody id="genRows"></tbody>
+    </table>
+  </div>
+  <div class="tool">
+    <h3>Find the nth carryless prime</h3>
+    <form class="row" id="nthForm" autocomplete="off">
+      <label class="ctl" for="nthN">n</label>
+      <input class="inp" id="nthN" type="number" min="1" max="18764" value="5000" inputmode="numeric">
+      <button class="btn" type="submit">Find</button>
+    </form>
+    <p class="readout" id="nthOut" aria-live="polite">Building the table&hellip;</p>
+    <p class="readout" id="genOut" aria-live="polite"></p>
+  </div>
+  <p id="genSay"></p>
+  <h3>A quick estimate</h3>
+  <p>Skip the test in step 3 and assume the primes of each length are spread evenly over their block: the nth is about s + (r &minus; &frac12;) &divide; i &times; 3<sup>L&minus;1</sup>, where s is the first L-digit number and i the number of primes per half-block (start the second half one block later). Past n = 10,000 it lands about 0.02% away, about 35 numbers. The usual estimate for ordinary primes, n(ln n + ln ln n &minus; 1), is about 0.4% away there. Carryless primes really are spread that evenly, which is the proved carryless Riemann hypothesis at work.</p>
+</section>
+
+<section aria-labelledby="h-overlap">
+  <h2 id="h-overlap">Against the ordinary primes</h2>
+  <div class="stats" id="stats"></div>
+  <p id="overlapSay"></p>
+  <div class="row">
+    <label class="ctl" for="listFilter">Show
+      <select class="sel" id="listFilter">
+        <option value="all">All carryless primes</option>
+        <option value="real">Also ordinary primes</option>
+        <option value="only">Carryless only</option>
+      </select>
+    </label>
+    <span class="pchip real">2131<i>73</i></span><span class="readout">also an ordinary prime</span>
+    <span class="pchip">211<i>22</i></span><span class="readout">carryless only</span>
+  </div>
+  <p class="readout" id="listInfo"></p>
+  <div class="chips2" id="list"></div>
+  <div><button class="btn" type="button" id="listMore">Show more</button></div>
+</section>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">Rules in the carryless-only primes</h2>
+  <p>Take the carryless primes that are not ordinary primes, one from each mirror pair, and compare them with every other composite number that starts with 1.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Property</th><th>Carryless-only primes</th><th>Other composites</th></tr></thead>
+      <tbody id="ruleRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Never a multiple of 3</h3>
+      <p>Apart from 13 and 23 themselves (6 and 9), a carryless prime never ends in 3, because ending in 3 means 13 is a carryless factor. A number that doesn't end in 3 is never a multiple of 3.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Multiples of 4 half as often</h3>
+      <p>Since 3 is one less than 4, a number's remainder by 4 comes from its alternating digit sum. For a carryless prime that sum can never be a multiple of 3, which rules out its most common value, 0, and with it half the multiples of 4.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Otherwise the bits look like any others</h3>
+      <p id="bitsSay"></p>
+    </div>
+  </div>
+  <h3>Strings of ones</h3>
+  <p>11&hellip;1 with k ones is a carryless prime exactly when k is prime and the powers of 3 go through every remainder on dividing by k.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Ones</th><th>Value</th><th>Carryless prime</th><th>Rule says</th><th>Ordinary prime</th></tr></thead>
+      <tbody id="onesRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="bigOnes"></p>
+</section>
+
+<section aria-labelledby="h-gaps">
+  <h2 id="h-gaps">Looking for a pattern in the gaps</h2>
+  <p>The numbers that are prime both ways start 5, 7, 17, 19, 29, 41 &hellip; and the first gaps two apart repeat: 17 &minus; 5, 19 &minus; 7 and 29 &minus; 17 are all 12. The run ends at the next pair (41 &minus; 19 = 22). Tested across all of them against random samples of ordinary primes the same size:</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Test</th><th>Prime both ways</th><th>Random ordinary primes</th></tr></thead>
+      <tbody id="gapRows"></tbody>
+    </table>
+  </div>
+  <p>Both sit inside the random range. Membership needs two things, being a carryless prime and being an ordinary prime. The first has a fast exact test; nothing in the carryless world predicts the second.</p>
+</section>
+
+<section aria-labelledby="h-grids">
+  <h2 id="h-grids">Prime grids</h2>
+  <p>Numbers run left to right, then down, from 1 in the top left. A lit cell is a number in the chosen set. At 13 wide each column holds one remainder by 13; at 12 wide the ordinary primes line up in four columns; at 27 wide the base 3 structure of the carryless primes shows.</p>
+  <div class="row">
+    <label class="ctl" for="gW">Width
+      <select class="sel" id="gW"><option>3</option><option>6</option><option>9</option><option>12</option><option selected>13</option><option>24</option><option>27</option><option>39</option><option>81</option></select>
+    </label>
+    <label class="ctl" for="gN">Numbers up to
+      <select class="sel" id="gN"><option value="1000">1,000</option><option value="3000" selected>3,000</option><option value="10000">10,000</option></select>
+    </label>
+  </div>
+  <div class="grids">
+    <figure class="gbox"><select class="sel" id="gA" aria-label="Left grid"></select><div class="gscroll"><canvas id="cvA"></canvas></div><figcaption id="capA">Building&hellip;</figcaption></figure>
+    <figure class="gbox"><select class="sel" id="gB" aria-label="Right grid"></select><div class="gscroll"><canvas id="cvB"></canvas></div><figcaption id="capB">Building&hellip;</figcaption></figure>
+  </div>
+  <p class="readout" id="gHover" aria-live="polite">Touch a cell for its number.</p>
+  <p class="muted small">Flip results: the nth number that is prime both ways, with its low bits flipped by the nth piece of the stack 0, 1, 10, 010, 1010, &hellip;. The results are prime about as often as random odd numbers.</p>
+</section>
+
+<section aria-labelledby="h-bases">
+  <h2 id="h-bases">Base 13 works, base 12 breaks</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th></th><th>Carryless base 3</th><th>Carryless base 13</th><th>Carryless base 12</th></tr></thead>
+      <tbody id="baseRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 13: the same, bigger</h3>
+      <p id="b13Say"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 12: two worlds glued together</h3>
+      <p>12 = 4 &times; 3, so a carryless base 12 number is secretly a wrap-at-4 number and a wrap-at-3 number at once. 3 &otimes; 4 = C, the zero. The ordinary prime 73 (written 61) acts like 1, because 61 &otimes; 61 = 1. And 300 (1CC) is 1C &otimes; 1C and also 16 &otimes; 16.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The base has to be prime</h3>
+      <p>Dropping the carries gives clean primes and unique factoring exactly when the base is prime: 2, 3, 5, 7, 11, 13. With the ordinary carry every base is fine and gives the ordinary primes.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-carry">
+  <h2 id="h-carry">Other carry rules</h2>
+  <p>A carry rule says what 3 in one column is worth somewhere else. The rules that keep arithmetic working each quietly pick a number system.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Carry rule</th><th>What it really is</th><th>Primes</th></tr></thead>
+      <tbody>
+        <tr><th>3 carries as 1 into the next column</th><td>ordinary whole numbers</td><td>the ordinary primes</td></tr>
+        <tr><th>3 carries as &minus;1</th><td>base &minus;3</td><td>the same primes, spelled differently</td></tr>
+        <tr><th>3 carries as 2</th><td>base 3/2, numbers with halves</td><td>almost the same: only 2 stops being prime</td></tr>
+        <tr><th>Drop the carries</th><td>polynomials that wrap at 3</td><td>a new set, this page</td></tr>
+        <tr><th>3 carries as 1 two columns over</th><td>numbers a + b&radic;3</td><td>about half the primes split: <a href="../bijective13/#h-split">which ones</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A carry rule picked at random usually breaks arithmetic itself (a &times; b stops matching b &times; a), and then "prime" stops meaning anything.</p>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What it does and doesn't do</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>A clean world with its own primes</h3>
+      <p>Unique factoring, exact counts, fast tests. Carryless multiplication in base 2 runs inside checksums and web encryption, and processors have an instruction for it.</p>
+    </div>
+    <div class="fact">
+      <h3>Not a way to find ordinary primes</h3>
+      <p>Only 13% of ordinary primes are carryless primes, and carryless primes are only a little more likely than average to be ordinary primes. All of that boost comes from skipping multiples of 3. Carrying is exactly what makes the ordinary primes hard.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The exact formula is checked by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/carryless3_exact.py">tools/carryless3_exact.py</a>: the products and the test on every number up to 6 digits, the nth prime on every n up to 11 digits, the generator up to 7 digits. Counts from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/carryless3.py">tools/carryless3.py</a>, for every number to 100,000 (the strings of ones to 15, and to 1,200 ones for the ordinary-prime column). The multiplier, the prime check, the list and the grids work in your browser. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="exact.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

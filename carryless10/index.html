@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carryless Ten</title>
+<meta name="description" content="Carryless base ten comes apart into carryless base 2 and base 5, exactly like base 6 into 2 and 3. Carryless base 2's primes multiply to Mersenne numbers. What that cracks, and what it doesn't.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Carryless Ten</p>
+  <h1>Ten, <em>with the carries dropped</em></h1>
+  <p class="lede">Carryless base 6 turned out to be base 2 and base 3 glued together. Carryless ten is base 2 and base 5 glued together, in exactly the same way. So once carryless base 2 and base 5 are understood, carryless ten is cracked completely: every prime, every count, no error. Ordinary base ten is a different matter, and this page says why.</p>
+</header>
+
+<section aria-labelledby="h-glue">
+  <h2 id="h-glue">How the glue works</h2>
+  <p>Dropping the carries and wrapping each column at a base b means each column is a remainder by b. When b is a product of two numbers with no common factor, a remainder by b is the same as a remainder by each of them (the Chinese remainder theorem), so the whole number splits into two shadows that multiply separately. The glue multiplies bases. It never adds them.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Carryless base</th><th>Comes apart into</th><th>What its primes are</th></tr></thead>
+      <tbody>
+        <tr><th>2, 3, 5, 7, 11, 13</th><td>nothing: prime bases stand alone</td><td>their own clean primes (<a href="../carryless3/">base 3</a>, <a href="../bijective7/">base 7</a>)</td></tr>
+        <tr><th>6</th><td>2 &times; 3</td><td>disguised base 2 and base 3 primes (<a href="../bijective69/">page</a>)</td></tr>
+        <tr><th>10</th><td>2 &times; 5</td><td>disguised base 2 and base 5 primes (this page)</td></tr>
+        <tr><th>12</th><td>4 &times; 3</td><td>broken, because wrapping at 4 is itself broken (2 &times; 2 = 0)</td></tr>
+        <tr><th>42</th><td>2 &times; 3 &times; 7</td><td>where 2, 3 and 7 together actually lead</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>So 2, 3 and 7 glue to 42, not to 10 or 11. Ten's pieces are 2 and 5. And 11 doesn't come apart at all: it is prime, so carryless base 11 is clean on its own, like 3, 7 and 13.</p>
+</section>
+
+<section aria-labelledby="h-two">
+  <h2 id="h-two">Carryless base 2</h2>
+  <p>No-zero base 2 counts 1, 2, 11, 12, 21, 22, 111, &hellip; with the digits 1 and 2. Drop the carries and 2 acts as zero. Only 1 acts like 1, so the primes have no twins. These are the irreducible polynomials that run inside checksums and encryption.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Digits</th><th>Carryless base 2 primes</th><th>Gauss's count</th></tr></thead>
+      <tbody id="len2"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Each prime length multiplies to a string of ones</h3>
+      <p id="prod2"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>And a string of ones is a Mersenne number</h3>
+      <p>In no-zero base 2, a string of m ones is 2<sup>m</sup> &minus; 1. So the products are 2<sup>3</sup> &minus; 1 = 7, 2<sup>7</sup> &minus; 1 = 127, 2<sup>31</sup> &minus; 1 and 2<sup>127</sup> &minus; 1, all four of them Mersenne primes. For example 17 &otimes; 19 = 127: 1121 &otimes; 1211 = 1111111.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The chain stops being prime</h3>
+      <p>The next one is 2<sup>8191</sup> &minus; 1, and it is known to be composite. The products are Mersenne numbers by construction; whether one is prime is the old Mersenne question, and carryless arithmetic doesn't answer it.</p>
+    </div>
+  </div>
+  <p id="gen2"></p>
+  <div class="chips2" id="chips2"></div>
+  <p class="readout" id="stat2"></p>
+</section>
+
+<section aria-labelledby="h-ten">
+  <h2 id="h-ten">Carryless ten</h2>
+  <p>Use <a href="../nozero/">ten without a zero</a>: the digits 1 to 9 and A. Drop the carries and wrap each column at ten, so A acts as zero. Every number then has a wrap-at-2 shadow (odd or even, digit by digit) and a wrap-at-5 shadow.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Base 5 primes in disguise</h3>
+      <p>Every digit but the last is even (2, 4, 6, 8 or A), the last digit is odd, and the wrap-at-5 shadow is a carryless base 5 prime. Example: 21 has shadows 1 and 21, and every two-digit carryless number is prime.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Base 2 primes in disguise</h3>
+      <p>Every digit but the last is 5 or A, the last digit isn't, and the wrap-at-2 shadow is a carryless base 2 prime. Example: 551 wraps at 2 to 111, which is a carryless base 2 prime.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Nothing else is prime</h3>
+      <p id="tenRule"></p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Digits</th><th>Base 5 kind</th><th>Base 2 kind</th><th>Total</th><th>4 &times; base 5 count + 4 &times; base 2 count</th></tr></thead>
+      <tbody id="len10"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>1, 3, 7 and 9 act like 1</h3>
+      <p>Each carryless ten prime comes in four versions. These are the same four digits every ordinary prime above 5 ends in, and for the same reason: they are the digits with no factor of 2 or 5.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Against the ordinary primes</h3>
+      <p id="stat10"></p>
+    </div>
+  </div>
+  <div class="chips2" id="chips10"></div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What this cracks, and what it doesn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Carryless ten: cracked</h3>
+      <p>Its primes are fixed exactly by carryless base 2 and base 5, and both of those have exact counts, exact tests and a generator with no testing (the <a href="../carryless3/#h-exact">same tools as base 3</a>). Nothing about carryless ten is left open.</p>
+    </div>
+    <div class="fact">
+      <h3>Ordinary ten: not cracked</h3>
+      <p>With carries, a number doesn't split into a base 2 part and a base 5 part; the carries mix them. The only trace of the glue is the last digit, the remainder by 10, which is why primes end in 1, 3, 7 or 9. Everything past the last digit is where ordinary primes stay hard.</p>
+    </div>
+    <div class="fact">
+      <h3>Ten and eleven</h3>
+      <p>Ten without a zero still has ten digits (1 to 9 and A), the same count as 0 to 9. A number system with eleven digits is base 11, which is prime and stands alone; it doesn't come from 2, 3 and 7.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Counts from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/carryless10.py">tools/carryless10.py</a>: every number to 100,000, every carryless ten number up to 4 digits for the counts, a brute-force factor search for two digits, and the base 2 generator on every length up to 13 digits. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

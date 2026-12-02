@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bases 6 and 9 Without a Zero</title>
+<meta name="description" content="Bijective base 6 and base 9 with the ordinary carry and with the carries dropped. Base 6 turns out to be base 2 and base 3 glued together, base 9 breaks unless its digits multiply like i, and base 9's last digit is the decimal digital root.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Bases 6 and 9 Without a Zero</p>
+  <h1>Bases 6 and 9, <em>without a zero</em></h1>
+  <p class="lede">The same questions as <a href="../carryless3/">carryless base 3</a>, asked of base 6 (2 &times; 3) and base 9 (3 &times; 3). With the ordinary carry both are just new spellings. Drop the carries and they come apart in two very different ways.</p>
+</header>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Counting without a zero</h2>
+  <p>Base 6 uses the digits 1 to 6 and base 9 the digits 1 to 9. When a digit would go past the top one it wraps back to 1 and carries one, so after 6 comes 11 in base 6, and after 9 comes 11 in base 9.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Decimal</th><th>No-zero base 6</th><th>No-zero base 9</th><th>Decimal</th><th>No-zero base 6</th><th>No-zero base 9</th></tr></thead>
+      <tbody id="countRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-ord">
+  <h2 id="h-ord">With the ordinary carry</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Base</th><th>The first 25 primes</th></tr></thead>
+      <tbody id="firstRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Base 6 shows the 6n &plusmn; 1 rule in the last digit</h3>
+      <p id="six1"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 9's last digit is the decimal digital root</h3>
+      <p id="nine1"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The top digit takes 1's place as a root</h3>
+      <p>Adding the digits keeps the remainder by 5 in base 6 and by 8 in base 9. As in <a href="../bijective13/">base 13</a>, remainder 1 shows up as the top digit (6 or 9), and only the number 1 has root 1.</p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>First 10,000 primes</th><th>Last digits</th><th>Digital roots</th></tr></thead>
+      <tbody id="ordRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="mirrorSay"></p>
+</section>
+
+<section aria-labelledby="h-six">
+  <h2 id="h-six">Carryless base 6 is base 2 and base 3 glued together</h2>
+  <p>Drop the carries and wrap each column at 6. Every number then has two shadows: wrap its digits at 2 (odd or even) and you get a carryless base 2 number; wrap them at 3 and you get a carryless base 3 number. Multiplying multiplies both shadows at once, and the two never talk to each other.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Base 3 primes in disguise</h3>
+      <p>Every digit but the last is 2, 4 or 6, the last digit is odd, and the wrap-at-3 shadow is a carryless base 3 prime. Example: 241 (97) wraps at 2 to 1 and at 3 to 211, and 211 is a carryless base 3 prime.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Base 2 primes in disguise</h3>
+      <p>Every digit but the last is 3 or 6, the last digit is 1, 2, 4 or 5, and the wrap-at-2 shadow is a carryless base 2 prime. Example: 331 (127) has shadow 111, which is 1 + x + x&sup2;, a carryless base 2 prime.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Nothing else is prime</h3>
+      <p id="sixRule"></p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Digits</th><th>Base 3 kind</th><th>Base 2 kind</th><th>Total</th><th>2 &times; base 3 count + 2 &times; base 2 count</th></tr></thead>
+      <tbody id="sixLen"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Only 1 and 5 act like 1</h3>
+      <p>So each prime has one twin, itself times 5. 5 is odd and 2 more than a multiple of 3, so it flips the base 3 shadow and leaves the base 2 shadow alone.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Some numbers can't be built from primes at all</h3>
+      <p>A number written only with 2, 4 and 6 has a wrap-at-2 shadow of zero, and a number written only with 3 and 6 has a wrap-at-3 shadow of zero. Products of primes never have a zero shadow, so these numbers have no prime factoring at all. 2 &otimes; 3 = 6, the zero.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Rare, and lopsided toward the ordinary primes</h3>
+      <p id="sixStats"></p>
+    </div>
+  </div>
+  <div class="chips2" id="sixChips"></div>
+</section>
+
+<section aria-labelledby="h-nine">
+  <h2 id="h-nine">Carryless base 9, two ways</h2>
+  <h3>Wrapping each column at 9: it breaks</h3>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>3 &otimes; 3 is the zero</h3>
+      <p id="w9zero"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Long numbers that act like 1</h3>
+      <p id="w9units"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>No unique factoring</h3>
+      <p id="w9x2"></p>
+    </div>
+  </div>
+  <h3>Letting the digits multiply like i: it works</h3>
+  <p>Write each digit as a + 3b with a and b from 0 to 2 (digit 9 is 0), and let it stand for a + b&middot;i, where i &times; i = &minus;1 and everything wraps at 3. Adding is digit-by-digit with no carry inside the digit either. These nine digits form a proper number system (the field with nine elements, the Gaussian integers wrapped at 3), and carryless base 9 becomes as clean as base 3.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Digits</th><th>Carryless primes</th><th>8 &times; Gauss's count with 9</th></tr></thead>
+      <tbody id="nineLen"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Eight twins</h3>
+      <p>Every digit from 1 to 8 acts like 1, so each prime comes in 8 versions. Factoring is unique again.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>A string of ones is never prime past 11</h3>
+      <p>In base 3, 11111 and 1111111 are carryless primes. In base 9 none are after 11: that would need the powers of 9 to go through every remainder, and 9 is a perfect square, so its powers only ever reach half of them.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 3 primes inside base 9</h3>
+      <p id="nineIn3"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Against the ordinary primes</h3>
+      <p id="nineStats"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-cmp">
+  <h2 id="h-cmp">Side by side</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Carryless</th><th>Base 3</th><th>Base 6</th><th>Base 9, wrap at 9</th><th>Base 9, digits as i</th></tr></thead>
+      <tbody id="cmpRows"></tbody>
+    </table>
+  </div>
+  <p>The pattern from base 13 and base 12 holds: dropping the carries works cleanly when the digits form a field. A prime base is one; base 9 can be made into one by letting its digits multiply like i. Base 6 can't, because 2 and 3 pull it into two separate pieces.</p>
+</section>
+
+<footer>
+  <p class="muted small">Counts from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/bijective69.py">tools/bijective69.py</a>: the first 10,000 primes for the ordinary carry, every number to 100,000 for the carryless counts, a brute-force factor search to 3 digits for the base 6 rule and the base 9 breakdown. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

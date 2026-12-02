@@ -141,6 +141,58 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   five digits every known prime ends in, how the gaps of the 6n plus or minus 1 rule
   look in base 13, and the digit tests base 13 makes easy (digit sum for the rule,
   alternating sums for 7, 5 and 17). Data from `tools/base13.py`.
+- **Base 13 Without a Zero** (`bijective13/`): the primes in bijective base 13 (digits 1 to 9,
+  A, B, C, D and no 0), the first 100,000 lined up both ways with a lookup. The repeated digit
+  sum is the remainder by 12 with D taking 1's place, so every prime above 3 has root 5, 7, B or
+  D; it matches the prime's last digit in bijective base 12; and it says which primes split when
+  3 carries two columns over (numbers a + b root 3: roots B and D split, 5 and 7 stay prime).
+  Also DDD = 3 x 13 x 61. Data from `tools/bijective13.py`.
+- **Carryless Base 3** (`carryless3/`): bijective base 3 with the carries dropped from
+  multiplication, so 12 x 12 = 111 and 13 splits into 5 x 5. 3 becomes the zero, 2 x 2 = 1,
+  and the primes are the irreducible polynomials mod 3 (6, 6, 16, 36, 96, 232 by length).
+  Against the ordinary primes to 100,000: 8,136 carryless primes, 1,246 prime both ways (about
+  1.6 times chance, all from skipping multiples of 3). Rules in the carryless-only primes, the
+  strings-of-ones rule, a gap test that finds nothing, prime grids, carryless base 13 (clean)
+  and base 12 (breaks), and other carry rules. Data from `tools/carryless3.py`.
+  An exact formula section: the count of each length (Gauss), every length multiplying out to a
+  number written in 1s and 3s (1313...131 for a prime number of places), the exact divisibility test
+  that gives (a digit rule for 3 and 4 digits), the nth carryless prime with no error (checked on
+  every n up to 11 digits), and a formula with no testing at all: the j-th Lyndon word of length d,
+  read in base 3 as k, gives the prime whose roots are the k-th, 3k-th, 9k-th ... powers of a root of
+  one fixed primitive prime (checked to make every prime exactly once, on every length up to 11
+  digits). Checked by `tools/carryless3_exact.py`.
+- **Bases 6 and 9 Without a Zero** (`bijective69/`): with the ordinary carry, base 6's last digit
+  shows the 6n plus or minus 1 rule and base 9's last digit is the decimal digital root. With the
+  carries dropped, base 6 is base 2 and base 3 glued together (its primes are disguised base 2 and
+  base 3 primes, 2*I3 + 2*I2 of each length), base 9 wrapping at 9 breaks (3 x 3 = 0, long numbers
+  that act like 1, x^2 made ten ways), and base 9 with digits multiplying like i is clean again
+  (8*I9 of each length; strings of ones never prime past 11; base 3 primes of odd length split).
+  Data from `tools/bijective69.py`.
+- **Base 7 Without a Zero** (`bijective7/`): every prime above 3 has digital root 5 or 7 (the
+  mirror of base 6's last digit); 67 is 124, and its remainder 7 by 12 puts a 7 in its base 7
+  root, base 12 last digit and base 13 root. Carryless base 7 is clean (6 x Gauss's count of each
+  length, 3-digit primes multiplying to 1777771...1, x^2 - 3 staying prime), 67 = 124 splits there
+  as 16 x 13, and 2^k + 3 is a multiple of 7 whenever k is 2 more than a multiple of 3, so known
+  67s primes end in 4 or 5. Data from `tools/bijective7.py`.
+- **Carryless Ten** (`carryless10/`): wrapping at 10 = 2 x 5 splits a carryless number into a base 2
+  shadow and a base 5 shadow, so carryless ten primes are disguised base 5 primes (every digit but the
+  last even) or disguised base 2 primes (every digit but the last 5 or A): 4*I5 + 4*I2 of each length.
+  Carryless base 2 (no-zero digits 1, 2): Gauss's count, no twins, the primes of a prime length d+1
+  multiply to 2^d - 1 ones, which is the Mersenne number 2^(2^d - 1) - 1 (7, 127, 2^31 - 1,
+  2^127 - 1); the Lyndon-word generator checked to 13 digits. Why the glue multiplies bases (2, 3
+  and 7 give 42) and why ordinary ten stays hard. Data from `tools/carryless10.py`.
+- **Where the Carries Go** (`carries/`): one multiplication done both ways, column by column, in
+  base 2, 3 or 10, with the carries and the differing digits marked. Ordinary = carryless + the sum
+  of floor(T_i / b) * b^(i+1) over the column totals T_i. On random pairs the two answers agree on
+  a fixed short tail at the right (about 6 binary, 3.5 ternary, 1.6 decimal digits, whatever the
+  length) and differ like unrelated numbers past it; the biggest carry grows with the length. And
+  whether ordinary primes lean toward carryless primes (barely in binary, not in ternary). Data from
+  `tools/carries.py`.
+- **The Root 3 World** (`root3/`): let 3 carry two columns over and numbers become a + b root 3.
+  Primes 1 or 11 more than a multiple of 12 split, 5 or 7 stay prime, 2 and 3 become squares; the
+  same split decides whether x^2 - 3 factors in carryless base p; every 97s prime splits, a 67s
+  prime splits exactly when its power is odd (rare, because half the odd powers are multiples of
+  5), and only 13, 97 and 193 are a square minus 3. Data from `tools/root3.py`.
 - **The Twelve-Slot Register** (`register/`): the powers of the 67s laid twelve to a
   row. 5, 7 and 13 rule out seven of the twelve columns for ever, and every known prime
   from power 3 on sits in the other five. The 97s' register is the same one read
