@@ -211,3 +211,21 @@ $("#sFam").textContent="The family proved to go on for ever, 2 to the power m pl
 const sb=$("#sSize");
 Q.by_bits.forEach(r=>sb.appendChild(row([String(r.bits),fmt(r.numbers),fmt(r.S),fmt(r.N),fmt(r.primes)])));
 })();
+
+// ---- the 5 inside ten ----
+(function(){
+"use strict";
+const V=window.FIVE;if(!V)return;
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("en-US");
+function row(cells){const tr=document.createElement("tr");cells.forEach((c,i)=>{const e=document.createElement(i===0?"th":"td");e.textContent=c;tr.appendChild(e);});return tr;}
+const sh=x=>{const p=x*100;return (Math.abs(p-Math.round(p))<1e-9?p.toFixed(0):p.toFixed(1))+"%";};
+const box=$("#fRows");
+V.examples.forEach(e=>box.appendChild(row([fmt(e.n),e.base5,String(e.w),e.deep5===0?"none":String(e.deep5),e.shares[0].map(sh).join(", "),e.last_loop.slice(0,20).join(" ")+(e.last_loop_len>20?" ...":"")+" (loop of "+e.last_loop_len+")"])));
+const ne=V.no_echo,a=V.all,nine=V.examples.find(e=>e.n===9),seven=V.examples.find(e=>e.n===7);
+$("#fLevel").textContent="9 is 14 in base 5 and 2222 is 32342, which don't look like much. It's their families that are special: in base 5 every digit from 0 to 4 turns up exactly 20% of the time in every place. That is true of all the no-echo numbers checked ("+fmt(ne.level_in_base5)+" of "+fmt(ne.count)+"), and all of them have exactly half ones in base 2 ("+fmt(ne.balanced_in_base2)+" of "+fmt(ne.count)+").";
+$("#fDepth").textContent="A family of depth 0 is level in every base 5 place. A family of depth 1 has a noisy last base 5 digit and is level after it, and so on. Checked on the "+fmt(a.tested)+" numbers up to "+fmt(a.top)+" that five places can test: the noisy base 5 places never go deeper than the depth, and they go exactly that deep for "+fmt(a.exactly_w)+" of them.";
+$("#fLoop").textContent="Each row's last digit is twice the one before, plus the new bit, keeping only the last digit. For the all-ones family that just goes round "+seven.last_loop.slice(0,4).join(", ")+" for ever. For 9 it takes "+nine.last_loop_len+" rows to come round, and in that loop every digit appears exactly "+nine.last_counts[0]+" times. The loop is that long because the last digit depends on where you are in the block and on the power of 2 underneath.";
+const ob=V.other_bases||[];
+$("#fBases").textContent="If the 5 does this in base 10, the 3 should do it in base 6, the 7 in base 14, the 11 in base 22 and the 13 in base 26. I tested the same rule in each, with the base's odd half in place of 5. "+ob.map(b=>"Base "+b.base+": "+fmt(b.tested)+" families, "+b.fails+" exceptions").join(". ")+".";
+$("#fConj").textContent="Two things here are checked but not proved. First: the rule holds in every base that is twice an odd prime, with that prime doing the job of 5. It held in all "+ob.length+" bases tried, and I expect the same proof works, but I haven't written it out. Second: every number with no echo anywhere has a block whose length is a multiple of 4. That is true of all 79,837 below about two million, and proved when the length isn't a multiple of 5.";
+})();

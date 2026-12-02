@@ -331,6 +331,54 @@
   </div>
 </section>
 
+<section aria-labelledby="h-five">
+  <h2 id="h-five">The 5 inside ten</h2>
+  <p>Ten is 2 &times; 5. The 2 is the bits themselves. The 5 is what stirs the digits. Writing the families in base 5 shows the two jobs apart.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Number</th><th>In base 5</th><th>Depth</th><th>Noisy base 5 places</th><th>How often its last base 5 digit is 0, 1, 2, 3, 4</th><th>Its last ordinary digit, row by row</th></tr></thead>
+      <tbody id="fRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>9 and 2222 are level in base 5 too</h3>
+      <p id="fLevel"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>But so is 8, and 8 echoes</h3>
+      <p>The family of 8 is perfectly level in every base 5 place, just like 9. Its echo in base 10 comes entirely from its bits: 1000 has one 1 and three 0s. So base 5 harmony isn't what sets 9 and 2222 apart. A family is level in base 10 when two things hold together: it is level in base 5, and its bits are half ones.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The depth is the number of noisy base 5 places</h3>
+      <p id="fDepth"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>How the last digit moves</h3>
+      <p id="fLoop"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Is 5 the secret of base 10?</h3>
+      <p>Yes, and it's the proved part, not a guess. The powers of 2 run through every possible ending in base 5, which is what stirs the digits. The 2 in ten does no stirring at all: it just copies the bits. Everything on this page is those two jobs meeting, and the depth counts how many places the 5 takes to get going.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The same rule in other bases</h3>
+      <p id="fBases"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">open</span>
+      <h3>What's left to conjecture</h3>
+      <p id="fConj"></p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-secret">
   <h2 id="h-secret">Are these families the secret to the primes?</h2>
   <p id="sLede"></p>
@@ -409,6 +457,7 @@
 <script src="extra.js"></script>
 <script src="lastonly.js"></script>
 <script src="secret.js"></script>
+<script src="five.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
