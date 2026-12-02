@@ -137,6 +137,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   value, and the ordinary primes are shown splitting or not. Credits the known
   history (golden ratio base, beta-expansions, canonical number systems). Worked out
   in the browser.
+- **The Power-of-3 Primes** (`pow3/`): primes q where a prime p splits once root q is
+  allowed exactly when p is plus or minus a power of 3 mod q. 2,053 below 200,000, all
+  1 more than a multiple of 12, about 46% of those. Pick one to see its remainders on a
+  dial and which primes split; why only 13 can be read off base 3 digits. Data and a
+  reciprocity check from `tools/pow3_primes.py`.
 - **Which Primes Split, Read in Base 3** (`split13/`): 13 is 111 in base 3, so folding a
   number's base 3 digits in blocks of three gives its remainder mod 13. A prime splits in
   the root 13 world exactly when the folded block is all 0s and 1s (all 1s and 2s in

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Power-of-3 Primes</title>
+<meta name="description" content="2,053 primes below 200,000 where telling whether another prime splits comes down to powers of 3. 13 is the first, and the only one where you can read the answer off the base 3 digits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Power-of-3 Primes</p>
+  <h1>The power-of-3 <em>primes</em></h1>
+  <p class="lede">Allow &radic;13 and some ordinary primes split in two: exactly the ones that are a power of 3, or minus a power of 3, on dividing by 13. 13 isn't alone. For 2,053 primes q below 200,000 the same is true with q in place of 13. These are the power-of-3 primes. 13 is the first of them, and the only one where the answer can be read straight off the base 3 digits.</p>
+  <p class="form">p splits when &radic;q is allowed &nbsp;&iff;&nbsp; p &equiv; &plusmn;3<sup>k</sup> (mod q)</p>
+</header>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">How many there are</h2>
+  <p id="countLede"></p>
+  <div class="chart" id="cBand"><svg role="img" aria-label="Share of primes one more than a multiple of 12 that are power-of-3 primes, in bands of 10,000"></svg></div>
+  <p class="readout" id="bandOut" aria-live="polite">Touch a bar for its counts.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Two kinds</h3>
+      <p id="kindNote"></p>
+    </div>
+    <div class="fact">
+      <h3>They all leave 1 on dividing by 12</h3>
+      <p>The rule needs 3 and &minus;1 to be squares mod q. That happens only when q is 1 more than a multiple of 12, so every power-of-3 prime is. The register's 12 turns up once more.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pick">
+  <h2 id="h-pick">Look at one</h2>
+  <div class="pick">
+    <label for="qsel">Power-of-3 prime<select id="qsel"></select></label>
+    <label for="qnum">or type one<input id="qnum" inputmode="numeric" autocomplete="off" placeholder="e.g. 37"></label>
+  </div>
+  <p class="readout" id="qOut" aria-live="polite"></p>
+  <div class="dialbox">
+    <div class="side">
+      <svg id="dial" viewBox="0 0 320 320" role="img" aria-label="The remainders mod q round a circle, with the powers of 3 and their negatives marked"></svg>
+      <p class="klegend"><span><i class="ksq pos"></i>a power of 3</span><span><i class="ksq neg"></i>minus a power of 3</span><span><i class="ksq inert"></i>any other remainder</span></p>
+    </div>
+    <div class="side">
+      <p id="powNote"></p>
+      <p id="foldNote"></p>
+    </div>
+  </div>
+  <h3>Which primes split when &radic;q is allowed</h3>
+  <p class="klegend"><span><i class="ksq split"></i>&plusmn; a power of 3 mod q: splits</span><span><i class="ksq inert"></i>stays prime</span><span><i class="ksq ram"></i>q itself</span></p>
+  <div class="strip" id="strip"></div>
+  <p class="readout" id="pOut" aria-live="polite">Touch a prime to see why.</p>
+</section>
+
+<section aria-labelledby="h-list">
+  <h2 id="h-list">The first forty</h2>
+  <p>Touch a row to look at it above.</p>
+  <div class="tblwrap"><table class="cmp" id="list"></table></div>
+</section>
+
+<section aria-labelledby="h-13">
+  <h2 id="h-13">Why only 13 can be read off the digits</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Reading digits needs a block of 1s</h3>
+      <p>To read a remainder mod q off base 3 digits, cut them into blocks of the length it takes 3 to come back to 1, and add. For 13 that's 3 digits, because 13 is 111 in base 3. The split remainders then come out as the blocks of 0s and 1s, as on <a href="../split13/">Which Primes Split, Read in Base 3</a>.</p>
+    </div>
+    <div class="fact">
+      <h3>For the others the block is enormous</h3>
+      <p id="blockNote"></p>
+    </div>
+    <div class="fact">
+      <h3>And no other 111...1 qualifies</h3>
+      <p>A prime that is 111...1 in base 3 with k ones has 3 coming back to 1 after k steps. It's a power-of-3 prime only if half of q &minus; 1 equals k or 2k. With 3 ones, q = 13 and half of 12 is 6 = 2 &times; 3. With 7 ones, q = 1,093, and 546 is nowhere near 7 or 14. It only gets worse.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-open">
+  <h2 id="h-open">Do they go on for ever?</h2>
+  <p>Almost certainly: they keep turning up at about the same rate, roughly one prime in nine, but it hasn't been proved. It's the same kind of question as Artin's conjecture on primitive roots, which asks for which primes the powers of a number fill every remainder. That is only known to hold if the generalised Riemann hypothesis is true (Hooley, 1967). The rule itself is Gauss's law of quadratic reciprocity (1801); what this page adds is the list and the pictures.</p>
+</section>
+
+<footer>
+  <p class="muted small">Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/pow3_primes.py">tools/pow3_primes.py</a>, which also checks the rule against reciprocity for the first forty power-of-3 primes and every prime below 20,000. See also <a href="../carry/">Change the Carry</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
