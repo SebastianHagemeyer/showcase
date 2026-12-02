@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 67s and 97s on the Wheel</title>
+<meta name="description" content="Every 67s number is one more or one less than a multiple of 6, turn about, and every 97s number is one more. Six small questions that follow from that, each tested.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 67s and 97s on the Wheel</p>
+  <h1>The 67s and 97s, <em>on the wheel</em></h1>
+  <p class="lede">Every prime past 3 is one more or one less than a multiple of 6. Every 67s number is too, switching sides at each step, and every 97s number is one more. This is a small rabbit hole: one fact, and six questions that follow from it.</p>
+</header>
+
+<section aria-labelledby="h-see">
+  <h2 id="h-see">See it</h2>
+  <p>Six lanes, one for each remainder when a number is divided by 6. Only two lanes can hold a prime past 3: one more than a multiple of 6, and one less. Each row is the next number in the family.</p>
+  <div class="lanes2">
+    <div class="lanebox f67"><h3>The 67s: a power of two, plus 3</h3><div id="lane67"></div></div>
+    <div class="lanebox f97"><h3>The 97s: three times a power of two, plus 1</h3><div id="lane97"></div></div>
+  </div>
+  <p class="klegend"><span><i class="kd"></i>prime</span><span><i class="kd comp"></i>not prime</span><span>shaded lanes: 6n + 1 and 6n &minus; 1</span></p>
+  <p class="readout" id="seeSay" aria-live="polite">Touch a dot for its number.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The 67s zigzag between the two good lanes</h3>
+      <p>A power of two leaves 2 or 4 when divided by 6, turn about. Add 3 and you get 5 or 1. So odd powers land on 6n &minus; 1 and even powers on 6n + 1, and no 67s number is ever in a dead lane.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The 97s run straight down one lane</h3>
+      <p>Three times a power of two is a multiple of 6. Add 1 and every 97s number is 6n + 1. None is ever 6n &minus; 1.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-sum">
+  <h2 id="h-sum">The short version</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Question</th><th>What came out</th><th>Verdict</th></tr></thead>
+      <tbody id="sumRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h1">
+  <h2 id="h1">1. Which n are they?</h2>
+  <p>If every one of these numbers is 6n &plusmn; 1, which n does each one use?</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Power</th><th>67s number</th><th>Which side</th><th>Its n</th><th>n in binary</th><th>97s number</th><th>Its n</th></tr></thead>
+      <tbody id="nRows"></tbody>
+    </table>
+  </div>
+  <p class="verdict" id="v1"></p>
+</section>
+
+<section aria-labelledby="h2">
+  <h2 id="h2">2. Does living on the wheel make them rich in primes?</h2>
+  <p>A number that is 6n &plusmn; 1 is three times as likely to be prime as an ordinary number its size, because 2 and 3 can't touch it. Both families get that for nothing. But the other small primes still have their say, and they don't treat these families the way they treat ordinary numbers.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Small primes taken into account</th><th>How many times likelier than an ordinary number to be prime</th></tr></thead>
+      <tbody id="richRows"></tbody>
+    </table>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Prime</th><th>Divides an ordinary number</th><th>Divides a 67s number</th><th>Divides a 97s number</th></tr></thead>
+      <tbody id="smallRows"></tbody>
+    </table>
+  </div>
+  <p class="verdict" id="v2"></p>
+</section>
+
+<section aria-labelledby="h3">
+  <h2 id="h3">3. Which side do the 67s primes fall on?</h2>
+  <p>The 67s spend exactly half their time in each good lane. Do their primes split evenly too?</p>
+  <p class="verdict" id="v3"></p>
+</section>
+
+<section aria-labelledby="h4">
+  <h2 id="h4">4. Twins across the wheel</h2>
+  <p>Twin primes are two primes 2 apart, and they always straddle a multiple of 6: one is 6n &minus; 1 and the other 6n + 1. So each prime in these families has one possible twin, in the other good lane. How often is it prime too?</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Family</th><th>Power</th><th>The twin primes</th><th>Note</th></tr></thead>
+      <tbody id="twRows"></tbody>
+    </table>
+  </div>
+  <p class="verdict" id="v4"></p>
+</section>
+
+<section aria-labelledby="h5">
+  <h2 id="h5">5. Back to back</h2>
+  <p>Because the 67s switch lanes every row, two neighbouring rows are one of each kind. How often are both prime?</p>
+  <p class="verdict" id="v5"></p>
+</section>
+
+<section aria-labelledby="h6">
+  <h2 id="h6">6. Is the n itself special?</h2>
+  <p>The n of a 97s number is a power of two. The n of a 67s number is a row of alternating bits. For even powers that n has a name: it is two to an odd power, plus 1, divided by 3, which mathematicians call a Wagstaff number. Some Wagstaff numbers are prime. Does a prime n go with a prime 67s number?</p>
+  <p class="verdict" id="v6"></p>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">Where the hole ends</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>What's real</h3>
+      <p>Both families live entirely in the two lanes where primes can be. Their n values are the simplest bit patterns there are: a single 1 followed by 0s, and 1 0 1 0 1 0. The 67s' primes lean toward one lane for a reason small primes fully explain.</p>
+    </div>
+    <div class="fact">
+      <h3>What isn't there</h3>
+      <p>Nothing here says which row is prime. The twins, the back-to-back pairs and the prime n values all turn up about as often as chance says, and all of them thin out as the numbers grow. It's the same wall as the <a href="../holes/">six bigger rabbit holes</a>.</p>
+    </div>
+    <div class="fact">
+      <h3>Where it came from</h3>
+      <p>The wheel itself is on the <a href="../sixn/">6n &plusmn; 1 page</a>, and the families' full lists are on the <a href="../clock/">clock page</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Numbers on this page come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/wheel6797.py">tools/wheel6797.py</a>. Prime powers are the published lists (67s to 2,205,444, 97s to 16,408,818). Twin tests cover the 67s' odd powers up to 41,000 and the 97s' powers up to 60,000.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

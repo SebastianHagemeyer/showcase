@@ -68,6 +68,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   formula to plug into its power for every candidate the clock allows, a plot of the
   candidates lap by lap, and how the list thins as more small primes are used.
 
+- **The 67s and 97s on the Wheel** (`wheel/`): a small rabbit hole from one fact (every 67s
+  number is 6n +- 1 alternately, every 97s number is 6n + 1): which n they use, how rich the
+  wheel makes them, which side the 67s primes fall on, twins, back-to-back primes and prime n.
+  Data from `tools/wheel6797.py`.
+
 - **6n plus or minus 1 in Binary** (`sixn/`): the rule that every prime past 3 is 6n + 1 or
   6n - 1, as a binary pattern: the six marks 100010 along the number line, the
   drop-the-last-bit test, the same thing in base 4 and base 8, where the site's families
