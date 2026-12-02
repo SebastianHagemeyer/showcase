@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Slot, Three Bases</title>
+<meta name="description" content="A 67s number's last digit in base 13 fixes its last digit in base 5 and in base 7, and those two together fix the base 13 one. The same slot, read three ways.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / One Slot, Three Bases</p>
+  <h1>One slot, <em>three bases</em></h1>
+  <p class="lede">A 67s number's last digit in base 13 fixes its last digit in base 5 and in base 7. Going the other way, the base 5 and base 7 digits together fix the base 13 one. It's a translation between bases that only works inside a family, because all three digits are driven by the same power.</p>
+</header>
+
+<section aria-labelledby="h-rings">
+  <h2 id="h-rings">Three rings, one hand</h2>
+  <p>The outer ring is the last digit in base 13, the middle ring base 5, the inner ring base 7. Step the power on and the hand moves one slot. Read along the hand: those three digits always go together.</p>
+  <div class="seg" role="group" aria-label="Family">
+    <button type="button" id="fam67" aria-pressed="true">The 67s</button>
+    <button type="button" id="fam97" aria-pressed="false">The 97s</button>
+  </div>
+  <p class="ringkey"><span><b>outer</b> base 13</span><span><b>middle</b> base 5</span><span><b>inner</b> base 7</span><span><i class="ksq" style="background:var(--lo)"></i> a 0: the number divides by that base</span></p>
+  <div class="dialwrap">
+    <svg class="rings" id="rings" viewBox="0 0 400 400" role="img" aria-label="Three rings of last digits in base 13, base 5 and base 7, with the current slot outlined"></svg>
+    <div class="side">
+      <div class="step">
+        <button type="button" id="prev" aria-label="Previous power">&minus;</button>
+        <input type="range" id="pow" min="0" max="47" step="1" value="12" aria-label="Power">
+        <button type="button" id="next" aria-label="Next power">+</button>
+        <output id="powOut" for="pow"></output>
+      </div>
+      <div class="readout wr" id="wr" aria-live="polite"></div>
+      <p id="ringNote"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pairs">
+  <h2 id="h-pairs">5 and 7 together make 13</h2>
+  <p>The base 5 digit comes round every 4 powers and the base 7 digit every 3. Four times three is twelve, so every pairing of the two happens exactly once in a lap. Each cell below is one pairing, holding the base 13 digit that goes with it.</p>
+  <div class="tblwrap"><table class="pairs" id="pairs"></table></div>
+  <p class="muted small" id="pairNote"></p>
+</section>
+
+<section aria-labelledby="h-table">
+  <h2 id="h-table">The translation table</h2>
+  <div class="tblwrap"><table class="cmp" id="table"></table></div>
+</section>
+
+<section aria-labelledby="h-61">
+  <h2 id="h-61">One level up: base 61 and the 60-hour clock</h2>
+  <p id="h61Lede"></p>
+  <p class="klegend" id="hourKey"><span><i class="ksq prime"></i>live hour</span><span><i class="ksq dead"></i>dead hour</span></p>
+  <div class="tblwrap"><table class="hours" id="hours"></table></div>
+  <p class="readout" id="hourOut" aria-live="polite">Touch an hour for its last digits in all five bases.</p>
+</section>
+
+<section aria-labelledby="h-help">
+  <h2 id="h-help">Does it help find primes?</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>No new powers are ruled out</h3>
+      <p>The three rings are the lanes of 5, 7 and 13 drawn another way. Translating between them tells you nothing the <a href="../register/">register</a> didn't already say, and the sieve used to pick candidates has all of these lanes in it.</p>
+    </div>
+    <div class="fact">
+      <h3>One digit can stand for several lanes</h3>
+      <p>That part is real. Base 13's last digit carries the lanes of 5, 7 and 13 together. Base 61's carries 5, 7, 11, 13 and 61. But the power's remainder on dividing by 12, or by 60, carries exactly the same thing and costs nothing to work out.</p>
+    </div>
+    <div class="fact">
+      <h3>The translation runs out</h3>
+      <p>19 has a lap of 18 and 29 a lap of 28. Neither fits inside 60, so neither shows up in base 61's last digit. Every new prime wants its own ring, and there's no last base that holds them all.</p>
+    </div>
+    <div class="fact">
+      <h3>It only works inside a family</h3>
+      <p>Ordinary numbers that end in 4 in base 13 end in every possible digit in base 5. The translation exists here because one thing, the power, drives all the digits at once.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/translate_bases.py">tools/translate_bases.py</a>, which checks the translation on every power up to 1,200. See also <a href="../base13/">Reading the Register in Base 13</a> and <a href="../clock/">The Clock in Base 60</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

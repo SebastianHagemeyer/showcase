@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading the Register in Base 13</title>
+<meta name="description" content="Write a 67s number in base 13 and its last digit names its slot on the twelve-slot register. Five of those digits are the only ones a prime can end in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Reading the Register in Base 13</p>
+  <h1>Base 13 <em>shows the slot</em></h1>
+  <p class="lede">Write a 67s number in base 13 and look at its last digit. That one digit says which of the twelve slots of the <a href="../register/">register</a> the number sits in. Five of the digits belong to live slots, and every known prime ends in one of those five.</p>
+</header>
+
+<section aria-labelledby="h-dial">
+  <h2 id="h-dial">The dial</h2>
+  <p>Twelve slots, one for each step round the register, each marked with the last base 13 digit every number in that slot has. Base 13 uses the digits 0 to 9, then A for ten, B for eleven and C for twelve.</p>
+  <div class="seg" role="group" aria-label="Family for the dial">
+    <button type="button" id="fam67" aria-pressed="true">The 67s</button>
+    <button type="button" id="fam97" aria-pressed="false">The 97s</button>
+  </div>
+  <p class="klegend" id="dialKey"><span><i class="ksq prime"></i>live slot: a prime can end in this digit</span><span><i class="ksq dead"></i>dead slot</span></p>
+  <div class="dialwrap">
+    <svg class="dial" id="dial" viewBox="0 0 360 360" role="group" aria-label="The twelve register slots with the last base 13 digit of each"></svg>
+    <div class="side">
+      <p class="readout" id="dialOut" aria-live="polite">Touch a slot for the numbers in it.</p>
+      <p id="dialNote"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-laps">
+  <h2 id="h-laps">Three laps, written in base 13</h2>
+  <p>Each row is one slot and each column is one lap of twelve powers. Read along a row: the numbers get longer but the last digit never changes.</p>
+  <div class="tblwrap"><table class="laps" id="laps"></table></div>
+</section>
+
+<section aria-labelledby="h-known">
+  <h2 id="h-known">Every known prime ends in one of five digits</h2>
+  <div class="tblwrap"><table class="cmp" id="known"></table></div>
+  <p class="muted small">Counted from power 3 on. The first two primes of each family are the small numbers that start the lanes.</p>
+</section>
+
+<section aria-labelledby="h-gaps">
+  <h2 id="h-gaps">Ordinary numbers in base 13</h2>
+  <p id="gapLede"></p>
+  <div class="bars" id="cDigit"><svg role="img" aria-label="Share of the marked numbers ending in each base 13 digit that are not prime"></svg></div>
+  <p class="readout" id="digitOut" aria-live="polite">Touch a bar for its counts.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>The last digit only catches 13</h3>
+      <p id="flagNote"></p>
+    </div>
+    <div class="fact">
+      <h3>The digit sum catches 2 and 3</h3>
+      <p>13 is one more than 12, so adding up a number's base 13 digits keeps its remainder on dividing by 2, 3, 4, 6 and 12. That turns the 6n &plusmn; 1 rule into a digit-sum rule: a number passes exactly when its digits add to 1 or 5 more than a multiple of 6.</p>
+    </div>
+    <div class="fact">
+      <h3>Alternating sums catch 7, 5 and 17</h3>
+      <p id="altNote"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-test">
+  <h2 id="h-test">Try a number</h2>
+  <p>Type any whole number. Here it is in base 13, with each of the tests run on its digits.</p>
+  <div class="pick">
+    <label for="num">Number<input id="num" type="number" min="1" max="999999999" step="1" value="4099" inputmode="numeric"></label>
+    <div class="chips" id="chips" role="group" aria-label="Numbers to try"></div>
+  </div>
+  <div class="chiprow" id="digits" aria-live="polite"></div>
+  <div class="tests" id="tests"></div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why 13, and what it's worth</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Powers of two go all the way round</h3>
+      <p id="whyNote"></p>
+    </div>
+    <div class="fact">
+      <h3>Twelve holds the other two lanes</h3>
+      <p>The register is 12 wide because 5 rules out every 4th power and 7 every 3rd, and 4 and 3 both go into 12. 13's own lap is 12 as well. So one lap of base 13's last digit covers all three lanes exactly once.</p>
+    </div>
+    <div class="fact">
+      <h3>It's the same information, easier to see</h3>
+      <p>The last base 13 digit tells you the slot, and so does the power's remainder on dividing by 12. Neither narrows the candidates further than the register already does. What base 13 adds is that you can read the slot off the number itself, without knowing its power.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/base13.py">tools/base13.py</a>, which also checks each digit test on every 6n &plusmn; 1 number up to 100,000. The known primes are the published lists, <a href="https://oeis.org/A057732">A057732</a> and <a href="https://oeis.org/A002253">A002253</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

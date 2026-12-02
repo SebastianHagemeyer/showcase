@@ -14,22 +14,29 @@ const fboth=f=>{const t=fstr(f);return t.indexOf("/")<0?t:t+" ("+Number((f[0]/f[
 /* ---------- the tally ---------- */
 // Send the block's bits on repeat, one more bit per row, and follow each row's last five
 // digits. They run in a loop, so counting one whole loop gives the exact shares.
-function tally(block,places){
+function tally(block,places,zf){
   const PLACES=places||5,L=block.length,M=Math.pow(10,PLACES),cyc=lcm(L,4*Math.pow(5,PLACES)),skip=4*L+PLACES;
   const bits=Array.from(block,c=>c==="1"?1:0),counts=[];
   for(let i=0;i<PLACES;i++)counts.push(new Array(10).fill(0));
   let v=0;
   for(let n=0;n<skip+cyc;n++){
     v=(2*v+bits[n%L])%M;
-    if(n>=skip){let x=v;for(let i=0;i<PLACES;i++){counts[i][x%10]++;x=Math.floor(x/10);}}
+    if(n>=skip){let x=v;
+      // zero-free ten: a 0 is written A (ten) and one is borrowed from the place above, so each digit is 1 to 10
+      if(zf){let m=M;for(let i=0;i<PLACES;i++){let d=x%10;if(d===0)d=10;counts[i][d-1]++;m/=10;x=(((x-d)/10)%m+m)%m;}}
+      else for(let i=0;i<PLACES;i++){counts[i][x%10]++;x=Math.floor(x/10);}}
   }
   const shares=counts.map(c=>c.map(k=>100*k/cyc));
   const gaps=shares.map(s=>{const g=Math.max.apply(null,s)-Math.min.apply(null,s);return g<1e-9?0:g;});
   // the same gaps as exact fractions of a percentage point: nothing is rounded until it is printed
   const gapsF=counts.map(c=>[100*(Math.max.apply(null,c)-Math.min.apply(null,c)),cyc]);
-  return {block:block,shares:shares,gaps:gaps,gapsF:gapsF,counts:counts,cyc:cyc,ones:bits.reduce((a,b)=>a+b,0),odd:shares[0].reduce((a,v,d)=>a+(d%2?v:0),0)};
+  return {block:block,shares:shares,gaps:gaps,gapsF:gapsF,counts:counts,cyc:cyc,ones:bits.reduce((a,b)=>a+b,0),zf:!!zf,
+    labels:zf?["1","2","3","4","5","6","7","8","9","A"]:["0","1","2","3","4","5","6","7","8","9"],
+    odd:shares[0].reduce((a,v,d)=>a+(((zf?d+1:d)%2)?v:0),0)};
 }
 function verdict(t){
+  if(t.zf){const lop=t.gaps.map((g,i)=>g>0?NAMES[i].toLowerCase():null).filter(Boolean);
+    return lop.length?"Written without a zero it is lopsided in "+lop.length+" of these "+t.gaps.length+" places: "+lop.join(", ")+".":"Written without a zero it is level in all "+t.gaps.length+" places shown.";}
   if(t.gaps.every(g=>g===0))return "No echo anywhere: every place is exactly level.";
   if(t.gaps.slice(1).every(g=>g===0))return "The last digit is lopsided and every place after it is exactly level.";
   const r=t.gaps[1]>0&&t.gaps[2]>0?t.gaps[1]/t.gaps[2]:0;
@@ -38,7 +45,7 @@ function verdict(t){
 
 /* ---------- one family ---------- */
 const PRESETS=[[11,"11, the lane of 5"],[6,"6, the lane of 7"],[2482,"2,482, both lanes"],[2480,"2,480, with 13 too"],[9,"9"],[8,"8"],[5,"5"],[666,"666"]];
-let cur=null,mode="same";
+let cur=null,mode="same",zf=false;
 function drawMulti(){
   const box=$("#multi"),t=cur;box.textContent="";
   let top=20;t.shares.forEach(s=>s.forEach(v=>{top=Math.max(top,Math.ceil(v/5)*5);}));
@@ -54,9 +61,9 @@ function drawMulti(){
       const x=m.l+d*bw+2,yy=y(v),top_=Math.min(yy,y0),hgt=Math.max(Math.abs(yy-y0),zoom?0:0.5);
       const hit=S("rect",{class:"hit",x:m.l+d*bw,y:m.t,width:bw,height:ph,tabindex:"0"},svg);
       const bar=S("rect",{class:"bar",x:x,y:top_,width:bw-4,height:hgt,rx:Math.min(2,hgt/2)},svg);
-      S("text",{class:"ax",x:m.l+d*bw+bw/2,y:H-6,"text-anchor":"middle"},svg,String(d));
+      S("text",{class:"ax",x:m.l+d*bw+bw/2,y:H-6,"text-anchor":"middle"},svg,t.labels[d]);
       const say=()=>{document.querySelectorAll(".bar.hot").forEach(b=>b.classList.remove("hot"));bar.classList.add("hot");
-        $("#barOut").textContent=NAMES[i]+": "+d+" turns up "+pct(v)+" of the time. Level would be 10%."+(Math.abs(v-10)>1e-9?" That's "+fboth([Math.abs(100*t.counts[i][d]-10*t.cyc),t.cyc])+" points "+(v>10?"over.":"under."):"");};
+        $("#barOut").textContent=NAMES[i]+": "+t.labels[d]+" turns up "+pct(v)+" of the time. Level would be 10%."+(Math.abs(v-10)>1e-9?" That's "+fboth([Math.abs(100*t.counts[i][d]-10*t.cyc),t.cyc])+" points "+(v>10?"over.":"under."):"");};
       hit.addEventListener("pointerenter",say);hit.addEventListener("focus",say);hit.addEventListener("click",say);
     });
     S("line",{class:"level",x1:m.l,x2:W-m.r,y1:y(10),y2:y(10)},svg);
@@ -76,18 +83,18 @@ function drawFade(){
   NAMES.forEach((n,i)=>S("text",{x:x(i),y:H-m.b+18,"text-anchor":"middle"},ax,W<520?["last","2nd","3rd","4th","5th"][i]:n.toLowerCase()));
   S("text",{x:2,y:H-4},ax,"gap, in points");
   const first=t.gaps.findIndex(g=>g>0);
-  if(first>=0&&t.gaps[first+1]>0){const a=first+1;let d="";for(let i=a;i<PLACES;i++){const g=t.gaps[a]/Math.pow(5,i-a);if(Math.log10(g)<LO)break;d+=(d?"L":"M")+x(i)+" "+y(g);}S("path",{class:"fguide",d:d},svg);}
+  if(!t.zf&&first>=0&&t.gaps[first+1]>0){const a=first+1;let d="";for(let i=a;i<PLACES;i++){const g=t.gaps[a]/Math.pow(5,i-a);if(Math.log10(g)<LO)break;d+=(d?"L":"M")+x(i)+" "+y(g);}S("path",{class:"fguide",d:d},svg);}
   let d="";t.gaps.forEach((g,i)=>{if(g>0)d+=(d?"L":"M")+x(i)+" "+y(g);});
   if(d)S("path",{class:"fline",d:d},svg);
   t.gaps.forEach((g,i)=>{
     if(g>0){S("circle",{class:"fdot",cx:x(i),cy:y(g),r:5},svg);S("text",{class:"flab",x:x(i)+9,y:y(g)-8},svg,fstr(t.gapsF[i]));}
     else{S("circle",{class:"fopen",cx:x(i),cy:m.t+ph-8,r:5},svg);S("text",{class:"flab",x:x(i)+9,y:m.t+ph-12},svg,"level");}
   });
-  $("#fadeNote").textContent=t.gaps.every(g=>g===0)?"Nothing to fade: this family is level in every place.":"The first step, from the last digit to the 2nd last, can be bigger or smaller than 5. From the 2nd place on the fade settles to 5 times fainter each place.";
+  $("#fadeNote").textContent=t.zf?"Without a zero the fade isn't steady. A place can come out level and the next one be lopsided again, so there's no straight line to follow.":t.gaps.every(g=>g===0)?"Nothing to fade: this family is level in every place.":"The first step, from the last digit to the 2nd last, can be bigger or smaller than 5. From the 2nd place on the fade settles to 5 times fainter each place.";
 }
 function show(n){
   n=Math.max(1,Math.min(1048575,Math.floor(Number(n)||1)));
-  const block=n.toString(2);cur=tally(block);cur.n=n;
+  const block=n.toString(2);cur=tally(block,5,zf);cur.n=n;
   $("#num").value=String(n);
   document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.n)===n)));
   $("#famOut").textContent=group(n)+" in binary is "+block+". Sent on repeat, "+cur.ones+" of every "+block.length+" bits are 1s ("+pct(100*cur.ones/block.length)+"). "+verdict(cur);
@@ -98,6 +105,8 @@ PRESETS.forEach(p=>{const b=h("button",null,p[1],$("#chips"));b.type="button";b.
 $("#num").addEventListener("change",e=>show(e.target.value));
 [["#mSame","same"],["#mZoom","zoom"]].forEach(p=>$(p[0]).addEventListener("click",()=>{mode=p[1];
   $("#mSame").setAttribute("aria-pressed",String(mode==="same"));$("#mZoom").setAttribute("aria-pressed",String(mode==="zoom"));drawMulti();}));
+[["#wOrd",false],["#wZf",true]].forEach(p=>$(p[0]).addEventListener("click",()=>{zf=p[1];
+  $("#wOrd").setAttribute("aria-pressed",String(!zf));$("#wZf").setAttribute("aria-pressed",String(zf));show(cur.n);}));
 if(window.ResizeObserver){let w=0;new ResizeObserver(()=>{const n=$("#fade").clientWidth;if(n!==w&&cur){w=n;drawFade();}}).observe($("#fade"));}
 
 /* ---------- two echoes that cancel ---------- */

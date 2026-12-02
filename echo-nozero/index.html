@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Echo Without a Zero</title>
+<meta name="description" content="The same families tallied in zero-free ten, where A stands for ten and there is no 0. The last digit stays the same, no family stays level, and the steady fade by 5 breaks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Echo Without a Zero</p>
+  <h1>The echo <em>without a zero</em></h1>
+  <p class="lede">In ordinary digits an echo fades by exactly 5 at every place, and hundreds of families have no echo at all. Write the same numbers in <a href="../nozero/">zero-free ten</a>, with the digits 1 to 9 and A for ten, and count again. The last digit doesn't move. Everything behind it does.</p>
+</header>
+
+<section aria-labelledby="h-side">
+  <h2 id="h-side">Side by side</h2>
+  <p>Pick a family. The top row is its tally in ordinary digits and the bottom row the same rows written zero-free. Each small chart is one place, the dashed line is level, and a place that is exactly level gets a gold border.</p>
+  <div class="pick">
+    <label for="num">Number<input id="num" type="number" min="1" max="1048575" step="1" value="9" inputmode="numeric"></label>
+    <div class="chips" id="chips" role="group" aria-label="Families to try"></div>
+  </div>
+  <p class="readout" id="famOut" aria-live="polite"></p>
+  <p class="klegend"><span><i class="kbar"></i>ordinary digits, 0 to 9</span><span><i class="kbar zf"></i>zero-free digits, 1 to A</span><span><i class="kdash"></i>level</span></p>
+  <div class="pair">
+    <p class="rowlab">Ordinary digits</p>
+    <div class="multi five" id="rowO"></div>
+    <p class="rowlab">Zero-free digits</p>
+    <div class="multi five" id="rowZ"></div>
+  </div>
+  <p class="readout" id="barOut" aria-live="polite">Touch a bar for its share.</p>
+</section>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Every family, counted both ways</h2>
+  <p id="countLede"></p>
+  <div class="facts">
+    <div class="fact">
+      <h3>The last digit doesn't change</h3>
+      <p id="lastNote"></p>
+    </div>
+    <div class="fact">
+      <h3>No family stays level</h3>
+      <p id="levelNote"></p>
+    </div>
+    <div class="fact">
+      <h3>The steady fade breaks</h3>
+      <p id="fadeNote"></p>
+    </div>
+    <div class="fact">
+      <h3>It isn't simply louder</h3>
+      <p id="loudNote"></p>
+    </div>
+  </div>
+  <h3>How many of the six places are lopsided</h3>
+  <div class="chart" id="cLop"><svg role="img" aria-label="How many families have each number of lopsided places, in ordinary and zero-free digits"></svg></div>
+  <p class="readout" id="lopOut" aria-live="polite">Touch a bar for its count.</p>
+  <h3>How many families are level at each place</h3>
+  <div class="tblwrap"><table class="cmp" id="byPlace"></table></div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why: a borrow</h2>
+  <p>A zero-free digit is the ordinary digit, or one less. It's one less when the digits below it are too small to cover the A's that zero-free ten puts there instead of 0s, so one has to be borrowed. Type a number to see where the borrows fall.</p>
+  <div class="pick">
+    <label for="bnum">Number<input id="bnum" type="number" min="1" max="999999999" step="1" value="1000" inputmode="numeric"></label>
+  </div>
+  <div class="borrow" id="borrow" aria-live="polite"></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>A borrow turns odd into even</h3>
+      <p>Taking one off a digit flips it between odd and even. About one digit in ten gets a borrow, on numbers picked at random. That's enough to move a lean of a fifth of a point.</p>
+    </div>
+    <div class="fact">
+      <h3>It depends on the digits below, not just the carry</h3>
+      <p>In ordinary digits a place hears from the place below only through the carry when doubling, and that's what makes the fade an exact fifth. A borrow depends on the whole run of digits beneath, so a lean can be cancelled in one place and come back in the next.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What this is, and what it isn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The numbers are the same</h3>
+      <p>Zero-free ten spells every number differently but doesn't change any of them. Which rows of a family are prime, and what divides them, is untouched.</p>
+    </div>
+    <div class="fact">
+      <h3>The clean law belongs to ordinary decimal</h3>
+      <p>The rule that every echo is <a href="../echo-fade/">two numbers</a> and fades by exactly 5 depends on having a 0. Take it out and the echo is still there, still made of fifths, but it no longer settles into one steady line.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Counted by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/echo_nozero.js">tools/echo_nozero.js</a>: every family up to 4,095, each tallied over one whole loop of its last six places in both spellings, so the shares are exact. The charts above are counted in your browser over the last five places. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

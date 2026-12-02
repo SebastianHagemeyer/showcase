@@ -120,10 +120,27 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   sizes turn up, always a whole number of steps of 25 points over the block length,
   and families with the same two numbers have identical tallies from there on. Data
   from `tools/echo_fade.js`.
+- **The Echo Without a Zero** (`echo-nozero/`): every family up to 4,095 tallied in
+  ordinary digits and in zero-free ten (1 to 9 and A). The last digit's gap never
+  changes, no family stays level, only 16 keep a clean fade by 5, and the total lean
+  past the last digit goes up in about half the families and down in the other half.
+  The cause is a borrow from the digit above. Data from `tools/echo_nozero.js`.
 - **Visualising the Echo** (`echo-view/`): the echo drawn. One small chart for each
   decimal place of any family, a switch that turns each place up 5 times so the fading
   copy can be followed inward, the gap from place to place on a log scale, and the
   lanes of 5 and 7 echoing apart and cancelling together. Counted in the browser.
+  A switch retallies any family in zero-free ten.
+- **One Slot, Three Bases** (`translate/`): inside a family, last digits translate
+  between bases. Base 13's last digit fixes base 5's and base 7's, and those two
+  together fix base 13's, because 4 times 3 is 12. Three rings with one hand, the
+  grid of pairings, and one level up: base 61's last digit fixes bases 5, 7, 11 and 13
+  and names the hour on the 60-hour clock. Data from `tools/translate_bases.py`.
+- **Reading the Register in Base 13** (`base13/`): powers of two go all the way round
+  mod 13, so the last base 13 digit of a 67s or 97s number names its slot on the
+  twelve-slot register. A dial of slots and digits, three laps written in base 13, the
+  five digits every known prime ends in, how the gaps of the 6n plus or minus 1 rule
+  look in base 13, and the digit tests base 13 makes easy (digit sum for the rule,
+  alternating sums for 7, 5 and 17). Data from `tools/base13.py`.
 - **The Twelve-Slot Register** (`register/`): the powers of the 67s laid twelve to a
   row. 5, 7 and 13 rule out seven of the twelve columns for ever, and every known prime
   from power 3 on sits in the other five. The 97s' register is the same one read

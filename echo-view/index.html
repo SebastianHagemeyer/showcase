@@ -31,6 +31,10 @@
     <button type="button" id="mSame" aria-pressed="true">Same scale</button>
     <button type="button" id="mZoom" aria-pressed="false">Turn each place up 5 times</button>
   </div>
+  <div class="seg" role="group" aria-label="How the numbers are written">
+    <button type="button" id="wOrd" aria-pressed="true">Ordinary digits</button>
+    <button type="button" id="wZf" aria-pressed="false">Zero-free digits</button>
+  </div>
   <p class="klegend"><span><i class="kbar"></i>share of each digit</span><span><i class="kdash"></i>level</span></p>
   <div class="multi" id="multi"></div>
   <p class="readout" id="barOut" aria-live="polite">Touch a bar for its share.</p>
@@ -84,6 +88,30 @@
       <p id="start666"></p>
     </div>
   </div>
+</section>
+
+<section aria-labelledby="h-zf">
+  <h2 id="h-zf">The echo without a zero</h2>
+  <p><a href="../nozero/">Zero-free ten</a> writes every number with the digits 1 to 9 and A for ten. Switch the charts at the top to zero-free digits and the same families are tallied in that spelling. Every family up to 4,095 was counted both ways.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>The last digit doesn't change</h3>
+      <p>A 0 is simply written A. In all 4,016 families the last digit's gap is the same in both spellings.</p>
+    </div>
+    <div class="fact">
+      <h3>No family is level any more</h3>
+      <p>In ordinary digits 386 families have no echo anywhere. Written zero-free, every one of them picks up a tilt somewhere. The family of 9 is level in the last two places and then, in the third, each even digit turns up 10.2% of the time and each odd one 9.8%.</p>
+    </div>
+    <div class="fact">
+      <h3>The steady fade breaks</h3>
+      <p>The family of 8 has gaps of 10, 2, 2/5, 2/25, 2/125 in ordinary digits. Zero-free it goes 10, 0, 2/5, 2/25, 0. The sizes are the same kind of number, but a place can come out level and the next be lopsided again. Only 16 of 3,179 keep a clean fade by 5.</p>
+    </div>
+    <div class="fact">
+      <h3>The reason is a borrow</h3>
+      <p>A zero-free digit is the ordinary digit, or one less when the digits below it are too small and something has to be borrowed. That happens about one time in ten and turns an odd digit into an even one. It isn't independent of the digit itself, so it can cancel a lean in one place and bring one back in the next.</p>
+    </div>
+  </div>
+  <p class="muted small">The full comparison, with both spellings side by side, is on <a href="../echo-nozero/">The Echo Without a Zero</a>.</p>
 </section>
 
 <footer>
