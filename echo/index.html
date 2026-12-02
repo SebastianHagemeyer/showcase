@@ -173,6 +173,130 @@
   <p class="muted small">The bottom rows are three that do echo, for comparison. 1, 3 and 7 share one family, because their bits are all ones.</p>
 </section>
 
+<section aria-labelledby="h-bases">
+  <h2 id="h-bases">The no-echo numbers in other bases</h2>
+  <p id="bLede"></p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Base</th><th>How many digits long</th><th>Last digits never used</th><th>Palindromes found, and expected</th><th>What stands out</th></tr></thead>
+      <tbody id="bRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Base 16 is their natural home</h3>
+      <p id="bHex"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>In base 4: as many 0s as 3s, and never a palindrome</h3>
+      <p id="bFour"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The only thing they avoid is multiples of 5</h3>
+      <p id="bNever"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>They come in pairs, never in threes</h3>
+      <p id="bPairs"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Rotate the block, or flip it, and you get another one</h3>
+      <p id="bClosed"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>They are prime exactly as often as they should be</h3>
+      <p id="bPrime"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-overlay">
+  <h2 id="h-overlay">Overlaying two no-echo families</h2>
+  <p id="oLede"></p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>How they're combined</th><th>No echo anywhere</th><th>Level after 1 place</th><th>After 2</th><th>After 3</th><th>Echo</th></tr></thead>
+      <tbody id="oRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>XOR, AND and OR stay in the same world</h3>
+      <p>Combine two families bit by bit and what you get is the family of the two blocks combined the same way. So the depth rule applies to the result exactly as it does to any single number.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>XOR keeps the property when the overlap is exactly a quarter</h3>
+      <p id="oXor"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>AND and OR never keep it</h3>
+      <p>AND leaves a 1 only where both blocks have one, so the result has too few ones. OR leaves a 1 where either has one, so it has too many. Neither can be exactly half unless the two blocks are the same. An AND leans every place toward even digits and an OR toward odd.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>A family and its opposite cancel to all ones</h3>
+      <p id="oOpp"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The primes don't line up</h3>
+      <p id="oPrime"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-loud">
+  <h2 id="h-loud">The other end: the ones that echo most</h2>
+  <p>There is no single loudest family and no single longest one. Both can be pushed as far as you like, and neither ever reaches the limit.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Loudest: a single 1 and a row of 0s</h3>
+      <p id="lLoud"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Flip the bits and the lean flips</h3>
+      <p>The opposite of a single 1 and a row of 0s is a row of 1s with a single 0. For a block whose length is a multiple of 4 and whose value isn't a multiple of 5, flipping every bit swaps the zeros and ones, so the lean keeps its size and changes direction: every place that leaned even now leans odd by the same amount.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Longest: numbers with lots of 5s in them</h3>
+      <p id="lLong"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The most lopsided single digits belong to round numbers</h3>
+      <p id="lRound"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The family of 5 only ever ends in 1, 2 or 5</h3>
+      <p id="lFew"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Halving runs the carry law backwards</h3>
+      <p>Doubling builds a family and halving takes it apart: drop the last bit of a row and you have the row before. Read that way the law turns round. When a number is halved, a digit comes out 5 or more exactly when the digit on its left was odd. It is the same fact seen from the other side, which is why the 2 and the 5 that make up ten keep turning up together on this page.</p>
+    </div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp three">
+      <thead><tr><th>Depth</th><th>Numbers to 16,383</th><th>Places before the echo starts to fade</th></tr></thead>
+      <tbody id="lDepth"></tbody>
+    </table>
+  </div>
+</section>
+
 <section aria-labelledby="h-not">
   <h2 id="h-not">What this is, and what it isn't</h2>
   <div class="facts">
@@ -186,7 +310,7 @@
     </div>
     <div class="fact">
       <h3>It says nothing about primes</h3>
-      <p>Level digits and lopsided digits got the same number of primes in the <a href="../666/#h-rep">repeated-digit search</a>. An echo is about how a family looks in decimal. It doesn't make its numbers more or less likely to be prime.</p>
+      <p>An echo is about how a family looks when written in base 10. Whether a number is prime doesn't depend on the base it's written in. Three checks agree: level and lopsided families got the same number of primes in the <a href="../666/#h-rep">repeated-digit search</a>, the no-echo numbers are prime exactly as often as other numbers their size, and the primes in different no-echo families don't line up.</p>
     </div>
   </div>
 </section>
@@ -197,6 +321,7 @@
 
 </div>
 <script src="data.js"></script>
+<script src="extra.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

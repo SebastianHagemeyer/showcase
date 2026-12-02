@@ -108,3 +108,51 @@ go();
   [9,2222,1,3,7,33,333,8888,8,44,666].forEach(N=>{const S=study(N);box.appendChild(row([fmt(N),S.block,String(S.L),String(S.ones),pc(S.low[0],S.len),result(S),why(S)]));});
 }
 })();
+
+// ---- other bases, overlays, and the loudest echoes ----
+(function(){
+"use strict";
+const X=window.EXTRA;if(!X)return;
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("en-US");
+function row(cells){const tr=document.createElement("tr");cells.forEach((c,i)=>{const e=document.createElement(i===0?"th":"td");e.textContent=c;tr.appendChild(e);});return tr;}
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const pct=(x,d)=>(x*100).toFixed(d==null?1:d).replace(/\.0$/,"")+"%";
+{
+  const B=X.bases,st=B.structure;
+  $("#bLede").textContent="The "+fmt(B.count)+" numbers below "+fmt(B.top+1)+" with no echo anywhere, written in bases 2 to 9 and in base 16. Bases 3, 7, 8 and 9 show nothing exact. Bases 2, 4, 5, 6 and 16 each show something, and every one of those is the rule seen from a different angle.";
+  const note={2:"Only 4, 8, 12 or 16 bits long, and exactly half the bits are ones.",3:"Nothing exact. They end in 2 a little less often.",4:"As many 0s as 3s. No palindromes at all.",5:"Never ends in 0.",6:"The digits never add up to a multiple of 5.",7:"Nothing.",8:"Nothing exact. They end in 7 about half as often as the other digits.",9:"Nothing.",16:"Always a whole number of digits per block. The digits never add up to a multiple of 5."};
+  const box=$("#bRows");
+  B.bases.forEach(b=>box.appendChild(row([String(b.base),Object.keys(b.lengths).join(", "),b.missing_last.length?b.missing_last.join(", "):"none",b.palindromes+" found, "+b.palindromes_expected.toFixed(0)+" expected",note[b.base]])));
+  $("#bHex").textContent="A base 16 digit is exactly four bits, and the block of a no-echo number is always a multiple of four bits long. So in base 16 the block is a whole number of digits, with nothing left over. The whole rule can be said there: a whole number of base 16 digits, half the bits ones, and digits that don't add up to a multiple of 5. That last part works because 16 leaves 1 when divided by 5, so a number and its base 16 digit sum leave the same remainder. Said this way the rule picks "+(B.hex_rule_same?"exactly the same "+fmt(B.count)+" numbers":"a different list")+".";
+  const b4=B.bases.find(b=>b.base===4);
+  $("#bFour").textContent="A base 4 digit is two bits: 0 is 00, 1 is 01, 2 is 10 and 3 is 11. Half the bits being ones is the same as having as many 0s as 3s"+(st.base4_zeros_eq_threes?", and that holds for all "+fmt(B.count):"")+". And not one of them reads the same backwards in base 4, where about "+b4.palindromes_expected.toFixed(0)+" would by chance. The reason is tidy: these numbers have an even count of base 4 digits, and any even-length palindrome in base 4 is a multiple of 5, which the rule forbids.";
+  const ms=Object.keys(B.never).map(Number),only5=ms.every(m=>m%5===0&&B.never[m].every(r=>r%5===0));
+  $("#bNever").textContent="I divided all "+fmt(B.count)+" by every number from 2 to 60 and looked for remainders that never turn up. "+(only5?"The only gaps are the ones that would make the number a multiple of 5.":"There are gaps beyond the multiples of 5.")+" So no last digit is ruled out in base 3, 4, 6, 7, 8 or 9. They are a little more often even than odd ("+fmt(B.even)+" against "+fmt(B.odd)+"), because the leading 1 uses up one of the ones.";
+  $("#bPairs").textContent="There are "+fmt(B.pairs)+" pairs of neighbours, such as "+B.pairs_first.slice(0,3).map(p=>p[0]+" and "+p[1]).join(", ")+". There is never a run of three. Every pair is a number that leaves 1 when divided by 4, followed by one that leaves 2"+(B.pairs_all_1_2_mod4?"":" (not true of all)")+". Adding 1 keeps the count of ones the same only when a number ends in 01, which becomes 10. Add 1 again and it ends in 11, with one more 1 than before.";
+  const c=B.closed;
+  $("#bClosed").textContent="Move bits from the front of the block to the back and the result is again a no-echo number, as long as it starts with a 1: "+fmt(c.rotate.also_terms)+" of "+fmt(c.rotate.tested)+" tried. Flip every bit and then rotate, and the same is true: "+fmt(c.flip_then_rotate.also_terms)+" of "+fmt(c.flip_then_rotate.tested)+". Reversing the bits is different. It works for "+fmt(c.reverse.also_terms)+" of "+fmt(c.reverse.tested)+" but not for all, because reversing can turn a number into a multiple of 5.";
+  const p=X.primes.numbers;
+  $("#bPrime").textContent="Of the "+fmt(p.terms)+", "+fmt(p.odd_not_3_5)+" are odd and not multiples of 3 or 5, so could be prime. "+fmt(p.primes)+" are. Numbers of that kind and that size would give about "+fmt(Math.round(p.expected))+". Having no echo doesn't make a number more or less likely to be prime.";
+}
+{
+  const O=X.overlay,ops=O.ops,name={xor:"XOR (a 1 where exactly one has a 1)",and:"AND (a 1 where both have a 1)",or:"OR (a 1 where either has a 1)",plus:"Added",minus:"Subtracted"};
+  $("#oLede").textContent="Take two no-echo families and combine them row by row. I tried every pair of the "+X.overlay_terms+" eight-bit no-echo numbers, "+O.pairs+" pairs, five ways each.";
+  const box=$("#oRows");
+  ["xor","and","or","plus","minus"].forEach(o=>{const v=ops[o];box.appendChild(row([name[o],String(v.none||0),String(v.level_after_1||0),String(v.level_after_2||0),String(v.level_after_3||0),String(v.echo||0)]));});
+  $("#oXor").textContent="Each block is half ones. XOR them and the result is half ones again exactly when the two blocks have ones in the same place at a quarter of the positions. It also must not be a multiple of 5. That happens for "+ops.xor.none+" of the "+O.pairs+" pairs, and the rule named "+(O.xor_rule.agree?"exactly those "+O.xor_rule.predicted_none:"a different set")+" in advance. The other "+ops.xor.echo+" echo.";
+  $("#oOpp").textContent="Flip every bit of a block and you have its opposite. Add a family to its opposite and every row comes to a row of ones: 1, 3, 7, 15, 31 and so on. XOR gives the same. Checked for all "+O.opposite.of+": "+(O.opposite.sum_is_all_ones?"true at every row":"not always true")+". The opposite of a no-echo family is itself a no-echo family ("+O.opposite.opposite_family_none+" of "+O.opposite.of+"). XOR a family with itself and everything cancels to zero.";
+  const P=X.primes;
+  $("#oPrime").textContent="In rows "+P.from_row+" to "+fmt(P.rows)+" the "+P.families+" families hold "+P.primes_total+" primes between them. If primes in two families tended to fall on the same row, pairs would share rows more often than chance. Over the "+P.pairs+" pairs there are "+P.shared_observed+" shared rows. Chance, worked out for the same families, gives "+P.shared_expected.toFixed(1)+". That is no alignment.";
+}
+{
+  const L=X.loud,r=L.records;
+  $("#lLoud").textContent="How hard a family leans is its balance: how far from half the lower-half share is. It can't reach a full 50 points, but it can get as close as you like. Going up through the numbers to "+fmt(L.top)+", each new record is set by a power of two: "+r.map(x=>fmt(x.n)+" ("+pct(x.lean)+")").join(", ")+". Further on, 32,768 reaches 43.75%. For a block of one 1 and the rest 0s, with a length that is a multiple of 4, the lean is a half minus one over the length.";
+  const d=L.deepest;
+  $("#lLong").textContent="The depth is how many places go by before the echo starts fading by fives. Each time 5 divides the block's value the depth goes up by one. Up to "+fmt(L.top)+" the deepest is "+fmt(d[0].n)+", which is 5 six times over, at depth "+d[0].w+". Then "+list(d.slice(1,5).map(x=>fmt(x.n)))+" at depth "+d[1].w+". A higher power of 5 goes deeper still, so there is no longest.";
+  const a=L.last_digit[0],b=L.place2[0],c=L.place3[0];
+  $("#lRound").textContent="The family of "+fmt(a.n)+" ends in "+a.digit+" "+pct(a.share)+" of the time. It is 5 times a power of two, so most of its rows are multiples of 10. In the second-last place the widest gap between the most and least common digit belongs to "+fmt(b.n)+" ("+pct(b.gap)+"), and in the third-last to "+fmt(c.n)+" ("+pct(c.gap)+"). These are round numbers in base 10, so their rows end in strings of zeros.";
+  $("#lFew").textContent="Most families use all ten last digits. The fewest any uses is "+L.fewest_last_digits+": the numbers "+list(L.fewest_examples.map(fmt))+", which all repeat the block 101 and so are one family. Its rows go 1, 2, 5, 11, 22, 45, 91, 182, 365, and the last digit just cycles 1, 2, 5.";
+  const box=$("#lDepth");
+  Object.keys(L.by_depth).forEach(k=>box.appendChild(row([k,fmt(L.by_depth[k]),k==="0"?"none: it fades from the last digit":k])));
+}
+})();

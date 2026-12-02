@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Twelve-Slot Register</title>
+<meta name="description" content="Line the powers of the 67s up twelve to a row and the primes only ever land in five of the columns. The 97s use the same five, read backwards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Twelve-Slot Register</p>
+  <h1>A register <em>twelve slots wide</em></h1>
+  <p class="lede">Line the powers of the 67s up twelve to a row and the primes only ever land in five of the twelve columns. The 97s use five columns too: the same five, read backwards. This is a rule for where a prime can be. It doesn't say which ones are.</p>
+  <p class="form">power = 12 &times; lap + slot <span>&nbsp;with slot 0, 3, 4, 6 or 7</span></p>
+</header>
+
+<section aria-labelledby="h-rule">
+  <h2 id="h-rule">The rule</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Three small primes do it</h3>
+      <p>A 67s number is a power of two, plus 3. 5 divides every 4th one, starting at power 1. 7 divides every 3rd, starting at power 2. 13 divides one in every 12, starting at power 10. Each of those repeats for ever.</p>
+    </div>
+    <div class="fact">
+      <h3>Five slots are left</h3>
+      <p>4, 3 and 12 all go into 12. So on a register 12 wide, each of the three rules out whole columns. Seven columns go, and slots 0, 3, 4, 6 and 7 are left.</p>
+    </div>
+    <div class="fact">
+      <h3>Every known prime fits</h3>
+      <p id="fitNote"></p>
+    </div>
+    <div class="fact">
+      <h3>Why it changes after power 7</h3>
+      <p>Powers 1, 2, 3, 4, 6 and 7 all give primes. By then the lanes are running: power 8 gives 7 &times; 37, power 9 gives 5 &times; 103, power 10 gives 13 &times; 79 and power 11 gives 7 &times; 293. The next live slot is power 12, and it's prime.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-laps">
+  <h2 id="h-laps">The first eight laps</h2>
+  <p>Each row is one lap of 12 powers and each cell is one power. The second lap repeats the first almost exactly: 3, 4, 6, 7 and then 12, 15, 16, 18.</p>
+  <div class="seg" role="group" aria-label="Family for the register">
+    <button type="button" id="fam67" aria-pressed="true">The 67s</button>
+    <button type="button" id="fam97" aria-pressed="false">The 97s</button>
+  </div>
+  <p class="klegend" id="regKey"><span><i class="ksq prime"></i>prime</span><span><i class="ksq open"></i>live slot, not prime</span><span><i class="ksq dead"></i>dead slot</span></p>
+  <div class="tblwrap"><table class="reg" id="reg"></table></div>
+  <p class="readout" id="regOut" aria-live="polite">Touch a cell for the number and what divides it.</p>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">All 58 primes of the 67s on the register</h2>
+  <p>One row for each live slot. Each dot is a known prime, placed by its power. The powers run from 3 to 2,205,444, so the scale is stretched: each mark is 10 times the one before.</p>
+  <div class="chart" id="slots"><svg role="img" aria-label="The known primes of the 67s by register slot, placed along a log scale of the power"></svg></div>
+  <p class="readout" id="slotOut" aria-live="polite">Touch a dot for its power and lap.</p>
+  <div class="tblwrap"><table class="cmp" id="bySlot"></table></div>
+  <p class="muted small">The two missing from the table are powers 1 and 2. They give 5 and 7, the numbers that start two of the lanes.</p>
+</section>
+
+<section aria-labelledby="h-mirror">
+  <h2 id="h-mirror">The 97s are the same register, read backwards</h2>
+  <div class="tblwrap"><div class="ring" id="ring"></div></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Why</h3>
+      <p>A 97s number is 3 &times; 2<sup>n</sup> + 1. Divide it by 2<sup>n</sup> and you get 3 plus 2 to the minus n, which is a 67s number at power minus n. So a prime divides the 97s at power n exactly when it divides the 67s at power minus n. Every lane is the same lane run the other way.</p>
+    </div>
+    <div class="fact">
+      <h3>Checked on every lane under 3,000</h3>
+      <p id="mirrorNote"></p>
+    </div>
+    <div class="fact">
+      <h3>Where the two overlap</h3>
+      <p id="bothNote"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-cond">
+  <h2 id="h-cond">How far it condenses the list</h2>
+  <div class="tblwrap"><table class="cmp" id="cond"></table></div>
+  <p>No lane rule can finish the job. Lanes say where a prime can't be. Among the powers that are left, which ones turn out prime looks like chance, and the tests below find no pattern in it.</p>
+</section>
+
+<section aria-labelledby="h-no">
+  <h2 id="h-no">Ideas that didn't hold</h2>
+  <p>Each of these was a fair guess from looking at the first few primes. Each was tested on the known primes from power 8 on, against what the lanes alone would give.</p>
+  <div class="tblwrap"><table class="cmp" id="tests"></table></div>
+</section>
+
+<section aria-labelledby="h-next">
+  <h2 id="h-next">Could we find the next one?</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The next candidates</h3>
+      <p id="candNote"></p>
+    </div>
+    <div class="fact">
+      <h3>The odds for any one of them</h3>
+      <p id="oddsNote"></p>
+    </div>
+    <div class="fact">
+      <h3>How long one test takes</h3>
+      <p id="timeNote"></p>
+    </div>
+    <div class="fact">
+      <h3>Nobody says how far the search has gone</h3>
+      <p>The published list ends at power 2,205,444, found in August 2020 by Paul Bourdelais. It gives no search limit. Powers past it may already have been tested without a find.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/register12.py">tools/register12.py</a>. The known primes are the published lists, <a href="https://oeis.org/A057732">A057732</a> for the 67s and <a href="https://oeis.org/A002253">A002253</a> for the 97s. The large 67s are probable primes. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

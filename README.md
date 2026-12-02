@@ -76,6 +76,17 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   draft OEIS entry (`echo/oeis-draft.txt`, terms in `echo/b-file.txt`). Programs
   `tools/echo_scan.js`, `tools/echo_general.js`, `tools/echo_level_scan.js`,
   `tools/echo_census.py` and `tools/echo_oeis.py`.
+  Follow-ups on the same page: the no-echo numbers in other bases (`tools/echo_bases.py`),
+  overlaying two families by xor, and, or, plus and minus (`tools/echo_overlay.js`), whether
+  their primes line up (`tools/echo_primes.py`), and the families that echo most
+  (`tools/echo_loud.js`, bundled by `tools/echo_extra.py`).
+- **The Twelve-Slot Register** (`register/`): the powers of the 67s laid twelve to a
+  row. 5, 7 and 13 rule out seven of the twelve columns for ever, and every known prime
+  from power 3 on sits in the other five. The 97s' register is the same one read
+  backwards, checked for every prime under 3,000. Also the ideas that did not hold
+  (base 7, base 8, peaks and dips of the two-digit path) and what testing the next
+  candidates would take. Data from `tools/register12.py`. The search for mixes of
+  families that end like the 67s is `tools/ending_mix.py`.
 
 - **Six Rabbit Holes** (`holes/`): six attempts to find a rule for where primes fall
   in the families, each tested on fresh data. Programs `tools/hole1_forecast.py` to
