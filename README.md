@@ -62,7 +62,6 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   Also a test of formulas for the nth prime of each family (`tools/nth_67.py`): a
   geometric law fits roughly, drifts when used as a forecast, and the leftover
   passes three tests for pure chance.
-
   And a side-by-side of the two families: step sizes against distance from the fitted
   line (the 67s are smoother, the 97s sit closer), with both differences inside chance.
 - **Six Rabbit Holes** (`holes/`): six attempts to find a rule for where primes fall
