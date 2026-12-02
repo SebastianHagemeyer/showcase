@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gaps Between Primes, in Base 2 and Base 5</title>
+<meta name="description" content="The gaps between neighbouring primes up to ten million, written in base 2 and base 5, and the mark each small prime leaves on them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Gaps Between Primes</p>
+  <h1>The gaps between primes, <em>in base 2 and base 5</em></h1>
+  <p class="lede">Ten is 2 &times; 5, so if primes are a "2 and 5 thing" it ought to show in the gaps between them when those gaps are written in base 2 and base 5. Here are all the gaps up to ten million. The 2 and the 5 are both there. So are 3, 7, 11 and 13, each leaving exactly the same kind of mark.</p>
+</header>
+
+<section aria-labelledby="h-loop">
+  <h2 id="h-loop">First, the loop</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Yes: the 2s, 3s, 5s, 7s, 11s and 13s are just the primes</h3>
+      <p>The oldest way to find primes is to cross out the multiples of 2, then of 3, then of 5, and so on. The numbers you cross out with are the primes themselves. Nothing else is needed and nothing else works.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>That is the loop</h3>
+      <p>Cross out the multiples of 2. The first number left standing is 3, so 3 is prime, and now you cross out with 3. The first number left after that is 5, so you cross out with 5. Each prime you find becomes the tool for finding the next. To get the primes you already need the primes.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Why it matters</h3>
+      <p>Every pattern on this site that narrows down the primes is a piece of that loop: the 6n &plusmn; 1 wheel is the 2 and the 3, the 60-hour clock is five more small primes, a bigger wheel is a few more again. None of them steps outside the loop, which is why none of them ever finishes the job.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-first">
+  <h2 id="h-first">The gaps, written three ways</h2>
+  <p id="firstSay"></p>
+  <div class="tblwrap" style="max-height:26rem;overflow:auto">
+    <table class="cmp">
+      <thead><tr><th>Prime</th><th>Next prime</th><th>Gap</th><th>Gap in base 2</th><th>Gap in base 5</th></tr></thead>
+      <tbody id="firstRows"></tbody>
+    </table>
+  </div>
+  <div class="tool">
+    <h3>The gap at any number</h3>
+    <div class="row">
+      <label class="ctl" for="gN">Start at</label>
+      <input class="inp binp" id="gN" type="number" min="2" max="1000000000" value="1000" inputmode="numeric">
+    </div>
+    <p class="readout" id="gOut" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-two">
+  <h2 id="h-two">In base 2</h2>
+  <div class="tblwrap">
+    <table class="cmp three">
+      <thead><tr><th>The gap ends in</th><th>Share of all gaps</th><th>If it were a coin toss</th></tr></thead>
+      <tbody id="twoRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Every gap after the first ends in 0</h3>
+      <p>Past 2, every prime is odd, so the gap between two of them is even. In base 2 an even number ends in 0. That is the whole of what the 2 does: it forces one zero on the end.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>A single zero is a little too common</h3>
+      <p id="twoSay"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-five">
+  <h2 id="h-five">In base 5</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Last base 5 digit of the gap</th><th>Share of all gaps</th><th>The smallest gaps of that kind</th></tr></thead>
+      <tbody id="fiveRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Ending in 0 is the rarest, not the commonest</h3>
+      <p id="fiveSay"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>But it is catching up</h3>
+      <p id="fiveDrift"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-marks">
+  <h2 id="h-marks">The mark every prime leaves</h2>
+  <p>Here are the commonest gaps. The bars are uneven, but the unevenness has a rule: a gap that is a multiple of 3 turns up twice as often as its neighbours, a multiple of 5 one and a third times as often, a multiple of 7 one and a fifth. Divide each count by its boost and what is left falls away smoothly.</p>
+  <p class="klegend"><span><i class="ksw o"></i>multiple of 3</span><span><i class="ksw v"></i>multiple of 5 but not 3</span><span><i class="ksw g"></i>neither</span></p>
+  <div class="tblwrap" style="max-height:34rem;overflow:auto">
+    <table class="cmp">
+      <thead><tr><th>Gap</th><th>Base 2</th><th>Base 5</th><th>How many</th><th></th><th>Boost</th><th>Count &divide; boost</th></tr></thead>
+      <tbody id="markRows"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The rule for the boost</h3>
+      <p>For a prime p the boost is p &minus; 1 divided by p &minus; 2. So 3 gives 2, 5 gives 4/3, 7 gives 6/5, 11 gives 10/9. It comes from the loop: a gap that is a multiple of p can never push the next number onto a multiple of p, so p never gets to veto it.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>3 is the loudest, not 5</h3>
+      <p id="markSay"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-25">
+  <h2 id="h-25">So is it a 2 and 5 thing?</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>In the digits, yes</h3>
+      <p id="digSay"></p>
+    </div>
+    <div class="fact">
+      <h3>In the primes themselves, no more than any other prime</h3>
+      <p>The 2 makes every gap even. The 5 makes gaps that are multiples of 5 a third more common than they'd otherwise be. But 3 does the same thing more strongly, and 7, 11 and 13 do it more weakly. 2 and 5 only look special because they are the two primes ten is made of.</p>
+    </div>
+    <div class="fact">
+      <h3>The 0101s hold only 5, and the 1010s only 2</h3>
+      <p>That is true and it has a plain cause. Every 1010 number is even, so 2 is the only one that can be prime. Every 0101 number past 5 splits into two smaller factors, which is <a href="../proofs/">proved</a>. That the two survivors are 2 and 5 is a neat accident: in binary they are 10 and 101, the two shortest numbers of each pattern.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">All 664,578 gaps between the primes up to 10,000,000, counted by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/gaps.py">tools/gaps.py</a>. The tool works out its answer in your browser.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -68,6 +68,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   formula to plug into its power for every candidate the clock allows, a plot of the
   candidates lap by lap, and how the list thins as more small primes are used.
 
+- **The Gaps Between Primes** (`gaps/`): the 664,578 gaps between primes up to ten million,
+  written in base 2 and base 5: trailing zeros, last base 5 digit, and the boost each small
+  prime gives to gaps that are its multiples. Also why the sieve is a loop. Data from
+  `tools/gaps.py`.
+
 - **The 67s and 97s on the Wheel** (`wheel/`): a small rabbit hole from one fact (every 67s
   number is 6n +- 1 alternately, every 97s number is 6n + 1): which n they use, how rich the
   wheel makes them, which side the 67s primes fall on, twins, back-to-back primes and prime n.
