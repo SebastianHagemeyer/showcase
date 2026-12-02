@@ -183,7 +183,7 @@ seg("data-odds",drawOdds);drawOdds("67s");
     if(!(n>=1)||n>3e7){out.textContent="Pick n from 1 to 30,000,000.";return;}
     const x=plugX(F,n),hit=D[cur].rows.find(r=>r.k===x),q=sieve(F,x,1)[0];
     const val=x<=160?(BigInt(F.A)*(1n<<BigInt(x))+BigInt(F.C)).toLocaleString("en-US"):"a number with "+fmt(Math.floor(x*Math.LOG10E*Math.LN2+Math.log10(F.A))+1)+" digits";
-    fill(out,"n = "+fmt(n)+" gives x = "+fmt(x)+". Then ",fx(cur,fmt(x))," is "+val+". "+(hit?"It's a known prime, number "+hit.n+" in the list.":q?"It gets past the clock but divides by "+fmt(q)+", so it isn't prime.":x<F.last?"No prime under 100,000 divides it, but it isn't in the published list of primes.":"No prime under 100,000 divides it. Still possible."));
+    fill(out,"n = "+fmt(n)+" gives x = "+fmt(x)+". Then ",fx(cur,fmt(x))," is "+val+". "+(hit?"It's a known prime, number "+hit.n+" in the list.":q?"It gets past the clock but divides by "+fmt(q)+", so it isn't prime.":x<F.last?"It isn't prime. It has no factor under 100,000, but the published list is complete up to its last entry and this power isn't in it, so it was tested and failed.":"It isn't ruled out: no prime under 100,000 divides it. About 1 in "+fmt(Math.round(x*F.depth.find(d=>d.limit===LIM).share/PT.rate/1000)*1000)+" powers like this is prime."));
   }
   // smallest prime under 100,000 dividing each number in the window (0 if none)
   function sieve(F,s,len){
@@ -198,6 +198,7 @@ seg("data-odds",drawOdds);drawOdds("67s");
   function drawGrid(){
     const F=PT[cur],live=F.live60,rows=20,known=new Map(D[cur].rows.map(r=>[r.k,r.n])),div=sieve(F,start,rows*60);
     const W=560,L=104,cw=(W-L-2)/live.length,rh=21,TP=24,H=TP+rows*rh+4;
+    const s5=F.depth.find(d=>d.limit===LIM).share,oneIn=k=>Math.round(k*s5/PT.rate/1000)*1000;
     const old=wrap.querySelector("svg");if(old)old.remove();tip.hidden=true;
     const svg=E("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"The powers from "+fmt(start)+" to "+fmt(start+rows*60-1)+" of the "+cur+" on the live hours of the clock, marked as ruled out, still possible or a known prime"});
     live.forEach((h,c)=>{const tx=E("text",{class:"axis sm",x:L+c*cw+cw/2-1,y:TP-8,"text-anchor":"middle"},svg);tx.textContent=h;});
@@ -209,8 +210,8 @@ seg("data-odds",drawOdds);drawOdds("67s");
         const q=div[k-start],n=known.get(k);let cls,say;
         if(n){cls="prime";say="A known prime, number "+n+" in the list.";primes++;alive++;}
         else if(q){cls="dead";say="The number divides by "+fmt(q)+", so it can't be prime.";}
-        else if(k<F.last){cls="hollow";say="No prime under 100,000 divides the number, but it isn't in the published list of primes.";alive++;}
-        else{cls="open";say="No prime under 100,000 divides the number. Still possible.";alive++;open++;}
+        else if(k<F.last){cls="hollow";say="Not prime. It has no factor under 100,000, but the published list is complete up to its last entry and this power isn't in it, so it was tested and failed.";alive++;}
+        else{cls="open";say="Not ruled out: no prime under 100,000 divides the number. That isn't the same as likely. About 1 in "+fmt(oneIn(k))+" powers like this is prime.";alive++;open++;}
         const rc=E("rect",{class:"cell "+cls,x:L+c*cw+(cls==="hollow"||cls==="prime"?1:0),y:TP+r*rh+(cls==="hollow"||cls==="prime"?1:0),width:cw-3-(cls==="hollow"||cls==="prime"?2:0),height:rh-3-(cls==="hollow"||cls==="prime"?2:0),rx:3},svg);
         const show=()=>{tip.textContent="";const b=document.createElement("b");b.textContent="Power "+fmt(k);tip.appendChild(b);tip.appendChild(document.createElement("br"));tip.appendChild(document.createTextNode(say));
           tip.hidden=false;const bw=wrap.clientWidth,sx=bw/W,left=Math.min(Math.max((L+c*cw)*sx-90,0),bw-200);tip.style.left=left+"px";tip.style.top=((TP+(r+1)*rh)*sx+6)+"px";};
@@ -219,7 +220,7 @@ seg("data-odds",drawOdds);drawOdds("67s");
     }
     wrap.appendChild(svg);
     const hid=D[cur].rows.filter(r=>r.k>=start&&r.k<start+rows*60&&!live.includes(r.k%60)).map(r=>r.k);
-    $("#potSay").textContent="Powers "+fmt(Math.max(start,1))+" to "+fmt(start+rows*60-1)+". "+fmt(rows*live.length-(start===0?1:0))+" of them are on live hours and "+alive+" of those get past every prime under 100,000. "+(primes?primes+(primes===1?" is a known prime":" are known primes"):"None is a known prime")+(start+rows*60>F.last?", and "+open+(open===1?" is":" are")+" past the last known prime and still open":"")+"."+(hid.length?" The powers "+list(hid.map(fmt))+" are prime too. Their numbers are the small primes themselves, on hours that are dead for every later lap, so they aren't drawn.":"");
+    $("#potSay").textContent="Powers "+fmt(Math.max(start,1))+" to "+fmt(start+rows*60-1)+". "+fmt(rows*live.length-(start===0?1:0))+" of them are on live hours and "+alive+" of those get past every prime under 100,000. "+(primes?primes+(primes===1?" is a known prime":" are known primes"):"None is a known prime")+(start+rows*60>F.last?", and "+open+(open===1?" is":" are")+" past the last known prime and not ruled out. Each of those has about a 1 in "+fmt(oneIn(start+rows*30))+" chance of being prime, so a picture this size most likely holds none":"")+"."+(hid.length?" The powers "+list(hid.map(fmt))+" are prime too. Their numbers are the small primes themselves, on hours that are dead for every later lap, so they aren't drawn.":"");
   }
   function go(s){start=Math.min(Math.max(Math.floor((Number(s)||0)/60)*60,0),99998760);inp.value=start;drawGrid();}
   function drawPot(name){

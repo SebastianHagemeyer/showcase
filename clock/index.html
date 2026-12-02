@@ -226,10 +226,10 @@
       <button type="button" class="chip" id="potLast">Round the last known prime</button>
     </div>
   </div>
-  <p class="klegend"><span><i class="ksq dead"></i>ruled out by a small prime</span><span><i class="ksq hollow"></i>passed the small primes, but not prime</span><span><i class="ksq open"></i>still possible</span><span><i class="ksq prime"></i>a known prime</span></p>
+  <p class="klegend"><span><i class="ksq dead"></i>ruled out by a small prime</span><span><i class="ksq hollow"></i>passed the small primes, but not prime</span><span><i class="ksq open"></i>not ruled out yet</span><span><i class="ksq prime"></i>a known prime</span></p>
   <div class="chartwrap" id="potChart"><div class="tip" id="potTip" hidden></div></div>
   <p class="readout" id="potSay" aria-live="polite"></p>
-  <p class="muted small">Touch a cell for its power. "Still possible" means no small prime rules it out and it lies past the end of the published list. The list doesn't say how far past its last prime anyone has searched, so some of those may already have been tested.</p>
+  <p class="muted small">Touch a cell for its power. A green cell is not a prime waiting to be found. It only means no small prime rules it out and it lies past the end of the published list. Nearly all of them will fail the full test. The list doesn't say how far past its last prime anyone has searched, so some may already have been tested.</p>
   <h3>How the list thins as more small primes are used</h3>
   <div class="tblwrap">
     <table class="cmp">
