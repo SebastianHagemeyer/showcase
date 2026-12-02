@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Six Rabbit Holes</title>
-<meta name="description" content="Six attempts to find a reliable rule for where primes fall in the families, each one tested on data it wasn't built from.">
+<title>Seven Rabbit Holes</title>
+<meta name="description" content="Seven attempts to find a reliable rule for where primes fall in the families, each one tested on data it wasn't built from.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -14,9 +14,9 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow"><a href="../">&larr; All projects</a> / Six Rabbit Holes</p>
-  <h1>Hunting for a rule, <em>six ways</em></h1>
-  <p class="lede">Six different attempts to find an equation or rule that says where primes turn up in a family. Each rule was built on one set of numbers and then tested on numbers it had never seen, because a rule that only fits the data it came from isn't a rule.</p>
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Seven Rabbit Holes</p>
+  <h1>Hunting for a rule, <em>seven ways</em></h1>
+  <p class="lede">Seven different attempts to find an equation or rule that says where primes turn up in a family. Each rule was built on one set of numbers and then tested on numbers it had never seen, because a rule that only fits the data it came from isn't a rule.</p>
 </header>
 
 <section aria-labelledby="h-sum">
@@ -31,6 +31,7 @@
         <tr><th><a href="#h4">4. Guessing the next prime from this one's endings</a></th><td>Knowing the last digit in several bases at once names the exact next prime about a quarter of the time</td><td>Yes, but the edge shrinks as primes get bigger.</td></tr>
         <tr><th><a href="#h5">5. A family that picks its own bits</a></th><td>A prime every 10 rows or so, for as long as you like, with a formula for how often</td><td>Yes. It works by searching, not by predicting.</td></tr>
         <tr><th><a href="#h6">6. What the 67s and 97s share</a></th><td>They are each other read backwards, and the 97s' clock is the 67s' clock run in reverse</td><td>Exact. It explains why they're twins, not where their primes are.</td></tr>
+        <tr><th><a href="#h7">7. The families whose gaps don't come out round</a></th><td>The awkward gaps (3.33, 0.67, 0.13) are exact thirds, set by the length of the block. Most families have them</td><td>The fractions are exact. Those families land on primes exactly as often as the round ones.</td></tr>
       </tbody>
     </table>
   </div>
@@ -187,8 +188,41 @@
   <p class="verdict">What they have in common is nearly everything: same shape mirrored, same clock mirrored, same odds. What they don't share is which hours are live, and those differences are fully decided by five small primes. Neither that nor their mirror symmetry gives a way to produce the next prime of either one.</p>
 </section>
 
+<section aria-labelledby="h7">
+  <h2 id="h7">7. The families whose gaps don't come out round</h2>
+  <p>On the echo pages some families fade in round numbers: 10, then 2, then 0.4. Others, like the families of 4, 5 and 6, fade in 3.33, 0.67, 0.13. The hunch was that those awkward numbers are rounded, that the rounding hides something, and that the behaviour of the families, perhaps even of their primes, lives in what's hidden. Written as fractions, nothing should be lost however far the pattern is extended.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>They are thirds, not rounding</h3>
+      <p>3.33 is 10/3. Then 2/3, then 2/15, then 2/75, each a fifth of the last. The tallies are whole-number counts over one whole loop, so nothing is rounded until it's printed. The decimals never end because there is a 3 underneath. The echo pages now print the fractions.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The 3 is the length of the block</h3>
+      <p>An echo's size moves in steps of 25 points divided by the length of the block. 4, 5 and 6 are 100, 101 and 110: every three-bit number that isn't all ones. A block of 3, 6, 9 or 12 bits puts a 3 under the fraction. 7 bits puts a 7 there and 11 bits an 11.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>So most families are like this</h3>
+      <p>Of the 24 starting sizes found in families up to 4,095, 15 are decimals that never end. 3,378 of the 4,015 families have a block length that gives them. The round ones are the minority: blocks of 2, 4, 5, 8 or 10 bits.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>They land on primes like everyone else</h3>
+      <p>Counting primes in rows 13 to 60 of every family, the unround group found 0.94 of the plain forecast and the round group 0.92. On fresh rows, 61 to 110, it was 0.97 against 0.93. Both sit where a family with no special help should.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The one real link to the 67s</h3>
+      <p>The family of 6 is 110, and that is the lane of 7: it rules out every third power of the 67s. So the 3 in these gaps and the 3 in the 67s' register are the same 3. But a lane only rules powers out, and this one is already in the sieve.</p>
+    </div>
+  </div>
+  <p class="verdict">The fractions are the right way to write these sizes, and they are exact for ever: 10/3, 2/3, 2/15 and on. What they describe is how a family's digits lean, which is set by the length of its block. They don't pick out a special few families, and they don't change how often a family lands on a prime. The same wall as the other six holes, reached from the echo side.</p>
+</section>
+
 <footer>
-  <p class="muted small">Programs: hole1_forecast.py to hole6_mirror.py in the tools folder of the site's code, each with its results beside it. Primes past a trillion are probable primes. The published lists of the 67s and 97s primes come from the sequence database (A057732 and A002253); the forecasts assume those lists have no gaps.</p>
+  <p class="muted small">Programs: hole1_forecast.py to hole7_thirds.py in the tools folder of the site's code, each with its results beside it. Primes past a trillion are probable primes. The published lists of the 67s and 97s primes come from the sequence database (A057732 and A002253); the forecasts assume those lists have no gaps.</p>
 </footer>
 
 </div>

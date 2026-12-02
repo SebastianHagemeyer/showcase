@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visualising the Echo</title>
+<meta name="description" content="What a digit echo looks like: one small chart for each place of the number, the fade from place to place, and two echoes that cancel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Visualising the Echo</p>
+  <h1>What an echo <em>looks like</em></h1>
+  <p class="lede">Send a number's bits on repeat, write each row as an ordinary number, and count how often each digit turns up in each place. If the counts are lopsided in the last digit, they're lopsided again in the next place, about five times fainter, and again in the one after. That fading copy is the echo. This page draws it.</p>
+</header>
+
+<section aria-labelledby="h-see">
+  <h2 id="h-see">One family, place by place</h2>
+  <p>Each small chart is one place of the number: the last digit, the one before it, and so on. A bar shows how often that digit lands there. The dashed line is level, 10% for every digit.</p>
+  <div class="pick">
+    <label for="num">Number<input id="num" type="number" min="1" max="1048575" step="1" value="11" inputmode="numeric"></label>
+    <div class="chips" id="chips" role="group" aria-label="Families to try"></div>
+  </div>
+  <p class="readout" id="famOut" aria-live="polite"></p>
+  <div class="seg" role="group" aria-label="Scale for the small charts">
+    <button type="button" id="mSame" aria-pressed="true">Same scale</button>
+    <button type="button" id="mZoom" aria-pressed="false">Turn each place up 5 times</button>
+  </div>
+  <p class="klegend"><span><i class="kbar"></i>share of each digit</span><span><i class="kdash"></i>level</span></p>
+  <div class="multi" id="multi"></div>
+  <p class="readout" id="barOut" aria-live="polite">Touch a bar for its share.</p>
+  <p class="muted small" id="zoomNote"></p>
+</section>
+
+<section aria-labelledby="h-fade">
+  <h2 id="h-fade">The fade</h2>
+  <p>How far each place is from level: the gap between its most common digit and its least common one. Each line on the scale is 10 times smaller than the one above, so a steady fade is a straight line.</p>
+  <p class="klegend"><span><i class="kline"></i>this family</span><span><i class="kguide"></i>5 times fainter each place</span><span><i class="kopen"></i>exactly level</span></p>
+  <div class="chart" id="fade"><svg role="img" aria-label="The gap between the most and least common digit at each place, on a log scale"></svg></div>
+  <p class="muted small" id="fadeNote"></p>
+</section>
+
+<section aria-labelledby="h-cancel">
+  <h2 id="h-cancel">Two echoes that cancel</h2>
+  <p>The register for the 67s is built from two lanes. 5 rules out one power in every four, which as bits is 1011. 7 rules out one in every three, which is 110. Each of those echoes on its own. Lay one over the other, keeping a 1 only where both have one, and the echo is gone.</p>
+  <div class="rows" id="cancel"></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>What cancels is the balance of 1s and 0s</h3>
+      <p>A row ends in an odd digit exactly when its last bit is a 1. So the share of odd last digits is the share of 1s in the block: three quarters for the lane of 5, two thirds for the lane of 7. Together they leave exactly half the slots alive, so odd and even split evenly.</p>
+    </div>
+    <div class="fact">
+      <h3>It isn't two echoes adding up to nothing</h3>
+      <p>The combined block is a new family with its own tally, not the two tallies added. It comes out level because it is half 1s and 12 bits long, the case the <a href="../echo/">no-echo rule</a> picks out. Its number is 2,482.</p>
+    </div>
+    <div class="fact">
+      <h3>One more lane and it's back</h3>
+      <p>13 rules out one more slot in every twelve. That leaves five 1s where there were six, the balance is gone, and every place is lopsided again.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-666">
+  <h2 id="h-666">An echo you can predict: 666</h2>
+  <p>666 in binary is 1010011010. Sent on repeat, its last two digits are a jumble. From the third place on, the echo follows a formula exactly: every even digit gets the same share, every odd digit gets the same smaller share, and the gap between them is 100 divided by 5, once for each place after the first.</p>
+  <p class="readout">gap at place k = 100 &divide; 5<sup>k &minus; 1</sup> &nbsp; so 4, then 0.8, then 0.16, then 0.032 ...</p>
+  <div class="tblwrap"><table class="cmp" id="t666"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Why it can be predicted</h3>
+      <p>Each row is the one before it, doubled. Double a number by hand and a digit comes out even unless a carry arrives, and a carry arrives exactly when the digit to its right was 5 or more. So the share of even digits in one place is the share of 0 to 4 in the place before it.</p>
+    </div>
+    <div class="fact">
+      <h3>Why it shrinks by 5</h3>
+      <p>0 to 4 holds three even digits and two odd ones. If a place leans 10 points toward even, its 0 to 4 share leans only 2 points, and that becomes the next place's lean. A fifth each time, for ever, never reaching zero.</p>
+    </div>
+    <div class="fact">
+      <h3>Where it starts</h3>
+      <p id="start666"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Every share here is counted in your browser over one whole loop of the family's last five digits, so it is exact. Gaps are written as fractions for that reason: 10/3 is the real figure, and 3.33 is only how it prints. The rule for which families have no echo is on <a href="../echo/">The Ones That Don't Echo</a>, and the lanes are on <a href="../register/">The Twelve-Slot Register</a>.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

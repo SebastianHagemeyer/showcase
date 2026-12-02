@@ -95,6 +95,16 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   And about fifty tests for a link between these families and the primes
   (`tools/echo_vs_primes.py`, `tools/echo_bits_primes.py`, `tools/echo_shift_recheck.py`,
   bundled by `tools/echo_secret.py`): none found.
+- **Every Echo Is Two Numbers** (`echo-fade/`): a census of every family up to 4,095.
+  All 3,262 that echo for ever fade by exactly 5 per place once they settle, so each
+  echo is fixed by the place where it settles and its lean there. Only 24 starting
+  sizes turn up, always a whole number of steps of 25 points over the block length,
+  and families with the same two numbers have identical tallies from there on. Data
+  from `tools/echo_fade.js`.
+- **Visualising the Echo** (`echo-view/`): the echo drawn. One small chart for each
+  decimal place of any family, a switch that turns each place up 5 times so the fading
+  copy can be followed inward, the gap from place to place on a log scale, and the
+  lanes of 5 and 7 echoing apart and cancelling together. Counted in the browser.
 - **The Twelve-Slot Register** (`register/`): the powers of the 67s laid twelve to a
   row. 5, 7 and 13 rule out seven of the twelve columns for ever, and every known prime
   from power 3 on sits in the other five. The 97s' register is the same one read
@@ -103,9 +113,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   candidates would take. Data from `tools/register12.py`. The search for mixes of
   families that end like the 67s is `tools/ending_mix.py`.
 
-- **Six Rabbit Holes** (`holes/`): six attempts to find a rule for where primes fall
+- **Seven Rabbit Holes** (`holes/`): seven attempts to find a rule for where primes fall
   in the families, each tested on fresh data. Programs `tools/hole1_forecast.py` to
-  `tools/hole6_mirror.py`; `tools/holes_build.py` gathers their results for the page.
+  `tools/hole7_thirds.py`; `tools/holes_build.py` gathers the first six holes' results for the page.
 
 - **Bases 0, 1, 2 and 8** (`bases/`): tally marks, binary and base 8. A tally read
   in base 4 is the 0101 family, the families counted in base 8, and which base 8

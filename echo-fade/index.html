@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every Echo Is Two Numbers</title>
+<meta name="description" content="Once an echo settles, each place is exactly a fifth as lopsided as the one before. So every echo is fixed by two numbers: where it settles and how far it leans there.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Every Echo Is Two Numbers</p>
+  <h1>Every echo is <em>two numbers</em></h1>
+  <p class="lede">An echo looks complicated: a different lopsided tally in every place, for ever. It isn't. Once it settles, each place is exactly a fifth as lopsided as the one before. So the whole echo is fixed by two numbers: the place where it settles, and how far it leans there.</p>
+  <p class="form">lean at place k = starting lean &divide; 5<sup>k &minus; start</sup></p>
+</header>
+
+<section aria-labelledby="h-law">
+  <h2 id="h-law">The law</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>What the lean is</h3>
+      <p>The share of even digits in a place, minus half. Once a place has settled, its five even digits share equally and so do its five odd ones, so the lean says everything about it: each even digit gets 10% plus a fifth of the lean, and each odd digit 10% minus the same.</p>
+    </div>
+    <div class="fact">
+      <h3>Checked on every family</h3>
+      <p id="lawNote"></p>
+    </div>
+    <div class="fact">
+      <h3>What was known, and what's new</h3>
+      <p><a href="../echo/">The Ones That Don't Echo</a> shows why a lean passes on at a fifth of its size. This page is the count: where each echo starts, how few sizes it comes in, and which families share one.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-look">
+  <h2 id="h-look">Look one up</h2>
+  <p>Type a number. Its bits, sent on repeat, make a family. Here are that family's two numbers, and the gap at each place counted against the gap the law gives.</p>
+  <div class="pick">
+    <label for="num">Number<input id="num" type="number" min="1" max="1048575" step="1" value="666" inputmode="numeric"></label>
+    <div class="chips" id="chips" role="group" aria-label="Families to try"></div>
+  </div>
+  <p class="readout" id="famOut" aria-live="polite"></p>
+  <div class="tblwrap"><table class="cmp" id="look"></table></div>
+  <p class="muted small">The gap is the most common digit's share minus the least common's, in percentage points. Sizes are written as exact fractions, with the rounded decimal in brackets only for reading: 10/3 is the figure, 3.3333 is how it prints. To see the bars themselves, use <a href="../echo-view/">Visualising the Echo</a>.</p>
+</section>
+
+<section aria-labelledby="h-start">
+  <h2 id="h-start">Where an echo starts</h2>
+  <p id="startLede"></p>
+  <div class="chart" id="cStart"><svg role="img" aria-label="How many echoing families settle at each place"></svg></div>
+  <p class="readout" id="startOut" aria-live="polite">Touch a bar for its count.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Starting at the last digit takes a block of 4, 8 or 12 bits</h3>
+      <p id="fourNote"></p>
+    </div>
+    <div class="fact">
+      <h3>Numbers full of 5s settle last</h3>
+      <p id="lateNote"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-loud">
+  <h2 id="h-loud">How loud it starts</h2>
+  <p id="loudLede"></p>
+  <div class="chart" id="cSize"><svg role="img" aria-label="How many echoing families start at each size of lean"></svg></div>
+  <p class="readout" id="sizeOut" aria-live="polite">Touch a bar for the size and some of its families.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>The sizes come in steps</h3>
+      <p id="stepNote"></p>
+    </div>
+    <div class="fact">
+      <h3>At the last digit it's just the bits</h3>
+      <p id="bitNote"></p>
+    </div>
+    <div class="fact">
+      <h3>The loudest</h3>
+      <p id="maxNote"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-twins">
+  <h2 id="h-twins">Twins</h2>
+  <p id="twinLede"></p>
+  <div class="tblwrap"><table class="cmp" id="twins"></table></div>
+</section>
+
+<section aria-labelledby="h-stop">
+  <h2 id="h-stop">The ones that stop</h2>
+  <p>A lean of exactly zero has nothing to pass on. These families are lopsided for a place or a few and then level for good.</p>
+  <div class="tblwrap"><table class="cmp" id="stops"></table></div>
+</section>
+
+<footer>
+  <p class="muted small">Counted by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/echo_fade.js">tools/echo_fade.js</a>: every family up to 4,095, tallied over one whole loop of its last six digits, so the shares are exact. A family whose block is a shorter block repeated is counted once. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
