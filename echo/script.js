@@ -173,3 +173,41 @@ Object.keys(bb).forEach(b=>box.appendChild(row([b,fmt(bb[b][0]),fmt(bb[b][1])]))
 const note=$("#loNote");note.textContent="Counted exactly with the general rule, and it agrees with the six-place brute-force count up to 16,383 ("+fmt(Z.check_16383.this_method)+" both ways). The full list: ";
 const a=document.createElement("a");a.href="last-digit-only.txt";a.textContent="last-digit-only.txt";note.appendChild(a);note.appendChild(document.createTextNode("."));
 })();
+
+// ---- are these families the secret to the primes? ----
+(function(){
+"use strict";
+const Q=window.SECRET;if(!Q)return;
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("en-US");
+function row(cells){const tr=document.createElement("tr");cells.forEach((c,i)=>{const e=document.createElement(i===0?"th":"td");e.textContent=c;tr.appendChild(e);});return tr;}
+const pct=(a,b,d)=>(a/b*100).toFixed(d==null?1:d)+"%";
+const verdict=z=>Math.abs(z)<2?"within luck":"stands out";
+const box=$("#sRows"),pr=Q.prime_rate,fb=Q.family_big,ba=Q.balanced["16"],ne=Q.nearest,ro=Q.rotations,pw=Q.powers,rc=Q.recheck;
+const add=(what,found,chance,v)=>box.appendChild(row([what,found,chance,v]));
+add("\"Last digit only\" numbers that are prime",fmt(pr.S.primes)+" of "+fmt(pr.S.could_be_prime),fmt(Math.round(pr.S.expected)),verdict(pr.S.z));
+add("No-echo numbers that are prime",fmt(pr.N.primes)+" of "+fmt(pr.N.could_be_prime),fmt(Math.round(pr.N.expected)),verdict(pr.N.z));
+add("Primes sitting 1, 2, 4 or 6 away from a member",Q.neighbours.comparisons+" comparisons, "+(Q.neighbours.beyond_2||"none")+" unusual","about 1 unusual one by luck",Q.neighbours.beyond_2?"stands out":"within luck");
+add("Primes inside the families of \"last digit only\" numbers",fmt(fb.S.primes),fmt(Math.round(fb.S.forecast*fb.other.ratio)),verdict(fb.S.z_vs_other));
+add("Primes inside the families of no-echo numbers",fmt(fb.N.primes),fmt(Math.round(fb.N.forecast*fb.other.ratio)),verdict(fb.N.z_vs_other));
+add("Primes of two no-echo families landing on the same row",String(Q.aligned.observed),Q.aligned.expected.toFixed(1),"within luck");
+add("16-bit primes with exactly half their bits ones",pct(ba.primes_balanced,ba.primes),pct(ba.others_balanced,ba.others),verdict(ba.z));
+add("Bits to change to reach the nearest no-echo number (16-bit primes)",ne.N_16.primes_mean.toFixed(2),ne.N_16.others_mean.toFixed(2),verdict(ne.N_16.z));
+add("14-bit primes with a rotation that is \"last digit only\"",pct(ro.S_14.primes_hit,ro.S_14.primes),pct(ro.S_14.others_hit,ro.S_14.others),verdict(ro.S_14.z));
+add("Prime powers of the 67s that are no-echo numbers",pw["67s"].N.hits+" of "+pw["67s"].powers,pw["67s"].N.expected.toFixed(1),pw["67s"].N.chance_of_at_least>0.05?"within luck":"stands out");
+add("Prime powers of the 97s that are no-echo numbers",pw["97s"].N.hits+" of "+pw["97s"].powers,pw["97s"].N.expected.toFixed(1),pw["97s"].N.chance_of_at_least>0.05?"within luck":"stands out");
+$("#sLede").textContent="I looked for a link about fifty different ways and found none. The "+fmt(Q.S)+" \"last digit only\" numbers and the "+fmt(Q.N)+" no-echo numbers below "+fmt(Q.top+1)+" are prime as often as other numbers their size, primes don't cluster beside them, their families hold the usual number of primes, and the bits of the primes show no leaning toward them.";
+$("#sNote").textContent="\"What chance gives\" always comes from a matched group: numbers of the same size with no factor of 2, 3 or 5, or for the family rows a matched set of "+fmt(fb.other.families)+" other families. The family rows are rows 40 to 600 of "+fmt(fb.S.families)+" and "+fmt(fb.N.families)+" families.";
+const po=Q.profile_off;
+$("#sBits").textContent="Take every 16-bit prime and ask how often each bit is a 1. Apart from the first and last, which must be 1, every position comes out between "+((0.5-po.primes)*100).toFixed(1)+"% and "+((0.5+po.primes)*100).toFixed(1)+"%. The families are nothing like that. A no-echo number has a 1 in each position about "+(Q.profile16.N[1]*100).toFixed(0)+"% of the time, by rule, and the \"last digit only\" numbers swing as far as "+(po.S*100).toFixed(1)+" points from half. There is no shape in the primes' bits for a family to match.";
+const sh=Q.shifts,h=sh["half: (p - 1) / 2 | S"],dd=sh["double and add one: 2p + 1 | S"];
+$("#sShift").textContent="Changing bits: a 16-bit prime is "+ne.N_16.primes_mean.toFixed(2)+" bits away from the nearest no-echo number on average, and other numbers its size are "+ne.N_16.others_mean.toFixed(2)+". Rotating the bits: "+pct(ro.S_14.primes_hit,ro.S_14.primes)+" of 14-bit primes have a rotation that is \"last digit only\", against "+pct(ro.S_14.others_hit,ro.S_14.others)+" of the others. Shifting right, which is halving: (p − 1) / 2 is \"last digit only\" for "+pct(h.primes_hit,h.primes)+" of primes and "+pct(h.others_hit,h.others)+" of the others. Shifting left and adding one: "+pct(dd.primes_hit,dd.primes)+" against "+pct(dd.others_hit,dd.others)+".";
+const r1=rc["half: (p - 1) / 2 in N"],r2=rc["double: 2p in S"],s1=sh["half: (p - 1) / 2 | N"],s2=sh["double: 2p | S"];
+$("#sRecheck").textContent="With fifty comparisons, two or three will look striking by luck alone, and two did. For primes below 32,768, half of the prime less one was a no-echo number "+pct(s1.primes_hit,s1.primes,2)+" of the time against "+pct(s1.others_hit,s1.others,2)+" for the others, and twice the prime was \"last digit only\" "+pct(s2.primes_hit,s2.primes,2)+" against "+pct(s2.others_hit,s2.others,2)+". So I asked the same two questions of bigger primes the first run never touched. On "+fmt(r1.primes)+" fresh primes the first came out "+pct(r1.primes_hit,r1.primes,2)+" against "+pct(r1.others_hit,r1.others,2)+", and on "+fmt(r2.primes)+" the second came out "+pct(r2.primes_hit,r2.primes,2)+" against "+pct(r2.others_hit,r2.others,2)+". The shares are higher there only because members are commoner at those sizes. What matters is the gap between each pair, and both gaps shrank to within luck.";
+const r3=Q.residues["3"],r9=Q.residues["9"];
+$("#sBases").textContent="Primes are fussy about last digits in every base: none past 3 is a multiple of 3, so in base 3 they never end in 0, their digital root is never 3, 6 or 9, in base 8 they end only in 1, 3, 5 or 7, and in base 10 only in 1, 3, 7 or 9. The families aren't fussy at all. "+(r3.S[0]*100).toFixed(0)+"% of the \"last digit only\" numbers and "+(r3.N[0]*100).toFixed(0)+"% of the no-echo numbers are multiples of 3, they use every digital root, and every last digit in base 8. Their one restriction is that no-echo numbers below 65,536 are never multiples of 5.";
+const rn=Q.running.find(r=>r.below===16384),g=Q.gaps;
+$("#sGrow").textContent="The count of primes rises smoothly: about twice as many at each extra bit. The families jump about, but the jumps follow the length of the number, which the rule explains: no-echo numbers need a length that is a multiple of 4, and \"last digit only\" numbers nearly vanish at lengths of 10 and 15. Their spacing is also far lumpier than the primes'. Among 16-bit numbers the gaps between neighbours vary "+g.S.cv.toFixed(1)+" and "+g.N.cv.toFixed(1)+" times their average for the two families, against "+g.primes.cv.toFixed(1)+" for the primes. One coincidence: below 16,384 there are "+fmt(rn.S)+" \"last digit only\" numbers and "+fmt(rn.primes)+" primes. At every other size the two counts are far apart.";
+$("#sFam").textContent="The family proved to go on for ever, 2 to the power m plus 1 with m leaving 1 when divided by 4, has an odd m. Any number of that shape is a multiple of 3, so not one of them is prime ("+Q.family_2m1.multiples_of_3+" of the first "+Q.family_2m1.tested+" checked). The all-ones numbers 1, 3, 7, 15, 31 and so on are all \"last digit only\" as well, and they include the famous Mersenne primes, but being in the family doesn't pick those out: of the first "+Q.all_ones.of+", only the ones with "+Q.all_ones.prime_m.join(", ")+" ones are prime.";
+const sb=$("#sSize");
+Q.by_bits.forEach(r=>sb.appendChild(row([String(r.bits),fmt(r.numbers),fmt(r.S),fmt(r.N),fmt(r.primes)])));
+})();

@@ -331,6 +331,57 @@
   </div>
 </section>
 
+<section aria-labelledby="h-secret">
+  <h2 id="h-secret">Are these families the secret to the primes?</h2>
+  <p id="sLede"></p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>What was tested</th><th>Found</th><th>What chance gives</th><th>Verdict</th></tr></thead>
+      <tbody id="sRows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="sNote"></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The bits of a prime are a coin toss</h3>
+      <p id="sBits"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Shared bits and register shifts show nothing</h3>
+      <p id="sShift"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Two results stood out, and didn't survive a second look</h3>
+      <p id="sRecheck"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>In other bases they look like ordinary numbers, not like primes</h3>
+      <p id="sBases"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>They grow in jumps for a known reason</h3>
+      <p id="sGrow"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The endless family is never prime</h3>
+      <p id="sFam"></p>
+    </div>
+  </div>
+  <h3>How many there are at each size</h3>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Bits in the number</th><th>Numbers that size</th><th>Last digit only</th><th>No echo anywhere</th><th>Primes</th></tr></thead>
+      <tbody id="sSize"></tbody>
+    </table>
+  </div>
+</section>
+
 <section aria-labelledby="h-not">
   <h2 id="h-not">What this is, and what it isn't</h2>
   <div class="facts">
@@ -357,6 +408,7 @@
 <script src="data.js"></script>
 <script src="extra.js"></script>
 <script src="lastonly.js"></script>
+<script src="secret.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
