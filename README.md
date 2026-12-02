@@ -141,6 +141,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the lead of the non-square remainders over the square ones, prime by prime up to 10
   million, how often the squares are ahead and how often the lead changes hands, final
   counts by remainder, and all nineteen races side by side. Data from `tools/race.py`.
+- **Reading a Number in Base 3** (`read3/`): any number written in zero-free base 3
+  and its remainders read off the digits. The last digit gives mod 3, the alternating
+  digit sum gives mod 4, the last two digits give mod 9, and the pair picks the mod 12
+  cell on a 3 by 4 grid (the Chinese remainder theorem). Example cards for the first
+  primes and every prime below a million dropped into the grid, all in the browser.
 - **Remainders Without a Zero** (`zfmod/`): one remainder rule for any base, with or
   without a zero. Find the shortest k where b^k leaves 1 (add blocks of k digits) or -1
   (alternate them); if every prime of the divisor divides the base, read the last digits.

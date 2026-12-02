@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading a Number in Base 3</title>
+<meta name="description" content="Write a number in zero-free base 3 and its remainders by 3, 4, 9 and 12 can be read straight off the digits: the last digit, and the digits added with alternating signs. Pick any number and watch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Reading a Number in Base 3</p>
+  <h1>Reading a number <em>in base 3</em></h1>
+  <p class="lede">Write a number in zero-free base 3, with the digits 1, 2 and 3, and its remainders by 3, 4, 9 and 12 can be read straight off the digits. You only need two readings: the last digit, and all the digits added with alternating signs.</p>
+</header>
+
+<section aria-labelledby="h-take">
+  <h2 id="h-take">Take a number apart</h2>
+  <div class="ins">
+    <label for="num">Number<input id="num" class="wide" value="23" inputmode="numeric" autocomplete="off"></label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Examples"></div>
+  <div class="tiles" id="tiles" aria-hidden="true"></div>
+  <p class="sum" id="expand" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-read">
+  <h2 id="h-read">Three readings</h2>
+  <div class="readings">
+    <div class="rd">
+      <h3>The last digit <small>&divide; 3</small></h3>
+      <div class="tiles sm" id="t3" aria-hidden="true"></div>
+      <p>Every digit to its left is worth a multiple of 3, so only the last digit is left over. A last digit of 3 means it divides exactly.</p>
+      <p class="ans" id="a3"></p>
+    </div>
+    <div class="rd">
+      <h3>Alternate the signs <small>&divide; 4</small></h3>
+      <div class="tiles sm" id="t4" aria-hidden="true"></div>
+      <p>3 is one less than 4, so by 4 the place values go 1, &minus;1, 1, &minus;1. Add the digits from the right with alternating signs, then take the remainder of that.</p>
+      <p class="sum" id="s4"></p>
+      <p class="ans" id="a4"></p>
+    </div>
+    <div class="rd">
+      <h3>The last two digits <small>&divide; 9</small></h3>
+      <div class="tiles sm" id="t9" aria-hidden="true"></div>
+      <p>The places from 9 up are multiples of 9, so the last two digits decide it. If it isn't a multiple of 3, it's a square by 9 exactly when it ends in 1, whatever the digit before.</p>
+      <p class="sum" id="s9"></p>
+      <p class="ans" id="a9"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-both">
+  <h2 id="h-both">Both at once: &divide; 12</h2>
+  <p>12 is 3 times 4, so the remainder by 12 is pinned down by the two readings together. The last digit picks the row and the alternating sum picks the column. Each of the 12 remainders has exactly one cell.</p>
+  <p class="klegend"><span><i class="ksq sq"></i>the square (1)</span><span><i class="ksq ns"></i>not squares (5, 7, 11)</span><span><i class="ksq sh"></i>shares a factor with 12</span></p>
+  <div class="combo">
+    <div class="tblwrap"><table class="crt" id="crt"></table></div>
+    <div class="side">
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <p class="muted small">Only 2 and 3 can land in a dashed cell, since every other prime shares no factor with 12. So every prime after 3 sits in one of the four coloured cells, and those four are the teams in the mod 12 race.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ex">
+  <h2 id="h-ex">The first primes</h2>
+  <p>Each card shows the prime in zero-free base 3 with its last digit marked, the alternating sum, and the cell it lands in. Touch one to take it apart above.</p>
+  <div class="ex" id="ex"></div>
+</section>
+
+<section aria-labelledby="h-mil">
+  <h2 id="h-mil">Every prime below a million</h2>
+  <p>The same grid with every prime below 1,000,000 dropped into its cell, worked out in your browser. The four teams come out almost level. That near-tie, and which team keeps a nose ahead, is <a href="../race/">The Race</a>.</p>
+  <div class="tblwrap"><table class="crt big" id="mil"></table></div>
+  <p class="muted small" id="milnote"></p>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why the readings work</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>A number is its digits times the place values</h3>
+      <p>In zero-free base 3 the place values are 1, 3, 9, 27, and so on, the same as ordinary base 3. The only difference is that the digits run 1 to 3 instead of 0 to 2, so 3 is written as one digit, 3, not as 10.</p>
+    </div>
+    <div class="fact">
+      <h3>A remainder only cares about the place values</h3>
+      <p>Replace each place value by its own remainder and the total has the same remainder as the number. By 3 every place but the last becomes 0. By 4 they become 1, &minus;1, 1, &minus;1. By 9 everything from the third place on becomes 0.</p>
+    </div>
+    <div class="fact">
+      <h3>Two readings make one remainder</h3>
+      <p>Because 3 and 4 share no factor, knowing a number's remainder by 3 and its remainder by 4 tells you its remainder by 12, and every pair of remainders happens exactly once. This is the Chinese remainder theorem, and the grid above is a picture of it.</p>
+    </div>
+    <div class="fact">
+      <h3>Whether 3 is a square</h3>
+      <p>The cell also tells you whether 3 is a perfect square by that prime. It is when the two readings agree, last digit 1 with sum 1 or last digit 2 with sum 3, that is remainder 1 or 11 by 12. That's the rule behind <a href="../pow3/">The Power-of-3 Primes</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. For the same kind of rule in any base and for any divisor, see <a href="../zfmod/">Remainders Without a Zero</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
