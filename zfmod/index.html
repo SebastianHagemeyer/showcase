@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remainders Without a Zero</title>
+<meta name="description" content="One way to find a remainder straight from the digits, in any base, with or without a zero: cut the digits into blocks and add them, or add them with alternating signs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Remainders Without a Zero</p>
+  <h1>Remainders <em>without a zero</em></h1>
+  <p class="lede">Casting out nines finds a number's remainder by 9 by adding its digits. The test for 11 adds them with alternating signs. Both are one trick, and it works in any base, including the zero-free ones that use the digits 1 to b instead of 0 to b &minus; 1: cut the digits into blocks, then add the blocks, or add them with alternating signs.</p>
+</header>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Try it</h2>
+  <p>Pick a base and a divisor and type a number. It's written in that base without a zero, then the digits are folded until the remainder can be read off.</p>
+  <div class="ins">
+    <label for="base">Zero-free base<select id="base"></select></label>
+    <label for="mod">Divisor<select id="mod"></select></label>
+    <label for="num">Number<input id="num" class="wide" value="2000003" inputmode="numeric" autocomplete="off"></label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Examples"></div>
+  <p class="readout plan" id="plan" aria-live="polite"></p>
+  <div class="readout fold" id="fold" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-rule">
+  <h2 id="h-rule">The rule</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Find the block length</h3>
+      <p>Keep multiplying by the base and look at the remainder by your divisor. The first time it comes out as 1, that's the block length, and the blocks are added. If it comes out as 1 less than the divisor first, which is the same as &minus;1, the blocks are added with alternating signs.</p>
+    </div>
+    <div class="fact">
+      <h3>Why it works</h3>
+      <p>Each block is worth its own value times a power of b<sup>k</sup>. If b<sup>k</sup> leaves 1, every such power leaves 1, so each block counts at face value. If it leaves &minus;1, the powers alternate between 1 and &minus;1.</p>
+    </div>
+    <div class="fact">
+      <h3>Why a missing zero doesn't matter</h3>
+      <p>The trick only uses powers of the base. Zero-free digits are worth the same powers as ordinary ones, so folding them gives the same remainder. The blocks just read differently: zero-free base 3 writes 13 as 111, ordinary base 3 also writes it as 111, but 3 is 3 in one and 10 in the other.</p>
+    </div>
+    <div class="fact">
+      <h3>When the divisor goes into the base</h3>
+      <p>If every prime in the divisor also divides the base, the last few digits are enough: 13 into zero-free base 13 needs only the last digit, with the digit 13 read as 0. If the divisor shares some primes with the base but not all, there's no single digit trick. Split it into its parts instead.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-grid">
+  <h2 id="h-grid">Every base and divisor up to 16</h2>
+  <p>Each cell says how to find the remainder: <b>+k</b> add blocks of k digits, <b>&plusmn;k</b> add blocks of k with alternating signs, <b>end k</b> read the last k digits, and &middot; for no single digit trick. Touch a cell to try it above.</p>
+  <p class="klegend"><span><i class="ksq add"></i>add blocks</span><span><i class="ksq alt"></i>alternate blocks</span><span><i class="ksq end"></i>last digits</span></p>
+  <div class="tblwrap"><table class="grid13" id="grid"></table></div>
+</section>
+
+<section aria-labelledby="h-13">
+  <h2 id="h-13">13 in three bases</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>In base 3: add blocks of 3</h3>
+      <p>27 leaves 1 on dividing by 13, because 13 is 111 in base 3. That's the fold behind <a href="../split13/">Which Primes Split, Read in Base 3</a>.</p>
+    </div>
+    <div class="fact">
+      <h3>In base 10: alternate blocks of 3</h3>
+      <p>1,000 leaves &minus;1 on dividing by 13, because 1,001 = 7 &times; 11 &times; 13. The same alternating sum of three-digit blocks tests for 7 and 11 at once.</p>
+    </div>
+    <div class="fact">
+      <h3>In base 13: the last digit</h3>
+      <p>13 goes into its own base, so the last digit is the remainder. Zero-free base 13 writes the digit 13 where ordinary base 13 writes 0.</p>
+    </div>
+  </div>
+  <p class="muted small">Casting out nines and the tests for 11 and for 7, 11 and 13 together are centuries old. What's here is the same trick written once for every base, with or without a zero.</p>
+</section>
+
+<footer>
+  <p class="muted small">The page folds in your browser. <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/zf_mod.py">tools/zf_mod.py</a> checks the trick on every number up to 200,000 for a dozen bases and divisors. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

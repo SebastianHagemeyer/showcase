@@ -137,6 +137,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   value, and the ordinary primes are shown splitting or not. Credits the known
   history (golden ratio base, beta-expansions, canonical number systems). Worked out
   in the browser.
+- **Remainders Without a Zero** (`zfmod/`): one remainder rule for any base, with or
+  without a zero. Find the shortest k where b^k leaves 1 (add blocks of k digits) or -1
+  (alternate them); if every prime of the divisor divides the base, read the last digits.
+  Try any base 2 to 16 and divisor, a grid of every base and divisor up to 16, and 13 in
+  bases 3, 10 and 13. Checked by `tools/zf_mod.py`.
 - **The Power-of-3 Primes** (`pow3/`): primes q where a prime p splits once root q is
   allowed exactly when p is plus or minus a power of 3 mod q. 2,053 below 200,000, all
   1 more than a multiple of 12, about 46% of those. Pick one to see its remainders on a
