@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Change the Carry</title>
+<meta name="description" content="Multiply in base 3 the school way, but change where the carry goes. Each carry rule makes a different number system, and each has primes of its own.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Change the Carry</p>
+  <h1>Change <em>the carry</em></h1>
+  <p class="lede">Long multiplication in base 3 has one rule nobody thinks about: when a column reaches 3, carry 1 to the next column. Change where that carry goes and you get a different number system, with different primes. Pick a rule and multiply.</p>
+</header>
+
+<section aria-labelledby="h-rule">
+  <h2 id="h-rule">Pick a carry rule</h2>
+  <div class="rules" id="rules" role="group" aria-label="Carry rule"></div>
+  <p class="readout" id="ruleOut"></p>
+</section>
+
+<section aria-labelledby="h-mul">
+  <h2 id="h-mul">Multiply the school way</h2>
+  <p>Type two numbers using the digits 0, 1 and 2. The columns are added up first, then the carry rule is applied until every column is 0, 1 or 2. Columns that had to carry are marked.</p>
+  <div class="ins">
+    <label for="a">First<input id="a" value="12" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+    <span class="times" aria-hidden="true">&times;</span>
+    <label for="b">Second<input id="b" value="12" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+    <div class="chips" id="chips" role="group" aria-label="Examples"></div>
+  </div>
+  <div class="tblwrap"><table class="lm" id="lm"></table></div>
+  <div class="readout vals" id="vals" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">What happens to the ordinary primes</h2>
+  <p id="primeLede"></p>
+  <p class="klegend"><span><i class="ksq split"></i>splits into two pieces</span><span><i class="ksq inert"></i>stays prime</span><span><i class="ksq ram"></i>splits into one piece twice</span></p>
+  <div class="strip" id="strip"></div>
+  <p class="readout" id="primeOut" aria-live="polite">Touch a prime to see how it splits.</p>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why the rule matters</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The rule says what the base really is</h3>
+      <p>Carrying 1 to the next place means one place is worth 3 of the place before. Carrying two places over means two places are worth 3, so one place is worth &radic;3. Splitting the carry between the next two places means the base &beta; satisfies &beta; + &beta;&sup2; = 3, which makes &beta; = (&radic;13 &minus; 1) &divide; 2, about 1.3028.</p>
+    </div>
+    <div class="fact">
+      <h3>It has to be the same rule for adding</h3>
+      <p>The carry is used for adding and multiplying alike, so a &times; (b + c) still equals a &times; b + a &times; c. Without that, "prime" would stop meaning anything. That's why the checks above always come out equal.</p>
+    </div>
+    <div class="fact">
+      <h3>The ordinary primes don't change</h3>
+      <p>Each rule makes a new world, and the ordinary primes either split there or don't, by an exact rule on their remainder. The worlds are tidier than ours. They don't make ours any tidier: which ordinary numbers are prime is decided by ordinary multiplication.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-known">
+  <h2 id="h-known">Is this new?</h2>
+  <p>No, and it's worth knowing where it comes from. George Bergman described counting in the golden ratio in 1957, where the carry rule is "11 becomes 100". R&eacute;nyi (1957) and Parry (1960) worked out the general theory of counting in a base that isn't a whole number. Systems whose carries land in a number field like these are called canonical number systems, studied since about 1980. Which primes split when &radic;3 or &radic;13 is allowed follows from Gauss's law of quadratic reciprocity. This page is a way in, not a discovery.</p>
+</section>
+
+<footer>
+  <p class="muted small">Everything here is worked out in your browser. See also <a href="../split13/">Which Primes Split, Read in Base 3</a>, for a quick way to tell which primes split in the &radic;13 world. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
