@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ordinary Carry Arithmetic</title>
+<meta name="description" content="The rule behind every pattern on this site: when a column gets too big, pass one along. How often carries happen, how far they run, and what they do to multiplication.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Ordinary Carry Arithmetic</p>
+  <h1>Ordinary <em>carry arithmetic</em></h1>
+  <p class="lede">One rule from primary school: when a column adds up to more than it can hold, write the last digit and pass the rest along. Most of the patterns on this site are that rule seen from different sides. Here it is on its own.</p>
+</header>
+
+<section aria-labelledby="h-add">
+  <h2 id="h-add">Add two numbers and watch the carries</h2>
+  <p>Type two numbers and pick a base. The small digits on top are the carries coming in. A shaded column is one that passes a carry to the column on its left.</p>
+  <div class="tool">
+    <form class="row" id="aform">
+      <input class="inp mid" id="ax" type="text" autocomplete="off" value="28" aria-label="First number">
+      <span class="ctl" style="min-width:0">+</span>
+      <input class="inp mid" id="ay" type="text" autocomplete="off" value="3" aria-label="Second number">
+      <label class="ctl" for="abase" style="min-width:0">base</label>
+      <select class="inp" id="abase"><option>2</option><option>3</option><option>8</option><option selected>10</option><option>12</option><option>16</option></select>
+      <button type="submit" class="btn">Add</button>
+    </form>
+    <div class="row" id="apresets"><span class="ctl">Try</span></div>
+    <div class="addwrap"><table class="add" id="atbl"></table></div>
+    <p id="amsg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-often">
+  <h2 id="h-often">How often a carry happens</h2>
+  <p>Take two digits at random and add them. This is every possible pair, counted.</p>
+  <div class="plwrap"><table class="pl wide pC" id="often"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>A carry makes the next one more likely</h3>
+      <p>In base 10 a fresh column carries 45 times in 100. If a carry has just come in, that rises to 55. The incoming 1 is enough to push ten more pairs over the edge.</p>
+    </div>
+    <div class="fact">
+      <h3>Over a long sum it's always half</h3>
+      <p>The two chances are the same distance either side of 50, in every base. So in a long addition, half the columns carry.</p>
+    </div>
+    <div class="fact">
+      <h3>Binary carries run furthest</h3>
+      <p>In base 2 a fresh column carries only 25 times in 100, but once one starts it keeps going 75 times in 100. An average run is 4 columns, against 2.2 in base 10.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-many">
+  <h2 id="h-many">Add more numbers at once</h2>
+  <p>Add three numbers in one go and a column can pass along 0, 1 or 2. Add four and it can pass 3. This is how the carry splits over a long sum.</p>
+  <div class="plwrap"><table class="pl wide pC" id="many"></table></div>
+  <p id="manynote"></p>
+  <p class="muted small">These are the Eulerian numbers: 1 1, then 1 4 1, then 1 11 11 1. John Holte worked this out in 1997. The table above rebuilds it from scratch by counting every way the digits can fall.</p>
+</section>
+
+<section aria-labelledby="h-mul">
+  <h2 id="h-mul">Multiplying is tidy until you carry</h2>
+  <p>Long multiplication has two steps. First, each column collects its digit products, and that part is completely regular. Then the carrying step turns the column totals into digits.</p>
+  <div class="tool">
+    <form class="row" id="mform">
+      <input class="inp mid" id="mx" type="text" inputmode="numeric" autocomplete="off" value="67" aria-label="First number">
+      <span class="ctl" style="min-width:0">&times;</span>
+      <input class="inp mid" id="my" type="text" inputmode="numeric" autocomplete="off" value="97" aria-label="Second number">
+      <button type="submit" class="btn">Multiply</button>
+    </form>
+    <div class="addwrap"><table class="add" id="mtbl"></table></div>
+    <p id="mmsg" aria-live="polite"></p>
+  </div>
+  <p>Keep only the last digit of each column total, with no carrying, and you get the carryless product, a much simpler kind of arithmetic. The carries are the only difference between it and ordinary multiplication, and <a href="../carries/">Where the Carries Go</a> shows exactly where they part.</p>
+</section>
+
+<section aria-labelledby="h-where">
+  <h2 id="h-where">Where it shows up on this site</h2>
+  <ul class="links">
+    <li><a href="../subtract/">Overlap and Subtract</a>: the 67s differ from the 97s by a single carry, 8 + 3 = 11.</li>
+    <li><a href="../67/">The 67 Families</a>: why one family's tens digit is lopsided and the other's isn't.</li>
+    <li><a href="../carries/">Where the Carries Go</a>: ordinary products next to carryless ones, column by column.</li>
+    <li><a href="../carry/">Change the Carry</a>: what happens when the carry is sent somewhere else.</li>
+    <li><a href="../carryless10/">Carryless Ten</a>: arithmetic with the carry switched off.</li>
+  </ul>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser by counting every case, so the figures are exact. It's all standard arithmetic, and none of it has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -18,6 +18,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **Overlap and Subtract** (`subtract/`): the 97s' place-by-place digit table
   minus the 67s'. What the families share cancels and one carry is left. Works
   for any pair of "power of 2 plus c" families, with how deep each one leans.
+- **Ordinary Carry Arithmetic** (`ordinary/`): column addition with the
+  carries shown, how often a carry happens in each base, how the carry splits
+  when several numbers are added at once, and multiplication as column totals
+  followed by carrying.
 - **The 111000 Families** (`111000/`): three bits on, three bits off. The
   000111 family ends in every odd digit and the 111000 family in every even
   digit, each in a fixed loop of six.
