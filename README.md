@@ -141,6 +141,12 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the lead of the non-square remainders over the square ones, prime by prime up to 10
   million, how often the squares are ahead and how often the lead changes hands, final
   counts by remainder, and all nineteen races side by side. Data from `tools/race.py`.
+- **The Gap of 3** (`gap3/`): binary strings read with places 3, 6, 9, 12 grouped by value.
+  Open any group to see its spellings biggest first: the top slot is always a power of 2,
+  the second 2^n + 1 (all five Fermat primes sit there), the next odd one 2^n + 3 (the 67s,
+  value 3(n+4)), and 3*2^n + 1 (the 97s) sits in value 6(n+2). Every group to 120 with its
+  primes, and the leans with 13 in place of 12: the lean from 7 spreads out and a lean from
+  5 grows. Leans from `tools/gap3_lean.py`; the rest in the browser.
 - **The Death of Zero** (`deathzero/`): read every 0 digit as a 1 and multiply. Ten
   vanishes, 11 = 2 x 5, grouping stops being safe, and the zero-free numbers to 10,000
   get a new set of primes (835, against 1,010 ordinary ones). Binary read the same way

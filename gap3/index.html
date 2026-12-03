@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gap of 3</title>
+<meta name="description" content="Binary strings read with places worth 3, 6, 9, 12 land on the multiples of 3, and each value is a group of spellings. Every group has fixed slots for a power of 2, a Fermat number, a 67 and a 97. Plus what happens with 13 in place of 12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Gap of 3</p>
+  <h1>The gap <em>of 3</em></h1>
+  <p class="lede">Read a binary string with places worth 3, 6, 9, 12, and so on, and every value is a multiple of 3: they come in steps of 3, and 10 never appears. Many strings share each value. Gather them into groups and every group has the same few slots, filled by the power of 2, the Fermat numbers, the 67s and the 97s.</p>
+</header>
+
+<section aria-labelledby="h-group">
+  <h2 id="h-group">Open a group</h2>
+  <p>Pick a value. The top spellings are listed biggest first, with their slot, then every spelling in the group with the primes marked.</p>
+  <div class="ins"><label for="gv">Value<input id="gv" class="sm" value="30" inputmode="numeric" autocomplete="off"></label></div>
+  <div class="chips" id="gchips" role="group" aria-label="Values"></div>
+  <p class="verdict" id="ghead" aria-live="polite"></p>
+  <div class="tblwrap"><table class="cmp" id="gtop"></table></div>
+  <div class="spell" id="gall"></div>
+  <p class="klegend"><span><i class="ksq pr"></i>prime</span><span class="slot p2">power of 2</span><span class="slot f">2ⁿ + 1, Fermat</span><span class="slot s67">2ⁿ + 3, the 67s</span><span class="slot s97">3·2ⁿ + 1, the 97s</span></p>
+</section>
+
+<section aria-labelledby="h-slots">
+  <h2 id="h-slots">The slots</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Top: a power of 2</h3>
+      <p>The biggest spelling of every group uses a single place, so it's always a power of 2: 4, 8, 16, 32 and so on. Every group has exactly one.</p>
+    </div>
+    <div class="fact">
+      <h3>Second: a power of 2 plus 1</h3>
+      <p>The next one down uses the next place and the 3's place, so it's a power of 2 plus 1. When that's prime it's a Fermat prime, and all five known Fermat primes sit here.</p>
+      <div class="famrow" id="famF"></div>
+    </div>
+    <div class="fact">
+      <h3>The next odd one: the 67s</h3>
+      <p>The biggest odd spelling after that is a power of 2 plus 3, the 67s family. For n from 2 on, 2<sup>n</sup> + 3 always sits in value 3(n + 4). Below, every n up to 64 where it's prime.</p>
+      <div class="famrow" id="fam67"></div>
+    </div>
+    <div class="fact">
+      <h3>The 97s have a slot too</h3>
+      <p>3 &middot; 2<sup>n</sup> + 1 uses the 3's place and two neighbouring places at the top, so it always sits in value 6(n + 2). 97 is the only prime in value 42. Every n up to 64 where it's prime:</p>
+      <div class="famrow" id="fam97"></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">Every group up to 120</h2>
+  <p>A prime other than 2 has to use the 3's place, or it's even, and it can't be a multiple of 3. So within each group only some spellings are candidates. The chart shows the share of candidates that are prime. The grey bars are values that are multiples of 9, and they mostly come up short: that's the lean from 7, below.</p>
+  <p class="klegend"><span><i class="ksq pr"></i>other values</span><span><i class="ksq odd"></i>multiples of 9</span></p>
+  <div class="chart" id="share"><svg role="img" aria-label="Share of candidate spellings that are prime, for each value up to 120"></svg></div>
+  <p class="readout" id="sout" aria-live="polite">Move along the chart.</p>
+  <div class="tblwrap"><table class="cmp" id="gtbl"></table></div>
+  <p class="muted small">Only two values have no prime spelling at all: 15 and 27 (and 3, whose only spelling is 1). Value 9 shows a prime with no candidates because its prime is 3 itself.</p>
+</section>
+
+<section aria-labelledby="h-13">
+  <h2 id="h-13">With 13 in place of 12</h2>
+  <p>Swap one place: 3, 6, 9, 13, 15, 18, 21, and so on. Everything that uses the 8's place gains 1, so values are no longer all multiples of 3, but 10 still never appears: the only places small enough to reach it are 3, 6 and 9. Here's what the swap does to the leans, for every prime from 8,192 to 2<sup>26</sup>. Bars are the primes' distance from an even share, dots the prediction from skipping one number's multiples.</p>
+  <p class="klegend"><span><i class="ksq pr"></i>primes</span><span><i class="kdot" style="--c:var(--fg)"></i>prediction</span></p>
+  <div class="minis" id="leans"></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>The 7 lean spreads out</h3>
+      <p>By 9, the lean from 7 is still there and still predicted almost exactly by skipping the multiples of 7. But the 13 splits each remainder in two (0 and 1, 3 and 4, 6 and 7), so the biggest gap halves, from 2.6 to 1.4 points.</p>
+    </div>
+    <div class="fact">
+      <h3>A lean from 5 grows</h3>
+      <p>Whether the value is odd or even leans too, and that one comes from 5. With 3, 6, 9, 12 it's faint, 0.32 points, mostly predicted by skipping multiples of 5. With 13 in place it nearly doubles to 0.60 points and flips direction, and skipping multiples of 5 predicts it exactly.</p>
+    </div>
+    <div class="fact">
+      <h3>Why 5</h3>
+      <p>5 is 2<sup>2</sup> + 1, a Fermat prime. With 3, 6, 9, 12, times anything below 4 it writes that number twice, two places apart, and places two apart are both odd or both even multiples of 3, so the total is always even. The Mersenne prime 7 does the same thing by 9. Why the 13 makes the 5 lean grow and flip is measured here, not explained.</p>
+    </div>
+    <div class="fact">
+      <h3>Where to go next</h3>
+      <p>Other place systems could be tested the same way: pick the place values, look for leans in the primes, then look for the one number whose multiples cause each lean. See <a href="../deathzero/">The Death of Zero</a> for the Mersenne leans in full.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Groups, slots and the table are worked out in your browser. The leans come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/gap3_lean.py">tools/gap3_lean.py</a>, using all 3,956,781 primes from 8,192 to 2<sup>26</sup>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
