@@ -53,7 +53,36 @@ $("num").addEventListener("input",run);run();
   const total=D.ends.reduce((a,e)=>a+e.count,0);
   const txt=D.ends.map(e=>(e.loop.length>1?"the signal loop "+e.loop.join(", "):e.loop[0])+" ("+(e.count/total*100<0.1?fmt(e.count)+" numbers":(e.count/total*100).toFixed(0)+"%")+")");
   $("ends").textContent="Translate the answer again, and again. Every number up to "+fmt(D.limit)+" ends at one of these: "+txt.join(", ")+
-    ". 67 goes to 42 and joins the signal loop. Type any number above to follow its chain.";
+    ". That count agrees with the proof: no number can end anywhere else. 67 goes to 42 and joins the signal loop.";
+})();
+
+/* ---------- the numbers that read as themselves ---------- */
+(function(){
+  const Z=window.ONESHAPES;if(!Z)return;
+  const reads={"all 1s":"step × L(L + 1) ÷ 2","all 1s then a 0":"step × (L − 1)L ÷ 2","a 1 at each end":"step × (2L − 1)"};
+  const num={"all 1s":"2 to the L, less 1","all 1s then a 0":"2 to the L, less 2","a 1 at each end":"2 to the L − 1, plus 1"};
+  const st=$("shapetbl");
+  st.innerHTML="<thead><tr><th>Shape</th><th>The number, L bits long</th><th>It reads as</th><th>Steps where the two are equal</th></tr></thead>";
+  const sb=h("tbody",null,null,st);
+  Object.keys(Z.shapes).forEach(k=>{
+    const tr=h("tr",null,null,sb);h("th",null,k,tr);h("td","mono",num[k],tr);h("td","mono",reads[k],tr);
+    h("td","mono",Z.shapes[k].map(x=>x.m+"s: "+fmt(x.n)).join(",  "),tr);
+  });
+  $("s-range").textContent="Checked with exact arithmetic for every step from 1 to "+Z.steps+" and every length up to "+Z.lengths+" bits.";
+  const all3=[];for(let m=2;m<=Z.steps;m++)if(Object.keys(Z.shapes).every(k=>Z.shapes[k].some(x=>x.m===m)))all3.push(m);
+  const any=new Set();Object.keys(Z.shapes).forEach(k=>Z.shapes[k].forEach(x=>{if(x.m>1)any.add(x.m);}));
+  $("s-three").textContent="Swap 3 for any other step and ask the same of each shape. Of the steps from 2 to "+Z.steps+", only "+Array.from(any).sort((a,b)=>a-b).join(", ")+
+    " have even one shape that reads as itself, and "+(all3.length===1?all3[0]+" is the only one with all three":all3.join(", ")+" have all three")+": 30, 33 and 63.";
+  const ft=$("selftbl");
+  ft.innerHTML="<thead><tr><th>Places</th><th>Numbers that read as themselves</th></tr></thead>";
+  const fb=h("tbody",null,null,ft);
+  Z.rows.forEach(r=>{
+    const tr=h("tr",null,null,fb),th=h("th",null,null,tr);h("span","mono",r.name,th);h("br",null,null,th);h("span","muted small",r.label,th);
+    const td=h("td",null,null,tr);
+    if(!r.fixed.length){h("span","muted","none",td);return;}
+    r.fixed.forEach(f=>{const row=h("div","chain",null,td);row.style.marginBottom=".3rem";h("b",f.shape?"loop":null,fmt(f.n),row);
+      h("i",null,"is "+f.bits+(f.shape?": "+f.shape:"")+(f.pos!==null&&f.pos>0?", odd number "+fmt(f.pos):""),row);});
+  });
 })();
 
 /* ---------- settle, loop, or run away: every family ---------- */
@@ -145,17 +174,19 @@ $("num").addEventListener("input",run);run();
   $("half").textContent="Pooled over every length, the plain 369's lean by 9 is "+p.end["9"].lean.toFixed(2)+" with the 1 at the end, against "+p.usual["9"].lean.toFixed(2)+
     " the usual way. But at "+top.label+" bits alone it's "+top.end.lean.toFixed(2)+" against "+top.usual.lean.toFixed(2)+
     ". The remainder the primes avoid moves round as the number gets a bit longer, so the lengths partly cancel when they're added together.";
-  $("left").textContent="Take away what skipping the multiples of 7 predicts and see what's left. The usual way leaves "+all.usual.left.toFixed(2)+
-    ", more than chance leaves (about "+all.chance.toFixed(2)+", at most "+all.chance_max.toFixed(2)+"). With the 1 at the end "+all.end.left.toFixed(2)+" is left, which is inside chance.";
-  const better=D.lengths.filter(l=>l.end.left<l.usual.left).map(l=>l.label),worse=D.lengths.filter(l=>l.end.left>l.usual.left).map(l=>l.label);
-  $("mixed").textContent="Taken one length at a time, the leftover is smaller with the 1 at the end at "+better.join(", ")+" bits and bigger at "+worse.join(", ")+
-    " bits. So the clean pooled result may be the lengths cancelling, not a better fit. It needs longer numbers to settle.";
+  const LG=window.ONELONG||[],last=LG[LG.length-1],tail=LG.filter(l=>l.bits>=25);
+  $("left").textContent="Take away what skipping the multiples of 7 predicts and see what's left. At "+last.bits+" bits, from "+fmt(last.primes)+" primes, the lean is "+
+    last.usual.lean.toFixed(2)+" the usual way and "+last.end.lean.toFixed(2)+" with the 1 at the end, and what's left is "+last.usual.left.toFixed(2)+" and "+last.end.left.toFixed(2)+
+    ". Chance leaves about "+last.chance.toFixed(2)+", at most "+last.chance_max.toFixed(2)+". So 7 explains all but a sliver. The sliver is about twice what chance leaves on average, in both alignments, so something small besides 7 is probably in there.";
+  $("mixed").textContent="Up to 24 bits the leftover looked smaller with the 1 at the end. That was noise. From 25 to 28 bits the two alignments leave the same amount: "+
+    tail.map(l=>l.end.left.toFixed(2)+" against "+l.usual.left.toFixed(2)).join(", ")+". Moving the 1 changes which remainder the primes avoid, not how well 7 explains it.";
   const lt=$("len");
-  lt.innerHTML="<thead><tr><th>Bits</th><th>Primes</th><th>Usual: lean</th><th>Usual: left over</th><th>1 at the end: lean</th><th>1 at the end: left over</th><th>Chance leaves</th></tr></thead>";
+  lt.innerHTML="<thead><tr><th>Bits</th><th>Primes</th><th>Usual: lean</th><th>Usual: left over</th><th>1 at the end: lean</th><th>1 at the end: left over</th><th>Chance leaves</th><th>At most</th></tr></thead>";
   const lb=h("tbody",null,null,lt);
-  D.lengths.concat([all]).forEach(l=>{const tr=h("tr",l.label==="all"?"cur":null,null,lb);
-    h("th",null,l.label==="all"?"all":l.label,tr);h("td","mono",fmt(l.primes),tr);
+  LG.forEach(l=>{const tr=h("tr",null,null,lb);
+    h("th",null,String(l.bits),tr);h("td","mono",fmt(l.primes),tr);
     h("td","mono",l.usual.lean.toFixed(2),tr);h("td","mono",l.usual.left.toFixed(2),tr);
-    h("td","mono",l.end.lean.toFixed(2),tr);h("td","mono",l.end.left.toFixed(2),tr);h("td","mono",l.chance.toFixed(2),tr);});
+    h("td","mono",l.end.lean.toFixed(2),tr);h("td","mono",l.end.left.toFixed(2),tr);
+    h("td","mono",l.chance.toFixed(2),tr);h("td","mono",l.chance_max.toFixed(2),tr);});
 })();
 })();

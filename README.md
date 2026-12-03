@@ -161,7 +161,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   chance, though length by length that is mixed. Data from `tools/oneend.py`. A table of where
   every number ends in eight families (3 6 9 13 has five stopping points and no loop, 1 3 6 9 13
   is nearly all loop, powers of 3 run away) comes from `tools/oneend_ends.py`. A map of the numbers 1 to
-  10,000 for each family, one small grid per ending, is drawn in the browser.
+  10,000 for each family, one small grid per ending, is drawn in the browser. The three numbers that read as themselves
+  (30 = 11110, 33 = 100001, 63 = 111111), the three shapes for every step to 200, and the
+  finite check behind the two proofs come from `tools/oneend_shapes.py`; the length-by-length
+  run to 28 bits (the 1 at the end is not a cleaner channel) from `tools/oneend_long.py`.
 - **The 7 14 21** (`seven/`): the 369 with 7 in place of 3 (places 7, 14, 21, 28, and a
   version with a 1 in front). Both systems are a multiple of one number, the sum of the
   positions that hold a 1, so the 369's lean by 9 turns up unchanged as a lean by 3, still

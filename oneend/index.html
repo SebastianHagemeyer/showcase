@@ -51,7 +51,7 @@
       <p>33 is 1 0 0 0 0 1. With the 1 at the end it's 0 0 0 0 1 1: the fifth and sixth places, worth 15 and 18. So 33 translates to itself. Only two other numbers do that, 30 and 63.</p>
     </div>
     <div class="fact">
-      <p class="kind">measured</p>
+      <p class="kind">proved</p>
       <h3>Every number ends in one of four places</h3>
       <p>One of them is a loop: 27 reads as 39, 39 reads as 42, and 42 reads as 27 again. It's called the signal loop here, because 42 is 101010, the signal. None of the three is prime. Everything the 369 can make is a multiple of 3.</p>
       <p id="ends"></p>
@@ -62,6 +62,46 @@
       <p>A number 8 bits long is at least 128, but in the 369 its string can't read higher than 108. So every big number drops, and keeps dropping until it's small. Down there the only places to stop are the three numbers that read as themselves and the signal loop.</p>
     </div>
   </div>
+</section>
+
+<section aria-labelledby="h-self">
+  <h2 id="h-self">The numbers that read as themselves</h2>
+  <p>In the plain 369 exactly three numbers translate to themselves. Written in binary, each one is an extreme shape.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Number</th><th>In binary</th><th>Shape</th><th>Where it sits</th></tr></thead>
+    <tbody>
+      <tr><th>30</th><td class="mono">11110</td><td>all 1s, then a 0</td><td>the last even number that is five bits long</td></tr>
+      <tr><th>33</th><td class="mono">100001</td><td>a 1 at each end, 0s between</td><td>the first odd number that is six bits long. It's odd number 16, and 16 is 10000</td></tr>
+      <tr><th>63</th><td class="mono">111111</td><td>all 1s</td><td>the last odd number that is six bits long. It's odd number 31, and 31 is 11111</td></tr>
+    </tbody>
+  </table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>There are only three, and one loop</h3>
+      <p>A number 8 bits long is at least 128, and the most its string can read is 3 + 6 + ... + 24 = 108. Longer numbers fall short by more. So every big number reads as something smaller, and every chain ends up below 128. Following all 127 of those leaves 30, 33, 63 and the signal loop, and nothing else. Written out on <a href="../proofs/#p5">the proofs page</a>.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Each shape works at one length only</h3>
+      <p>A string of all 1s that is L long reads as 3 &times; (1 + 2 + ... + L), and the number itself is 2<sup>L</sup> &minus; 1. Those are equal only at L = 6, where both are 63. The other two shapes pin down one length each in the same way: 30 at five bits, 33 at six. Written out on <a href="../proofs/#p6">the proofs page</a>.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>An odd number's position is its string</h3>
+      <p>The odd number 2n + 1, lined up with the 1 at the end, is n's bits followed by a 1. So it reads as 3 &times; (the place sum of n + the length of n + 1). 13 is 2 &times; 6 + 1 and 6 is 110, which gives 0 1 1 1. 67 is 2 &times; 33 + 1, so the number that reads as 42 sits at position 33.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>3 is the only step that gets all three shapes</h3>
+      <p id="s-three"></p>
+    </div>
+  </div>
+  <h3 class="deeph">The three shapes, for every step</h3>
+  <p class="muted small" id="s-range"></p>
+  <div class="tblwrap"><table class="cmp" id="shapetbl"></table></div>
+  <h3 class="deeph">Every family's own list</h3>
+  <div class="tblwrap"><table class="cmp" id="selftbl"></table></div>
 </section>
 
 <section aria-labelledby="h-ends">
@@ -117,26 +157,28 @@
     </div>
     <div class="fact">
       <p class="kind">measured</p>
-      <h3>7 accounts for all of it</h3>
+      <h3>7 accounts for nearly all of it, either way</h3>
       <p id="left"></p>
     </div>
     <div class="fact">
-      <p class="kind">not settled</p>
-      <h3>Length by length it's mixed</h3>
+      <p class="kind">tested, nothing there</p>
+      <h3>The 1 at the end is not a cleaner channel</h3>
       <p id="mixed"></p>
     </div>
   </div>
   <h3 class="deeph">Length by length, the plain 369 by 9</h3>
-  <p class="muted small">"Left over" is the biggest gap between the primes' shares and the shares of odd numbers with the multiples of 7 taken out. "Chance leaves" is the same gap for random stand-ins drawn from those numbers, on average.</p>
+  <p class="muted small">"Left over" is the biggest gap between the primes' shares and the shares of odd numbers with the multiples of 7 taken out. "Chance leaves" is the same gap for random stand-ins drawn from those numbers, on average, and "at most" is the biggest of 30 tries. Every prime of each length up to 28 bits.</p>
   <div class="tblwrap"><table class="cmp" id="len"></table></div>
 </section>
 
 <footer>
-  <p class="muted small">The translator runs in your browser. The prime leans and the count of where numbers end up come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend.py">tools/oneend.py</a> and <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend_ends.py">tools/oneend_ends.py</a>. For the families, see <a href="../369/">The 369</a> and <a href="../one369/">The 369 With a 1</a>. An earlier reading of this idea, where the top 1 moves instead and the number itself changes, is on <a href="../rotate/">Moving the 1</a>. Adding up the positions of a number's 1s is a known sequence (A029931 in the sequence database). I searched that database and the web for this alignment, its readings and its loops and found nothing, which isn't proof they're new. None of this has been reviewed by a mathematician.</p>
+  <p class="muted small">The translator runs in your browser. The prime leans and the count of where numbers end up come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend.py">tools/oneend.py</a> and <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend_ends.py">tools/oneend_ends.py</a>, <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend_shapes.py">tools/oneend_shapes.py</a> and <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend_long.py">tools/oneend_long.py</a>. For the families, see <a href="../369/">The 369</a> and <a href="../one369/">The 369 With a 1</a>. An earlier reading of this idea, where the top 1 moves instead and the number itself changes, is on <a href="../rotate/">Moving the 1</a>. Adding up the positions of a number's 1s is a known sequence (A029931 in the sequence database). I searched that database and the web for this alignment, its readings and its loops and found nothing, which isn't proof they're new. None of this has been reviewed by a mathematician.</p>
 </footer>
 </div>
 <script src="data.js"></script>
 <script src="ends.js"></script>
+<script src="shapes.js"></script>
+<script src="long.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

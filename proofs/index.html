@@ -27,6 +27,8 @@
     <li><a href="#p2">The 67s are flat past the second place, for ever</a><span class="when">1 Dec 2026</span></li>
     <li><a href="#p3">Every cousin of the 67s stops at the bit length of the number added</a><span class="when">1 Dec 2026</span></li>
     <li><a href="#p4">The 0101 and 1010 echo never stops</a><span class="when">1 Dec 2026</span></li>
+    <li><a href="#p5">In the 369 with the 1 at the end, every number ends at 30, 33, 63 or in the signal loop</a><span class="when">3 Dec 2026</span></li>
+    <li><a href="#p6">Three shapes read as themselves, each at one length only</a><span class="when">3 Dec 2026</span></li>
   </ul>
   <p class="muted small">A caution that belongs at the top. These are my own write-ups. Every step has been checked against exact computer counts, listed under each proof. They have not been read by a mathematician, and results this elementary may well be known already. If you find a hole, it's a real one and I'd want to know.</p>
   <div class="facts">
@@ -132,6 +134,48 @@
   <div class="check">
     <h3>Checked by computer</h3>
     <p>For 2 to 8 places I listed every ending both families reach and compared them with the description in step 3: identical each time. Exact counts over whole cycles gave gaps of 20, 0.8, 0.032, 0.00128 and 0.0000512 percent for 0101, and 4, 0.16, 0.0064 and 0.000256 for 1010, which is the formula at every place. Counting straight from the description, the difference is 2, 0, 2, 0 without a break out to 60 places.</p>
+  </div>
+</section>
+
+<section class="pf" id="p5">
+  <h2>In the 369 with the 1 at the end, every number ends at 30, 33, 63 or in the signal loop</h2>
+  <p class="stamp"><span><b>Written</b> 3 December 2026</span><span><b>First posted</b> POSTEDWHEN (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/POSTEDHASH">public record POSTEDHASH</a></span></p>
+  <div class="check">
+    <h3>The words used</h3>
+    <p>Write a number in binary and number its places from the right: place 1 is the 1's place. Now line it up with the 1's place last: the bit from place 2 comes first, then place 3, and so on, and the bit from place 1 goes at the end. Read that string in the 369: the first position is worth 3, the second 6, the third 9, and so on, and the positions holding a 1 are added. For a number L bits long that is 3 &times; (1 &times; bit 2 + 2 &times; bit 3 + ... + (L &minus; 1) &times; bit L + L &times; bit 1). Call the answer the reading. The page for all of this is <a href="../oneend/">The 1 at the End</a>.</p>
+  </div>
+  <p class="claim">Start from any whole number, take its reading, take the reading of that, and keep going. The chain always ends in one of four places: it stops on 30, on 33 or on 63, each of which is its own reading, or it goes round 27, 39, 42 for ever. Nothing else is possible.</p>
+  <ol class="steps">
+    <li><b>The most a string can read.</b> A string L long reads highest when every position holds a 1. That is <span class="mx">3 &times; (1 + 2 + ... + L)</span>, which comes to <span class="mx">3 &times; L(L + 1) &divide; 2</span>.</li>
+    <li><b>The least a number can be.</b> A number L bits long has a 1 in its top place, so it is at least <span class="mx">2<sup>L&minus;1</sup></span>.</li>
+    <li><b>At 8 bits the number wins.</b> For L = 8 the most the string can read is 3 &times; 36 = 108, and the number is at least 128.</li>
+    <li><b>And keeps winning.</b> Going from L to L + 1 doubles 2<sup>L&minus;1</sup>. It multiplies 3 &times; L(L + 1) &divide; 2 by (L + 2) &divide; L, which is less than 2 once L is more than 2. So if the number is ahead at one length it is ahead at the next. From 8 bits up, every number is bigger than its reading.</li>
+    <li><b>So every chain comes down below 128.</b> While a chain is at 128 or more, each step makes it strictly smaller. It can't shrink for ever, so it drops below 128.</li>
+    <li><b>And stays there.</b> A number below 128 has at most 7 bits, so it reads at most 3 &times; 28 = 84. Once a chain is below 128 it never leaves.</li>
+    <li><b>Below 128 there are only so many numbers.</b> A chain that stays among 127 numbers must come back to one it has visited, and from then on it repeats. So every chain ends by stopping or looping, and every stop and every loop lies below 128.</li>
+    <li><b>Follow all 127.</b> Taking each number from 1 to 127 in turn and following its chain gives exactly four endings: 30, 33, 63 and the loop 27 &rarr; 39 &rarr; 42 &rarr; 27.</li>
+  </ol>
+  <p class="qed">That completes it.</p>
+  <div class="check">
+    <h3>Checked by computer</h3>
+    <p>Step 8 is a finite check and was done by program: <span class="mono">tools/oneend_shapes.py</span> follows all 127 chains and stops with an error if any ending other than those four turns up. The comparison in steps 3 and 4 was also checked directly for every length from 8 to 400 bits. Separately, every number up to a million was followed, and all of them end in one of the four.</p>
+  </div>
+</section>
+
+<section class="pf" id="p6">
+  <h2>Three shapes read as themselves, each at one length only</h2>
+  <p class="stamp"><span><b>Written</b> 3 December 2026</span><span><b>First posted</b> POSTEDWHEN (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/POSTEDHASH">public record POSTEDHASH</a></span></p>
+  <p class="claim">In the 369 with the 1 at the end, a number that is all 1s in binary reads as itself only when it is 63. A number that is all 1s followed by a 0 reads as itself only when it is 30. A number with a 1 at each end and 0s between reads as itself only when it is 33.</p>
+  <ol class="steps">
+    <li><b>All 1s.</b> The number is <span class="mx">2<sup>L</sup> &minus; 1</span>. Every position of its string holds a 1, whichever way it is lined up, so it reads as <span class="mx">3 &times; L(L + 1) &divide; 2</span>. For L from 1 to 7 the readings are 3, 9, 18, 30, 45, 63, 84 and the numbers are 1, 3, 7, 15, 31, 63, 127. They agree at L = 6 only.</li>
+    <li><b>Past 7 it can't happen again.</b> At L = 7 the number, 127, is ahead of the reading, 84. Adding a bit more than doubles the number, and multiplies the reading by (L + 2) &divide; L, which is less than 2. So the number stays ahead for good.</li>
+    <li><b>All 1s then a 0.</b> The number is <span class="mx">2<sup>L</sup> &minus; 2</span>. Its 1's place holds the 0, and that goes to the end, so the string is L &minus; 1 ones and then a 0. It reads as <span class="mx">3 &times; (L &minus; 1)L &divide; 2</span>. For L from 2 to 6 the readings are 3, 9, 18, 30, 45 and the numbers are 2, 6, 14, 30, 62. They agree at L = 5 only, and from L = 6 the number is ahead and stays ahead for the same reason.</li>
+    <li><b>A 1 at each end.</b> The number is <span class="mx">2<sup>L&minus;1</sup> + 1</span>. Its top 1 lands in position L &minus; 1 of the string and its bottom 1 goes to position L. It reads as <span class="mx">3 &times; (L &minus; 1) + 3 &times; L</span>, which is <span class="mx">3 &times; (2L &minus; 1)</span>. For L from 2 to 7 the readings are 9, 15, 21, 27, 33, 39 and the numbers are 3, 5, 9, 17, 33, 65. They agree at L = 6 only. After that the reading goes up by 6 each time while the number nearly doubles, so they never meet again.</li>
+  </ol>
+  <p class="qed">That completes it.</p>
+  <div class="check">
+    <h3>Checked by computer, and what isn't proved</h3>
+    <p>The three formulas were compared with the numbers by exact arithmetic for every length up to 60 bits, and they agree only where stated. The same was done with 3 replaced by every other step from 1 to 200. Besides 1 and 3, only the steps 2, 5, 6, 27 and 105 have even one of the shapes reading as itself, and 3 is the only step above 1 with all three. That part is a count, not a proof: I haven't shown it for steps beyond 200.</p>
   </div>
 </section>
 
