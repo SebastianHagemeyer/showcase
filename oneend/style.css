@@ -374,8 +374,11 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .chain b{padding:.3rem .6rem;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
 .chain b.loop{border-color:var(--lg)}
 .chain i{font-style:normal;color:var(--muted)}
-.hero369{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.2rem;font:500 clamp(1.6rem,5vw,2.6rem)/1.1 var(--mono)}
-.hero369 small{font:400 .95rem var(--body);color:var(--muted)}
+.hero369{display:flex;flex-wrap:wrap;gap:.9rem 1rem;margin-top:.4rem}
+.hero369>div{display:grid;gap:.35rem;padding:.85rem 1.3rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.hero369 b{font:500 clamp(1.6rem,5vw,2.4rem)/1.1 var(--mono);white-space:nowrap}
+.hero369 b i{font-style:normal;color:var(--muted);margin:0 .35em}
+.hero369 small{font:400 .9rem var(--body);color:var(--muted)}
 
 /* ---- maps of where numbers end ---- */
 .mapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.1rem 1rem}
