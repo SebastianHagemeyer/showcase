@@ -141,6 +141,82 @@
   </div>
 </section>
 
+<section aria-labelledby="h-len">
+  <h2 id="h-len">The lean, one length at a time</h2>
+  <p>The chart above adds every number below two million together. Split them by how many bits long they are and the shares move. Each point here is counted exactly, by stepping through the bits, for every length up to 48.</p>
+  <div class="ins"><div class="chips" id="unitchips" role="group" aria-label="Unit for the shares"></div></div>
+  <p class="muted small">Out of 33, an even share is exactly 11, where per cent gives 33.33 and never ends. It's the same chart either way: changing the unit moves the labels, not the lines.</p>
+  <p class="klegend"><span><i class="ksq b0"></i>leaves 0 by 9</span><span><i class="ksq b3"></i>leaves 3 by 9</span><span><i class="ksq b6"></i>leaves 6 by 9</span></p>
+  <h3 class="charthead">Odd multiples of 7</h3>
+  <div class="chart" id="lenm7"><svg role="img" aria-label="Share of odd multiples of 7 in each remainder by 9, for each length in bits"></svg></div>
+  <h3 class="charthead">Primes (dots) and what skipping the 7s forecasts (lines)</h3>
+  <div class="chart" id="lenpr"><svg role="img" aria-label="Share of primes in each remainder by 9 for each length, next to the forecast from skipping multiples of 7"></svg></div>
+  <p class="readout" id="lenout" aria-live="polite">Move along either chart.</p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>It keeps time in 3s</h3>
+      <p>At 3 bits and at 6 bits every odd multiple of 7 leaves 0. After that the three lines swap places in a pattern that repeats every 3 bits, because 7's dial has three steps: 1, 2, 4, and then 8 is back at 1. Leans that come from 5 keep time in 4s instead, since 5's dial has four steps.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>These aren't fixed fractions</h3>
+      <p id="len-frac"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>The primes follow the forecast at every length</h3>
+      <p id="len-pr"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Which remainder is short depends on the length</h3>
+      <p id="len-which"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-order">
+  <h2 id="h-order">What comes before what</h2>
+  <p>All odd numbers share out a third each. But they don't land at random. Here are the odd numbers from 1 to 399 in order, each one sitting on its remainder, with a line joining it to the next.</p>
+  <p class="klegend"><span><i class="ksq pr"></i>prime</span><span><i class="ksq m7"></i>multiple of 7</span><span><i class="ksq odd"></i>other odd number</span></p>
+  <div class="chart" id="ordermap"><svg role="img" aria-label="The remainder by 9 of each odd number from 1 to 399, in order"></svg></div>
+  <p class="readout" id="orderout" aria-live="polite">Move over a dot.</p>
+  <div class="tblwrap"><table class="cmp" id="ordertbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Never the same remainder twice running</h3>
+      <p>Going from one odd number to the next adds 2, which flips the 2's place. If that place held a 0, the remainder moves round one way: 0, then 6, then 3. If it held a 1 there's a carry, and how far the carry runs decides the direction. No case leaves the remainder where it was.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>5/7 one way, 2/7 the other</h3>
+      <p>The remainder goes round 0, 3, 6 only when the carry runs through exactly 1, 4, 7 or 10 places. The chance of that is 1/4 + 1/32 + 1/256 and on, which adds up to 2/7. Every other time, 5/7, it goes round 0, 6, 3. The sevenths come from the same place as the lean: the pattern repeats every three places, and 8 is one more than 7.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>You can say exactly which</h3>
+      <p>Count the 1s an odd number ends in. One 1: the next odd number's value is 6 more. Two 1s: 3 more. Three: 3 less. Four: 12 less. The rule is 6, take away 3 for every pair you can make from those 1s (0, 1, 3, 6, 10 pairs). Adding 2 turns that run of 1s into 0s and lights the place above it, and that's all that changes. By 9 it comes to three cases: ending in 2, 5 or 8 ones moves the remainder on by 3, and anything else moves it on by 6.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>But not the next prime</h3>
+      <p>The rule tells you the remainder of any number you name. What it can't tell you is where the next prime is. Once you know the gap, the remainder follows, and nothing about being prime changes it.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Multiples of 7 stay put</h3>
+      <p id="ord-m7"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>For primes it's all in the gap</h3>
+      <p id="ord-pr"></p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-mers">
   <h2 id="h-mers">Not just 7: the Mersenne primes</h2>
   <p>7 is 2<sup>3</sup> &minus; 1. Primes of that shape are called Mersenne primes, and the next two are 31 = 2<sup>5</sup> &minus; 1 and 127 = 2<sup>7</sup> &minus; 1. Each makes its own lean: 31 when the value is divided by 15, 127 when it's divided by 21. So far, each 2<sup>p</sup> &minus; 1 that is prime leans by 3p.</p>
@@ -210,5 +286,7 @@
 <script src="mersenne.js"></script>
 <script src="gap.js"></script>
 <script src="script.js"></script>
+<script src="order.js"></script>
+<script src="order-view.js"></script>
 </body>
 </html>

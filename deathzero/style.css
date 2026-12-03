@@ -322,3 +322,16 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .hb.z9{fill:var(--edge)}
 .ksq.hb9{background:var(--edge)} .ksq.hbo{background:var(--lg)}
 #bnum,#tnum{width:9.5rem}
+
+/* ---- the lean by length, and what comes before what ---- */
+.charthead{margin:1.2rem 0 .2rem;font:600 1rem var(--body)}
+.ksq.b0{background:var(--lo)} .ksq.b3{background:var(--lg)} .ksq.b6{background:var(--fg)}
+.ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.ln.b0{stroke:var(--lo)} .ln.b3{stroke:var(--lg)} .ln.b6{stroke:var(--fg)}
+.dt{stroke:var(--panel);stroke-width:1.5} .dt.b0{fill:var(--lo)} .dt.b3{fill:var(--lg)} .dt.b6{fill:var(--fg)}
+.third{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5}
+.tick3{stroke:var(--line);stroke-width:1}
+.cursor{stroke:var(--edge);stroke-width:1}
+.om-line{fill:none;stroke:var(--edge);stroke-width:1.5}
+.om{stroke:var(--panel);stroke-width:1.5;cursor:pointer} .om.pr{fill:var(--lg)} .om.m7{fill:var(--lo)} .om.odd{fill:var(--edge)}
+.om.hot{stroke:var(--fg);stroke-width:2.5}
