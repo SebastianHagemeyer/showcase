@@ -144,19 +144,18 @@ function bars(host,shares,scale){
     " have none. Every one that fails, "+D.join8.fives+" joins and "+D.zip8.fives+" zips, is a multiple of 5. 9 zipped with 12 is one of them: it makes 210.";
   const r=D.never["random bits"].gaps[last][0];
   const Q=D.pairs8;
-  $("n1").textContent="I ran every pair of different 8-bit no-echo blocks, "+Q.pairs+" pairs, to "+fmt(Q.rows)+" rows. In Fibonacci order all "+Q.pairs+" head for level: the worst last digit among them is "+
-    pts(Q.fib_worst)+" points off. 9 and 12, run to "+fmt(D.rows)+" rows, are "+pts(g.fib.gaps[last][0])+" points off. Random bits are "+pts(r)+" points off at that count.";
-  $("n3").textContent=Q.thue_level+" of the "+Q.pairs+" pairs head for level, none more than "+pts(Q.thue_worst_level)+" points off by "+fmt(Q.rows)+" rows. The other "+Q.thue_echo+
-    " keep an echo of at least "+pts(Q.thue_least_echo)+" points. They are exactly the pairs whose join is a multiple of 5, the same "+D.join8.fives+" that echo when the two blocks are simply joined. 139 and 141 are one such pair: "+
-    pts(Q.ex139)+" points off, and it doesn't shrink.";
+  $("n1").textContent="Two no-echo blocks in Fibonacci order always head for level in the last digit. That is proved for any two blocks that are each half 1s, a multiple of 4 bits long and not both multiples of 5. In the count, all "+Q.pairs+
+    " pairs of different 8-bit no-echo blocks did so: the worst last digit among them is "+pts(Q.fib_worst)+" points off after "+fmt(Q.rows)+" rows. 9 and 12, run to "+fmt(D.rows)+" rows, are "+pts(g.fib.gaps[last][0])+" points off, against "+pts(r)+" for random bits.";
+  $("n3").textContent="For two no-echo blocks of the same length, the last digit keeps an echo exactly when their values add to a multiple of 5, which is the same as their join being a multiple of 5. That is proved for every length that isn't itself a multiple of 5. In the count, "+Q.thue_level+" of the "+Q.pairs+
+    " pairs head for level, none more than "+pts(Q.thue_worst_level)+" points off by "+fmt(Q.rows)+" rows. The other "+Q.thue_echo+" keep an echo of at least "+pts(Q.thue_least_echo)+
+    " points, and they are the same "+D.join8.fives+" that echo when the two blocks are simply joined. 139 and 141 are one such pair: "+pts(Q.ex139)+" points off, for ever.";
   const e=D.never["9 and 8"];
   $("n2").textContent="8 is a block that echoes: on its own its even-against-odd tone is 0.5. Interlock it with 9 and the echo is thinned out, not removed. In Thue-Morse order half the blocks are 8s and the tone is "+
     tone(e.thue.tone5[0])+". In Fibonacci order fewer of them are and the tone is "+tone(e.fib.tone5[0])+".";
-  $("t1").textContent="The family of the Thue-Morse bits ends in 0, 1, 2, 3, 5 or 6 in 12.5% of rows each, and in 4, 7, 8 or 9 in 6.25% each. That held exactly at every doubling of the count, from "+
-    fmt(T.exact_from)+" rows to "+fmt(D.rows)+". Even and odd endings are level, so the even-against-odd tone is silent here: the sound is all in the other tones.";
+  $("t1").textContent="The family of the Thue-Morse bits ends in 0, 1, 2, 3, 5 or 6 in 12.5% of rows each, and in 4, 7, 8 or 9 in 6.25% each. That is exact in the first N rows for every N that is a multiple of 16, and it is proved. Even and odd endings are level, so the even-against-odd tone is silent here: the sound is all in the other tones.";
   $("t2").textContent="The last digit is 0 to 4 in 56.25% of rows, and that is what gets carried inward. From the second-last digit on, the even-against-odd tone is "+
     T.tone5.slice(1).map(tone).join(", ")+": a fifth each place, the same fading as every repeating family on An Echo Is One Note.";
-  $("s1").textContent="Every figure for the never-repeating families is a count to "+fmt(D.rows)+" rows. A count can show a gap shrinking. It can't show that the gap reaches zero in the end, or that the Thue-Morse figures hold for ever.";
+  $("s1").textContent="The proofs cover the last digit. Everything said here about the places further in is a count to "+fmt(D.rows)+" rows. A count can show a gap shrinking. It can't show that it reaches zero in the end.";
 })();
 
 [["9 and 12","1001","1100"],["9 and 8","1001","1000"],["1 and 0","1","0"],["10 and 01","10","01"],["139 and 141","10001011","10001101"],["5 and 37","101","100101"]].forEach(q=>{

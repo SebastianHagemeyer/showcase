@@ -33,7 +33,7 @@
     </div>
     <div class="fact">
       <h3>Never repeat</h3>
-      <p>Lay the two blocks down in an order that never settles into a loop. Now there is no block being repeated at all, so none of the earlier pages cover it.</p>
+      <p>Lay the two blocks down in an order that never settles into a loop. Now there is no block being repeated at all, so none of the earlier pages cover it. What happens to the last digit is now proved.</p>
     </div>
   </div>
 </section>
@@ -104,19 +104,19 @@
   <h2 id="h-two">Never repeating: what the counts say</h2>
   <div class="facts numbered">
     <div class="fact">
-      <p class="kind">counted</p>
-      <h3>In Fibonacci order, silence survived every time</h3>
+      <p class="kind">proved for the last digit</p>
+      <h3>In Fibonacci order, silence survives every time</h3>
       <p id="n1"></p>
     </div>
     <div class="fact">
-      <p class="kind">counted</p>
+      <p class="kind">proved for the last digit</p>
       <h3>In Thue-Morse order, unless 5 gets in</h3>
       <p id="n3"></p>
     </div>
     <div class="fact">
-      <p class="kind">my reading, not a proof</p>
+      <p class="kind">proved</p>
       <h3>Why the two orders differ</h3>
-      <p>Thue-Morse order uses A and B equally often at every scale, so the family keeps returning to where the plain joined block would be. If that joined block is a multiple of 5, its echo stays. Fibonacci order uses more A than B, in a proportion that never comes out even, so it never settles back the same way.</p>
+      <p>The last digit is decided by a running total of the blocks' values, counted in fives. Thue-Morse order uses one A and one B in every pair of blocks, so the total goes up by the same amount each pair. If that amount is a multiple of 5 the total is stuck, and the same lopsided counts come round for ever. Fibonacci order uses A and B in the golden ratio, which never comes out even, so the total can't get stuck. Both are written out on <a href="../proofs/#p8">Proofs</a>.</p>
     </div>
     <div class="fact">
       <h3>Never exactly level</h3>
@@ -136,7 +136,7 @@
   <div class="trio" id="tmp"></div>
   <div class="facts">
     <div class="fact">
-      <p class="kind">counted</p>
+      <p class="kind">proved</p>
       <h3>Six digits twice as often as the other four</h3>
       <p id="t1"></p>
     </div>
@@ -146,9 +146,9 @@
       <p id="t2"></p>
     </div>
     <div class="fact">
-      <p class="kind">my reading, not a proof</p>
-      <h3>Why I think it happens</h3>
-      <p>The pattern is balanced at every scale: each pair of bits is one 1 and one 0, each pair of pairs is balanced the same way, and so on up. The last digit is decided by a running total of the bits, and with that much balance the total can't wander. It keeps to a few values and visits some of them twice as often. Random bits wander everywhere, and wandering is what levels them out.</p>
+      <p class="kind">proved</p>
+      <h3>Why it happens</h3>
+      <p>The pattern is made of the blocks 1001 and 0110, which are 9 and 6, and it uses one of each in every pair. 9 and 6 add to 15, a multiple of 5, so the running total that decides the last digit is back where it started every eight rows. It never gets the chance to wander, and wandering is what levels random bits out. The eight rows come in two kinds, and counting the digits in them gives the result. It is written out on <a href="../proofs/#p7">Proofs</a>.</p>
     </div>
   </div>
 </section>
@@ -157,7 +157,7 @@
   <h2 id="h-stop">Where this stops</h2>
   <div class="facts">
     <div class="fact">
-      <h3>The never-repeating part is counted, not proved</h3>
+      <h3>Only the last digit is proved</h3>
       <p id="s1"></p>
     </div>
     <div class="fact">

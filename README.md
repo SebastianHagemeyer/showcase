@@ -132,7 +132,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   no-echo blocks all head for level in Fibonacci order, and in Thue-Morse order 486 do while the
   other 164, exactly the pairs whose join is a multiple of 5, keep an echo. The Thue-Morse bits
   on their own end in 0, 1, 2, 3, 5, 6 twice as often as in 4, 7, 8, 9, exactly, at every
-  doubling to 4 million rows. Counts, not proofs. Figures from `tools/interlock.py`.
+  multiple of 16 rows. What happens to the last digit is proved in all three cases (`proofs/`
+  #p7 to #p9, checks in `tools/interlock_proofs.py`); the places further in are counts. Figures
+  from `tools/interlock.py`.
 - **An Echo Is One Note** (`tones/`): the echo as a spectrum. A family's digit counts in each
   place are split into tones (the discrete Fourier transform on the ten digits), drawn live for
   any number, with a play button and a clock that shows how one tone is measured. Past the last
