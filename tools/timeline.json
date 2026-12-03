@@ -900,6 +900,15 @@
    "page": "fibpattern",
    "commit": "1e2bf8f",
    "known": false
+  },
+  {
+   "t": "2026-12-03T23:57",
+   "kind": "proved",
+   "title": "The mirror law: 30 follows from 33",
+   "note": "In the 369 with the 1 at the end, swap every 0 and 1 of an odd number and the two readings add up to every place for that length. At 6 bits that total is 63, so once 33 reads as itself its mirror 30 must too. And 67 and its mirror 60 both read as 42, half of 84.",
+   "page": "selfread",
+   "commit": "82fda73",
+   "known": false
   }
  ]
 }

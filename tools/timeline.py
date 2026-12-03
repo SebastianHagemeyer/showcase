@@ -324,6 +324,9 @@ E = [
     ("1e2bf8f", "found", "The Fibonacci pattern repeats itself",
      "Binary read with places worth 1, 2, 3, 5, 8. With the columns and rows sorted the picture is full of twin rows and shifted copies, because Fibonacci numbers add up to each other. The 369 has twins too but makes stripes, since its row amounts step by 3.",
      "fibpattern", False),
+    ("82fda73", "proved", "The mirror law: 30 follows from 33",
+     "In the 369 with the 1 at the end, swap every 0 and 1 of an odd number and the two readings add up to every place for that length. At 6 bits that total is 63, so once 33 reads as itself its mirror 30 must too. And 67 and its mirror 60 both read as 42, half of 84.",
+     "selfread", False),
 ]
 
 KINDS = [
