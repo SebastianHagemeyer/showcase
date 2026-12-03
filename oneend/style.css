@@ -376,3 +376,15 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .chain i{font-style:normal;color:var(--muted)}
 .hero369{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.2rem;font:500 clamp(1.6rem,5vw,2.6rem)/1.1 var(--mono)}
 .hero369 small{font:400 .95rem var(--body);color:var(--muted)}
+
+/* ---- maps of where numbers end ---- */
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.1rem 1rem}
+.mapcell{display:grid;gap:.3rem;min-width:0}
+.mapcell canvas{width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;image-rendering:pixelated;touch-action:pan-y}
+.mapcell h4{margin:0;font:500 .85rem var(--mono);overflow-wrap:anywhere}
+.mapcell span{font:400 .75rem var(--mono);color:var(--muted)}
+.hundred{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;max-width:36rem}
+.hundred div{display:grid;justify-items:center;padding:.25rem 0;border:1px solid var(--line);border-radius:6px;background:var(--panel);min-width:0}
+.hundred div.lp{border-color:var(--lg)}
+.hundred b{font:500 .85rem var(--mono)}
+.hundred i{font:400 .6rem var(--mono);font-style:normal;color:var(--muted);white-space:nowrap}

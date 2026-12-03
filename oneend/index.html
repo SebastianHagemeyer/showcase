@@ -68,6 +68,14 @@
   <h2 id="h-ends">Settle, loop, or run away</h2>
   <p>The same thing in every family: put the 1 at the end, read the string, translate the answer again. Every number up to a million, sorted by where it ends. A number in a box on its own reads as itself. Boxes joined by arrows are a loop.</p>
   <div class="tblwrap"><table class="cmp" id="endtbl"></table></div>
+  <h3 class="deeph">The map of 1 to 10,000, family by family</h3>
+  <p>Pick a family. Each small square is the numbers 1 to 10,000, a hundred to a row, with one ending lit up: the numbers that finish there. Move over a square to read off any number.</p>
+  <div class="chips" id="mapfams" role="group" aria-label="Family for the maps"></div>
+  <p class="readout" id="mapout" aria-live="polite"></p>
+  <div class="mapgrid" id="maps"></div>
+  <h3 class="deeph">The first hundred</h3>
+  <p class="klegend"><span><i class="ksq" style="border:2px solid var(--lg)"></i>ends in a loop</span><span><i class="ksq" style="border:1px solid var(--edge)"></i>ends on a number that reads as itself</span></p>
+  <div class="hundred" id="hundred"></div>
   <div class="facts">
     <div class="fact">
       <p class="kind">measured</p>

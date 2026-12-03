@@ -82,6 +82,56 @@ $("num").addEventListener("input",run);run();
     " go round a loop of six: "+m.ends[1].loop.join(", ")+". Only 1 reads as itself.";
 })();
 
+/* ---------- maps: 1 to 10,000 in every family, one small square per ending ---------- */
+(function(){
+  const FIB=[1,2];while(FIB.length<80)FIB.push(FIB[FIB.length-1]+FIB[FIB.length-2]);
+  const G=[["3 6 9 12",k=>3*(k+1)],["3 6 9 13",k=>3*(k+1)+(k===3?1:0)],["1 3 6 9 13",k=>M1[k]],["7 14 21",k=>7*(k+1)],
+           ["1 2 3 4",k=>k+1],["1 2 3 5 8",k=>FIB[k]],["1 4 9 16",k=>(k+1)*(k+1)],["1 3 9 27",k=>Math.pow(3,k)]];
+  const N=10000,SIDE=100,PX=3;let cur=0,ends=null,order=null;
+  const stepIn=(x,place)=>realign(bitsOf(x)).reduce((a,b,k)=>a+(b?place(k):0),0);
+  // where each number ends: a key naming the loop (smallest member first), or "away"
+  function solve(place){
+    const home=new Map(),res=new Array(N+1);
+    for(let n=1;n<=N;n++){
+      const path=[];let x=n,key=null;
+      while(!home.has(x)&&path.indexOf(x)<0){path.push(x);x=stepIn(x,place);if(x>1e15){key="away";break;}}
+      if(key===null){
+        if(home.has(x))key=home.get(x);
+        else{const loop=path.slice(path.indexOf(x)),i=loop.indexOf(Math.min.apply(null,loop));key=loop.slice(i).concat(loop.slice(0,i)).join(" \u2192 ");loop.forEach(y=>home.set(y,key));}
+      }
+      path.forEach(y=>{if(!home.has(y))home.set(y,key);});res[n]=key;
+    }
+    return res;
+  }
+  const nameOf=key=>key==="away"?"runs away":key.indexOf("\u2192")<0?"ends at "+key:"loop "+key;
+  function draw(){
+    document.querySelectorAll("#mapfams button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+    ends=solve(G[cur][1]);
+    const count={};for(let n=1;n<=N;n++)count[ends[n]]=(count[ends[n]]||0)+1;
+    order=Object.keys(count).sort((a,b)=>count[b]-count[a]);
+    const css=getComputedStyle(document.documentElement),lit=css.getPropertyValue("--lg").trim(),bg=css.getPropertyValue("--panel").trim();
+    const host=$("maps");host.textContent="";
+    order.slice(0,12).forEach(key=>{
+      const cell=h("div","mapcell",null,host);h("h4",null,nameOf(key),cell);
+      const cv=h("canvas",null,null,cell);cv.width=cv.height=SIDE*PX;
+      const g=cv.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);g.fillStyle=lit;
+      for(let n=1;n<=N;n++)if(ends[n]===key)g.fillRect(((n-1)%SIDE)*PX,Math.floor((n-1)/SIDE)*PX,PX,PX);
+      h("span",null,fmt(count[key])+(count[key]===1?" number":" numbers")+(count[key]/N<0.001?"":", "+(count[key]/N*100<1?(count[key]/N*100).toFixed(1):(count[key]/N*100).toFixed(0))+"%"),cell);
+      const tell=ev=>{const r=cv.getBoundingClientRect(),p=ev.touches?ev.touches[0]:ev;
+        const c=Math.min(SIDE-1,Math.max(0,Math.floor((p.clientX-r.left)/r.width*SIDE))),w=Math.min(SIDE-1,Math.max(0,Math.floor((p.clientY-r.top)/r.height*SIDE)));
+        const n=w*SIDE+c+1;$("mapout").textContent=fmt(n)+" in "+G[cur][0]+": "+nameOf(ends[n])+".";};
+      cv.addEventListener("mousemove",tell);cv.addEventListener("touchstart",tell,{passive:true});cv.addEventListener("touchmove",tell,{passive:true});
+    });
+    $("mapout").textContent=G[cur][0]+": "+order.length+(order.length===1?" ending":" endings")+" among the numbers 1 to "+fmt(N)+(order.length>12?" (the 12 most common are shown)":"")+". Move over a square to read off a number.";
+    const hu=$("hundred");hu.textContent="";
+    for(let n=1;n<=100;n++){const key=ends[n],d=h("div",key!=="away"&&key.indexOf("\u2192")>=0?"lp":null,null,hu);h("b",null,String(n),d);
+      h("i",null,key==="away"?"away":key.indexOf("\u2192")>=0?"loop "+key.split(" ")[0]:key,d);}
+  }
+  G.forEach((f,i)=>{const b=h("button",null,f[0],$("mapfams"));b.type="button";b.addEventListener("click",()=>{cur=i;draw();});});
+  draw();
+  if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+})();
+
 /* ---------- the primes ---------- */
 (function(){
   const lean=x=>x.lean<0.1?"level":x.lean.toFixed(2)+(x.driver?" ("+x.driver+")":"");
