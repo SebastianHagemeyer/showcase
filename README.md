@@ -229,6 +229,15 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   1 2 read with the 1 at the end: a number whose moved form is a multiple of 3 ends at 3, for
   every number below 2^58 - 1 and not for that one (`proofs/` #p10, `tools/onetwo_rule.py`).
   Drawn in the browser.
+- **The 369 Without a 10** (`no10/`): an experiment in taking the 10 out. Out of the places
+  (3 6 9 13 16, skipped for good, against the site's one bump at 13), out of the adding (the
+  first time a running total crosses 10 it jumps one further, so 9 + 2 = 12 and 6 + 4 = 11), or
+  out of everything (12 + 12 = 23). A stepper for any number, and where every odd number below
+  65,536 ends in each world, with ordinary and carryless primes beside. Out of everything, only
+  the names change: it is the plain 369 again. Out of the adding only, the plain 369's endings
+  change completely, four become nine with the 1 at the end, and five of the nine are the
+  endings of 3 6 9 13. The rule depends on the order of adding. No ending separates primes of
+  either kind from look-alikes (`tools/no10.py`).
 - **The 1 at the End** (`oneend/`): line a number up with places 2, 4, 8 ... and the 1's place
   last (13 is 0 1 1 1 instead of 1 0 1 1), then read that string in the 369 families. 67 reads
   as 42, 33 reads as 33, and repeating the translation sends every number to 30, 33, 63 or the

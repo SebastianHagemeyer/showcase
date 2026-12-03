@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 369 Without a 10</title>
+<meta name="description" content="An experiment: take the 10 out of the 369. Out of the places, out of the adding, or out of everything. What changes, what only gets a new name, and where every number ends.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 369 Without a 10</p>
+  <h1>The 369 <em>without a 10</em></h1>
+  <p class="lede">An experiment. The 3 6 9 13 family skips the 10 once, in its places: after 9 comes 13, not 12. But every sum on this site then adds the ordinary way, with the 10 back in. This page takes the 10 out of the adding as well, and then out of everything, to see what changes.</p>
+</header>
+
+<section aria-labelledby="h-where">
+  <h2 id="h-where">Three places a 10 can hide</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">the places</p>
+      <h3>Counting on in threes</h3>
+      <p>Count 3, 6, 9 and then three more on a line with no 10: 11, 12, 13. So the fourth place is 13. Carry on and the places are 3, 6, 9, 13, 16, 19, 22: one higher for good. The site's 3 6 9 13 family takes the first step and then goes back to 15, 18, 21. That is one bump, not a line with no 10.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">the adding</p>
+      <h3>Skip 10 as you cross it</h3>
+      <p>Add the places left to right. The first time the running total goes from below 10 to 10 or more, it jumps one further. So 3 + 3 is still 6, but 9 + 2 is 12 and 6 + 4 is 11. A total that is already past 10 adds the ordinary way, so 12 + 12 is still 24.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">the names</p>
+      <h3>No 10 anywhere</h3>
+      <p>The strict version. If 10 is not a number, then 11 is the tenth number and 12 is the eleventh. Adding counts along the line. 9 + 2 is 12 and 6 + 4 is 11 as before, but 12 + 12 is the eleventh and the eleventh, which is the twenty-second, and that one is called 23.</p>
+    </div>
+  </div>
+  <div class="sums10" aria-label="The same sums three ways">
+    <div><b>9 + 2</b><span>ordinary 11 &middot; skip as you cross 12 &middot; no 10 anywhere 12</span></div>
+    <div><b>6 + 4</b><span>ordinary 10 &middot; skip as you cross 11 &middot; no 10 anywhere 11</span></div>
+    <div><b>12 + 12</b><span>ordinary 24 &middot; skip as you cross 24 &middot; no 10 anywhere 23</span></div>
+    <div><b>3 + 12</b><span>ordinary 15 &middot; skip as you cross 16 &middot; no 10 anywhere 15</span></div>
+  </div>
+  <p>The last two rows are where the two rules part. "Skip as you cross" treats 12 as twelve, so it lets the 10 back in for any number that is already past it. "No 10 anywhere" never does.</p>
+</section>
+
+<section aria-labelledby="h-steps">
+  <h2 id="h-steps">One number, step by step</h2>
+  <div class="viewer">
+    <div class="ins"><label for="num">Number<input id="num" value="67" inputmode="numeric" autocomplete="off"></label>
+      <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Places</span><div class="chips" id="pl" role="group" aria-label="What the places are worth"></div></div></div>
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Adding</span><div class="chips" id="ad" role="group" aria-label="How the places are added"></div></div></div>
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Line-up</span><div class="chips" id="lu" role="group" aria-label="How the bits are lined up with the places"></div></div></div>
+    <p class="readout" id="world" aria-live="polite"></p>
+  </div>
+  <div class="steps10">
+    <div class="stepcard">
+      <h3><span>1</span>The string, with its places</h3>
+      <p id="t-say"></p>
+      <div class="tiles" id="tiles" aria-hidden="true"></div>
+    </div>
+    <div class="stepcard">
+      <h3><span>2</span>Add the places that hold a 1, left to right</h3>
+      <p class="sumline" id="sum"></p>
+      <p class="muted small" id="sumnote"></p>
+    </div>
+    <div class="stepcard">
+      <h3><span>3</span>Read the answer again, until it settles</h3>
+      <p class="sumline" id="chain"></p>
+      <p class="muted small" id="chainnote"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">Where every number ends</h2>
+  <p id="endsay"></p>
+  <div class="tblwrap"><table class="cmp" id="ends"></table></div>
+  <p class="muted small" id="plainsay"></p>
+  <p class="muted small">Shares are given out of 63, with per cent beside them. 63 is 111111 in binary, it reads as itself in the plain 369, and it splits evenly into thirds, sevenths and ninths. A carryless prime is a binary string that can't be made by multiplying two shorter ones without carries.</p>
+  <div class="viewwrap pm"><canvas id="map" aria-label="Every odd number below 65,536, lit where it reaches the chosen ending"></canvas></div>
+  <p class="muted small">Every odd number from 1 to 65,535, 256 to a row. Lit squares reach the ending picked in the table. Move over the picture to read off a number.</p>
+  <p class="readout" id="spot" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-found">
+  <h2 id="h-found">What turned up</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Take the 10 out of everything and only the names change</h3>
+      <p>On a line with no 10, the places 3, 6, 9, 13, 16, 19 are the 3rd, 6th, 9th, 12th, 15th and 18th numbers. Adding counts along the line, so a reading comes out as the plain 369's reading under its new name. 30 is called 31, 33 is called 34, 63 is called 64, and the loop 27, 39, 42 is called 28, 40, 43. Nothing else moves. Pick "10 skipped for good" with "no 10 anywhere" above to see it. So the 10 does not matter by being there or not. It matters when one step skips it and another does not.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>On the plain 369, skipping as you cross is a plus 1</h3>
+      <p>With nothing moved, every odd number starts by adding 3, so its total has to cross 10 on the way up. All but 1 and 3 get one added. Their readings stop being multiples of 3 and become one more than a multiple of 3. The bump at 13 does that only to numbers with a 1 in the fourth place.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>The endings change completely</h3>
+      <p>Plain 369, nothing moved, ordinary adding: 61.8 of 63 (98.0%) of odd numbers fall into the loop 27, 36 and the rest stop at 63. Skip 10 as you cross it and they split almost in half instead: 32.9 of 63 (52.2%) stop at 46 and 30.1 of 63 (47.8%) go round 30, 43, 40.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>With the 1 at the end, four endings become nine</h3>
+      <p>Ordinary adding gives the loop 27, 39, 42 and the stops 30, 33 and 63. Skipping as you cross gives four loops (19, 31, 46, 34 and 25, 37, 40 and 45, 49 and 12, 16) and five stops: 22, 28, 33, 55 and 61. Those five stops are exactly the five endings of the site's 3 6 9 13 with ordinary adding. For each of them the skip and the bump add the same amount.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>46 turns up twice</h3>
+      <p>In the site's 3 6 9 13 with nothing moved, every number ends at 46. On the plain 369 with the skip, about half of them do. 46 holds the places 6, 9, 12 and 18, which make 45, and the skip makes it 46. With the bump the same places are 6, 9, 13 and 18, which make 46 directly.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The order of adding now matters</h3>
+      <p>3 + 12 left to right goes 3, then 15, which crosses 10, so 16. Biggest first it goes 12, then 15, and never crosses. Ordinary adding gives the same answer in any order. This rule does not: adding the biggest place first changes the reading of 32,764 of the 32,768 odd numbers below 65,536. So it is a rule about the route taken, and this page always adds left to right as drawn.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Skip in both and nearly everything joins one loop</h3>
+      <p>Places skipped for good, read with the 1 at the end. With ordinary adding, 40.2 of 63 (63.7%) fall into the loop 25, 38 and the rest stop at 28, 22, 57 or 51. Skip as you cross as well and 62.1 of 63 (98.5%) go round one loop of six: 23, 39, 45, 51, 52, 36. That version skips the 10 twice for a number like 3 + 13, once in the 13 and once in the sum.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Nothing here finds primes</h3>
+      <p>Ordinary primes and carryless primes were each set against look-alikes, numbers with no small factor that are not prime, in every ending of 18 worlds: 116 comparisons up to 524,288. None kept a gap on fresh numbers. The nearest was in the plain 369 with the first place at the end, 1 of 63 below 262,144. It shrank to nothing by 8 million.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The counts under "What turned up" come from <code>tools/no10.py</code>. The plain translation, slowly, is on <a href="../into369/">From Ten to the 369</a>. Reading every 0 as a 1 is a different rule, on <a href="../deathzero/">The Death of Zero</a>. The pictures of where numbers end are on <a href="../primemap/">Where the Primes Fall</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
