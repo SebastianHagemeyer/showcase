@@ -46,6 +46,39 @@
   </div>
 </section>
 
+<section aria-labelledby="h-align">
+  <h2 id="h-align">Aligning the loops</h2>
+  <p>With a power of two in each row, the picture turns into slanted lines. They can be straightened, one step at a time. This uses whichever family and ending is open in the viewer, fed with odd numbers.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Step</span><div class="chips" id="astep" role="group" aria-label="Alignment step"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Row width</span><div class="chips" id="awidth" role="group" aria-label="Odd numbers in a row"></div></div>
+    </div>
+    <p class="readout" id="alignwhat" aria-live="polite"></p>
+    <div class="viewwrap"><canvas id="align" aria-label="The chosen ending, aligned"></canvas></div>
+    <p class="muted small">Move over the picture to read off a number, what its column and row add, and where it ends.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why there are lines at all</h3>
+      <p>A number's reading is a sum over the places that hold a 1. With 256 to a row, the column decides the low eight places and the row decides the rest, and they never share a place. So the reading is what the column adds plus what the row adds. Every row is the same picture, pushed along by its own amount.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why sorting straightens them</h3>
+      <p>Where a number ends depends only on its reading. Put the columns in order of what they add and the rows in order of what they add, and numbers with the same reading fall along the same slanted line. Stack them by reading and each line becomes one bar.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>The barcode is the whole story</h3>
+      <p>The last step shows everything there is to know about an ending: which readings lead to it. The lit and unlit bars come in no order I can find. That is the list no formula has compressed so far, drawn as a picture.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-wall">
   <h2 id="h-wall">Every ending, family by family</h2>
   <p>Each small picture is the numbers 1 to 10,000, a hundred to a row. Touch one to open it in the viewer.</p>

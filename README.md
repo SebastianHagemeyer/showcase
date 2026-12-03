@@ -156,7 +156,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **The Gallery of Endings** (`gallery/`): a picture for every ending in every family (the numbers
   that finish there, lit on a grid), with a viewer to zoom in, change the row width (64, 100,
   128, 200, 256), feed in every number or odd numbers only, and go out to 160,000 numbers.
-  Drawn in the browser.
+  "Aligning the loops" straightens the slanted lines in four steps: a reading is what the column
+  adds plus what the row adds, so sorting both and then stacking by reading turns the picture
+  into one bar per reading. Drawn in the browser.
 - **The 1 at the End** (`oneend/`): line a number up with places 2, 4, 8 ... and the 1's place
   last (13 is 0 1 1 1 instead of 1 0 1 1), then read that string in the 369 families. 67 reads
   as 42, 33 reads as 33, and repeating the translation sends every number to 30, 33, 63 or the

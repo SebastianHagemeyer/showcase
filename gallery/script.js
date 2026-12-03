@@ -78,6 +78,7 @@ function refresh(rebuild){
   press("zoom",S.zoom);press("width",S.width);press("count",S.count);press("feed",S.odd?"odd":"all");
   document.querySelectorAll("#wall button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.f===S.fam&&b.dataset.k===S.key));
   paint();describe();
+  if(rebuild)alignRefresh(true);
 }
 
 /* ---------- controls ---------- */
@@ -132,6 +133,77 @@ chips("feed",["all","odd"],v=>v==="all"?"every number":"odd numbers only",v=>{S.
     if(keys.length>8)h("p","muted small","and "+(keys.length-8)+" rarer endings",host);
   });
 })();
+
+/* ---------- aligning the loops ---------- */
+// Odd numbers, a power of two to a row. The odd number in row r, column c is 2(W r + c) + 1, and its reading
+// splits into a part that depends only on the column and a part that depends only on the row:
+//   reading = A(c) + B(r)
+// because the column's bits and the row's bits sit in separate places of the string. So every row is the same
+// picture pushed along, which is what draws the slanted lines. Sorting by A, then by B, lines them up.
+const AL={step:0,width:256,rows:256};
+const STEPS=[
+  ["as counted","Odd numbers, counted along the rows. The slanted lines are one picture repeating, pushed along a little on each row."],
+  ["sort the columns","Every column adds a fixed amount to the reading, whatever row it's in. Here the columns are put in order of what they add, smallest on the left. Each row turns into solid bars."],
+  ["sort the rows","Every row adds a fixed amount too. Now the rows are in order as well, smallest at the top. The bars join into bands that run corner to corner."],
+  ["line up the readings","Forget rows and columns and stack the numbers by their reading. One bar for each reading, as tall as the count of numbers that have it, lit if that reading ends here. This is the ending's barcode."]
+];
+let ALD=null;
+function alignBuild(){
+  const f=FAMS[S.fam],w=AL.width,lg=Math.round(Math.log2(w)),R=AL.rows;
+  const A=new Array(w),B=new Array(R);
+  for(let c=0;c<w;c++){let s=0;for(let k=0;k<lg;k++)if(c>>k&1)s+=f.place(k);A[c]=s;}
+  for(let r=1;r<R;r++){let s=0,len=0;for(let j=0;(r>>j)>0;j++){if(r>>j&1)s+=f.place(lg+j);len=j+1;}B[r]=s+f.place(lg+len);}
+  B[0]=-1;                                        // the first row is short numbers; its reading is worked out directly
+  const reading=(r,c)=>r===0?step(2*c+1,f.place):A[c]+B[r];
+  // a spot check that the split is right: compare with the direct reading
+  for(let t=0;t<300;t++){const r=1+(t*37)%(R-1),c=(t*101)%w;if(reading(r,c)!==step(2*(w*r+c)+1,f.place))console.error("align: reading split is wrong at",r,c);}
+  const cols=[...Array(w).keys()],rowsI=[...Array(R).keys()];
+  ALD={A:A,B:B,reading:reading,
+       colSorted:cols.slice().sort((a,b)=>A[a]-A[b]||a-b),rowSorted:rowsI.slice().sort((a,b)=>B[a]-B[b]||a-b),cols:cols,rowsI:rowsI};
+  const tally=new Map();
+  for(let r=0;r<R;r++)for(let c=0;c<w;c++){const v=reading(r,c);tally.set(v,(tally.get(v)||0)+1);}
+  ALD.bars=[...tally.keys()].sort((a,b)=>a-b).map(v=>({v:v,n:tally.get(v),on:f.end(v)===S.key}));
+}
+function alignPaint(){
+  const cv=$("align"),box=cv.parentElement.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),c=css(),f=FAMS[S.fam];
+  const wcss=Math.max(240,box.width),hcss=AL.step===3?Math.min(360,wcss*0.5):Math.min(wcss*AL.rows/AL.width,Math.max(320,window.innerHeight*0.72));
+  cv.style.height=hcss+"px";cv.width=Math.round(wcss*dpr);cv.height=Math.round(hcss*dpr);
+  const g=cv.getContext("2d");g.imageSmoothingEnabled=false;g.fillStyle=c.bg;g.fillRect(0,0,cv.width,cv.height);
+  if(AL.step===3){
+    const bars=ALD.bars,top=Math.max.apply(null,bars.map(b=>b.n)),bw=cv.width/bars.length,edge=getComputedStyle(document.documentElement).getPropertyValue("--edge").trim();
+    bars.forEach((b,i)=>{const hh=Math.max(2*dpr,b.n/top*(cv.height-8*dpr));g.fillStyle=b.on?c.lit:edge;g.fillRect(Math.floor(i*bw),cv.height-hh,Math.max(1,Math.ceil(bw)-(bw>4?1:0)),hh);});
+    return;
+  }
+  const w=AL.width,R=AL.rows,off=document.createElement("canvas");off.width=w;off.height=R;
+  const og=off.getContext("2d"),img=og.createImageData(w,R),d=img.data;
+  const hex=v=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(v)||[0,"80","80","80"];return [parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)];};
+  const L=hex(c.lit),Bg=hex(c.bg),co=AL.step>=1?ALD.colSorted:ALD.cols,ro=AL.step>=2?ALD.rowSorted:ALD.rowsI;
+  for(let y=0;y<R;y++)for(let x=0;x<w;x++){const on=f.end(ALD.reading(ro[y],co[x]))===S.key,p=on?L:Bg,i=4*(y*w+x);d[i]=p[0];d[i+1]=p[1];d[i+2]=p[2];d[i+3]=255;}
+  og.putImageData(img,0,0);g.drawImage(off,0,0,w,R,0,0,cv.width,cv.height);
+}
+function alignDescribe(extra){
+  const f=FAMS[S.fam],lit=ALD.bars.filter(b=>b.on).length;
+  $("alignwhat").textContent=f.name+", "+nameOf(S.key)+". The first "+fmt(AL.width*AL.rows)+" odd numbers, "+AL.width+" to a row. "+STEPS[AL.step][1]+
+    (AL.step===3?" "+lit+" of the "+ALD.bars.length+" readings that turn up are lit.":"")+(extra?" "+extra:"");
+}
+function alignRefresh(rebuild){
+  if(rebuild||!ALD)alignBuild();
+  document.querySelectorAll("#astep button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(AL.step)));
+  document.querySelectorAll("#awidth button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(AL.width)));
+  alignPaint();alignDescribe();
+}
+STEPS.forEach((s,i)=>{const b=h("button",null,(i+1)+". "+s[0],$("astep"));b.type="button";b.dataset.v=String(i);b.addEventListener("click",()=>{AL.step=i;alignRefresh(false);});});
+[64,128,256].forEach(v=>{const b=h("button",null,String(v),$("awidth"));b.type="button";b.dataset.v=String(v);b.addEventListener("click",()=>{AL.width=v;alignRefresh(true);});});
+$("align").addEventListener("pointermove",ev=>{
+  const cv=$("align"),r=cv.getBoundingClientRect(),fx=(ev.clientX-r.left)/r.width,fy=(ev.clientY-r.top)/r.height,f=FAMS[S.fam];
+  if(fx<0||fx>=1||fy<0||fy>=1)return;
+  if(AL.step===3){const b=ALD.bars[Math.floor(fx*ALD.bars.length)];alignDescribe("Reading "+fmt(b.v)+": "+fmt(b.n)+(b.n===1?" number, ":" numbers, ")+nameOf(f.end(b.v))+".");return;}
+  const co=AL.step>=1?ALD.colSorted:ALD.cols,ro=AL.step>=2?ALD.rowSorted:ALD.rowsI,c=co[Math.floor(fx*AL.width)],rw=ro[Math.floor(fy*AL.rows)];
+  const n=2*(AL.width*rw+c)+1,v=ALD.reading(rw,c);
+  alignDescribe(fmt(n)+" reads as "+fmt(v)+(rw>0?" (its column adds "+fmt(ALD.A[c])+", its row adds "+fmt(ALD.B[rw])+")":"")+", "+nameOf(f.end(v))+".");
+});
+window.addEventListener("resize",()=>{if(ALD)alignPaint();});
+
 S.key=FAMS[S.fam].keys[1];          // open on 3 6 9 13, ends at 22
 refresh(true);
 })();
