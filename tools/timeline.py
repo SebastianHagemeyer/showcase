@@ -339,6 +339,9 @@ E = [
     ("97ae0d2", "found", "Interlocking blocks: silence survives unless 5 gets in",
      "Build a family from two no-echo blocks in an order that never repeats. In Fibonacci order all 650 pairs head for level. In Thue-Morse order 164 keep an echo, exactly the pairs whose join is a multiple of 5. The Thue-Morse bits on their own end in six digits twice as often as the other four.",
      "interlock", False),
+    ("2752427", "proved", "Interlocking blocks: the last digit is proved",
+     "The Thue-Morse family ends in 0, 1, 2, 3, 5 or 6 exactly twice as often as in 4, 7, 8 or 9. Two blocks in Thue-Morse order keep an echo for ever when their values add to a multiple of 5, and settle otherwise. In Fibonacci order they settle unless both are multiples of 5. Places further in are still counts.",
+     "proofs", False),
 ]
 
 KINDS = [

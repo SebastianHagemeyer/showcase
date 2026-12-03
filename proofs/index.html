@@ -184,7 +184,7 @@
 
 <section class="pf" id="p7">
   <h2>The Thue-Morse family ends in six digits twice as often as the other four</h2>
-  <p class="stamp"><span><b>Written</b> 4 December 2026</span></p>
+  <p class="stamp"><span><b>Written</b> 4 December 2026</span><span><b>First posted</b> 4 Dec 2026, 00:55 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/2752427">public record 2752427</a></span></p>
   <p class="claim">Write the Thue-Morse bits, 1001 0110 0110 1001 and so on, one more bit on each row, and read each row as an ordinary number. In the first N rows, for every N that is a multiple of 16, the last digit is 0, 1, 2, 3, 5 or 6 exactly <span class="mx">N &divide; 8</span> times each, and 4, 7, 8 or 9 exactly <span class="mx">N &divide; 16</span> times each.</p>
   <ol class="steps">
     <li><b>The bits come in fours.</b> Number the bits from 0. Bit i is 1 when i, written in binary, has an even number of 1s, and 0 when it has an odd number. Call a number even-counted or odd-counted to match. The four bits numbered 4q to 4q + 3 have the binary form of q with 00, 01, 10 or 11 on the end, which adds 0, 1, 1 or 2 ones. So they are 1001 when q is even-counted and 0110 when q is odd-counted. As numbers those blocks are 9 and 6.</li>
@@ -204,7 +204,7 @@
 
 <section class="pf" id="p8">
   <h2>Two blocks in Thue-Morse order: what decides the last digit</h2>
-  <p class="stamp"><span><b>Written</b> 4 December 2026</span></p>
+  <p class="stamp"><span><b>Written</b> 4 December 2026</span><span><b>First posted</b> 4 Dec 2026, 00:55 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/2752427">public record 2752427</a></span></p>
   <p class="claim">Take two blocks of bits, A and B, of the same length L, where L is a multiple of 4. Lay them down in Thue-Morse order: A B B A B A A B and so on. Write a and b for the blocks read as numbers.</p>
   <p class="claim">First case: a + b is a multiple of 5. Then every stretch of <span class="mx">4L</span> rows has the same ten last-digit counts, and unless L is a multiple of 5 those counts are not level. The last digit stays lopsided by the same amount for ever.</p>
   <p class="claim">Second case: a + b is not a multiple of 5. Then the last digit settles towards one pattern: each even digit gets a fifth of the share of 0 bits in A and B together, and each odd digit gets a fifth of the share of 1 bits. After <span class="mx">2L &times; 2<sup>K</sup></span> rows, with K a multiple of 4, every digit's share is within <span class="mx">(1 + 0.8 &times; 5<sup>K&divide;4</sup>)</span> <span class="mx">&divide; 2<sup>K</sup></span> of that. So if A and B together are half 1s, the last digit heads for level.</p>
@@ -228,7 +228,7 @@
 
 <section class="pf" id="p9">
   <h2>Two blocks in Fibonacci order: the last digit settles, unless both are multiples of 5</h2>
-  <p class="stamp"><span><b>Written</b> 4 December 2026</span></p>
+  <p class="stamp"><span><b>Written</b> 4 December 2026</span><span><b>First posted</b> 4 Dec 2026, 00:55 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/2752427">public record 2752427</a></span></p>
   <p class="claim">Take two blocks A and B of the same length L, a multiple of 4, not both multiples of 5 as numbers. Lay them down in Fibonacci order: A B A A B A B A and so on. Then in the long run each even digit's share of the last digits is a fifth of the share of 0 bits in the whole string, and each odd digit's share is a fifth of the share of 1 bits. The share of 1 bits is <span class="mx">(ones in A &divide; &phi;</span> <span class="mx">+ ones in B &divide; &phi;<sup>2</sup>) &divide; L</span>, where &phi; is the golden ratio, 1.618. The last digit heads for level exactly when A and B are each half 1s.</p>
   <ol class="steps">
     <li><b>Whole blocks just add.</b> As in the last proof, after m blocks the remainder on division by 5 is a for each A so far plus b for each B. That is <span class="mx">a &times; m</span> plus <span class="mx">(b &minus; a)</span> times the number of B's so far.</li>
