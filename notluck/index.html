@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Not Luck</title>
+<meta name="description" content="In plain words: why the no-echo families are a real pattern and not a coincidence, what statistically significant means, and where the case stops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Not Luck</p>
+  <h1>Why the no-echo families <em>aren't luck</em></h1>
+  <p class="lede">Send a number's bits over and over and count the digits that come out. Nearly always the count is lopsided. For a few numbers it comes out perfectly level. I think that's a real pattern and not a coincidence. This page is the case for that in plain words, and it says where the case stops.</p>
+  <div class="bigfig" id="big"></div>
+</header>
+
+<section aria-labelledby="h-what">
+  <h2 id="h-what">What "statistically significant" means</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Luck is always a suspect</h3>
+      <p>Patterns turn up by accident all the time. Toss a coin twenty times and a run of four heads is no surprise. So the first question to ask of any pattern is: could plain luck have done this?</p>
+    </div>
+    <div class="fact">
+      <h3>Significant means luck is a bad explanation</h3>
+      <p>You work out how often luck alone would produce what you saw. If the answer is "hardly ever", the result is statistically significant. The usual bar is less than 1 time in 20. A strong result is nearer 1 in a million.</p>
+    </div>
+    <div class="fact">
+      <h3>It doesn't mean important</h3>
+      <p>Significant only says "this isn't a fluke". It doesn't say the pattern is useful, or new, or about the thing you hoped it was about. The last part of this page is about that.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-see">
+  <h2 id="h-see">See it for yourself</h2>
+  <p>Three counts of how often each digit, 0 to 9, turns up in one place of a long run of numbers. If nothing favoured any digit, each would get exactly 10%: the dashed line.</p>
+  <div class="ins"><label for="num">A number to try<input id="num" value="9" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+  <div class="ctlrow" style="display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center">
+    <span class="tilehead" style="margin:0">Which place</span><div class="chips" id="place" role="group" aria-label="Which place of the number"></div>
+    <div class="chips"><button id="deal" type="button">Deal the random digits again</button></div>
+  </div>
+  <p class="klegend"><span><i class="ksq" style="background:var(--lg)"></i>exactly 10%</span><span><i class="ksq" style="background:var(--lo)"></i>more or less than 10%</span></p>
+  <div class="trio" id="trio"></div>
+  <p class="readout" id="seeout" aria-live="polite"></p>
+  <p>Deal the random digits a few times. They wobble, and the wobble would shrink if you dealt more, but it never lands on exactly level. A family doesn't wobble at all: count its loop again and you get the same figures to the last digit. In the later places an echo gets small, smaller than the random wobble, but it is exact and it is there for ever.</p>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Four reasons it isn't luck</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Level means exactly level</h3>
+      <p id="w1"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>A rule says which ones, and has never missed</h3>
+      <p id="w2"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">held on fresh numbers</p>
+      <h3>It was tested on numbers it hadn't seen</h3>
+      <p id="w3"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>There's a reason for it</h3>
+      <p>Each row of a family is the row before, doubled. Double a number by hand and a digit comes out odd only when a 1 is carried in from its right, which happens exactly when that digit is 5 or more. So lopsidedness in one place is handed to the next, a fifth as strong each time. A family whose last digit is 0 to 4 exactly half the time has nothing to hand on. That's ordinary arithmetic, and it's written out with a proof on <a href="../echo/">The Ones That Don't Echo</a>.</p>
+    </div>
+  </div>
+  <p class="muted">A fair warning about the first reason. The digits in a family aren't random: they follow from doubling. So comparing them with random digits doesn't prove anything by itself. What it shows is that luck can't be what makes them level. Something has to be forcing it, and the fourth reason says what.</p>
+</section>
+
+<section aria-labelledby="h-stop">
+  <h2 id="h-stop">Where the case stops</h2>
+  <p>The same test of luck, pointed at the question I most wanted answered: do these families say anything about primes? Here the answer is the other way round.</p>
+  <div class="tblwrap"><table class="cmp" id="ptbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Two results looked exciting, and were luck</h3>
+      <p id="fl"></p>
+    </div>
+    <div class="fact">
+      <h3>That is what luck looks like</h3>
+      <p>I tried about fifty comparisons. Test fifty things at "1 in 20" and two or three will pass by accident. So a result that stands out has to be asked again of numbers it hasn't seen. The no-echo rule passed that test. The link to primes didn't.</p>
+    </div>
+    <div class="fact">
+      <h3>So the claim is a narrow one</h3>
+      <p id="claim"></p>
+    </div>
+    <div class="fact">
+      <h3>And it may not be new</h3>
+      <p>Significant isn't the same as original. I couldn't find the rule written down anywhere, but nobody who does this for a living has read the proof yet, and a result this elementary may already be known.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The three counts above are worked out in your browser. The other figures are gathered by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/notluck.py">tools/notluck.py</a> from the counts behind <a href="../echo/">The Ones That Don't Echo</a>, where the rules, the proof and all fifty prime tests are set out in full. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

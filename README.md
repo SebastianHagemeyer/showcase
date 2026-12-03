@@ -104,6 +104,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the eight families with no echo were first noticed. Data `repdigits/data.js` from
   `tools/repdigit_families.py`.
 
+- **Not Luck** (`notluck/`): the plain-words case that the no-echo families are not a fluke. What
+  "statistically significant" means, a live count of any family next to an ordinary family and
+  random digits, four reasons (exactly level, a rule with no misses on 16,383 families, tests on
+  fresh numbers, a proved mechanism), and where the case stops: every prime test is within luck.
+  Figures gathered by `tools/notluck.py` from the echo tools' results.
 - **The Ones That Don't Echo** (`echo/`): which numbers, sent as bits on repeat, leave no
   lopsided decimal digits behind. The carry law (a doubled digit is even unless the digit
   on its right is 5 or more), two rules that pick out the level families, and a count of
