@@ -342,6 +342,12 @@ E = [
     ("2752427", "proved", "Interlocking blocks: the last digit is proved",
      "The Thue-Morse family ends in 0, 1, 2, 3, 5 or 6 exactly twice as often as in 4, 7, 8 or 9. Two blocks in Thue-Morse order keep an echo for ever when their values add to a multiple of 5, and settle otherwise. In Fibonacci order they settle unless both are multiples of 5. Places further in are still counts.",
      "proofs", False),
+    ("1e34e3d", "none", "Sliding and subtracting the 369 pictures to fit the primes",
+     "32,776 slides and 163,880 subtractions of 3 6 9 13 and plain 369 endings. The best move the primes in or out of the green by a point or two, none keeps its direction on numbers one bit longer, and most of it goes when the multiples of 3 to 13 are removed. Inside an ending, primes look like look-alikes.",
+     "overlay", False),
+    ("1e34e3d", "found", "Seams and streaks",
+     "A 369 picture has seams because its places keep growing. The primes' streaks have none because dividing by 3, 5 or 7 is a reading whose places repeat: 1 2 1 2, 1 2 4 3, 1 2 4. Overlay every such family and take them away and what is left is the primes: the sieve.",
+     "overlay", True),
 ]
 
 KINDS = [
