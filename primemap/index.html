@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where the Primes Fall</title>
+<meta name="description" content="The aligned pictures of where numbers end, with every prime marked in orange. Pick a family and an ending, sort the columns and rows, and zoom in until you can read the numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Where the Primes Fall</p>
+  <h1>Where the primes <em>fall</em></h1>
+  <p class="lede">The aligned pictures from the gallery, with every prime marked in orange. Green is where a number ends when it is read with the 1 at the end, over and over. Orange is whether it is prime. Zoom in far enough and the numbers themselves appear.</p>
+</header>
+
+<section aria-labelledby="h-view">
+  <h2 id="h-view">The map</h2>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Family</span><div class="chips" id="fam" role="group" aria-label="Family"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Ending</span><div class="chips" id="end" role="group" aria-label="Ending"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Line up</span><div class="chips" id="step" role="group" aria-label="How the numbers are lined up"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Show</span><div class="chips" id="show" role="group" aria-label="What to show"></div></div>
+      <div class="ctlgroup"><span class="lab">Row width</span><div class="chips" id="width" role="group" aria-label="Odd numbers in a row"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Zoom</span><div class="chips" id="zoom" role="group" aria-label="Zoom"></div></div>
+    </div>
+    <p class="klegend"><span><i class="ksq" style="background:var(--lo)"></i>prime</span><span><i class="ksq" style="background:var(--lg)"></i>ends here, not prime</span><span><i class="ksq" style="background:var(--panel);border:1px solid var(--edge)"></i>neither</span></p>
+    <p class="readout" id="what" aria-live="polite"></p>
+    <div class="viewwrap pm"><canvas id="view" aria-label="Map of the chosen ending with the primes marked"></canvas></div>
+    <p class="muted small" id="under">Drag to move around. Double click, or double tap, to zoom in on a spot. Move over the map to read off a number.</p>
+    <p class="readout" id="spot" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">How to read it</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The squares</h3>
+      <p>Every square is one odd number. Even numbers are left out, because apart from 2 none of them is prime. A green square ends at the ending you picked. An orange square is prime. Zoomed in, a prime that also ends there is drawn as an orange square on a green one.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The four ways to line them up</h3>
+      <p>As counted, the numbers run along the rows in order. A number's reading is what its column adds plus what its row adds, so sorting the columns and then the rows by what they add pulls numbers with the same reading onto the same slanted line. That is what makes the green bands. The last step stacks the numbers by reading, one bar each.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why the primes make stripes when counted</h3>
+      <p>As counted, the multiples of 3 fall on slanted lines, and so do the multiples of 5 and of 7. No prime can sit on those lines, so the orange leaves slanted gaps. Sorting the columns and rows breaks those lines up, and the orange looks scattered.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-say">
+  <h2 id="h-say">What it shows, and what it doesn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">counted live</p>
+      <h3>Primes fall inside and outside the bands alike</h3>
+      <p id="say1"></p>
+    </div>
+    <div class="fact">
+      <h3>Small gaps have a known cause</h3>
+      <p>Some endings differ by a point or so. In the families tested on earlier pages, gaps like that were traced to the small primes: the reading changes how often 3 and 7 divide the number. Those tests are on <a href="../oneend/">The 1 at the End</a>. Not every family here has been tested that way. This page is a picture of where the primes fall, not a new test.</p>
+    </div>
+    <div class="fact">
+      <h3>The bands belong to binary</h3>
+      <p>The green bands come from the way a reading splits into a column part and a row part. Nothing about primes goes into drawing them. If primes followed the bands, the orange would bunch along them, and you can check by eye that it doesn't.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The pictures without the primes are in <a href="../gallery/">The Gallery of Endings</a>, and the families and their endings are explained on <a href="../oneend/">The 1 at the End</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

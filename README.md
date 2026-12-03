@@ -202,6 +202,12 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   "Aligning the loops" straightens the slanted lines in four steps: a reading is what the column
   adds plus what the row adds, so sorting both and then stacking by reading turns the picture
   into one bar per reading. Drawn in the browser.
+- **Where the Primes Fall** (`primemap/`): the gallery's aligned pictures with every prime marked
+  in orange. Odd numbers, a power of two to a row, for any family and ending; the same four
+  line-up steps (as counted, columns sorted, rows sorted, stacked by reading); a zoom that goes
+  down to the numbers themselves, with each one's factors, reading and ending on hover. The
+  share of primes inside and outside the chosen ending is counted live. A picture, not a test.
+  Everything is worked out in the browser.
 - **The 1 at the End** (`oneend/`): line a number up with places 2, 4, 8 ... and the 1's place
   last (13 is 0 1 1 1 instead of 1 0 1 1), then read that string in the 369 families. 67 reads
   as 42, 33 reads as 33, and repeating the translation sends every number to 30, 33, 63 or the

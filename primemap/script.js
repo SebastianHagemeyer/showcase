@@ -1,0 +1,180 @@
+// Where the Primes Fall: the aligned pictures of where numbers end, with every prime marked in orange.
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US");
+function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
+const M1=[1,3,6,9];for(let d=10;M1.length<80;d+=10)M1.push(d+3,d+5,d+8);
+const FIB=[1,2];while(FIB.length<80)FIB.push(FIB[FIB.length-1]+FIB[FIB.length-2]);
+const FAMS=[
+  {name:"3 6 9 12",label:"the plain 369",place:k=>3*(k+1)},
+  {name:"3 6 9 13",label:"one bump, at 13",place:k=>3*(k+1)+(k===3?1:0)},
+  {name:"1 3 6 9 13",label:"a 1 in front",place:k=>M1[k]},
+  {name:"7 14 21",label:"the 7 14 21",place:k=>7*(k+1)},
+  {name:"5 10 15",label:"the 5s",place:k=>5*(k+1)},
+  {name:"8 16 24",label:"the 8s",place:k=>8*(k+1)},
+  {name:"1 2 3 4",label:"counting numbers",place:k=>k+1},
+  {name:"1 2 3 5 8",label:"Fibonacci numbers",place:k=>FIB[k]},
+  {name:"1 4 9 16",label:"squares",place:k=>(k+1)*(k+1)}
+];
+// the 1 at the end: drop the 1's bit and put it last, then read the string with the family's places
+function step(x,place){let s=0,k=0,first=x%2;x=Math.floor(x/2);while(x>0){if(x%2)s+=place(k);x=Math.floor(x/2);k++;}return s+(first?place(k):0);}
+// where a number ends: a key naming the loop, smallest member first
+function ender(place){
+  const home=new Map();
+  return function(n){
+    const path=[];let x=n,key=null;
+    while(!home.has(x)&&path.indexOf(x)<0){path.push(x);x=step(x,place);}
+    if(home.has(x))key=home.get(x);
+    else{const loop=path.slice(path.indexOf(x)),i=loop.indexOf(Math.min.apply(null,loop));key=loop.slice(i).concat(loop.slice(0,i)).join(" → ");loop.forEach(y=>home.set(y,key));}
+    path.forEach(y=>{if(!home.has(y))home.set(y,key);});
+    return key;
+  };
+}
+FAMS.forEach(f=>{f.end=ender(f.place);});
+const nameOf=key=>key.indexOf("→")<0?"ends at "+key:"loop "+key;
+const short=key=>key.indexOf("→")<0?key:"loop "+key.split(" → ")[0];
+function css(){const c=getComputedStyle(document.documentElement),g=k=>c.getPropertyValue(k).trim();
+  return {lit:g("--lg"),pr:g("--lo"),bg:g("--panel"),edge:g("--edge"),fg:g("--fg"),muted:g("--muted"),ink:g("--on-cat")||"#100e1a",line:g("--line")};}
+const hex=v=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(v)||[0,"80","80","80"];return [parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)];};
+
+/* ---------- primes: the smallest prime factor of every number up to the top of the largest map ---------- */
+const TOP=2*512*512+2,SPF=new Uint32Array(TOP+1);
+for(let i=2;i<=TOP;i++)if(!SPF[i]){for(let j=i;j<=TOP;j+=i)if(!SPF[j])SPF[j]=i;}
+const isPrime=n=>n>1&&SPF[n]===n;
+
+/* ---------- state ---------- */
+const S={fam:1,key:null,width:256,step:2,show:"both",zoom:1,ox:0,oy:0};
+const ZOOMS=[1,2,4,8,16,32,64];
+const STEPS=[
+  ["as counted","counted along the rows in order"],
+  ["sort the columns","with the columns in order of what they add to the reading"],
+  ["sort the rows","with the columns and the rows both in order of what they add"],
+  ["stack by reading","stacked by reading: one bar for each reading, as tall as the count of numbers that have it, with the primes among them in orange at the foot"]
+];
+let G=null,off=null;
+
+// Odd numbers, a power of two to a row. The number in row r, column c is 2(W r + c) + 1, and its reading
+// splits into a part that depends only on the column and a part that depends only on the row.
+function build(){
+  const f=FAMS[S.fam],w=S.width,R=w,lg=Math.round(Math.log2(w));
+  const A=new Array(w),B=new Array(R);
+  for(let c=0;c<w;c++){let s=0;for(let k=0;k<lg;k++)if(c>>k&1)s+=f.place(k);A[c]=s;}
+  for(let r=1;r<R;r++){let s=0,len=0;for(let j=0;(r>>j)>0;j++){if(r>>j&1)s+=f.place(lg+j);len=j+1;}B[r]=s+f.place(lg+len);}
+  B[0]=-1;                                        // the first row is short numbers; its reading is worked out directly
+  const reading=(r,c)=>r===0?step(2*c+1,f.place):A[c]+B[r];
+  for(let t=0;t<300;t++){const r=1+(t*37)%(R-1),c=(t*101)%w;if(reading(r,c)!==step(2*(w*r+c)+1,f.place))console.error("primemap: reading split is wrong at",r,c);}
+  const cols=[...Array(w).keys()],rowsI=[...Array(R).keys()];
+  const keyOf=new Map(),count=new Map(),read=new Int32Array(w*R),ends=new Array(w*R),tally=new Map();
+  for(let r=0;r<R;r++)for(let c=0;c<w;c++){
+    const v=reading(r,c),i=r*w+c;read[i]=v;
+    let k=keyOf.get(v);if(k===undefined){k=f.end(v);keyOf.set(v,k);}
+    ends[i]=k;count.set(k,(count.get(k)||0)+1);
+    const n=2*i+1;let t=tally.get(v);if(!t){t={v:v,n:0,p:0,key:k};tally.set(v,t);}t.n++;if(isPrime(n))t.p++;
+  }
+  const keys=[...count.keys()].sort((a,b)=>count.get(b)-count.get(a));
+  G={w:w,R:R,A:A,B:B,read:read,ends:ends,keys:keys,count:count,
+     colSorted:cols.slice().sort((a,b)=>A[a]-A[b]||a-b),rowSorted:rowsI.slice().sort((a,b)=>B[a]-B[b]||a-b),cols:cols,rowsI:rowsI,
+     bars:[...tally.values()].sort((a,b)=>a.v-b.v)};
+  if(keys.indexOf(S.key)<0)S.key=keys[Math.min(1,keys.length-1)];
+}
+const order=()=>({co:S.step>=1?G.colSorted:G.cols,ro:S.step>=2?G.rowSorted:G.rowsI});
+// what a cell is: 0 neither, 1 ends here, 2 prime, 3 both, after the Show setting is applied
+function kind(i){const on=G.ends[i]===S.key,pr=isPrime(2*i+1);
+  if(S.show==="ending")return on?1:0;if(S.show==="primes")return pr?2:0;if(S.show==="inside")return on?(pr?3:1):0;return (on?1:0)+(pr?2:0);}
+function render(){
+  const w=G.w,R=G.R,c=css(),o=order();off=document.createElement("canvas");off.width=w;off.height=R;
+  const g=off.getContext("2d"),img=g.createImageData(w,R),d=img.data,P=[hex(c.bg),hex(c.lit),hex(c.pr),hex(c.pr)];
+  for(let y=0;y<R;y++)for(let x=0;x<w;x++){const p=P[kind(o.ro[y]*w+o.co[x])],j=4*(y*w+x);d[j]=p[0];d[j+1]=p[1];d[j+2]=p[2];d[j+3]=255;}
+  g.putImageData(img,0,0);
+}
+function clamp(){const v=G.w/S.zoom;S.ox=Math.max(0,Math.min(G.w-v,S.ox));S.oy=Math.max(0,Math.min(G.R-v,S.oy));}
+function paint(){
+  const cv=$("view"),box=cv.parentElement.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),c=css();
+  const g=cv.getContext("2d");
+  if(S.step===3){
+    const wcss=Math.max(240,box.width),hcss=Math.min(380,wcss*0.55);cv.style.width="100%";cv.style.height=hcss+"px";cv.width=Math.round(wcss*dpr);cv.height=Math.round(hcss*dpr);
+    g.fillStyle=c.bg;g.fillRect(0,0,cv.width,cv.height);
+    const bars=G.bars,top=Math.max.apply(null,bars.map(b=>b.n)),bw=cv.width/bars.length,room=cv.height-8*dpr;
+    bars.forEach((b,i)=>{
+      const x=Math.floor(i*bw),ww=Math.max(1,Math.ceil(bw)-(bw>4?1:0)),hh=Math.max(2*dpr,b.n/top*room),hp=b.p/top*room;
+      if(S.show!=="primes"){g.fillStyle=b.key===S.key?c.lit:c.edge;g.fillRect(x,cv.height-hh,ww,hh);}
+      if(S.show!=="ending"&&b.p&&(S.show!=="inside"||b.key===S.key)){g.fillStyle=c.pr;g.fillRect(x,cv.height-Math.max(dpr,hp),ww,Math.max(dpr,hp));}
+    });
+    return;
+  }
+  const side=Math.max(240,Math.min(box.width,window.innerHeight*0.86));
+  cv.style.width=side+"px";cv.style.height=side+"px";cv.width=cv.height=Math.round(side*dpr);
+  clamp();
+  const v=G.w/S.zoom,px=cv.width/v,o=order(),w=G.w;
+  g.imageSmoothingEnabled=false;g.fillStyle=c.bg;g.fillRect(0,0,cv.width,cv.height);
+  if(px<14*dpr){g.drawImage(off,S.ox,S.oy,v,v,0,0,cv.width,cv.height);return;}
+  // zoomed in: draw each square, a prime as an orange square inside its own, and the number when there is room
+  const gap=Math.max(1,Math.round(px/18)),x0=Math.floor(S.ox),y0=Math.floor(S.oy),text=px>=34*dpr;
+  g.textAlign="center";g.textBaseline="middle";
+  for(let y=y0;y<Math.min(G.R,y0+Math.ceil(v)+1);y++)for(let x=x0;x<Math.min(w,x0+Math.ceil(v)+1);x++){
+    const i=o.ro[y]*w+o.co[x],k=kind(i),sx=(x-S.ox)*px,sy=(y-S.oy)*px,n=2*i+1;
+    if(k&1){g.fillStyle=c.lit;g.fillRect(sx+gap,sy+gap,px-2*gap,px-2*gap);}
+    else if(k===0){g.strokeStyle=c.line;g.lineWidth=1;g.strokeRect(sx+gap+.5,sy+gap+.5,px-2*gap-1,px-2*gap-1);}
+    if(k&2){const inset=k===3?Math.max(gap+2,px*0.14):gap;g.fillStyle=c.pr;g.fillRect(sx+inset,sy+inset,px-2*inset,px-2*inset);}
+    if(text){const str=String(n),fs=Math.min(px*0.28,px*1.3/str.length);g.font="500 "+fs+"px 'IBM Plex Mono',ui-monospace,Consolas,monospace";g.fillStyle=k?c.ink:c.muted;g.fillText(str,sx+px/2,sy+px/2+fs*0.05);}
+  }
+}
+function describe(){
+  const f=FAMS[S.fam],N=G.w*G.R;let pr=0,on=0,both=0;
+  for(let i=0;i<N;i++){const p=isPrime(2*i+1),o=G.ends[i]===S.key;if(p)pr++;if(o)on++;if(p&&o)both++;}
+  const pct=(a,b)=>b?(a/b*100).toFixed(1)+"%":"none";
+  $("what").textContent=f.name+" ("+f.label+"), "+nameOf(S.key)+". The first "+fmt(N)+" odd numbers, "+G.w+" to a row, "+STEPS[S.step][1]+". "+
+    fmt(pr)+" of them are prime, "+pct(pr,N)+". "+fmt(on)+" end here, and "+pct(both,on)+" of those are prime, against "+pct(pr-both,N-on)+" of the rest."+(S.zoom>1&&S.step<3?" Zoomed in "+S.zoom+" times.":"");
+  $("say1").textContent="For the map as it is set now: "+pct(both,on)+" of the "+fmt(on)+" numbers that end here are prime, and "+pct(pr-both,N-on)+" of the "+fmt(N-on)+
+    " that don't. Try other families and endings. The two shares stay close, and the orange is spread through the green bands and the gaps between them alike.";
+}
+function press(id,val){document.querySelectorAll("#"+id+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(val)));}
+function endChips(){
+  const host=$("end");host.textContent="";
+  G.keys.slice(0,8).forEach(k=>{const b=h("button",null,short(k),host);b.type="button";b.dataset.v=k;b.title=nameOf(k)+", "+fmt(G.count.get(k))+" numbers";b.addEventListener("click",()=>{S.key=k;refresh(false);});});
+}
+function refresh(rebuild){
+  if(rebuild){build();endChips();}
+  render();
+  press("fam",S.fam);press("end",S.key);press("step",S.step);press("show",S.show);press("width",S.width);press("zoom",S.zoom);
+  $("zoom").parentElement.style.visibility=S.step===3?"hidden":"";
+  paint();describe();$("spot").textContent="";
+}
+
+/* ---------- controls ---------- */
+function chips(id,list,label,on){list.forEach(v=>{const b=h("button",null,label(v),$(id));b.type="button";b.dataset.v=String(v);b.addEventListener("click",()=>on(v));});}
+chips("fam",FAMS.map((f,i)=>i),i=>FAMS[i].name,i=>{S.fam=i;S.key=null;refresh(true);});
+chips("step",[0,1,2,3],i=>(i+1)+". "+STEPS[i][0],i=>{S.step=i;refresh(false);});
+chips("show",["both","primes","ending","inside"],v=>({both:"ending and primes",primes:"primes only",ending:"ending only",inside:"only what ends here"})[v],v=>{S.show=v;refresh(false);});
+chips("width",[64,128,256,512],v=>String(v),v=>{S.width=v;S.zoom=1;S.ox=S.oy=0;refresh(true);});
+function zoomTo(z,cx,cy){const v=G.w/z;S.zoom=z;S.ox=cx-v/2;S.oy=cy-v/2;press("zoom",z);paint();describe();}
+chips("zoom",ZOOMS,v=>v===1?"whole map":v+"×",v=>{const o=G.w/S.zoom;zoomTo(v,S.ox+o/2,S.oy+o/2);});
+
+/* ---------- moving around and reading off ---------- */
+(function(){
+  const cv=$("view");let drag=null,lastTap=0;
+  const at=ev=>{const r=cv.getBoundingClientRect(),v=G.w/S.zoom;return {x:S.ox+(ev.clientX-r.left)/r.width*v,y:S.oy+(ev.clientY-r.top)/r.height*v,v:v,r:r};};
+  function spot(ev){
+    const r=cv.getBoundingClientRect(),f=FAMS[S.fam];
+    if(S.step===3){const fx=(ev.clientX-r.left)/r.width;if(fx<0||fx>=1)return;const b=G.bars[Math.floor(fx*G.bars.length)];
+      $("spot").textContent="Reading "+fmt(b.v)+": "+fmt(b.n)+(b.n===1?" number has it, ":" numbers have it, ")+(b.p===0?"none of them prime":b.p===b.n?(b.n===1?"and it is prime":"all of them prime"):fmt(b.p)+" of them prime")+". It "+nameOf(b.key).replace(/^ends/,"ends").replace(/^loop/,"ends in the loop")+".";return;}
+    const p=at(ev),x=Math.floor(p.x),y=Math.floor(p.y);if(x<0||x>=G.w||y<0||y>=G.R)return;
+    const o=order(),c=o.co[x],rw=o.ro[y],i=rw*G.w+c,n=2*i+1,v=G.read[i];
+    $("spot").textContent=fmt(n)+(n===1?" is neither prime nor not":isPrime(n)?" is prime":" is "+fmt(SPF[n])+" × "+fmt(n/SPF[n]))+". It reads as "+fmt(v)+
+      (rw>0?" (its column adds "+fmt(G.A[c])+", its row adds "+fmt(G.B[rw])+")":"")+", and "+nameOf(G.ends[i]).replace(/^loop/,"ends in the loop")+".";
+  }
+  cv.addEventListener("pointerdown",ev=>{if(S.step===3)return;cv.setPointerCapture(ev.pointerId);drag={x:ev.clientX,y:ev.clientY,ox:S.ox,oy:S.oy,moved:false};cv.classList.add("drag");});
+  cv.addEventListener("pointermove",ev=>{
+    if(drag){const p=at(ev);if(Math.abs(ev.clientX-drag.x)+Math.abs(ev.clientY-drag.y)>4)drag.moved=true;
+      S.ox=drag.ox-(ev.clientX-drag.x)/p.r.width*p.v;S.oy=drag.oy-(ev.clientY-drag.y)/p.r.height*p.v;paint();return;}
+    spot(ev);
+  });
+  const up=ev=>{if(!drag)return;const moved=drag.moved;drag=null;cv.classList.remove("drag");
+    if(!moved){spot(ev);const now=Date.now();if(now-lastTap<350){const p=at(ev),i=ZOOMS.indexOf(S.zoom);zoomTo(ZOOMS[(i+1)%ZOOMS.length],p.x,p.y);lastTap=0;}else lastTap=now;}};
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",()=>{drag=null;cv.classList.remove("drag");});
+  window.addEventListener("resize",()=>{if(G)paint();});
+})();
+
+refresh(true);
+})();
