@@ -153,6 +153,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   methods) next to ordinary binary. Spellings per value to 120, the first repeat
   (9 = 3 + 6 for most), every spelling of any value, and a side by side table. In the
   browser.
+- **From Ten to the 369** (`into369/`): the translation itself, explained in four steps for any
+  number: base ten, binary, the family's place values on the same string, and the 1 at the end.
+  The number in every family side by side, the rules that follow (multiples of 3, the place sum
+  formula, doubling, why it can't be done digit by digit), every number that shares a reading,
+  and a lookup table of a hundred numbers from any start. In the browser.
 - **The Gallery of Endings** (`gallery/`): a picture for every ending in every family (the numbers
   that finish there, lit on a grid), with a viewer to zoom in, change the row width (64, 100,
   128, 200, 256), feed in every number or odd numbers only, and go out to 160,000 numbers.

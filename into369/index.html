@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From Ten to the 369</title>
+<meta name="description" content="How an ordinary number is translated into the 369 families, step by step: write it in binary, keep the 1s and 0s, change what each place is worth, and add up. With a translator, a lookup table and the rules that follow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / From Ten to the 369</p>
+  <h1>From ten <em>to the 369</em></h1>
+  <p class="lede">Every 369 page on this site starts from the same move: take an ordinary number and translate it. This page is that move, slowly. Write the number in binary, keep its 1s and 0s exactly where they are, change what each place is worth, and add up the places that hold a 1.</p>
+</header>
+
+<section aria-labelledby="h-steps">
+  <h2 id="h-steps">One number, step by step</h2>
+  <div class="ins"><label for="num">Number<input id="num" value="67" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+
+  <div class="stepcard">
+    <h3><span>1</span>Start in base ten</h3>
+    <p>The number as you'd normally write it. Each digit sits in a place worth ten times the one to its right.</p>
+    <p class="sumline" id="s1"></p>
+  </div>
+
+  <div class="stepcard">
+    <h3><span>2</span>Write it in binary</h3>
+    <p>Binary places are worth 1, 2, 4, 8, each double the last, and every place holds a 1 or a 0. Here the smallest place is on the left, the way the 369 pages draw it. The usual way of writing binary is the same thing read right to left.</p>
+    <div class="tiles" id="t2" aria-hidden="true"></div>
+    <p class="sumline" id="s2"></p>
+  </div>
+
+  <div class="stepcard">
+    <h3><span>3</span>Keep the 1s and 0s, change what the places are worth</h3>
+    <p>This is the translation. Nothing moves. The first place is now worth what the family says instead of 1, the second what the family says instead of 2, and so on.</p>
+    <div class="chips" id="fams" role="group" aria-label="Family"></div>
+    <div class="tiles" id="t3" aria-hidden="true"></div>
+    <p class="sumline" id="s3"></p>
+  </div>
+
+  <div class="stepcard">
+    <h3><span>4</span>Or put the 1 at the end first</h3>
+    <p>The other way to line it up. The bit from the 1's place goes to the far end and everything else moves down one, so the number itself is unchanged but its string is new. Then the family's places are applied to that string. This is the alignment on <a href="../oneend/">The 1 at the End</a>.</p>
+    <div class="tiles" id="t4" aria-hidden="true"></div>
+    <p class="sumline" id="s4"></p>
+  </div>
+
+  <p class="readout" id="out" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">The same number in every family</h2>
+  <p id="allnote"></p>
+  <div class="tblwrap"><table class="cmp" id="alltbl"></table></div>
+</section>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">What follows from the steps</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>It goes through binary, not through the digits</h3>
+      <p id="r-digits"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The plain 369 only makes multiples of 3</h3>
+      <p>Every place is worth a multiple of 3, so every reading is too. That's why 10 can never be made: the 369 kills the 10. A bump, like 13 in place of 12, or a 1 in front, lets other numbers in.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>One formula for the plain 369</h3>
+      <p>Add up the positions of the 1s, counting the smallest place as position 1. Call that the place sum. The usual reading is 3 times the place sum. With the 1 at the end, an odd number reads as 3 times (the place sum, minus the count of 1s, plus the number of bits).</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Readings are small</h3>
+      <p id="r-small"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Doubling has a simple rule</h3>
+      <p id="r-double"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>It only works one way</h3>
+      <p id="r-back"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-back">
+  <h2 id="h-back">Going backwards</h2>
+  <p>Pick a reading and see every number up to 10,000 that translates to it. Uses the family chosen above.</p>
+  <div class="ins"><label for="rd">Reading<input id="rd" value="42" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="align" role="group" aria-label="Alignment"></div></div>
+  <p class="readout" id="backout" aria-live="polite"></p>
+  <div class="numlist" id="backlist"></div>
+</section>
+
+<section aria-labelledby="h-table">
+  <h2 id="h-table">A table to look things up</h2>
+  <div class="ins"><label for="from">Start at<input id="from" value="1" inputmode="numeric" autocomplete="off"></label></div>
+  <p class="muted small">A hundred numbers from the start you choose. "Usual" keeps the 1's place first; "1 at end" moves it to the far end. Rows in green read as themselves in at least one column.</p>
+  <div class="tblwrap"><table class="cmp" id="look"></table></div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. Where the families came from: <a href="../369/">The 369</a>, <a href="../one369/">The 369 With a 1</a> and <a href="../spellings/">Spellings</a>. Where the translation leads when you repeat it: <a href="../oneend/">The 1 at the End</a> and <a href="../gallery/">The Gallery of Endings</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
