@@ -146,8 +146,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   its 1s end, and a multiple of q ends back at the top. Walk any number round any dial,
   see the places draw the echo as a star (echo length = the order of 2 mod q), where
   every prime below a million lands, the right-angle slice of the dial's polygon
-  (36, 54, 90 for 5), and a table of angles and echo lengths for primes to 131. All in
-  the browser.
+  (36, 54, 90 for 5), and a table of echo lengths for primes to 131. Angles are given as
+  exact fractions of a turn. A resolution section cuts the circle into any number of
+  parts (360, 363, 30, 210, 2310) and shows which dials fit and which marks a prime can
+  land on, which is wheel sieving. All in the browser.
 - **The Gap of 3** (`gap3/`): binary strings read with places 3, 6, 9, 12 grouped by value.
   Open any group to see its spellings biggest first: the top slot is always a power of 2,
   the second 2^n + 1 (all five Fermat primes sit there), the next odd one 2^n + 3 (the 67s,

@@ -73,9 +73,43 @@
   </div>
 </section>
 
+<section aria-labelledby="h-res">
+  <h2 id="h-res">A better resolution than 360</h2>
+  <p>360 parts to a circle is a habit, not a fact. A dial's spokes only fall on whole marks when the dial's prime divides the number of parts, and 360 is 2 &times; 2 &times; 2 &times; 3 &times; 3 &times; 5, so it fits the dials of 2, 3 and 5 and no others. Pick a different number of parts and see which dials it fits, and where primes can land on it.</p>
+  <div class="ins"><label for="res">Parts in a full turn<input id="res" class="sm" value="210" inputmode="numeric" autocomplete="off"></label></div>
+  <div class="chips" id="reschips" role="group" aria-label="Resolutions"></div>
+  <div class="dials">
+    <svg class="dialsvg" id="dRes" viewBox="0 0 400 400" role="img" aria-label="Which marks of the circle a prime can land on, and how many primes below a million land on each"></svg>
+    <div class="side">
+      <p class="verdict" id="resout" aria-live="polite"></p>
+      <div class="facts2" id="resfit"></div>
+      <p class="muted small">A mark is closed when it shares a factor with the number of parts: nothing prime can land there except the factor itself. Green bars are the open marks, as long as the number of primes below a million on each.</p>
+    </div>
+  </div>
+  <div class="tblwrap"><table class="cmp" id="restbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>363 fits fewer dials</h3>
+      <p>363 is 3 &times; 11 &times; 11, so it fits only the dials of 3 and 11, and 61% of its marks stay open. 360 closes all but 27%. The best circles multiply the first few primes together once each: 6, 30, 210, 2310. Each new prime closes more marks.</p>
+    </div>
+    <div class="fact">
+      <h3>No number fits every dial</h3>
+      <p>To fit every prime's dial, the number of parts would have to be a multiple of every prime, and there's no such number. So there's no perfect resolution. The way out is to stop counting parts and use fractions of a turn: spoke 3 on the dial of 5 is exactly 3/5 of a turn, with nothing rounded.</p>
+    </div>
+    <div class="fact">
+      <h3>This is how sieves really work</h3>
+      <p>A circle of 30 or 210 parts with the closed marks skipped is called a wheel, and fast prime sieves use one. With 210 parts, every prime above 7 lands on one of just 48 marks, so 77% of all numbers are never looked at.</p>
+    </div>
+    <div class="fact">
+      <h3>The trigonometry each dial needs</h3>
+      <p>Each dial has its own exact numbers in place of rounded sines and cosines. For 5 they're built from the golden ratio: the cosine of a fifth of a turn is (&radic;5 &minus; 1) &divide; 4. For 17 they need only square roots, which is why Gauss could draw a 17-sided polygon with ruler and compass. Among primes that works only for the Fermat primes, and the known ones are 3, 5, 17, 257 and 65,537, the same five that sit in the second slot on <a href="../gap3/">The Gap of 3</a>. For 7 it takes solving a cubic equation, which ruler and compass can't do.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-table">
   <h2 id="h-table">Every prime's angles</h2>
-  <p>The angle between spokes, the echo length, and how much of the dial the places visit. A short echo means the places keep landing on the same few spokes, which is what makes a lean strong. The Mersenne primes have the shortest echoes of all. Touch a row to put it on the dials.</p>
+  <p>The gap between spokes as a fraction of a turn, the echo length, and how much of the dial the places visit. A short echo means the places keep landing on the same few spokes, which is what makes a lean strong. The Mersenne primes have the shortest echoes of all. Touch a row to put it on the dials.</p>
   <div class="tblwrap"><table class="cmp" id="ptbl"></table></div>
 </section>
 

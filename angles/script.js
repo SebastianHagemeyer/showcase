@@ -37,11 +37,11 @@ function drawWalk(){
   const l1=document.createElement("div"); l1.append(fmt(n)+" is "+bits+" in binary"); out.append(l1);
   const l2=document.createElement("div");
   const shown=used.slice(0,10);
-  shown.forEach(([k,st],i)=>{ if(i) l2.append(span("m"," + ")); l2.append(deg(360*st/q)+"°"); });
+  shown.forEach(([k,st],i)=>{ if(i) l2.append(span("m"," + ")); l2.append(st+"/"+q); });
   if(used.length>10) l2.append(span("m"," + …"));
-  l2.append(span("m"," = ")); l2.append(deg(360*total/q)+"°"); out.append(l2);
+  l2.append(span("m"," = ")); l2.append(total+"/"+q+" of a turn"); out.append(l2);
   const l3=document.createElement("div"); const turns=Math.floor(total/q);
-  l3.append(span("m",(turns?turns+(turns===1?" full turn":" full turns")+" and ":"")+deg(360*cum/q)+"° over: "));
+  l3.append(span("m",(turns?turns+(turns===1?" full turn":" full turns")+" and ":"")+cum+"/"+q+" over ("+deg(360*cum/q)+"°): "));
   l3.append("spoke "+cum); l3.append(span("m",", so "+fmt(n)+" leaves "+cum+" by "+q+(cum===0?" (a multiple of "+q+")":""))); out.append(l3);
   const l4=document.createElement("div"); l4.append(span("m","places used: "+shown.map(([k])=>fmt(Math.pow(2,k))).join(", ")+(used.length>10?", …":"")+(isPrime(n)?". "+fmt(n)+" is prime.":n<=N?". "+fmt(n)+" isn't prime.":""))); out.append(l4);
 }
@@ -100,16 +100,46 @@ $("n").addEventListener("input",drawWalk);
 [3,5,7,11,13,17,23,31,127].forEach(q=>{ const b=document.createElement("button"); b.type="button"; b.textContent=q; b.dataset.q=q; b.addEventListener("click",()=>setQ(q)); $("qchips").append(b); });
 
 (function(){
-  const tb=$("ptbl"); tb.innerHTML="<thead><tr><th>Prime</th><th>Angle between spokes</th><th>Echo length</th><th>Spokes visited</th><th>Kind</th></tr></thead>";
+  const tb=$("ptbl"); tb.innerHTML="<thead><tr><th>Prime</th><th>Gap between spokes</th><th>Echo length</th><th>Spokes visited</th><th>Kind</th></tr></thead>";
   const body=document.createElement("tbody");
   for(let q=3;q<=131;q++) if(isPrime(q)){ const L=order2(q), mers=Number.isInteger(Math.log2(q+1)), ferm=[3,5,17,257].includes(q);
     const kind=(mers?"Mersenne":"")+(mers&&ferm?", ":"")+(ferm?"Fermat":"")||(L===q-1?"full echo":L===(q-1)/2?"half echo":"short echo");
     const tr=document.createElement("tr"); tr.dataset.q=q; tr.style.cursor="pointer"; tr.tabIndex=0;
-    tr.innerHTML="<th>"+q+"</th><td class='mono'>"+deg(360/q)+"°</td><td class='mono'>"+L+"</td><td class='mono'>"+L+" of "+(q-1)+"</td><td>"+kind+"</td>";
+    tr.innerHTML="<th>"+q+"</th><td class='mono'>1/"+q+" turn <span class='muted'>("+deg(360/q)+"°)</span></td><td class='mono'>"+L+"</td><td class='mono'>"+L+" of "+(q-1)+"</td><td>"+kind+"</td>";
     const go=()=>{ setQ(q); $("h-walk").scrollIntoView({behavior:"smooth"}); };
     tr.addEventListener("click",go); tr.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
     body.append(tr); }
   tb.append(body);
+})();
+
+// ---------- resolutions: a circle cut into M parts as a wheel ----------
+(function(){
+  const gcd=(a,b)=>{ while(b){ [a,b]=[b,a%b]; } return a; };
+  function factor(n){ const f=[]; for(let p=2;p*p<=n;p++) while(n%p===0){ f.push(p); n/=p; } if(n>1) f.push(n); return f; }
+  function stats(M){ const c=new Uint32Array(M); for(let p=2;p<=N;p++) if(!comp[p]) c[p%M]++;
+    let open=0,lo=Infinity,hi=0; for(let r=0;r<M;r++) if(gcd(r,M)===1){ open++; lo=Math.min(lo,c[r]); hi=Math.max(hi,c[r]); }
+    return {c,open,lo,hi}; }
+  function draw(){
+    const M=num($("res").value,5000), svg=$("dRes"); if(M===null||M<2) return;
+    document.querySelectorAll("#reschips button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===M));
+    const S=stats(M), f=factor(M), primes=[...new Set(f)];
+    svg.textContent=""; el("circle",{class:"rim",cx:CX,cy:CY,r:60},svg);
+    const w=Math.max(0.6,Math.min(10,2*Math.PI*60/M*0.6));
+    for(let r=0;r<M;r++){ const open=gcd(r,M)===1, len=open?Math.max(3,120*S.c[r]/S.hi):5, [a,b]=pt(r,M,60), [a2,b2]=pt(r,M,60+len);
+      el("line",{class:"rbar",x1:a,y1:b,x2:a2,y2:b2,"stroke-width":w,style:open?"":"stroke:var(--line)"},svg);
+      if(M<=30){ const [tx,ty]=pt(r,M,60+len+12); const t=el("text",{class:"slab"+(open?" on":""),x:tx,y:ty+4,"text-anchor":"middle"},svg); t.textContent=r; } }
+    $("resout").textContent="A circle of "+fmt(M)+" parts ("+f.join(" × ")+") fits the dial"+(primes.length>1?"s":"")+" of "+primes.join(", ")+". "+fmt(S.open)+" of its "+fmt(M)+" marks stay open, "+(100*S.open/M).toFixed(1)+"%. Below a million, each open mark gets between "+fmt(S.lo)+" and "+fmt(S.hi)+" primes.";
+    const fit=$("resfit"); fit.textContent="";
+    [3,5,7,11,13,17].forEach(q=>{ const whole=M%q===0; const sp=span("", "dial of "+q+": step "+(whole?fmt(M/q):(M/q).toFixed(2))+(whole?" ✓":" ✗")); if(whole) sp.style.borderColor="var(--lg)"; fit.append(sp); });
+  }
+  $("res").addEventListener("input",draw);
+  [6,30,210,360,363,2310].forEach(m=>{ const b=document.createElement("button"); b.type="button"; b.textContent=fmt(m); b.dataset.m=m; b.addEventListener("click",()=>{ $("res").value=m; draw(); }); $("reschips").append(b); });
+  const tb=$("restbl"); tb.innerHTML="<thead><tr><th>Parts</th><th>Made of</th><th>Dials it fits</th><th>Open marks</th><th>Share open</th></tr></thead>";
+  const body=document.createElement("tbody");
+  [6,30,210,2310,360,363,100,12,60].forEach(M=>{ const f=factor(M), S=stats(M), tr=document.createElement("tr"); tr.style.cursor="pointer"; tr.tabIndex=0;
+    tr.innerHTML="<th>"+fmt(M)+"</th><td class='mono'>"+f.join(" × ")+"</td><td class='mono'>"+[...new Set(f)].join(", ")+"</td><td class='mono'>"+fmt(S.open)+"</td><td class='mono'>"+(100*S.open/M).toFixed(1)+"%</td>";
+    const go=()=>{ $("res").value=M; draw(); }; tr.addEventListener("click",go); tr.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); }); body.append(tr); });
+  tb.append(body); draw();
 })();
 setQ(5);
 })();
