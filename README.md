@@ -15,6 +15,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   (1100001), each stretched into a family by widening the gap of zeros. Two
   walls of bits and a digit tally for each.
 
+- **Overlap and Subtract** (`subtract/`): the 97s' place-by-place digit table
+  minus the 67s'. What the families share cancels and one carry is left. Works
+  for any pair of "power of 2 plus c" families, with how deep each one leans.
 - **The 111000 Families** (`111000/`): three bits on, three bits off. The
   000111 family ends in every odd digit and the 111000 family in every even
   digit, each in a fixed loop of six.

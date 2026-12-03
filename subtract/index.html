@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overlap and Subtract</title>
+<meta name="description" content="Lay the 97s' digit table over the 67s' and subtract. Everything the two families share cancels, and what's left is a single carry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Overlap and Subtract</p>
+  <h1>Overlap <em>and subtract</em></h1>
+  <p class="lede">Take the table of where each digit lands in the 97s, lay it over the same table for the 67s, and subtract. Everything the two families share cancels to 0. What's left is one carry.</p>
+</header>
+
+<section aria-labelledby="h-sub">
+  <h2 id="h-sub">One table minus the other</h2>
+  <p>Every family here is a power of 2 times something, plus a fixed number. The 97s are 3 &times; 2<sup>k</sup> + 1 and the 67s are 2<sup>k</sup> + 3. Each row is one place counted from the end, and each cell is how often that digit lands there, as a percentage.</p>
+  <div class="tool">
+    <form class="row" id="sform">
+      <span class="ctl">A adds</span>
+      <input class="inp num" id="ca" type="number" step="2" min="-999" max="999" value="1" aria-label="Number family A adds">
+      <span class="ctl">B adds</span>
+      <input class="inp num" id="cb" type="number" step="2" min="-999" max="999" value="3" aria-label="Number family B adds">
+      <button type="submit" class="btn">Subtract</button>
+    </form>
+    <div class="row" id="spresets"><span class="ctl">Try</span></div>
+    <p class="small muted" id="smsg" aria-live="polite"></p>
+  </div>
+  <div class="plgrid" id="pair"></div>
+  <h3>A minus B</h3>
+  <div class="plwrap"><table class="pl subt" id="diff"></table></div>
+  <p class="dleg"><span class="pA"><i></i>A has more</span><span class="pB"><i></i>B has more</span><span>0: they agree exactly</span></p>
+  <p id="dnote" aria-live="polite"></p>
+  <p class="muted small">These are exact. The last five digits of each family run in a cycle of 2,500 numbers, and the tables count one whole cycle. The number in front of the power of 2 doesn't change them, as long as it isn't a multiple of 5.</p>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why the 97s and 67s leave just a carry</h2>
+  <ol class="steps">
+    <li>A power of 2 ends in 2, 4, 8 or 6, a quarter of the time each.</li>
+    <li>The 67s add 3. When the power ends in 8, that's 8 + 3 = 11: write 1, carry 1. It's the only way a 67 can end in 1, and it's the 25 in the top row.</li>
+    <li>A power of 2 that ends in 8 always has an even digit before it (28, 48, 68). The carried 1 turns it odd (31, 51, 71). That's the 5 and 15 in the second row.</li>
+    <li>The 97s add 1 to a number ending in 2, 4, 6 or 8. That never carries, so their second row stays at 10.</li>
+    <li>From the third row on, both families are exactly even, so the difference is 0.</li>
+  </ol>
+  <p>So the &minus;25 on digit 1 and the row of 5s under it are the same event, seen in two places.</p>
+</section>
+
+<section aria-labelledby="h-deep">
+  <h2 id="h-deep">Where else it shows up</h2>
+  <p>In every family of this kind. Add any odd number to the powers of 2 and tally the places. Each cell is the gap between the most and least common digit at that place, in percentage points. 0 means that place is exactly even.</p>
+  <div class="plwrap"><table class="pl wide pC" id="deep"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>It goes as deep as the number has bits</h3>
+      <p>1 is 1 in binary: one place. 3 is 11: two places. 7 is 111: three. The lean always stops at the place that matches the added number's top bit. Checked for every odd number from &minus;127 to 127.</p>
+    </div>
+    <div class="fact">
+      <h3>Each place is on or off</h3>
+      <p>The sizes never vary: 25, 10, 2, 0.4, 0.08, each a fifth of the one before. A place either has exactly that gap or is exactly even. Carries come in pairs that cancel, one turning an even digit odd and the next an odd digit even. A place is on only when one carry is left without a partner.</p>
+    </div>
+    <div class="fact">
+      <h3>Taking away works the same</h3>
+      <p>Subtracting 3 instead of adding it gives the same gaps with the odd and even digits swapped. Try &minus;3 against 3 above.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-mul">
+  <h2 id="h-mul">Other multipliers</h2>
+  <p>The same tally for bare powers, with nothing added. This is what the added number has to work with.</p>
+  <div class="plwrap"><table class="pl wide pC" id="mul"></table></div>
+  <p>Powers of 2, 4, 8, 12 and 64 are exactly even past the last place, so any lean there has to come from what you add. Powers of 3, 7 and 9 lean on their own: a power of 3 never has an odd digit in its tens place.</p>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser, over whole cycles of last digits. It's ordinary carry arithmetic, not new maths, and none of it has been reviewed by a mathematician. The two families come from <a href="../67/">The 67 Families</a>.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
