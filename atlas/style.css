@@ -288,6 +288,7 @@ table.pl.deep td{min-width:3.3rem}
 .deeph{margin:.75rem 0 0;font:600 1rem var(--body)}
 
 /* all-families page */
+table.cmp.ends{display:table}
 .cmp.ends td{font-family:var(--body);font-size:.92rem}
 .cmp a{color:inherit}
 .chips{display:inline-flex;flex-wrap:wrap;gap:.2rem;vertical-align:middle;margin-right:.35rem}
