@@ -104,6 +104,12 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the eight families with no echo were first noticed. Data `repdigits/data.js` from
   `tools/repdigit_families.py`.
 
+- **The Number 9** (`nine/`): everything found about 9, in plain words. Its bits, 1001, make the
+  smallest family that is exactly level in every place (shown beside 8 and 10), why (four bits,
+  half of them 1s, not a multiple of 5), how far the calm holds (repeats, the pair with 12, base 5)
+  and where it stops (multiples of 9, numbers written with 9s, zero-free ten, primes). Also the
+  digit-sum rule, and 9 in the 369: the first repeated value, the lean by 9, 9 landing on 33,
+  and the single loop of the 9s. In the browser, with figures from the echo and 369 pages.
 - **30, 33 and 63** (`selfread/`): the three numbers that read as themselves in the 369 with the 1
   at the end, on a page of their own: a translator, a chart for each shape showing the number
   and its reading meeting once, why no number of 8 bits or more can do it, why 3 is the only

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Number 9</title>
+<meta name="description" content="What this site has found out about the number 9, in plain words: its bits make the calmest family of digits there is, why, how far that holds, where it stops, and where 9 turns up in the 369.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Number 9</p>
+  <h1>What we found out <em>about 9</em></h1>
+  <p class="lede">Of all the numbers looked at on this site, 9 is the calmest. Turn it into a long list of numbers by a simple rule, count the digits that come out, and every digit turns up exactly as often as every other, in every position. Almost no number does that, and 9 is the smallest that does. This page says what that means, why it happens, and where it stops.</p>
+  <div class="bigfig" id="big"></div>
+</header>
+
+<section aria-labelledby="h-calm">
+  <h2 id="h-calm">The calmest small number</h2>
+  <p>Here's the rule. Write 9 in binary: 1001. Send those four bits over and over, one more bit on each row, and read each row as an ordinary number. That list is 9's family.</p>
+  <p class="klegend"><span><i class="ksq" style="background:var(--lo)"></i>last digit</span><span><i class="ksq" style="background:var(--lg)"></i>second-last digit</span></p>
+  <div class="rowgrid" id="rows" aria-hidden="true"></div>
+  <p class="readout" id="rowsout" aria-live="polite"></p>
+  <p>Now count how often each digit turns up, going all the way round until the list starts repeating. Here is 9 between its two neighbours, 8 and 10. If no digit were favoured, each would get exactly 10%: the dashed line.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center">
+    <span class="tilehead" style="margin:0">Which place</span><div class="chips" id="place" role="group" aria-label="Which place of the number"></div>
+  </div>
+  <p class="klegend"><span><i class="ksq" style="background:var(--lg)"></i>exactly 10%</span><span><i class="ksq" style="background:var(--lo)"></i>more or less than 10%</span></p>
+  <div class="trio" id="trio"></div>
+  <p class="readout" id="seeout" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why 9, exactly</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Three things about its bits</h3>
+      <p>1001 is four bits long. Half of them are 1s. And 9 isn't a multiple of 5. A number whose repeating bits pass all three is level in every place, and one that fails any of them isn't. That's a proved rule, set out on <a href="../echo/">The Ones That Don't Echo</a>.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>9 is the smallest that passes</h3>
+      <p>Four bits with two 1s gives six patterns. Only two of them are numbers that pass: 1001, which is 9, and 1100, which is 12. Ten, 1010, has the right bits but is a multiple of 5, and really repeats every two bits, not four.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>The reason underneath</h3>
+      <p>Each row is the row before, doubled. Doubling by hand, a digit turns odd only when a 1 is carried in from its right. That carry is what passes lopsidedness from one place to the next. In 9's family the last digit is 0 to 4 exactly half the time, so there's nothing to pass on.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-stable">
+  <h2 id="h-stable">How stable it is</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Six places deep, not a digit out</h3>
+      <p id="st-six"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Repeat it and it's still calm</h3>
+      <p>153 is 10011001: 9's bits twice. 2,457 is 9's bits three times. They send exactly the same stream, so they are the same family and just as level.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Turn its bits round and you get the next one</h3>
+      <p>Move 9's last bit to the front and 1001 becomes 1100, which is 12. That's the second calm number. The calm ones come in pairs like this.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Calm in base 5 as well</h3>
+      <p>Write the same family in base 5 and it is level there too. Ten is 2 &times; 5, and 9's family is level for both halves at once: its bits are half 1s, and the 5 stirs its digits evenly.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>How rare that is</h3>
+      <p id="st-rare"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-stops">
+  <h2 id="h-stops">Where the calm stops</h2>
+  <p>It would be easy to make 9 sound more special than it is, so here is what doesn't hold.</p>
+  <div class="tblwrap"><table class="cmp" id="stoptbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>It's the bits, not the nine-ness</h3>
+      <p>Multiples of 9 aren't calm, and neither are numbers written with 9s. What's calm is the pattern 1001. 9 is simply the number that pattern happens to spell.</p>
+    </div>
+    <div class="fact">
+      <h3>It belongs to counting in tens</h3>
+      <p>The calm is about ordinary digits. Count without a zero, using the digits 1 to 9 and a tenth one, and no family stays level, 9's included.</p>
+    </div>
+    <div class="fact">
+      <h3>It says nothing about primes</h3>
+      <p>About fifty tests looked for a link between the calm families and the primes. Every one came back as plain luck. See <a href="../notluck/">Not Luck</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-root">
+  <h2 id="h-root">9 in ordinary arithmetic</h2>
+  <p>This part isn't ours. It's old, and it's the reason 9 feels special in everyday sums.</p>
+  <div class="ins"><label for="dr">Try a number<input id="dr" value="67" inputmode="numeric" autocomplete="off"></label></div>
+  <p class="readout" id="drout" aria-live="polite"></p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">already known</p>
+      <h3>Adding the digits finds the remainder by 9</h3>
+      <p>Ten is one more than 9, so every ten leaves one over when you take out nines. A hundred does too, and a thousand. So a number leaves the same remainder as its digits added together. Keep adding until one digit is left and that's the answer, with 9 standing for "none left over".</p>
+    </div>
+    <div class="fact">
+      <p class="kind">already known</p>
+      <h3>A prime's digits never add up to 3, 6 or 9</h3>
+      <p>Those are the sums that mean "divides by 3". So past 3 itself, no prime ever has them.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-369">
+  <h2 id="h-369">9 in the 369</h2>
+  <p>The 369 keeps a number's 1s and 0s and changes what the places are worth: 3, 6, 9, 12 in place of 1, 2, 4, 8. <a href="../into369/">From Ten to the 369</a> goes through it slowly.</p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>9 is where the 369 first repeats itself</h3>
+      <p>The third place is worth 9. But the first two places together are worth 3 + 6, which is 9 as well. So 3, written 11, and 4, written 100, both read as 9. Ordinary binary never does that. 9 is the first value with two spellings, and from there every value collects more.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>The steadiest lean in the primes is by 9</h3>
+      <p id="t-lean"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>9 itself, translated</h3>
+      <p id="t-self"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>A system built on 9 has one ending</h3>
+      <p id="t-nines"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-sum">
+  <h2 id="h-sum">So how stable is 9?</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Proved</h3>
+      <p>Its family is exactly level in every place, it stays level when its bits are repeated, and it is the smallest number that can do it.</p>
+    </div>
+    <div class="fact">
+      <h3>Counted</h3>
+      <p id="sum-count"></p>
+    </div>
+    <div class="fact">
+      <h3>Not claimed</h3>
+      <p>That 9 is magic, that its multiples share the calm, or that any of this finds primes. And none of it has been read by a mathematician yet.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The counts on this page are worked out in your browser. The other figures come from the pages they link to: <a href="../echo/">The Ones That Don't Echo</a>, <a href="../notluck/">Not Luck</a>, <a href="../369/">The 369</a>, <a href="../spellings/">Spellings</a> and <a href="../oneend/">The 1 at the End</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="../notluck/data.js"></script>
+<script src="../oneend/data.js"></script>
+<script src="../oneend/long.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
