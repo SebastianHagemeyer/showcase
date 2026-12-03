@@ -105,7 +105,8 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   `tools/repdigit_families.py`.
 
 - **Not Luck** (`notluck/`): the plain-words case that the no-echo families are not a fluke. What
-  "statistically significant" means, a live count of any family next to an ordinary family and
+  "statistically significant" means, what an echo is shown on a family's actual rows with their
+  endings picked out, five much wilder families (37, 5, 640, 25, 625), a live count of any family next to an ordinary family and
   random digits, four reasons (exactly level, a rule with no misses on 16,383 families, tests on
   fresh numbers, a proved mechanism), and where the case stops: every prime test is within luck.
   Figures gathered by `tools/notluck.py` from the echo tools' results.

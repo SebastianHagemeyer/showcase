@@ -41,7 +41,8 @@ function see(){
   document.querySelectorAll("#place button").forEach((b,i)=>b.setAttribute("aria-pressed",i===PLACE));
   const n=Math.floor(Number(String($("num").value).replace(/[^\d]/g,"")));
   const host=$("trio");host.textContent="";
-  if(!n||n<1||n>65535){$("seeout").textContent="Type a whole number from 1 to 65,535.";return;}
+  if(!n||n<1||n>65535){$("rows").textContent="";$("rowsout").textContent="";$("seeout").textContent="Type a whole number from 1 to 65,535.";return;}
+  showRows(n);
   const a=tally(blockOf(n)),b=tally("1000");
   if(!RAND||RANDROWS!==a.rows){RAND=randomCounts(a.rows);RANDROWS=a.rows;}
   const ca=a.counts[PLACE],cb=b.counts[PLACE];
@@ -54,7 +55,31 @@ function see(){
     ", and the random digits are off by "+g3.toFixed(2)+" points this time. "+
     (every?fmt(n)+" has no echo anywhere: it's level in all four places counted here.":past?fmt(n)+" is level in every place after the last digit, which is the second kind of no-echo family.":fmt(n)+" echoes: try 9, 12 or 139 to see one that doesn't.");
 }
-[9,12,139,153,8,5,67].forEach(v=>{const b=h("button",null,String(v),$("quick"));b.type="button";b.addEventListener("click",()=>{$("num").value=v;see();});});
+
+/* ---------- the numbers themselves: a family's first rows, with their endings picked out ---------- */
+// row k is the first k bits of the block sent on repeat, read as an ordinary number
+function rowsOf(block,count){const out=[];let v=0;for(let k=0;k<count;k++){v=2*v+(block[k%block.length]==="1"?1:0);out.push(v);}return out;}
+function numberWithEnding(host,v){
+  const s=fmt(v),last=s.slice(-1),second=s.length>1?s.slice(-2,-1):"",rest=s.slice(0,Math.max(0,s.length-2));
+  if(rest)h("span","rest",rest,host);if(second)h("span","d2",second,host);h("span","d1",last,host);
+}
+const orList=x=>x.length>1?x.slice(0,-1).join(", ")+" or "+x[x.length-1]:String(x[0]),andList=x=>x.length>1?x.slice(0,-1).join(", ")+" and "+x[x.length-1]:String(x[0]);
+function showRows(n){
+  const block=blockOf(n),host=$("rows"),COUNT=24;host.textContent="";
+  const rows=rowsOf(block,COUNT),seen=new Array(10).fill(0);
+  rows.forEach((v,k)=>{
+    const cell=h("div","rowcell",null,host);
+    h("span","rbits",block.repeat(Math.ceil((k+1)/block.length)).slice(0,k+1).slice(-12),cell);
+    numberWithEnding(h("span","rnum",null,cell),v);seen[v%10]++;
+  });
+  const never=[],often=[];let top=0;seen.forEach(c=>{if(c>top)top=c;});
+  seen.forEach((c,d)=>{if(c===0)never.push(d);if(c===top)often.push(d);});
+  $("rowsout").textContent="The family of "+fmt(n)+": write its bits, "+block+", over and over, one more bit on each row, and read each row as an ordinary number. The last digits of the first "+COUNT+
+    " rows are "+rows.map(v=>v%10).join(", ")+". "+(never.length?"So far it has never ended in "+orList(never)+". ":"")+(often.length>1?"The digits it has ended in most are "+andList(often)+", "+top+" times each.":"The digit it has ended in most is "+often[0]+", "+top+" times.");
+}
+
+
+[9,12,139,153,8,5,37].forEach(v=>{const b=h("button",null,String(v),$("quick"));b.type="button";b.addEventListener("click",()=>{$("num").value=v;see();});});
 ORD.forEach((t,i)=>{const b=h("button",null,t,$("place"));b.type="button";b.addEventListener("click",()=>{PLACE=i;see();});});
 $("deal").addEventListener("click",()=>{RAND=null;see();});
 $("num").addEventListener("input",see);see();
@@ -88,4 +113,31 @@ $("num").addEventListener("input",see);see();
   $("claim").textContent="The no-echo families are a real feature of how numbers behave when they're written in base ten. They're rare, "+fmt(C.none)+" in the first "+fmt(C.top)+
     ", and a rule finds every one. They are not a key to the primes: every test of that came back within luck.";
 })();
+/* ---------- much wilder families ---------- */
+function describe(counts,rows,word){
+  const share=counts.map(c=>pct(c,rows)),top=Math.max.apply(null,share),never=[],tops=[];
+  share.forEach((s,d)=>{if(s===0)never.push(d);if(Math.abs(s-top)<1e-9)tops.push(d);});
+  const list=a=>a.length>1?a.slice(0,-1).join(", ")+" or "+a[a.length-1]:String(a[0]);
+  return "Its "+word+" is "+list(tops)+" "+top.toFixed(top%1?1:0)+"% of the time"+(tops.length>1?" each":"")+(never.length?", and never "+list(never):"")+".";
+}
+(function(){
+  const host=$("wild");if(!host)return;
+  const PICKS=[[37,"A jumble that never ends in 3 or 6"],[5,"Three endings and no others"],[640,"Seven rows in ten end in 0"],[25,"Wild two places deep"],[625,"Wilder the further in you go"]];
+  PICKS.forEach(pk=>{
+    const n=pk[0],block=blockOf(n),t=tally(block),card=h("div","panel",null,host);
+    h("h3",null,pk[1],card);h("p","sub","the family of "+fmt(n)+", bits "+block,card);
+    const strip=h("div","strip2",null,card);
+    rowsOf(block,14).forEach(v=>numberWithEnding(h("span","rnum",null,strip),v));
+    h("p",null,describe(t.counts[0],t.rows,"last digit"),card);
+    h("p",null,describe(t.counts[1],t.rows,"second-last digit"),card);
+    const gaps=t.counts.map(c=>pct(Math.max.apply(null,c)-Math.min.apply(null,c),t.rows));
+    h("p","verd","Commonest to rarest, place by place: "+gaps.map(g=>g.toFixed(g<1?2:0)).join(", ")+" points.",card);
+    const b=h("div","chips",null,card),btn=h("button",null,"Count this one above",b);btn.type="button";
+    btn.addEventListener("click",()=>{$("num").value=n;see();$("h-see").scrollIntoView({behavior:"smooth"});});
+  });
+  const C=D.census;
+  $("wildnote").textContent="None of this is unusual. Of the "+fmt(C.top)+" families I counted, "+fmt(C.unbalanced)+" echo for ever, which is "+
+    (C.unbalanced/C.top*100).toFixed(0)+"%. Lopsided is the normal state of things. That's what makes the "+fmt(C.none)+" that come out level in every place worth explaining.";
+})();
+
 })();

@@ -40,9 +40,15 @@
 
 <section aria-labelledby="h-see">
   <h2 id="h-see">See it for yourself</h2>
-  <p>Three counts of how often each digit, 0 to 9, turns up in one place of a long run of numbers. If nothing favoured any digit, each would get exactly 10%: the dashed line.</p>
+  <p>First, what an echo is. Take a number and write it in binary. Send those bits over and over, one more bit on each row, and read every row as an ordinary number. That list of numbers is the number's family. Now look only at how each one ends.</p>
   <div class="ins"><label for="num">A number to try<input id="num" value="9" inputmode="numeric" autocomplete="off"></label>
     <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+  <p class="klegend"><span><i class="ksq" style="background:var(--lo)"></i>last digit</span><span><i class="ksq" style="background:var(--lg)"></i>second-last digit</span></p>
+  <div class="rowgrid" id="rows" aria-hidden="true"></div>
+  <p class="readout" id="rowsout" aria-live="polite"></p>
+  <p>If some endings keep turning up more than others, and go on doing so for ever, the family has an echo. Twenty-four rows aren't enough to tell, so the counts below go all the way round the family's loop, after which it repeats exactly.</p>
+  <h3 class="deeph">Counted all the way round</h3>
+  <p>Three counts of how often each digit, 0 to 9, turns up in one place of a long run of numbers. If nothing favoured any digit, each would get exactly 10%: the dashed line.</p>
   <div class="ctlrow" style="display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center">
     <span class="tilehead" style="margin:0">Which place</span><div class="chips" id="place" role="group" aria-label="Which place of the number"></div>
     <div class="chips"><button id="deal" type="button">Deal the random digits again</button></div>
@@ -51,6 +57,23 @@
   <div class="trio" id="trio"></div>
   <p class="readout" id="seeout" aria-live="polite"></p>
   <p>Deal the random digits a few times. They wobble, and the wobble would shrink if you dealt more, but it never lands on exactly level. A family doesn't wobble at all: count its loop again and you get the same figures to the last digit. In the later places an echo gets small, smaller than the random wobble, but it is exact and it is there for ever.</p>
+</section>
+
+<section aria-labelledby="h-wild">
+  <h2 id="h-wild">Much wilder families</h2>
+  <p>The family of 8 is a mild case. Most families are lopsided, and some are a long way from level. Here are five, each with its first fourteen rows so you can see the endings for yourself.</p>
+  <div class="trio" id="wild"></div>
+  <p id="wildnote"></p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Wild isn't random either</h3>
+      <p>These look chaotic, but nothing about them is chance. Count any of them again and every figure comes out the same, to the last row. A family that never ends in 7 will never end in 7, however long you run it.</p>
+    </div>
+    <div class="fact">
+      <h3>The unevenness travels inward</h3>
+      <p>In most families the last digit is the most lopsided and each place further in is about five times calmer. A few, like 25 and 625, are built so the worst of it sits two or three places in. Either way it never quite reaches level.</p>
+    </div>
+  </div>
 </section>
 
 <section aria-labelledby="h-why">

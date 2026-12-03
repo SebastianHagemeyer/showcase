@@ -412,3 +412,15 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .bigfig small{font:400 .88rem var(--body);color:var(--muted)}
 .numbered{counter-reset:r}
 .numbered .fact h3::before{counter-increment:r;content:counter(r);display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;margin-right:.5rem;border-radius:50%;background:var(--fg);color:var(--bg);font:600 .85rem var(--mono)}
+
+/* ---- the rows themselves ---- */
+.rowgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.35rem .6rem}
+.rowcell{display:grid;gap:.05rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-width:0}
+.rbits{font:400 .68rem var(--mono);color:var(--muted);overflow:hidden;white-space:nowrap;direction:rtl;text-align:left}
+.rnum{font:500 1.05rem var(--mono);white-space:nowrap}
+.rnum .rest{color:var(--muted)}
+.rnum .d2{color:var(--lg);font-weight:600}
+.rnum .d1{color:var(--lo);font-weight:700}
+.strip2{display:flex;flex-wrap:wrap;gap:.25rem .7rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.strip2 .rnum{font-size:.92rem}
+#wild .panel p{margin:0;font-size:.95rem}
