@@ -351,6 +351,9 @@ E = [
     ("161cf39", "found", "Kaleidoscopes: what every family's picture shares",
      "Sorted, every family's picture is slanted stripes, and four copies with every other one flipped always join. Places on repeat give chunky blocks, and read with nothing moved at a matching width the picture is exactly its own mirror image. Places 1 2 4 on repeat turn out to be casting out sevens: the digital root in base 8, which is long known.",
      "kaleidoscope", False),
+    ("ad20fd4", "proved", "A rule that holds for 288 quadrillion numbers, then fails",
+     "Places 1 2 on repeat, read with the 1 at the end. If a number with its 1 moved to the end is a multiple of 3, it ends at 3. True for every number below 2^58 - 1. That number, 58 ones in a row, reads as 87, then 8, then 1.",
+     "proofs", False),
 ]
 
 KINDS = [

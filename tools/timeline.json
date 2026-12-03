@@ -981,6 +981,15 @@
    "page": "kaleidoscope",
    "commit": "161cf39",
    "known": false
+  },
+  {
+   "t": "2026-12-04T07:25",
+   "kind": "proved",
+   "title": "A rule that holds for 288 quadrillion numbers, then fails",
+   "note": "Places 1 2 on repeat, read with the 1 at the end. If a number with its 1 moved to the end is a multiple of 3, it ends at 3. True for every number below 2^58 - 1. That number, 58 ones in a row, reads as 87, then 8, then 1.",
+   "page": "proofs",
+   "commit": "ad20fd4",
+   "known": false
   }
  ]
 }
