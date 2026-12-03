@@ -81,11 +81,49 @@
     </div>
     <div class="fact">
       <h3>Why 5</h3>
-      <p>5 is 2<sup>2</sup> + 1, a Fermat prime. With 3, 6, 9, 12, times anything below 4 it writes that number twice, two places apart, and places two apart are both odd or both even multiples of 3, so the total is always even. The Mersenne prime 7 does the same thing by 9. Why the 13 makes the 5 lean grow and flip is measured here, not explained.</p>
+      <p>5 is 2<sup>2</sup> + 1, a Fermat prime. With 3, 6, 9, 12, times anything below 4 it writes that number twice, two places apart, and places two apart are both odd or both even multiples of 3, so the total is always even. The Mersenne prime 7 does the same thing by 9. Why the 13 makes this lean flip and look bigger is the next section.</p>
     </div>
     <div class="fact">
       <h3>Where to go next</h3>
       <p>Other place systems could be tested the same way: pick the place values, look for leans in the primes, then look for the one number whose multiples cause each lean. See <a href="../deathzero/">The Death of Zero</a> for the Mersenne leans in full.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-echo">
+  <h2 id="h-echo">The lean is an echo</h2>
+  <p>Powers of 2 repeat their remainders by 5 every four places: 1, 2, 4, 3, then 1, 2, 4, 3 again. Call that 5's echo, with length 4. For 7 it's 1, 2, 4, length 3. The place values have a rhythm too: odd, even, odd, even. A lean appears when the two rhythms fit together, and everything about it follows from the echo. All the numbers in this section come from an exact formula, worked out in your browser, that matches the counted primes above to two decimals.</p>
+
+  <h3>Move the extra 1 to another place</h3>
+  <p>The 13 is the 8's place with 1 added. Add the 1 to a different even-valued place instead (6, 18, 24 and so on) and look at the multiples of 5 below 2<sup>26</sup>. The effect swings back and forth, repeating every four places, which is 5's echo length.</p>
+  <div class="chart" id="swap"><svg role="img" aria-label="Share of odd multiples of 5 with an even value, when one place gets 1 added, by which place"></svg></div>
+  <p class="readout" id="swapout" aria-live="polite">Move along the chart.</p>
+
+  <h3>Why it flips: a quarter turn</h3>
+  <p>The lean behaves like an arrow. Only its left to right part shows up as odd against even. The rest points up or down, where an odd and even count can't see it. With 3, 6, 9, 12 the arrow points mostly down, so only a sliver shows. Putting 13 in turns the arrow a quarter turn, one step of the four-step echo, and shrinks it to 73% of its length. Most of it now shows, on the other side. So the lean didn't grow. It was already there, turned out of sight. In the picture each arrow is the whole lean, and the thick bar on the line is the part of it that shows.</p>
+  <div class="chart" id="arrow"><svg role="img" aria-label="The lean arrow before and after putting 13 in place of 12"></svg></div>
+
+  <h3>The echo fades</h3>
+  <p>Each time the echo goes round, the lean shrinks by a fixed factor: 0.59 every four places for 5, and 0.85 every three places for 7. So these are leans of small numbers. By about 150 bits they're gone, and a prime with millions of bits shows none of this.</p>
+  <p class="klegend"><span><i class="ksq pr"></i>7: share on 0 by 9, above an even third</span><span><i class="ksq m7"></i>5 with 12: even share, above half</span><span><i class="ksq odd"></i>5 with 13: even share, below half</span></p>
+  <div class="chart" id="fade"><svg role="img" aria-label="How the leans of the multiples of 7 and 5 fade as the numbers get longer"></svg></div>
+  <p class="readout" id="fadeout" aria-live="polite">Move along the chart.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>The golden ratio is in it</h3>
+      <p>5's fade factor is exactly &phi;<sup>3</sup> &times; &radic;5 &divide; 16 = 0.592, where &phi; is the golden ratio 1.618. The shrink from the quarter turn, 0.727, is the tangent of 36 degrees, the angle of a five-pointed star. Both come from the regular pentagon, because 5 is doing the work.</p>
+    </div>
+    <div class="fact">
+      <h3>Swap every fourth place and it cancels</h3>
+      <p>If every fourth place gets the extra 1, not just the 8's place, the turns add up to nothing: the even share goes back to 49.8% at 26 bits and to exactly half further out. One broken place is what makes the echo visible.</p>
+    </div>
+    <div class="fact">
+      <h3>What this changes</h3>
+      <p>The leans in the primes are real and predicted exactly, but they're not a law of big primes. They come from the small multiples of 5, 7, 31 and 127 lining up, and the line-up loosens as numbers get longer.</p>
+    </div>
+    <div class="fact">
+      <h3>How it's worked out</h3>
+      <p>Each place multiplies a running total by a fixed number that depends on where it sits in the echo. The product over all the places gives the count directly, with no need to list the numbers. At 26 bits it gives 51.08% and 47.59% for 5, and 47.93% for 7, the same as counting.</p>
     </div>
   </div>
 </section>

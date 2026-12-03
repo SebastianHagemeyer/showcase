@@ -146,7 +146,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the second 2^n + 1 (all five Fermat primes sit there), the next odd one 2^n + 3 (the 67s,
   value 3(n+4)), and 3*2^n + 1 (the 97s) sits in value 6(n+2). Every group to 120 with its
   primes, and the leans with 13 in place of 12: the lean from 7 spreads out and a lean from
-  5 grows. Leans from `tools/gap3_lean.py`; the rest in the browser.
+  5 grows. A last section shows the lean is an echo: an exact product formula (in the
+  browser) reproduces the counts, the effect of the extra 1 repeats every 4 places (the
+  cycle of 2 mod 5), the 13 is a quarter turn that brings a hidden lean into view, and
+  every lean fades with length (x0.59 per 4 places for 5, x0.85 per 3 for 7), gone by
+  about 150 bits. Leans from `tools/gap3_lean.py`; the rest in the browser.
 - **The Death of Zero** (`deathzero/`): read every 0 digit as a 1 and multiply. Ten
   vanishes, 11 = 2 x 5, grouping stops being safe, and the zero-free numbers to 10,000
   get a new set of primes (835, against 1,010 ordinary ones). Binary read the same way

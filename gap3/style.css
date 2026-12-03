@@ -332,3 +332,13 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .famrow button:hover,.famrow button:focus-visible{border-color:var(--fg);outline:none}
 .famrow button small{color:var(--muted);font-size:.72rem}
 .hb.z9{fill:var(--edge)}
+.l7,.l5a,.l5b{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.l7{stroke:var(--lg)} .l5a{stroke:var(--lo)} .l5b{stroke:var(--edge)}
+.sw{fill:var(--edge)} .sw.me{fill:var(--lo)} .sw.hot{fill:var(--fg)}
+.arr{fill:none;stroke-width:3.5;stroke-linecap:round}
+.arr.before{stroke:var(--edge)} .arr.after{stroke:var(--lg)}
+.shadow{stroke-width:7;stroke-linecap:round;opacity:.55}
+.shadow.before{stroke:var(--edge)} .shadow.after{stroke:var(--lg)}
+.alab{fill:var(--fg);font:500 13px var(--body)}
+.amut{fill:var(--muted);font:400 12px var(--mono)}
+#arrow svg{max-width:40rem}

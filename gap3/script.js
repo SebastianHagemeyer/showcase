@@ -121,5 +121,85 @@ for(let w=1;w<=40;w++){ const list=spellings(w,1e6); const odd=list.filter(x=>x%
   }));
 })();
 
+// ---------- the lean is an echo: exact product formula ----------
+(function(){
+  const C=(re,im)=>({re,im}), mulc=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re), addc=(a,b)=>C(a.re+b.re,a.im+b.im);
+  const cis=t=>C(Math.cos(t),Math.sin(t));
+  const powmod=(b,e,m)=>{ let r=1; b%=m; while(e>0){ if(e&1) r=r*b%m; b=b*b%m; e>>=1; } return r; };
+  // among odd multiples of q with up to L bits: sum over j of prod over places of (1 + u_k * z^(j 2^k)), u_k a unit complex weight
+  function waves(q,L,unit){ const out=[];
+    for(let j=0;j<q;j++){ let pr=mulc(unit(0),cis(2*Math.PI*j/q));
+      for(let k=1;k<L;k++) pr=mulc(pr,addc(C(1,0),mulc(unit(k),cis(2*Math.PI*j*powmod(2,k,q)/q))));
+      out.push(pr); }
+    return out; }
+  const total=(q,L)=>waves(q,L,()=>C(1,0)).reduce(addc,C(0,0)).re;
+  function evenShare5(L,oddPlace){ // oddPlace(k): true if place k has an odd value
+    const w=waves(5,L,k=>C(oddPlace(k)?-1:1,0)), den=total(5,L);
+    return {share:50+50*w.reduce(addc,C(0,0)).re/den, arrow:C(2*w[2].re/den,2*w[2].im/den)}; }
+  function zeroShare7(L){ const den=total(7,L); let t=0;
+    for(let a=0;a<3;a++) t+=waves(7,L,k=>cis(2*Math.PI*a*(k+1)/3)).reduce(addc,C(0,0)).re/den;
+    return 100*t/3; }
+  const sys12=k=>k%2===0, sys13=k=>k%2===0||k===3;
+
+  // swap chart
+  (function(){
+    const svg=$("swap").querySelector("svg"), Wd=900,H=260,ml=54,mr=12,mt=14,mb=44;
+    svg.setAttribute("viewBox","0 0 "+Wd+" "+H);
+    const places=[]; for(let p=1;p<=23;p+=2) places.push(p);
+    const vals=places.map(p=>evenShare5(26,k=>k%2===0||k===p).share), base=evenShare5(26,sys12).share;
+    const lo=47,hi=53, y=v=>mt+(H-mt-mb)*(1-(v-lo)/(hi-lo)), bw=(Wd-ml-mr)/places.length, ax=el("g",{class:"ax"},svg);
+    for(let t=lo;t<=hi;t++){ el("line",{class:t===50?"zero":"gridl",x1:ml,x2:Wd-mr,y1:y(t),y2:y(t)},ax); const tx=el("text",{x:ml-6,y:y(t)+4,"text-anchor":"end"},ax); tx.textContent=t+"%"; }
+    const bars=places.map((p,i)=>{ const x=ml+i*bw, y0=y(50), y1=y(vals[i]);
+      const r=el("rect",{class:"sw"+(p===3?" me":""),x:x+bw*.2,y:Math.min(y0,y1),width:bw*.6,height:Math.abs(y1-y0),rx:4},svg);
+      const tx=el("text",{x:x+bw/2,y:H-mb+18,"text-anchor":"middle"},ax); tx.textContent=(3*(p+1))+"→"+(3*(p+1)+1); return r; });
+    const xl=el("text",{x:ml+(Wd-ml-mr)/2,y:H-6,"text-anchor":"middle"},ax); xl.textContent="which place gets 1 added";
+    const hit=el("rect",{x:ml,y:mt,width:Wd-ml-mr,height:H-mt-mb,fill:"transparent"},svg); let cur=null;
+    const move=e=>{ const b=svg.getBoundingClientRect(), x=(e.clientX-b.left)*Wd/b.width, i=Math.max(0,Math.min(places.length-1,Math.floor((x-ml)/bw)));
+      if(cur) cur.classList.remove("hot"); cur=bars[i]; cur.classList.add("hot");
+      $("swapout").textContent="Place worth "+(3*(places[i]+1))+" changed to "+(3*(places[i]+1)+1)+": "+vals[i].toFixed(2)+"% of the odd multiples of 5 have an even value. With no change it's "+base.toFixed(2)+"%."; };
+    hit.addEventListener("pointermove",move); hit.addEventListener("pointerdown",move);
+    $("swapout").textContent="With no change, "+base.toFixed(2)+"% of the odd multiples of 5 below 2^26 have an even value. The orange bar is the 13.";
+  })();
+
+  // arrow
+  (function(){
+    const svg=$("arrow").querySelector("svg"), Wd=480,H=210, cx=250, cy=30, sc=1900;
+    svg.setAttribute("viewBox","0 0 "+Wd+" "+H);
+    const A=evenShare5(26,sys12), B=evenShare5(26,sys13), ax=el("g",{class:"ax"},svg);
+    el("line",{class:"zero",x1:cx-150,x2:cx+130,y1:cy,y2:cy},ax); el("line",{class:"gridl",x1:cx,x2:cx,y1:8,y2:H-28},ax);
+    const t1=el("text",{class:"amut",x:cx+134,y:cy+4},ax); t1.textContent="leans even";
+    const t2=el("text",{class:"amut",x:cx-154,y:cy+4,"text-anchor":"end"},ax); t2.textContent="leans odd";
+    const t3=el("text",{class:"amut",x:cx-8,y:H-10,"text-anchor":"end"},ax); t3.textContent="hidden from the count ↓";
+    const defs=el("defs",{},svg);
+    [["mb","var(--edge)"],["ma","var(--lg)"]].forEach(([id,c])=>{ const m=el("marker",{id,viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"},defs); el("path",{d:"M0 0 L10 5 L0 10 z",fill:c},m); });
+    [[A,"before","mb","with 12: "+A.share.toFixed(2)+"% even"],[B,"after","ma","with 13: "+B.share.toFixed(2)+"% even"]].forEach(([S,cls,mk,lab])=>{
+      const x=cx+S.arrow.re*sc, y=cy-S.arrow.im*sc;
+      el("line",{class:"shadow "+cls,x1:cx,y1:cy,x2:x,y2:cy},svg);
+      el("line",{class:"gridl",x1:x,y1:cy,x2:x,y2:y,"stroke-dasharray":"3 3"},svg);
+      el("line",{class:"arr "+cls,x1:cx,y1:cy,x2:x,y2:y,"marker-end":"url(#"+mk+")"},svg);
+      const tx=el("text",{class:"alab",x:x+(cls==="before"?14:-14),y:y+(cls==="before"?4:20),"text-anchor":cls==="before"?"start":"end"},svg); tx.textContent=lab; });
+  })();
+
+  // fade chart
+  (function(){
+    const svg=$("fade").querySelector("svg"), Wd=900,H=300,ml=54,mr=14,mt=14,mb=40, L0=8,L1=120;
+    svg.setAttribute("viewBox","0 0 "+Wd+" "+H);
+    const Ls=[]; for(let L=L0;L<=L1;L++) Ls.push(L);
+    const s7=Ls.map(L=>zeroShare7(L)-100/3), a5=Ls.map(L=>evenShare5(L,sys12).share-50), b5=Ls.map(L=>evenShare5(L,sys13).share-50);
+    const lo=-25,hi=55, x=L=>ml+(Wd-ml-mr)*(L-L0)/(L1-L0), y=v=>mt+(H-mt-mb)*(1-(v-lo)/(hi-lo)), ax=el("g",{class:"ax"},svg);
+    for(let t=-20;t<=50;t+=10){ el("line",{class:t===0?"zero":"gridl",x1:ml,x2:Wd-mr,y1:y(t),y2:y(t)},ax); const tx=el("text",{x:ml-6,y:y(t)+4,"text-anchor":"end"},ax); tx.textContent=(t>0?"+":"")+t; }
+    for(let L=20;L<=L1;L+=20){ const tx=el("text",{x:x(L),y:H-mb+18,"text-anchor":"middle"},ax); tx.textContent=L; }
+    const xl=el("text",{x:ml+(Wd-ml-mr)/2,y:H-6,"text-anchor":"middle"},ax); xl.textContent="length in bits (points away from an even share, up the side)";
+    const path=a=>a.map((v,i)=>(i?"L":"M")+x(Ls[i]).toFixed(1)+" "+y(v).toFixed(1)).join(" ");
+    el("path",{class:"l5b",d:path(b5)},svg); el("path",{class:"l5a",d:path(a5)},svg); el("path",{class:"l7",d:path(s7)},svg);
+    const cross=el("line",{class:"cross",x1:0,x2:0,y1:mt,y2:H-mb,visibility:"hidden"},svg);
+    const hit=el("rect",{x:ml,y:mt,width:Wd-ml-mr,height:H-mt-mb,fill:"transparent"},svg);
+    const move=e=>{ const b=svg.getBoundingClientRect(), px=(e.clientX-b.left)*Wd/b.width, i=Math.max(0,Math.min(Ls.length-1,Math.round((px-ml)/(Wd-ml-mr)*(L1-L0))));
+      cross.setAttribute("x1",x(Ls[i])); cross.setAttribute("x2",x(Ls[i])); cross.setAttribute("visibility","visible");
+      $("fadeout").textContent="Up to "+Ls[i]+" bits: multiples of 7 land on 0 by 9 "+(s7[i]+100/3).toFixed(2)+"% of the time. Multiples of 5 have an even value "+(a5[i]+50).toFixed(2)+"% of the time with 12, and "+(b5[i]+50).toFixed(2)+"% with 13."; };
+    hit.addEventListener("pointermove",move); hit.addEventListener("pointerdown",move);
+  })();
+})();
+
 showGroup();
 })();
