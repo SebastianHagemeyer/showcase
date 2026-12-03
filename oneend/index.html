@@ -64,6 +64,34 @@
   </div>
 </section>
 
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">Settle, loop, or run away</h2>
+  <p>The same thing in every family: put the 1 at the end, read the string, translate the answer again. Every number up to a million, sorted by where it ends. A number in a box on its own reads as itself. Boxes joined by arrows are a loop.</p>
+  <div class="tblwrap"><table class="cmp" id="endtbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>3 6 9 13 has no loop at all</h3>
+      <p id="e-bump"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>1 3 6 9 13 is nearly all loop</h3>
+      <p id="e-m1"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>What it takes to run away</h3>
+      <p>A number 10 bits long is at least 512. If the first ten places of a family add up to less than that, the number has to drop. So any family whose places grow slower than doubling pulls every big number down to the small ones, and there are only so many small numbers to land on. Only places that grow faster than binary's can run away. Powers of 3 do.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>One bump changes everything</h3>
+      <p>The plain 369 and 3 6 9 13 differ in a single place, 12 against 13. One has a three-number loop that takes most numbers. The other has no loop and five separate stopping points. The endings are all small numbers, so only a family's first few places decide them, and one change there is enough.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-primes">
   <h2 id="h-primes">The primes, read this way</h2>
   <p>Every prime from 4,097 to 2<sup>24</sup>, lined up both ways and read in three families. Leans are in percentage points. Level means under 0.1. The number in brackets is the one prime whose multiples, when skipped, best reproduce the lean.</p>
@@ -96,10 +124,11 @@
 </section>
 
 <footer>
-  <p class="muted small">The translator runs in your browser. The prime leans and the count of where numbers end up come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend.py">tools/oneend.py</a>. For the families, see <a href="../369/">The 369</a> and <a href="../one369/">The 369 With a 1</a>. An earlier reading of this idea, where the top 1 moves instead and the number itself changes, is on <a href="../rotate/">Moving the 1</a>. None of this has been reviewed by a mathematician.</p>
+  <p class="muted small">The translator runs in your browser. The prime leans and the count of where numbers end up come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend.py">tools/oneend.py</a> and <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend_ends.py">tools/oneend_ends.py</a>. For the families, see <a href="../369/">The 369</a> and <a href="../one369/">The 369 With a 1</a>. An earlier reading of this idea, where the top 1 moves instead and the number itself changes, is on <a href="../rotate/">Moving the 1</a>. Adding up the positions of a number's 1s is a known sequence (A029931 in the sequence database). I searched that database and the web for this alignment, its readings and its loops and found nothing, which isn't proof they're new. None of this has been reviewed by a mathematician.</p>
 </footer>
 </div>
 <script src="data.js"></script>
+<script src="ends.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

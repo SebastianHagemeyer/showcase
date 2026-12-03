@@ -56,6 +56,32 @@ $("num").addEventListener("input",run);run();
     ". 67 goes to 42 and joins the signal loop. Type any number above to follow its chain.";
 })();
 
+/* ---------- settle, loop, or run away: every family ---------- */
+(function(){
+  const E=window.ONEENDS;if(!E)return;
+  const tb=$("endtbl");
+  tb.innerHTML="<thead><tr><th>Places</th><th>Where numbers end, most common first</th><th>Runs away</th></tr></thead>";
+  const body=h("tbody",null,null,tb);
+  const share=(c,t)=>c/t<0.001?fmt(c)+" numbers":(c/t*100).toFixed(c/t<0.1?1:0)+"%";
+  E.families.forEach(f=>{
+    const tr=h("tr",null,null,body),th=h("th",null,null,tr);h("span","mono",f.name,th);h("br",null,null,th);h("span","muted small",f.label,th);
+    const td=h("td",null,null,tr),total=E.limit;
+    f.ends.slice(0,6).forEach(e=>{
+      const row=h("div","chain",null,td);row.style.marginBottom=".35rem";
+      e.loop.forEach((v,i)=>{if(i)h("i",null,"→",row);h("b",e.loop.length>1?"loop":null,fmt(v),row);});
+      h("i",null,(e.loop.length>1?"loop of "+e.loop.length+", ":"reads as itself, ")+share(e.count,total),row);
+    });
+    if(f.ends.length>6)h("p","muted small","and "+(f.ends.length-6)+" rarer ones",td);
+    h("td","mono",f.away?fmt(f.away)+" of "+fmt(E.limit):"none",tr);
+  });
+  const by=n=>E.families.find(f=>f.name===n),pc=(f,e)=>(e.count/f.ends.reduce((a,x)=>a+x.count,0)*100).toFixed(0)+"%";
+  const b=by("3 6 9 13"),m=by("1 3 6 9 13");
+  $("e-bump").textContent="Every number stops on one of five that read as themselves: "+b.ends.map(e=>e.loop[0]+" ("+pc(b,e)+")").join(", ")+
+    ". 67 goes 42, 27, 40, 24 and stops on 22. So 22 is one of five endings, not the only one.";
+  $("e-m1").textContent="Almost nothing stays put. "+pc(m,m.ends[0])+" of numbers end bouncing between "+m.ends[0].loop.join(" and ")+", and the other "+pc(m,m.ends[1])+
+    " go round a loop of six: "+m.ends[1].loop.join(", ")+". Only 1 reads as itself.";
+})();
+
 /* ---------- the primes ---------- */
 (function(){
   const lean=x=>x.lean<0.1?"level":x.lean.toFixed(2)+(x.driver?" ("+x.driver+")":"");

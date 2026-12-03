@@ -158,7 +158,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   as 42, 33 reads as 33, and repeating the translation sends every number to 30, 33, 63 or the
   signal loop 27, 39, 42 (named for 42 = 101010). On the primes to 2^24 the channel is still 7; pooled, the lean halves
   because the avoided remainder moves with the length, and what is left after 7 is inside
-  chance, though length by length that is mixed. Data from `tools/oneend.py`.
+  chance, though length by length that is mixed. Data from `tools/oneend.py`. A table of where
+  every number ends in eight families (3 6 9 13 has five stopping points and no loop, 1 3 6 9 13
+  is nearly all loop, powers of 3 run away) comes from `tools/oneend_ends.py`.
 - **The 7 14 21** (`seven/`): the 369 with 7 in place of 3 (places 7, 14, 21, 28, and a
   version with a 1 in front). Both systems are a multiple of one number, the sum of the
   positions that hold a 1, so the 369's lean by 9 turns up unchanged as a lean by 3, still
