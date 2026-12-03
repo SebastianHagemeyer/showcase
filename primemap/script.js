@@ -145,6 +145,34 @@ function describe(){
   $("say1").textContent="For the map as it is set now: "+pct(both,on)+" of the "+fmt(on)+" numbers that end here are prime, and "+pct(pr-both,N-on)+" of the "+fmt(N-on)+
     " that don't. Try other families and endings. The two shares stay close, and the orange is spread through the green bands and the gaps between them alike.";
 }
+// The primes that end here, set against look-alikes that end here: numbers with no factor up to 13 that are not prime.
+function profile(){
+  const f=FAMS[S.fam],N=G.w*G.R,t=$("prof");t.textContent="";
+  const grp=()=>({n:0,ones:0,read:0,last:[0,0,0,0],by7:[0,0,0,0,0,0,0],twin:0,pairs:0,again:0,run:0,best:0,prev:false,seen:0});
+  const P=grp(),L=grp(),A=grp(),pos=[];let nth=0,looks=0;
+  const add=(g,i,n)=>{g.n++;let x=n,c=0;while(x){c+=x&1;x=Math.floor(x/2);}g.ones+=c;g.read+=G.read[i];const d=n%10;g.last[d===1?0:d===3?1:d===7?2:d===9?3:0]+=(d===1||d===3||d===7||d===9)?1:0;g.by7[n%7]++;};
+  const seq=(g,on)=>{if(g.seen&&g.prev){g.pairs++;if(on)g.again++;}g.seen++;g.prev=on;if(on){g.run++;if(g.run>g.best)g.best=g.run;}else g.run=0;};
+  for(let i=1;i<N;i++){
+    const n=2*i+1,on=G.ends[i]===S.key,pr=isPrime(n);
+    if(pr){nth++;const tw=isPrime(n-2)||isPrime(n+2);add(A,i,n);if(tw)A.twin++;seq(P,on);if(on){add(P,i,n);if(tw)P.twin++;if(pos.length<14)pos.push(nth);}}
+    else if(SPF[n]>13){looks++;seq(L,on);if(on)add(L,i,n);}
+  }
+  const pc=(a,b)=>b?(a/b*100).toFixed(1)+"%":"none",av=(a,b)=>b?(a/b).toFixed(2):"none",row=(name,a,b,c)=>{const tr=h("tr",null,null,tb);h("th",null,name,tr);[a,b,c].forEach(x=>h("td","mono",x,tr));};
+  const hr=h("tr",null,null,h("thead",null,null,t));["","Primes that end here","Look-alikes that end here","All primes on the map"].forEach(x=>h("th",null,x,hr));
+  const tb=h("tbody",null,null,t),dash="";
+  row("How many",fmt(P.n),fmt(L.n),fmt(A.n));
+  row("Share of its kind that ends here",pc(P.n,A.n),pc(L.n,looks),dash);
+  row("Average number of 1s",av(P.ones,P.n),av(L.ones,L.n),av(A.ones,A.n));
+  row("Average reading",av(P.read,P.n),av(L.read,L.n),av(A.read,A.n));
+  row("Last digit 1, 3, 7, 9",P.last.map(x=>pc(x,P.n)).join(" "),L.last.map(x=>pc(x,L.n)).join(" "),A.last.map(x=>pc(x,A.n)).join(" "));
+  row("Leaves 1 to 6 on dividing by 7",P.by7.slice(1).map(x=>pc(x,P.n)).join(" "),L.by7.slice(1).map(x=>pc(x,L.n)).join(" "),A.by7.slice(1).map(x=>pc(x,A.n)).join(" "));
+  row("The next one of its kind also ends here",pc(P.again,P.pairs),pc(L.again,L.pairs),dash);
+  row("Longest run in a row",String(P.best),String(L.best),dash);
+  row("Twins: the number 2 above or below is prime",pc(P.twin,P.n),dash,pc(A.twin,A.n));
+  const ord=k=>k+(k%100>10&&k%100<14?"th":k%10===1?"st":k%10===2?"nd":k%10===3?"rd":"th");
+  $("profpos").textContent=pos.length?"Counting the primes in order from 3, the ones that end here are the "+pos.map(ord).join(", ")+(P.n>pos.length?" and so on":"")+". If endings were dealt out at random, "+
+    pc(P.n,A.n)+" of the time the next prime would end here too. It does "+pc(P.again,P.pairs)+" of the time.":"No prime on this map ends here.";
+}
 function press(id,val){document.querySelectorAll("#"+id+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(val)));}
 function endChips(){
   const host=$("end");host.textContent="";
@@ -155,7 +183,7 @@ function refresh(rebuild){
   render();
   press("fam",S.fam);press("lu",S.lu);press("end",S.key);press("step",S.step);press("show",S.show);press("width",S.width);press("zoom",S.zoom);
   $("zoom").parentElement.style.visibility=S.step===3?"hidden":"";
-  paint();describe();$("spot").textContent="";
+  paint();describe();profile();$("spot").textContent="";
 }
 
 /* ---------- controls ---------- */

@@ -207,8 +207,17 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   (the 1 at the end, the first place at the end as on `threeend/`, or nothing moved); the same four
   line-up steps (as counted, columns sorted, rows sorted, stacked by reading); a zoom that goes
   down to the numbers themselves, with each one's factors, reading and ending on hover. The
-  share of primes inside and outside the chosen ending is counted live. A picture, not a test.
+  share of primes inside and outside the chosen ending is counted live, and the primes that end
+  there are profiled against look-alikes (bits, last digits, remainders by 7, runs, twins; larger
+  run in `tools/primemap_profile.py`). A picture, not a test.
   Everything is worked out in the browser.
+- **Overlays** (`overlay/`): two layers on one map, combined with and, or, without, each able to
+  slide. A layer is a family's ending, a family whose places repeat (1 2 1 2 is dividing by 3,
+  1 2 4 3 by 5), the sieve, or the primes. Why 369 pictures have seams (places that grow) and the
+  primes' streaks don't (places that repeat); the primes as the overlay of every repeating family
+  (the sieve); live columns at widths 105 and 255, the primes' own "sort the columns". Searches
+  over 32,776 slides and 163,880 subtractions (`tools/overlay_search.py`): the best gaps are a
+  point or two, none keeps its direction on fresh numbers, and most of it goes with the small primes.
 - **The 1 at the End** (`oneend/`): line a number up with places 2, 4, 8 ... and the 1's place
   last (13 is 0 1 1 1 instead of 1 0 1 1), then read that string in the 369 families. 67 reads
   as 42, 33 reads as 33, and repeating the translation sends every number to 30, 33, 63 or the

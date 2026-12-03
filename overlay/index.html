@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overlays</title>
+<meta name="description" content="Lay one family's picture over another: and, or, without, with either one slid over. Why the 369 pictures have seams and the primes don't, and what the primes' picture is an overlay of.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Overlays</p>
+  <h1>Overlays: <em>seams and streaks</em></h1>
+  <p class="lede">Lay one family's picture over another. Keep where both are lit, or either, or take one away from the other, and slide either one sideways first. The primes can be shown on top in orange. The 369 pictures have the primes' grain but come out too wide and full of seams. This page is for finding out why, and what the primes' own picture is an overlay of.</p>
+</header>
+
+<section aria-labelledby="h-view">
+  <h2 id="h-view">The map</h2>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Try</span><div class="chips" id="try" role="group" aria-label="Ready-made overlays"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Layer A</span><div class="lay" id="layA"></div></div>
+    </div>
+    <div class="ctlrow" id="rowB">
+      <div class="ctlgroup"><span class="lab">Layer B</span><div class="lay" id="layB"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Green is</span><div class="chips" id="mode" role="group" aria-label="How the two layers are combined"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Primes</span><div class="chips" id="primes" role="group" aria-label="Show the primes"></div></div>
+      <div class="ctlgroup"><span class="lab">Row width</span><div class="chips" id="width" role="group" aria-label="Odd numbers in a row"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Columns</span><div class="chips" id="sort" role="group" aria-label="Column order"></div></div>
+      <div class="ctlgroup"><span class="lab">Zoom</span><div class="chips" id="zoom" role="group" aria-label="Zoom"></div></div>
+    </div>
+    <p class="klegend"><span><i class="ksq" style="background:var(--lo)"></i>prime</span><span><i class="ksq" style="background:var(--lg)"></i>green, not prime</span><span><i class="ksq" style="background:var(--panel);border:1px solid var(--edge)"></i>neither</span></p>
+    <p class="readout" id="what" aria-live="polite"></p>
+    <div class="viewwrap pm"><canvas id="view" aria-label="The two layers combined, with the primes on top"></canvas></div>
+    <p class="muted small">Drag to move around. Double click, or double tap, to zoom in on a spot. Move over the map to read off a number. Sliding a layer by 1 means each square shows the layer's answer for the next odd number along.</p>
+    <p class="readout" id="spot" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-seams">
+  <h2 id="h-seams">Why the 369 has seams and the primes don't</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Seams come from places that keep growing</h3>
+      <p>A 369 reading uses places worth 3, 6, 9, 12 and on upward, and with the 1 at the end it also depends on how long the number is. Each time the numbers get one bit longer the picture changes, and that is a seam. Between seams every row is the same picture pushed along, which is what makes the bands wide.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Streaks come from places that repeat</h3>
+      <p>Read binary with places worth 1, 2, 1, 2 and so on, the 1010 pattern. The reading divides by 3 exactly when the number does. Places 1, 2, 4, 3 do the same for 5, and 1, 2, 4 for 7. Because the places repeat, nothing changes when the number gets longer. The pattern runs across the whole map one square thick, with no seam.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The primes are the overlay of all of them</h3>
+      <p>Strike out the multiples of 3, then 5, then 7, and keep going. What is left is the primes. So the primes' picture is every repeating family laid over every other and taken away. That is the sieve of Eratosthenes, over two thousand years old. The table below shows how fast it closes in.</p>
+    </div>
+  </div>
+  <div class="tblwrap"><table class="cmp" id="sv"></table></div>
+  <p class="muted small">Counted for the first 262,144 odd numbers. On the map, choose "the sieve" for layer A to watch it happen.</p>
+</section>
+
+<section aria-labelledby="h-sort">
+  <h2 id="h-sort">Sorting the columns for the primes</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Some row widths kill whole columns</h3>
+      <p>With 105 odd numbers to a row, going down one row adds 210, which is 2 &times; 3 &times; 5 &times; 7. So every number in a column leaves the same when divided by 3, by 5 and by 7. If the top one divides by any of them, the whole column does, and no prime can sit in it below the first row. Only 48 of the 105 columns are live.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>That is the primes' own "sort the columns"</h3>
+      <p>Set the row width to 105 or 255 and press "live columns first". All the orange moves to one side. At 255 the live columns are 128 of 255, because 255 is 3 &times; 5 &times; 17. At 64, 128, 256 and 512 every column is live and there is nothing to sort, which is why the primes showed slanted streaks there instead.</p>
+    </div>
+    <div class="fact">
+      <h3>Why it stops there</h3>
+      <p>A 369 ending can be straightened fully because a reading is a column part plus a row part. Whether a number is prime doesn't split that way. Sorting can gather the columns the small primes have ruled out, and nothing more. Inside the live columns the orange has no order that sorting can find.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fit">
+  <h2 id="h-fit">Sliding and subtracting: does anything fit?</h2>
+  <p>3 6 9 13 has a grain much like the primes' and is too wide. Taking a slid copy away thins it. Whether the thinner picture sits on the primes is a separate question, and it can be counted. The score below is the gap divided by its luck.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Sliding one layer</h3>
+      <p id="m1"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Taking a slid layer away</h3>
+      <p id="m2"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>With the small primes removed</h3>
+      <p id="m3"></p>
+    </div>
+    <div class="fact">
+      <h3>What that adds up to</h3>
+      <p>Sliding and subtracting do move the primes in and out of the green by a point or two, and that is not luck. It comes from the multiples of 3 and 7: a slide changes which of them the green sits on. It mostly reverses when the numbers get one bit longer, because the 369 picture changes at every seam and the multiples of 3 and 7 don't.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The map and the sieve table are worked out in your browser. The two searches come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/overlay_search.py">tools/overlay_search.py</a>, which runs every odd number up to about 8.4 million. The single layers are on <a href="../primemap/">Where the Primes Fall</a> and in <a href="../gallery/">The Gallery of Endings</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
