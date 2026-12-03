@@ -837,6 +837,24 @@
    "page": "rotate",
    "commit": "1fc7114",
    "known": false
+  },
+  {
+   "t": "2026-12-03T17:38",
+   "kind": "found",
+   "title": "The 1 at the end: 67 reads as 42",
+   "note": "Line a number up with places 2, 4, 8 and the 1's place last, then read it in the 369. 67 becomes 42, 33 stays 33, and every number to a million ends at 30, 33, 63 or the loop 27, 39, 42.",
+   "page": "oneend",
+   "commit": "98b7a3a",
+   "known": false
+  },
+  {
+   "t": "2026-12-03T17:38",
+   "kind": "found",
+   "title": "The primes with the 1 at the end",
+   "note": "7 is still the channel. Pooled, the lean halves because the remainder the primes avoid moves with the length, and what's left after 7 is inside chance. Length by length that part is mixed.",
+   "page": "oneend",
+   "commit": "98b7a3a",
+   "known": false
   }
  ]
 }
