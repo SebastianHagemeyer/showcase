@@ -125,6 +125,14 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   random digits, four reasons (exactly level, a rule with no misses on 16,383 families, tests on
   fresh numbers, a proved mechanism), and where the case stops: every prime test is within luck.
   Figures gathered by `tools/notluck.py` from the echo tools' results.
+- **Blocks That Interlock** (`interlock/`): families built from two blocks instead of one. Zipped
+  or joined they still repeat, so the echo rule decides them (9 is `10` zipped with `01`, 12 is
+  `10` zipped with itself; a block zipped with its opposite has no echo unless it is a multiple
+  of 5). Laid down in Thue-Morse or Fibonacci order they never repeat: of 650 pairs of 8-bit
+  no-echo blocks all head for level in Fibonacci order, and in Thue-Morse order 486 do while the
+  other 164, exactly the pairs whose join is a multiple of 5, keep an echo. The Thue-Morse bits
+  on their own end in 0, 1, 2, 3, 5, 6 twice as often as in 4, 7, 8, 9, exactly, at every
+  doubling to 4 million rows. Counts, not proofs. Figures from `tools/interlock.py`.
 - **An Echo Is One Note** (`tones/`): the echo as a spectrum. A family's digit counts in each
   place are split into tones (the discrete Fourier transform on the ten digits), drawn live for
   any number, with a play button and a clock that shows how one tone is measured. Past the last

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blocks That Interlock</title>
+<meta name="description" content="Families built from two blocks instead of one: zipped, joined, or laid down in an order that never repeats. Silence survives interlocking, and the Thue-Morse pattern keeps an echo for ever.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Interlock</p>
+  <h1>Blocks that <em>interlock</em></h1>
+  <p class="lede">Every family so far was one block of bits sent over and over. Here a family is built from two blocks that lock together. Zipped or joined, they still repeat, and the echo rule decides them. Laid down in an order that never repeats, they are something else. In one order silence always survived. In the other it survived unless 5 got in. It is never exact, and one famous pattern keeps an echo for ever.</p>
+  <div class="bigfig" id="big"></div>
+</header>
+
+<section aria-labelledby="h-ways">
+  <h2 id="h-ways">Three ways to lock two blocks together</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Zip them</h3>
+      <p>Deal the bits alternately, one from each block, like the teeth of a zip. <span class="mono">10</span> zipped with <span class="mono">01</span> is <span class="mono">1001</span>. The result is one longer block, and that block is then sent on repeat.</p>
+    </div>
+    <div class="fact">
+      <h3>Join them</h3>
+      <p>Put one block after the other. <span class="mono">1001</span> joined to <span class="mono">1100</span> is <span class="mono">10011100</span>. Again one longer block, sent on repeat.</p>
+    </div>
+    <div class="fact">
+      <h3>Never repeat</h3>
+      <p>Lay the two blocks down in an order that never settles into a loop. Now there is no block being repeated at all, so none of the earlier pages cover it.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Try two blocks</h2>
+  <p>Type two blocks as bits. Everything on this page below is worked out for the pair you type.</p>
+  <div class="ins"><label for="a">Block A<input id="a" value="1001" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+    <label for="b">Block B<input id="b" value="1100" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try a pair"></div></div>
+  <p class="readout" id="pairout" aria-live="polite"></p>
+  <h3 class="deeph">Zipped and joined</h3>
+  <p>A repeating block has no echo exactly when three things hold: its length is a multiple of 4, half its bits are 1s, and it isn't a multiple of 5. That is the rule from <a href="../echo/">The Ones That Don't Echo</a>. The last column is not the rule's prediction: it is the family counted over its whole loop.</p>
+  <div class="tblwrap"><table class="cmp" id="ztbl"></table></div>
+</section>
+
+<section aria-labelledby="h-one">
+  <h2 id="h-one">Zipped and joined: what the counts say</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>9 and 12 are the signal block, interlocked</h3>
+      <p>The two smallest no-echo numbers are both made from <span class="mono">10</span>, the block behind 101010. Zip <span class="mono">10</span> with its opposite <span class="mono">01</span> and you get <span class="mono">1001</span>, which is 9. Zip <span class="mono">10</span> with itself and you get <span class="mono">1100</span>, which is 12.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>A block zipped with its opposite</h3>
+      <p id="w1"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Silence survives joining and zipping</h3>
+      <p id="w2"></p>
+    </div>
+    <div class="fact">
+      <h3>None of this is new</h3>
+      <p>Zipping a block with its opposite always gives a block that is half 1s. Joining or zipping two blocks that are each half 1s gives another. So the echo rule already says all of this. The counts here confirm it, they don't add to it.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-never">
+  <h2 id="h-never">An order that never repeats</h2>
+  <p>Two well-known recipes give an order that never falls into a loop.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Thue-Morse order</h3>
+      <p>Start with A. At each step, write everything so far again with A and B swapped: A, then A B, then A B B A, then A B B A B A A B.</p>
+      <p class="mono" id="otm"></p>
+    </div>
+    <div class="fact">
+      <h3>Fibonacci order</h3>
+      <p>Each stage is the stage before, followed by the stage before that: A, then A B, then A B A, then A B A A B.</p>
+      <p class="mono" id="ofib"></p>
+    </div>
+  </div>
+  <p>The chart follows one digit place as the family grows. It shows the gap between the commonest and the rarest digit, in percentage points. Level is zero. Both scales double at each mark, and a line touching the bottom edge has a gap of 0.0001 or less.</p>
+  <div class="ctlrow" style="display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center">
+    <span class="tilehead" style="margin:0">Which place</span><div class="chips" id="place" role="group" aria-label="Which place of the number"></div>
+  </div>
+  <p class="klegend"><span><i class="ksq" style="background:var(--lg)"></i>your blocks, Thue-Morse order</span><span><i class="ksq" style="background:var(--lo)"></i>your blocks, Fibonacci order</span><span><i class="ksq" style="background:var(--edge)"></i>random bits, for comparison</span></p>
+  <div class="ilchart" id="chart"></div>
+  <div class="tblwrap"><table class="cmp" id="gtbl"></table></div>
+  <p class="readout" id="neverout" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-two">
+  <h2 id="h-two">Never repeating: what the counts say</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>In Fibonacci order, silence survived every time</h3>
+      <p id="n1"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>In Thue-Morse order, unless 5 gets in</h3>
+      <p id="n3"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">my reading, not a proof</p>
+      <h3>Why the two orders differ</h3>
+      <p>Thue-Morse order uses A and B equally often at every scale, so the family keeps returning to where the plain joined block would be. If that joined block is a multiple of 5, its echo stays. Fibonacci order uses more A than B, in a proportion that never comes out even, so it never settles back the same way.</p>
+    </div>
+    <div class="fact">
+      <h3>Never exactly level</h3>
+      <p>A repeating family closes its loop, and over that loop every digit turns up exactly as often as every other. These families have no loop to close. The ones that head for level get nearer the longer you count and never land on it. The places further in close more slowly than the last digit does.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>An echo survives too</h3>
+      <p id="n2"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-tm">
+  <h2 id="h-tm">The Thue-Morse echo</h2>
+  <p>Take the simplest pair there is: block A is a single 1 and block B is a single 0. In Thue-Morse order that is the Thue-Morse pattern itself, the best-known never-repeating string of bits. It has exactly as many 1s as 0s. Its family is not level, and it never gets any closer.</p>
+  <div class="trio" id="tmp"></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Six digits twice as often as the other four</h3>
+      <p id="t1"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Then it fades the usual way</h3>
+      <p id="t2"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">my reading, not a proof</p>
+      <h3>Why I think it happens</h3>
+      <p>The pattern is balanced at every scale: each pair of bits is one 1 and one 0, each pair of pairs is balanced the same way, and so on up. The last digit is decided by a running total of the bits, and with that much balance the total can't wander. It keeps to a few values and visits some of them twice as often. Random bits wander everywhere, and wandering is what levels them out.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-stop">
+  <h2 id="h-stop">Where this stops</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The never-repeating part is counted, not proved</h3>
+      <p id="s1"></p>
+    </div>
+    <div class="fact">
+      <h3>It may already be known</h3>
+      <p>The balance of the Thue-Morse pattern is textbook material. I looked briefly for this digit count and didn't find it written down, but a brief look settles nothing, and people who study these sequences may know it well.</p>
+    </div>
+    <div class="fact">
+      <h3>Nothing here is about primes</h3>
+      <p>No prime test was run on these families. Every earlier test of the echo against primes came out within luck, and I have no reason to expect these to differ.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The table and chart are worked out in your browser, to about a million rows. The figures in the text come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/interlock.py">tools/interlock.py</a>, which counts to about four million rows and checks the echo rule on every zipped and joined block it makes. The rule and its proof are on <a href="../echo/">The Ones That Don't Echo</a>, and the tones are explained on <a href="../tones/">An Echo Is One Note</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
