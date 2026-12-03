@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Primes as Angles</title>
+<meta name="description" content="Put a prime q on a dial with q spokes. Every binary place is a turn, every number is the sum of its turns, and a multiple of q is a walk that ends back at the top. The echo, the right angle and the pentagon all come from this picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Primes as Angles</p>
+  <h1>Primes <em>as angles</em></h1>
+  <p class="lede">Give a prime a dial with that many spokes. Every binary place becomes a turn of the dial, and every number is the sum of the turns of its 1s. Where the walk ends is the remainder. A multiple of the prime is a walk that ends back at the top. The echo, the right angle and the pentagon from the last pages are all this one picture.</p>
+</header>
+
+<section aria-labelledby="h-walk">
+  <h2 id="h-walk">Walk a number round the dial</h2>
+  <p>Pick a dial and a number. The number is written in binary, and each 1 turns the dial by its place's angle. The last stop is the number's remainder.</p>
+  <div class="ins">
+    <label for="q">Dial (a prime)<input id="q" class="sm" value="5" inputmode="numeric" autocomplete="off"></label>
+    <label for="n">Number<input id="n" class="sm" value="23" inputmode="numeric" autocomplete="off"></label>
+  </div>
+  <div class="chips" id="qchips" role="group" aria-label="Dials"></div>
+  <div class="dials">
+    <svg class="dialsvg" id="dWalk" viewBox="0 0 400 400" role="img" aria-label="The number's walk round the dial"></svg>
+    <div class="side">
+      <div class="readout steps2" id="walkout" aria-live="polite"></div>
+      <p class="muted small">The top spoke, in orange, is remainder 0. A prime other than the dial's own never stops there.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-echo">
+  <h2 id="h-echo">The echo is a shape</h2>
+  <p>Mark where each place lands: 1, 2, 4, 8 and so on. They hop round the dial and come back to the start. The number of hops before it repeats is the dial's echo length, and joining the hops in order draws a star. The numbers inside the rim are the places, and the numbers outside are the spokes.</p>
+  <div class="dials">
+    <svg class="dialsvg" id="dEcho" viewBox="0 0 400 400" role="img" aria-label="Where the binary places land on the dial"></svg>
+    <div class="side">
+      <p class="verdict" id="echoout" aria-live="polite"></p>
+      <p class="muted small" id="echonote"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-land">
+  <h2 id="h-land">Where the primes land</h2>
+  <p>Every prime below a million, dropped on its spoke. The bars are how many landed on each one. They come out almost level, and the top spoke holds exactly one prime: the dial's own.</p>
+  <div class="dials">
+    <svg class="dialsvg" id="dLand" viewBox="0 0 400 400" role="img" aria-label="How many primes below a million land on each spoke"></svg>
+    <div class="side">
+      <p class="verdict" id="landout" aria-live="polite"></p>
+      <p class="muted small">Which spokes stay a nose ahead is <a href="../race/">The Race</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-right">
+  <h2 id="h-right">The right angle</h2>
+  <p>On <a href="../gap3/#h-echo">The Gap of 3</a>, changing one place from an even value to an odd one turned the lean by exactly a right angle and rescaled it. The rescale is always the tangent of one of the dial's half-angles, so the two arrows are always two sides of a slice of the dial's own polygon: from the centre to the middle of a side, then along the side to a corner.</p>
+  <div class="dials">
+    <svg class="dialsvg" id="dGon" viewBox="0 0 400 400" role="img" aria-label="A slice of the dial's polygon, with the right angle marked"></svg>
+    <div class="side">
+      <p class="verdict" id="gonout" aria-live="polite"></p>
+      <div class="facts2" id="tans"></div>
+      <p class="muted small">The grey side is the arrow before the change and the green side is the arrow after it. For the dial of 5 the slice has angles 36, 54 and 90 degrees.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-table">
+  <h2 id="h-table">Every prime's angles</h2>
+  <p>The angle between spokes, the echo length, and how much of the dial the places visit. A short echo means the places keep landing on the same few spokes, which is what makes a lean strong. The Mersenne primes have the shortest echoes of all. Touch a row to put it on the dials.</p>
+  <div class="tblwrap"><table class="cmp" id="ptbl"></table></div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">What the picture says</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>A number is a sum of turns</h3>
+      <p>Doubling a number doubles its angle on the dial. So the places 1, 2, 4, 8 sit at one turn, two, four, eight, and a number's angle is the sum of the angles of its 1s. Whole turns don't count, which is the same as taking a remainder.</p>
+    </div>
+    <div class="fact">
+      <h3>Divisible means back at the top</h3>
+      <p>A number is a multiple of the dial's prime exactly when its turns add up to whole circles. For 5, 15 is 1111: 72 + 144 + 288 + 216 = 720 degrees, two full turns.</p>
+    </div>
+    <div class="fact">
+      <h3>Why Mersenne primes lean hardest</h3>
+      <p>2<sup>p</sup> &minus; 1 has an echo of only p places, the shortest a dial that size can have. 7 uses 3 of its 6 spokes, 31 uses 5 of 30, 127 uses 7 of 126. Few spokes means the same turns keep repeating, so patterns in the places pile up instead of washing out.</p>
+    </div>
+    <div class="fact">
+      <h3>Why the leans fade</h3>
+      <p>Each extra place shrinks the lean a little. Long numbers have gone round the echo many times, and by about 150 bits nothing is left. The dial explains small numbers exactly and says nothing special about huge ones.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The dial is the classical picture of remainders as roots of unity, drawn with these pages' own places and echoes. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

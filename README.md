@@ -141,6 +141,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the lead of the non-square remainders over the square ones, prime by prime up to 10
   million, how often the squares are ahead and how often the lead changes hands, final
   counts by remainder, and all nineteen races side by side. Data from `tools/race.py`.
+- **Primes as Angles** (`angles/`): a prime q as a dial with q spokes. Each binary place
+  turns the dial by 360 x 2^k / q degrees, so a number's remainder is where the turns of
+  its 1s end, and a multiple of q ends back at the top. Walk any number round any dial,
+  see the places draw the echo as a star (echo length = the order of 2 mod q), where
+  every prime below a million lands, the right-angle slice of the dial's polygon
+  (36, 54, 90 for 5), and a table of angles and echo lengths for primes to 131. All in
+  the browser.
 - **The Gap of 3** (`gap3/`): binary strings read with places 3, 6, 9, 12 grouped by value.
   Open any group to see its spellings biggest first: the top slot is always a power of 2,
   the second 2^n + 1 (all five Fermat primes sit there), the next odd one 2^n + 3 (the 67s,
