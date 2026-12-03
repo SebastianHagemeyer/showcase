@@ -294,6 +294,15 @@ E = [
     ("0c25d1d", "found", "Ordinary carry arithmetic",
      "Column addition with the carries shown, and how often a carry happens in each base.",
      "ordinary", True),
+    ("1fc7114", "found", "The 7 14 21",
+     "The 369 with 7 in place of 3. Its big lean is the 369's lean by 9, moved to 3 and still driven by 7, because both systems are a multiple of the same place sum.",
+     "seven", False),
+    ("1fc7114", "none", "A channel of its own for 7",
+     "It would be 127, the prime whose echo is 7 long. On the primes to 24 bits its lean is the size of chance, and 137, with an echo 68 long, shows nothing at all.",
+     "seven", False),
+    ("1fc7114", "held", "Moving the 1: the length decides",
+     "Read a prime with places 2, 4, 8 and the 1 at the end. 65% are still prime at 12 bits and 18% at 13, and a forecast from small primes alone matches every length counted.",
+     "rotate", False),
 ]
 
 KINDS = [

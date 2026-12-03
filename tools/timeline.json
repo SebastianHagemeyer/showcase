@@ -810,6 +810,33 @@
    "page": "ordinary",
    "commit": "0c25d1d",
    "known": true
+  },
+  {
+   "t": "2026-12-03T17:12",
+   "kind": "found",
+   "title": "The 7 14 21",
+   "note": "The 369 with 7 in place of 3. Its big lean is the 369's lean by 9, moved to 3 and still driven by 7, because both systems are a multiple of the same place sum.",
+   "page": "seven",
+   "commit": "1fc7114",
+   "known": false
+  },
+  {
+   "t": "2026-12-03T17:12",
+   "kind": "none",
+   "title": "A channel of its own for 7",
+   "note": "It would be 127, the prime whose echo is 7 long. On the primes to 24 bits its lean is the size of chance, and 137, with an echo 68 long, shows nothing at all.",
+   "page": "seven",
+   "commit": "1fc7114",
+   "known": false
+  },
+  {
+   "t": "2026-12-03T17:12",
+   "kind": "held",
+   "title": "Moving the 1: the length decides",
+   "note": "Read a prime with places 2, 4, 8 and the 1 at the end. 65% are still prime at 12 bits and 18% at 13, and a forecast from small primes alone matches every length counted.",
+   "page": "rotate",
+   "commit": "1fc7114",
+   "known": false
   }
  ]
 }
