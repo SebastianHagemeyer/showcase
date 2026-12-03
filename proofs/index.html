@@ -33,6 +33,7 @@
     <li><a href="#p8">Two blocks in Thue-Morse order: what decides the last digit</a><span class="when">4 Dec 2026</span></li>
     <li><a href="#p9">Two blocks in Fibonacci order: the last digit settles, unless both are multiples of 5</a><span class="when">4 Dec 2026</span></li>
     <li><a href="#p10">A rule that holds for 288 quadrillion numbers, and then fails</a><span class="when">4 Dec 2026</span></li>
+    <li><a href="#p11">Places 1 2 4 on repeat are casting out sevens</a><span class="when">4 Dec 2026</span></li>
   </ul>
   <p class="muted small">A caution that belongs at the top. These are my own write-ups. Every step has been checked against exact computer counts, listed under each proof. They have not been read by a mathematician, and results this elementary may well be known already. If you find a hole, it's a real one and I'd want to know.</p>
   <div class="facts">
@@ -265,6 +266,28 @@
     <p>Every number below a million or so (1,048,576) was followed: 349,534 of them have a moved number that is a multiple of 3, and all 349,534 end at 3. So did 200,000 random numbers of up to 58 bits. The chain 288,230,376,151,711,743 to 87 to 8 to 1 was worked by machine as well as by hand.</p>
     <p>Why it fails in the end: being a multiple of 3 is not handed down the chain. An odd multiple of 3 with an odd number of bits reads as something that leaves 2. For every multiple of 3 up to 84 the chain reaches 3 anyway. 87 is the first where it doesn't, and no number below <span class="mx">2<sup>58</sup> &minus; 1</span> can read as 87.</p>
     <p>This says nothing about the numbers whose moved number is not a multiple of 3. Those end at 1 or at 3 in a mix, counted on <a href="../kaleidoscope/">Kaleidoscopes</a>.</p>
+  </div>
+</section>
+
+<section class="pf" id="p11">
+  <h2>Places 1 2 4 on repeat are casting out sevens</h2>
+  <p class="stamp"><span><b>Written</b> 4 December 2026</span></p>
+  <p class="claim">Read binary with places worth 1, 2, 4, 1, 2, 4 and so on, nothing moved, and keep reading the answer. Every number ends at one of 1 to 7 and stays there. The ending is the number's remainder on dividing by 7, with 7 standing in for a remainder of 0. The same holds for places 1 2 with 3 in place of 7, for places 1 2 4 8 with 15, and for any run of doubling places <span class="mx">1, 2, 4 ... 2<sup>p&minus;1</sup></span> with <span class="mx">2<sup>p</sup> &minus; 1</span>.</p>
+  <ol class="steps">
+    <li><b>The reading is a digit sum in base 8.</b> Cut the number's bits into groups of three, starting from the 1's place. Each group, read with places 1, 2, 4, is a number from 0 to 7, and those are the digits of the number written in base 8. So reading with places 1, 2, 4 on repeat adds up the base 8 digits.</li>
+    <li><b>A digit sum keeps the remainder by 7.</b> 8 leaves 1 on division by 7, so 64 does, and so does every power of 8. A number is its digits times those powers, added up. So the number and the sum of its digits leave the same on division by 7.</li>
+    <li><b>The reading is smaller, until one digit is left.</b> If the number has two or more digits in base 8, its top digit is worth at least 8 times what it counts for in the digit sum, so the sum is smaller than the number. A number from 1 to 7 is a single digit and reads as itself.</li>
+    <li><b>So every chain stops at one of 1 to 7.</b> By step 3 it keeps falling while it has more than one digit, and it can never reach 0, because a number above 0 has a digit above 0.</li>
+    <li><b>And the stopping point is the remainder.</b> By step 2 the remainder by 7 never changes along the chain. A number from 1 to 6 is its own remainder. 7 leaves 0. So the chain stops at the remainder, with 7 for 0.</li>
+    <li><b>Any doubling run works the same way.</b> With places <span class="mx">1, 2, 4 ... 2<sup>p&minus;1</sup></span> the groups are p bits long and the base is <span class="mx">2<sup>p</sup></span>, which leaves 1 on division by <span class="mx">2<sup>p</sup> &minus; 1</span>. Every step above goes through with that base. For p = 2 that is base 4 and remainders by 3. For p = 4 it is base 16 and remainders by 15.</li>
+    <li><b>Equal shares.</b> In any run of seven numbers in a row each remainder by 7 turns up once. The same is true of seven odd numbers in a row, because they step by 2 and 2 shares no factor with 7. So each ending gets exactly a seventh: 9 in every 63.</li>
+  </ol>
+  <p class="qed">That completes it.</p>
+  <div class="check">
+    <h3>Checked by computer, and what isn't new</h3>
+    <p>Every number up to a million or so (1,048,576) was followed for p from 2 to 6, which is remainders by 3, 7, 15, 31 and 63. Every one stopped at its remainder.</p>
+    <p>None of this is new. It is casting out nines in another base, and the ending is the digital root in base 8. It is recorded here because it is what makes these families draw the cleanest pictures on <a href="../kaleidoscope/">Kaleidoscopes</a>, and because the multiples of 3, 7 and 15 they pick out are the streaks the primes avoid on <a href="../overlay/">Overlays</a>.</p>
+    <p>It only works with nothing moved. Put the 1 at the end and the remainder is no longer handed down the chain: see the proof above this one.</p>
   </div>
 </section>
 
