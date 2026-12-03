@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moving the 1</title>
+<meta name="description" content="Give a binary number's places the values 2, 4, 8, 16 and put the 1 at the end. Do that to a prime and the length of the number decides how often it's still prime, by a rule that can be forecast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Moving the 1</p>
+  <h1>Moving <em>the 1</em></h1>
+  <p class="lede">Binary places are worth 1, 2, 4, 8, 16, 32. Move the 1 to the far end instead, so a six-bit number is read with places worth 2, 4, 8, 16, 32 and then 1. The top bit of a number is always a 1, so there's always a 1 added on the end, a bit like the 67s. Do it to a prime: is the answer still prime?</p>
+</header>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Try one</h2>
+  <div class="ins"><label for="num">Number<input id="num" value="37" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+  <div class="tiles" id="before" aria-hidden="true"></div>
+  <p class="movearrow" aria-hidden="true">&darr; every place worth double, the top 1 worth 1</p>
+  <div class="tiles" id="after" aria-hidden="true"></div>
+  <p class="readout" id="out" aria-live="polite"></p>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section aria-labelledby="h-len">
+  <h2 id="h-len">Every prime, by length</h2>
+  <p>Every prime of each length from 6 to 24 bits was moved, and the answers tested. "Any odd number" is how often an odd number below that size is prime, which is what you'd get if moving a prime meant nothing. The forecast uses small primes only, with nothing fitted to the counts.</p>
+  <div class="tblwrap"><table class="cmp" id="tbl"></table></div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why the length decides it</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The move is one sum</h3>
+      <p>For a number n that is L bits long, moving the 1 gives 2n + 1 &minus; 2<sup>L</sup>. Every place doubles, and the top 1 loses its old value and gains 1. The answer is always odd.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Some small primes can never divide the answer</h3>
+      <p>Take a prime q that divides 2<sup>L</sup> &minus; 1. If q also divided the answer, it would divide their sum, which is 2n, so it would divide n. But n is prime. So unless n is q itself, q is ruled out for every prime of that length.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Which ones depends on the echo</h3>
+      <p>q divides 2<sup>L</sup> &minus; 1 exactly when L is a multiple of q's echo length. 3's echo is 2 long, so every even length dodges 3. 7's is 3, 5's is 4, 13's is 12. A length of 12 dodges 3, 5, 7 and 13 all at once.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>So lengths swing between rich and poor</h3>
+      <p id="swing"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">held on every length</p>
+      <h3>The forecast lands</h3>
+      <p id="held"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">already known</p>
+      <h3>The poor lengths sit at 0.66</h3>
+      <p>A length that dodges nothing pays a small penalty for every prime, and the penalties multiply out to 0.66. That number is the twin prime constant, the same one that sets how often two linked numbers are both prime. Asking for a prime and its moved partner is a question of that kind, so the method is the standard one. The rule by length is what's worked out here.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-far">
+  <h2 id="h-far">Longer lengths, forecast only</h2>
+  <p>Nothing here has been counted. These are the forecast's figures for lengths past what was tested: how many times more often than chance a moved prime should be prime.</p>
+  <div class="tblwrap"><table class="cmp" id="far"></table></div>
+  <p class="muted small" id="best"></p>
+</section>
+
+<footer>
+  <p class="muted small">The tool runs in your browser. The counts and the forecast come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/rotate.py">tools/rotate.py</a>. Moving the 1 is a one-step rotation of the bits. For the echo lengths, see <a href="../seven/">The 7 14 21</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

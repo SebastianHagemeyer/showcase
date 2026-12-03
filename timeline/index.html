@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Timeline</title>
+<meta name="description" content="Everything this site turned up, in the order it turned up, each with the date it was first posted and a link to the public record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Timeline</p>
+  <h1>What turned up, <em>and when</em></h1>
+  <p class="lede">Every pattern, proof, dead end and prime test on this site, in the order it happened. Each date is the first time the thing was posted, read straight from the site's public change history.</p>
+  <p class="muted" id="sum"></p>
+</header>
+
+<section aria-labelledby="h-strip">
+  <h2 id="h-strip">The whole run at a glance</h2>
+  <p>One dot for each entry, on a row for its kind. Touch a dot to jump to it.</p>
+  <div class="stripwrap"><svg class="strip2" id="strip" role="img" aria-label="Entries by time and kind"></svg></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>How to read the dates</h3>
+      <p>Times are Melbourne time. "Public record" links to the entry in the site's change history where the thing first appeared, which carries its own timestamp. A few prime tests were never posted as a change: those take their time from the test program's own log files and say "from the test logs".</p>
+    </div>
+    <div class="fact">
+      <h3>A caution</h3>
+      <p>This is a record of when things were first seen here, not a claim to have found them first. Several are well-known facts met along the way, and they're marked "already known". None of it has been read by a mathematician.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-list">
+  <h2 id="h-list">In order</h2>
+  <div class="seg kinds" id="kinds" role="group" aria-label="Show one kind of entry"></div>
+  <p class="muted small" id="kindnote"></p>
+  <div id="days" style="display:grid;gap:3rem"></div>
+</section>
+
+<section aria-labelledby="h-now">
+  <h2 id="h-now">Where that leaves it</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>What holds</h3>
+      <p>Where a prime can never be, how many to expect in any stretch, and which family will be richer. All three come from small primes alone, and all three held on numbers they weren't built on.</p>
+    </div>
+    <div class="fact">
+      <h3>What doesn't</h3>
+      <p>Which row is next. The rabbit holes, the learning machine, the thread search and about fifty echo tests each ran into that wall from a different side.</p>
+    </div>
+    <div class="fact">
+      <h3>The hunt</h3>
+      <p>24 candidates past the largest known prime of the 67s have been tested, and all 24 are composite. No new prime yet.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Built by <span class="mono">tools/timeline.py</span>, which holds the list of entries and reads each date from the change history. The proofs are written out in full on <a href="../proofs/">the proofs page</a>.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

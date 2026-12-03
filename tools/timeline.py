@@ -1,0 +1,366 @@
+"""The timeline: what turned up, in the order it turned up.
+
+Each entry names the change in this site's history where the thing was first posted.
+The date and time are read from that record, never typed in by hand, so the page can't
+drift from the history. A few entries (the big prime tests) were never posted as a change;
+those carry the time from the test program's own log files and say so.
+
+Kinds:
+  found   a pattern, counted or measured
+  proved  settled by an argument, for every row
+  held    a rule built on one set of numbers that held on numbers it hadn't seen
+  none    tested, and nothing was there
+  hunt    a search for primes, or a run of tests
+
+  python timeline.py     (writes timeline.json and ../timeline/data.js)
+Needs git on the path, and clock/known-primes.txt for the check on the test logs.
+"""
+import json
+import os
+import re
+import subprocess
+from datetime import datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+REPO = "https://github.com/SebastianHagemeyer/showcase/commit/"
+PFGW = "C:/bin/pfgw"
+
+# (record, kind, title, note, page, known)
+# record is a commit, or "log:YYYY-MM-DD HH:MM" for a time taken from a test log.
+# known = True marks a fact that was already well known, met along the way.
+E = [
+    # ---- 1 December ----
+    ("dec5e44", "found", "The 0101 and 1010 families favour different digits",
+     "Two families of binary numbers, 0101... and 1010..., and the decimal digits each one ends in. Where it all started.",
+     "holy1010", False),
+    ("49eeff5", "found", "The first correction",
+     "Counting out to 5,000 numbers showed the first last-digit claim was wrong, and it was fixed within the hour.",
+     "holy1010", False),
+    ("7fc714a", "found", "The 101010 signal",
+     "42, 21 and 67 drawn as square waves. 101010 is the busiest signal a wire can carry.",
+     "signal", False),
+    ("6d2829a", "found", "67 turns up",
+     "Flipping a number's bits, and what 67 becomes when flipped. 67 is the lopsided signal.",
+     "signal", False),
+    ("744df02", "found", "Holy numbers are the fastest odd numbers to reach 1",
+     "Noted on the Holy page, then drawn as a scatter chart of steps for every number.",
+     "holy1010", False),
+    ("91fbfd8", "found", "The 67s and the 97s",
+     "67 is 1000011 and its mirror image 97 is 1100001. Widen the gap of zeros and each becomes a family: a power of two plus 3, and 3 times a power of two plus 1.",
+     "67", False),
+    ("311238b", "found", "The 111000 families and the block rule",
+     "Three bits on, three bits off. The 000111s end in every odd digit and the 111000s in every even digit, each in a fixed loop of six.",
+     "111000", False),
+    ("19d66fc", "found", "How far in the digit pattern carries",
+     "Exact place-by-place digit tables, nine places deep, on the three family pages.",
+     "67", False),
+    ("c4295f6", "found", "The 1null1 families, the weakest signal",
+     "A 1 at each end with zeros between. Only the last digit has a pattern.",
+     "101", False),
+    ("3d3eb93", "found", "Eight families side by side, and the rules they share",
+     "The first overview, and the first prime search tool.",
+     "families", False),
+    ("7a0ef85", "hunt", "First prime search: every family to 20,000 bits",
+     "Every prime up to 100,000 marked by family, and every family number up to 20,000 bits tested.",
+     "primes", False),
+    ("f8e920a", "found", "The 666 families",
+     "The bits of 666 written out one at a time and repeated, with the mirror family from 357.",
+     "666", False),
+    ("68cca54", "found", "Mixing the families",
+     "Invert one family by another, or subtract them, row by row. Known families come out: Jacobsthal, Thabit, the sevenths.",
+     "mix", False),
+    ("22537b2", "hunt", "The odd rows of the 1010 by 101 mix, searched to row 20,001",
+     "18 prime rows, from row 3 to row 15,007, and the two row rules.",
+     "mix", False),
+    ("0b3c0da", "found", "The Fibonacci family",
+     "A 1 on every Fibonacci row and a 0 on every other. The pattern never repeats.",
+     "fib", False),
+    ("a0b97ba", "proved", "666 is ten bits of 1010, minus 16",
+     "Found by subtracting every family from the strongest signals: 666 = 682 - 16.",
+     "mix", False),
+    ("e778c95", "found", "How related the twelve families are",
+     "Fingerprints, a map, identities and unions.",
+     "families", False),
+    ("74efdd9", "proved", "The 67s' prime rows never have a digital root of 3, 6 or 9",
+     "Seen in the digital roots of the prime rows, and it holds for every row.",
+     "primes", False),
+    ("58b3e6a", "found", "The 24-hour clock",
+     "Modulo 3 and modulo 8 together. Primes bigger than 3 only land on eight of the 24 hours.",
+     "modulo", True),
+    ("a158588", "found", "Rigid, leaky or echoing",
+     "A sweep of 2,000 one-bit families, nine places deep, sorts them three ways. The first sight of the echo.",
+     "families", False),
+    ("76a4827", "found", "The whole map: thirteen families",
+     "All thirteen families in one place, and which of the eight rules survive.",
+     "atlas", False),
+    ("66759af", "proved", "The 97s and the 67s hold their patterns for ever",
+     "Three proofs posted together: the 97s are level past the last digit, the 67s past the second place, and every cousin of the 67s stops at the bit length of the number added.",
+     "proofs", False),
+    ("33447b2", "found", "A closed formula for every family and mix",
+     "Each one checked in the browser against the pattern built bit by bit.",
+     "formulas", False),
+    ("69b7b62", "proved", "The 0101 and 1010 echo never stops",
+     "The gap shrinks 25 times every two places and never reaches zero.",
+     "proofs", False),
+    ("5f1b966", "proved", "Every prime past 2 has an odd number of 1s in base 3",
+     "One of three patterns in the primes written in base 3.",
+     "primes", True),
+    ("abf117f", "proved", "The proofs, written out and dated",
+     "The page that keeps the arguments, each with its date and its public record.",
+     "proofs", False),
+    ("c19e381", "found", "Bases 0, 1, 2 and 8",
+     "A tally read in base 4 is the 0101 family, and the families counted in base 8.",
+     "bases", False),
+    # ---- 2 December ----
+    ("1704063", "found", "Stale or echoing, in bases 3 to 14",
+     "The same search repeated in other bases. Base 6 is base 10's twin.",
+     "bases", False),
+    ("7845d78", "found", "The 60-hour clocks for the 67s and 97s",
+     "Which powers can never give a prime. Also the base rule tested on 39 more bases, with 3 misses.",
+     "primes", False),
+    ("fe796bb", "found", "Does every pattern settle?",
+     "Repeating blocks always do, the prime family does slowly, and the Fibonacci family never does.",
+     "atlas", False),
+    ("bb55b27", "found", "Every repeated-digit family from 1 to 99999",
+     "Where the eight families with no echo were first noticed.",
+     "repdigits", False),
+    ("9d72a9d", "held", "About 8.3 primes each time the power grows tenfold",
+     "One line for both the 67s and the 97s. Built on the search to power 20,000, then checked against the published lists, which run more than a hundred times further.",
+     "holes", False),
+    ("9d72a9d", "held", "A formula that ranks 1,000 cousin families by how rich they are",
+     "Made from small primes alone, with no number tested for primality. It held when every cousin was searched to power 2,000.",
+     "holes", False),
+    ("9d72a9d", "none", "A learning machine on the digits of bases 2 to 16",
+     "It rediscovers 'does it divide by a small prime' and nothing else. Past the sieve it's a coin flip.",
+     "holes", False),
+    ("9d72a9d", "held", "Endings in several bases narrow down the next prime",
+     "Right about a quarter of the time with five bases, twice a blind guess. The edge fades as primes get bigger.",
+     "holes", False),
+    ("9d72a9d", "found", "A family that picks its own bits",
+     "A prime every 10 rows or so, for as long as you like. Already in the sequence database as A261270, added in 2015.",
+     "holes", True),
+    ("9d72a9d", "proved", "The 67s and 97s are each other read backwards",
+     "And the 97s' clock is the 67s' clock run in reverse, so both have 22 live hours out of 60.",
+     "holes", False),
+    ("f4e1a2e", "proved", "A prime's base 3 digits, read as an ordinary number",
+     "The reading and the prime always differ by a multiple of 7.",
+     "primes", False),
+    ("292be52", "found", "How many bits the nth prime has",
+     "Bands between powers of two, and a formula from the position alone that is right for 99.4% of the first 100,000.",
+     "primes", False),
+    ("c3be6f3", "found", "The clock in base 60",
+     "Every known prime of the 67s and 97s with its power in base 60, bigger clocks, and each live hour's share of future primes.",
+     "clock", False),
+    ("acfcb41", "found", "The counters",
+     "Mixed radix counters named by their lane tops, with a lamp for 'not empty' and 'full', and the primes tallied by lamp pattern.",
+     "counters", False),
+    ("9f0f33d", "none", "A formula for the nth prime of the 67s and 97s",
+     "A geometric law fits roughly and drifts when used as a forecast. What's left over passes three tests for pure chance.",
+     "clock", False),
+    ("005b69d", "found", "A formula for every power that could still be prime",
+     "The candidates the clock allows, lap by lap, and how the list thins as more small primes are used.",
+     "clock", False),
+    ("e7154ee", "found", "The numbers that don't echo",
+     "Which numbers, sent as bits on repeat, leave no lopsided decimal digits behind, and a rule for them.",
+     "echo", False),
+    ("25dd007", "proved", "The general echo rule, with proof",
+     "A depth for every family and one balance that decides it. Written up as a PDF with a draft sequence entry, and a correction to Rule 2.",
+     "echo", False),
+    ("fe53a76", "found", "The twelve-slot register",
+     "5, 7 and 13 rule out seven of twelve columns for ever. Every known 67s prime from power 3 on sits in the other five, and the 97s use the same five read backwards.",
+     "register", False),
+    ("log:2026-12-02 13:56", "hunt", "The first tests past the largest known 67s prime",
+     "12 candidates from power 2,205,496 to 2,205,648, tested with PFGW. All composite.",
+     "register", False),
+    ("522616e", "proved", "Level in every place but the last: infinitely many",
+     "For example 2^m + 1 with m one more than a multiple of 4 and m + 1 not a multiple of 5.",
+     "echo", False),
+    ("c8d19b1", "none", "About fifty tests for a link between the echo families and the primes",
+     "None found.",
+     "echo", False),
+    ("log:2026-12-02 16:24", "none", "A thread through the known prime powers",
+     "Fixed steps, ratios, multiply-then-add and two-back formulas, each tried against the 58 known powers. No thread survives.",
+     "register", False),
+    ("log:2026-12-02 16:24", "hunt", "Twelve more candidates",
+     "Powers 2,205,664 to 2,205,768. All composite. That makes 24 tested past the largest known, with no new prime.",
+     "register", False),
+    ("log:2026-12-02 16:27", "hunt", "The published list reproduced",
+     "Every surviving power up to 26,000 retested from scratch: VERIFY_LINE",
+     "clock", False),
+    ("dee583a", "found", "6n plus or minus 1 as a binary pattern",
+     "The six marks 100010 along the number line, and the drop-the-last-bit test.",
+     "sixn", True),
+    ("d4c3acd", "found", "Every echo is two numbers",
+     "All 3,262 families up to 4,095 that echo for ever fade by exactly 5 per place once they settle.",
+     "echo-fade", False),
+    ("d4c3acd", "proved", "The awkward gaps are exact thirds",
+     "The seventh rabbit hole: gaps like 3.33 and 0.67 are set by the length of the block. Those families land on primes exactly as often as the round ones.",
+     "holes", False),
+    ("fa21255", "found", "The 67s and 97s on the wheel",
+     "Every 67s number is 6n + 1 and 6n - 1 by turns, and every 97s number is 6n + 1.",
+     "wheel", False),
+    ("log:2026-12-02 17:39", "hunt", "The eight largest known 67s primes, confirmed",
+     "Powers 685,578 to 2,205,444 all pass again as probable primes.",
+     "clock", False),
+    ("a94bfc3", "found", "The gaps between primes in base 2 and base 5",
+     "The 664,578 gaps up to ten million: trailing zeros, last base 5 digit, and the boost each small prime gives.",
+     "gaps", False),
+    ("648c1bb", "found", "Which clock is the right one",
+     "24 and 18 are the 6-hour clock stretched. Doubling families reach two prime hours at most.",
+     "clocks", False),
+    ("2656841", "found", "Ten without a zero",
+     "Two ways to stop a 0 wiping out a digit product, and where every number to a million ends up under each.",
+     "nozero", False),
+    ("09769af", "found", "The echo without a zero",
+     "In zero-free ten no family stays level, and only 16 keep a clean fade by 5. The cause is a borrow from the digit above.",
+     "echo-nozero", False),
+    ("09769af", "found", "Base 13 reads the register",
+     "Powers of two go all the way round mod 13, so the last base 13 digit of a 67s or 97s number names its slot.",
+     "base13", False),
+    ("09769af", "found", "One slot, three bases",
+     "Inside a family, base 13's last digit fixes base 5's and base 7's, and those two together fix base 13's.",
+     "translate", False),
+    # ---- 3 December ----
+    ("0cd43b3", "found", "Bases 13, 6, 9 and 7 without a zero",
+     "Every prime above 3 has a root of 5, 7, B or D in zero-free base 13, and 5 or 7 in zero-free base 7.",
+     "bijective13", False),
+    ("0cd43b3", "found", "Carryless base 3",
+     "Drop the carries and 13 splits into 5 x 5. The primes become the irreducible polynomials mod 3, so the counting and the generating formulas are classical ones in new digits.",
+     "carryless3", True),
+    ("0cd43b3", "found", "Carryless ten is base 2 and base 5 glued together",
+     "Its primes are base 5 primes or base 2 primes in disguise.",
+     "carryless10", True),
+    ("0cd43b3", "found", "The root 3 world",
+     "Let 3 carry two columns over. Every 97s prime splits, and a 67s prime splits exactly when its power is odd.",
+     "root3", False),
+    ("0cd43b3", "found", "Where the carries go",
+     "Ordinary and carryless answers agree on a short fixed tail at the right and differ like unrelated numbers past it.",
+     "carries", False),
+    ("6c4ca3f", "found", "Change the carry",
+     "Long multiplication in base 3 under four carry rules. Each rule turns out to be a number system of its own.",
+     "carry", True),
+    ("6c4ca3f", "found", "Which primes split, read in base 3",
+     "13 is 111 in base 3, so folding a number's base 3 digits in threes gives its remainder by 13. Checked on every prime to 2 million.",
+     "split13", False),
+    ("c14c61e", "found", "The power-of-3 primes",
+     "Primes q where another prime splits exactly when it is plus or minus a power of 3 mod q. 2,053 of them below 200,000, all 1 more than a multiple of 12.",
+     "pow3", False),
+    ("3086072", "found", "Remainders without a zero",
+     "One remainder rule for any base, with or without a zero.",
+     "zfmod", True),
+    ("21b0484", "found", "The race",
+     "For every divisor from 3 to 21, the non-square remainders lead the square ones, prime by prime up to 10 million.",
+     "race", True),
+    ("c2749cf", "found", "Reading a number in base 3",
+     "The last digit gives the remainder by 3, the alternating digit sum by 4, and the pair picks a cell on a 3 by 4 grid.",
+     "read3", True),
+    ("8eb4ab0", "found", "The death of zero",
+     "Read every 0 digit as a 1 and multiply. Ten vanishes, 11 becomes 2 x 5, and the zero-free numbers get a new set of primes.",
+     "deathzero", False),
+    ("f4b2082", "found", "The Mersenne leans: 7, 31, 127",
+     "The leans that come from the primes written as a run of 1s.",
+     "deathzero", False),
+    ("064df9f", "found", "Binary places worth 3, 6, 9, 12",
+     "The start of the 369. Primes lean away from values that are multiples of 9, and this is where 10 hides.",
+     "deathzero", False),
+    ("3ec2549", "found", "The gap of 3",
+     "Group the strings by value. The top slot is always a power of 2, the second a power of 2 plus 1, and the 67s and 97s each have a slot of their own.",
+     "gap3", False),
+    ("4c3786d", "found", "Why the Mersenne dots miss",
+     "Partners, thinning and noise, and a lean that fades.",
+     "deathzero", False),
+    ("6186447", "found", "The lean is an echo",
+     "An exact formula for the lean, a quarter turn, and a fade.",
+     "gap3", False),
+    ("056d6aa", "found", "Primes as angles",
+     "A prime as a dial. Each binary place turns it, and a multiple ends back at the top. The echo length is how many places it takes to come round.",
+     "angles", True),
+    ("6aef4b8", "found", "A better resolution than 360",
+     "Angles as exact fractions of a turn.",
+     "angles", False),
+    ("a09631f", "found", "The 369, kill the 10",
+     "Places worth 3, 6, 9, 12, so 10 can never be made. A bump gives it an echo, and it has a sine and cosine of its own.",
+     "369", False),
+    ("fe0912f", "found", "The 369 with a 1",
+     "Start the places at 1, 3, 6, 9 and handle the tens two ways. The 1 brings the 10 back, and 7 keeps driving the lean.",
+     "one369", False),
+    ("fe0912f", "found", "Spellings",
+     "How many binary strings give each value in every 369 family.",
+     "spellings", False),
+    ("95f983f", "found", "Overlap and subtract",
+     "The 97s' digit table minus the 67s'. What the families share cancels and one carry is left.",
+     "subtract", False),
+    ("0c25d1d", "found", "Ordinary carry arithmetic",
+     "Column addition with the carries shown, and how often a carry happens in each base.",
+     "ordinary", True),
+]
+
+KINDS = [
+    ["found", "Pattern", "counted or measured"],
+    ["proved", "Proved", "settled for every row"],
+    ["held", "Held on fresh data", "built on one set of numbers, held on another"],
+    ["none", "Nothing there", "tested, and nothing was found"],
+    ["hunt", "Prime hunt", "a search or a run of tests"],
+]
+
+
+def git_time(h):
+    out = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%H %aI", h],
+                         capture_output=True, text=True, check=True).stdout.split()
+    return out[0], datetime.fromisoformat(out[1])
+
+
+def verify_line():
+    """Read the verify run's own output and compare it with the published list."""
+    raw = open(os.path.join(PFGW, "verify", "out.txt"), "rb").read().decode("latin1")
+    raw = raw.replace("\r", "\n")
+    mine = sorted({int(m) for m in re.findall(r"2\^(\d+)\+3 is (?:3-PRP!|trivially prime)", raw)})
+    tested = sum(1 for ln in open(os.path.join(PFGW, "verify", "cand.txt")) if ln.strip())
+    top = max(int(re.search(r"\^(\d+)", ln).group(1))
+              for ln in open(os.path.join(PFGW, "verify", "cand.txt")) if ln.strip())
+    pub = []
+    for ln in open(os.path.join(ROOT, "clock", "known-primes.txt"), encoding="utf-8"):
+        p = ln.split("\t")
+        if len(p) > 2 and p[0] == "67s":
+            k = int(p[2])
+            if mine[0] <= k <= top:
+                pub.append(k)
+    if mine != sorted(pub):
+        raise SystemExit("verify run does not match the published list: %s vs %s" % (mine, pub))
+    return "%s powers tested, %d primes, the same %d as the published list." % (
+        format(tested, ","), len(mine), len(pub))
+
+
+def main():
+    vline = verify_line() if os.path.isdir(PFGW) else None
+    items = []
+    for rec, kind, title, note, page, known in E:
+        if not os.path.isdir(os.path.join(ROOT, page)):
+            raise SystemExit("no such page folder: " + page)
+        if "VERIFY_LINE" in note:
+            if vline is None:
+                raise SystemExit("the test logs are needed for the verify entry")
+            note = note.replace("VERIFY_LINE", vline)
+        if rec.startswith("log:"):
+            t = datetime.strptime(rec[4:], "%Y-%m-%d %H:%M")
+            commit = None
+        else:
+            full, t = git_time(rec)
+            commit = full[:7]
+        items.append({"t": t.strftime("%Y-%m-%dT%H:%M"), "kind": kind, "title": title,
+                      "note": note, "page": page, "commit": commit, "known": known})
+    items.sort(key=lambda x: x["t"])   # stable: entries from one record keep their order
+    out = {"repo": REPO, "kinds": KINDS, "items": items}
+    json.dump(out, open(os.path.join(HERE, "timeline.json"), "w", encoding="utf-8"), indent=1)
+    os.makedirs(os.path.join(ROOT, "timeline"), exist_ok=True)
+    with open(os.path.join(ROOT, "timeline", "data.js"), "w", encoding="utf-8") as fh:
+        fh.write("window.TL=" + json.dumps(out, separators=(",", ":")) + ";\n")
+    tally = {}
+    for it in items:
+        tally[it["kind"]] = tally.get(it["kind"], 0) + 1
+    print(len(items), "entries,", items[0]["t"], "to", items[-1]["t"], tally)
+
+
+if __name__ == "__main__":
+    main()

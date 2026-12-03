@@ -153,6 +153,18 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   methods) next to ordinary binary. Spellings per value to 120, the first repeat
   (9 = 3 + 6 for most), every spelling of any value, and a side by side table. In the
   browser.
+- **The 7 14 21** (`seven/`): the 369 with 7 in place of 3 (places 7, 14, 21, 28, and a
+  version with a 1 in front). Both systems are a multiple of one number, the sum of the
+  positions that hold a 1, so the 369's lean by 9 turns up unchanged as a lean by 3, still
+  driven by 7. For a step of any size from 2 to 9 the driving prime is one whose echo fits
+  the step (7 for 3, 31 for 5, 127 for 7); 127 pulls nearly as hard as 7 inside its own
+  multiples but is too rare to show on the primes to 2^24. Also 127 against 137, whose
+  echo is 68 long. Data from `tools/seven.py`.
+- **Moving the 1** (`rotate/`): read an L-bit number with places 2, 4, 8 ... and the top 1
+  worth 1, which is 2n + 1 - 2^L. For every prime from 6 to 24 bits, how often the result
+  is still prime, against a forecast from small primes alone: a prime dividing 2^L - 1 can
+  never divide the result, so lengths like 12 and 24 are rich (2.4 times chance) and
+  lengths like 13 and 17 sit at 0.66, the twin prime constant. Data from `tools/rotate.py`.
 - **The 369 With a 1** (`one369/`): places that start 1, 3, 6, 9, with the tens handled
   by restarting at each ten (13, 15, 18, 23, 25, 28) or never counting a ten (13, 15,
   18, 22, 24, 27), the second read two ways after 36. What each can make (10 comes
@@ -308,6 +320,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - `tools/block_search.py` and `tools/block_spread.py`: primes on every thread of the
   block families (0011, 000111, 00001111 and so on) up to 20,000 bits, and a test of
   whether the spread across threads is more uneven than chance.
+
+- **The Timeline** (`timeline/`): everything the site turned up, in the order it turned up:
+  patterns, proofs, rules that held on fresh data, dead ends and prime tests. Each date is read
+  from the change history by `tools/timeline.py`, which holds the list of entries; the big prime
+  tests take their times from the PFGW log files instead.
 
 - **The Proofs** (`proofs/`): the written-out, dated proofs: the 97s are level
   past the last digit, the 67s past the second place, every "power of two plus c"

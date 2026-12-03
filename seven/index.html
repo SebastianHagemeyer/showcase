@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 7 14 21</title>
+<meta name="description" content="The 369 with 7 in place of 3: places worth 7, 14, 21, 28. Its big lean is the 369's lean moved from 9 to 3, still driven by 7, and its own channel is 127.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 7 14 21</p>
+  <h1>The 7 <em>14 21</em></h1>
+  <p class="lede">The 369 found its steady channel in 7: skip the multiples of 7 and you get its lean. So build the system on 7 itself. The first place is worth 7, the second 14, the third 21, and on. Does 7 get a channel of its own?</p>
+</header>
+
+<section aria-labelledby="h-read">
+  <h2 id="h-read">Read a number in it</h2>
+  <div class="ins"><label for="num">Number<input id="num" value="127" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+  <p class="klegend"><span><i class="ksq sin"></i>place switched on</span><span><i class="ksq cos"></i>place switched off</span></p>
+  <div class="rungs" id="rungs" aria-hidden="true"></div>
+  <p class="readout" id="out" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">Next to the 369</h2>
+  <p>Leans are in percentage points, measured on the primes from 4,097 to 2<sup>24</sup>. Level means under 0.1. The number in brackets is the one prime whose multiples, when skipped, best reproduce the lean.</p>
+  <div class="tblwrap"><table class="cmp" id="tbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>It's the same system underneath</h3>
+      <p>Add up the positions that are switched on: first, second, third. Call that the place sum. The 369 is 3 times the place sum and the 7 14 21 is 7 times it. Swapping 3 for 7 changes the multiplier and nothing else.</p>
+    </div>
+    <div class="fact">
+      <h3>The big lean moves from 9 to 3</h3>
+      <p>The 369 leans by 9, and 7 drives it. The 7 14 21 leans by 3 by exactly the same amount, and 7 drives it again. Both are the place sum's lean by 3, seen through a different multiplier. Odd and even, and the last digit, don't move at all.</p>
+    </div>
+    <div class="fact">
+      <h3>A 1 in front changes little</h3>
+      <p>With places 1, 7, 14, 21 the leans stay where they were. Every prime is odd, so the 1 is always switched on, and every prime reads as one more than a multiple of 7.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-step">
+  <h2 id="h-step">The channel for any step</h2>
+  <p>The same measurement for a step of every size from 2 to 9: places worth the step, twice the step, three times the step. The lean is how unevenly the primes' place sums fall into the step's remainders.</p>
+  <div class="tblwrap"><table class="cmp" id="steps"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>The channel is a prime whose echo fits the step</h3>
+      <p>A prime's echo is how many doublings it takes for the powers of two to come back to where they started. 7's echo is 3 long, so 7 drives a step of 3, and of 6 and 9 as well. 31's echo is 5 long and it drives a step of 5. 5's echo is 4 long and it drives 2, 4 and 8.</p>
+    </div>
+    <div class="fact">
+      <h3>So 7's own channel is 127</h3>
+      <p>The prime whose echo is 7 long is 127. That's what's special about it: 127 is seven 1s in binary, 1111111, one less than 2<sup>7</sup>. In the same way 7 is 111 and 31 is 11111.</p>
+    </div>
+    <div class="fact">
+      <h3>And it's too quiet to hear</h3>
+      <p id="quiet"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-in">
+  <h2 id="h-in">Inside the multiples</h2>
+  <p>Look only at the multiples of the channel prime and ask where their place sums fall. Grey is every number, green is the multiples.</p>
+  <div class="split" id="split"></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>127 pulls nearly as hard as 7</h3>
+      <p id="pull"></p>
+    </div>
+    <div class="fact">
+      <h3>It just has far fewer numbers to pull on</h3>
+      <p>One number in 7 is a multiple of 7. One in 127 is a multiple of 127. Rarer and a little weaker: skipping them moves the primes' shares about 30 times less, which is why the 369's channel is easy to see and this one isn't.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-137">
+  <h2 id="h-137">127 and 137</h2>
+  <div class="tblwrap"><table class="cmp" id="sp"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>127 is as short as an echo gets</h3>
+      <p>No prime that size can have a shorter one. Seven doublings and it's back to 1, because 2<sup>7</sup> is one more than 127.</p>
+    </div>
+    <div class="fact">
+      <h3>137's echo is 68 long</h3>
+      <p id="p137"></p>
+    </div>
+    <div class="fact">
+      <h3>What 137 would need</h3>
+      <p>A step of 68, 34 or 17, and numbers much longer than 68 bits, so its echo can go round a few times. At 24 bits it can't show anything, and even then it would be about as quiet as 127, with one number in 137 to pull on.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The reading tool runs in your browser. The leans come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/seven.py">tools/seven.py</a>. For the system this came from, see <a href="../369/">The 369</a> and <a href="../one369/">The 369 With a 1</a>. That a prime's echo length decides which patterns it can affect is standard number theory; the measurements are mine. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
