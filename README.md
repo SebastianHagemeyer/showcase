@@ -147,7 +147,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   collapses to 2^n - 1, while digits 1 and 2 lose nothing. Then binary places worth 3,
   6, 9, 12: repeats start at the 4's place, every spelling of a value is listed, and
   primes below 2^21 lean away from values that are multiples of 9, a lean that comes
-  entirely from skipping multiples of 7. All in the browser.
+  entirely from skipping multiples of 7. The same happens for the Mersenne primes 31
+  (by 15) and 127 (by 21), with the first 2^p multiples of 2^p - 1 always landing on 0
+  for odd p. Lean data to 2^26 from `tools/mersenne_lean.py`; the rest is in the browser.
 - **Reading a Number in Base 3** (`read3/`): any number written in zero-free base 3
   and its remainders read off the digits. The last digit gives mod 3, the alternating
   digit sum gives mod 4, the last two digits give mod 9, and the pair picks the mod 12

@@ -197,5 +197,44 @@ byW[Wa[2]]++; nP++;
   tb.append(body);
 })();
 
+// ---------- 6. Mersenne leans ----------
+(function(){
+  const MS=[3,5,7]; let P=3;
+  const chips=$("mmchips");
+  MS.forEach(p=>{ const b=document.createElement("button"); b.type="button"; b.textContent=String((1<<p)-1); b.setAttribute("aria-pressed",p===P);
+    b.addEventListener("click",()=>{ P=p; chips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); const r=$("mm"); r.max=1<<p; if(+r.value>(1<<p)) r.value=1<<p; drawM(); }); chips.append(b); });
+  function drawM(){
+    const M=(1<<P)-1, m=+$("mm").value, v=M*m, b=v.toString(2).padStart(P,"0"), L=b.length, tt=$("mmtiles"); tt.textContent="";
+    $("mmlab").textContent=M+" × "+m+" = "+fmt(v);
+    [...b].forEach((c,i)=>{ const k=L-1-i, t=document.createElement("div"); t.className="tile"+(c==="0"?" off":"");
+      const dg=span("dg",c); dg.style.borderColor=k<P?"var(--lg)":"var(--lo)"; if(c==="1"){ dg.style.background=k<P?"var(--lg)":"var(--lo)"; dg.style.color="var(--on-cat)"; }
+      t.append(dg,span("pv",String(3*(k+1)))); tt.append(t); });
+    let w=0; const used=[]; [...b].forEach((c,i)=>{ if(c==="1"){ const k=L-1-i; w+=k+1; used.push(3*(k+1)); } });
+    const s=$("mmsum"); s.textContent="";
+    s.append(used.join(" + ")); s.append(span("m"," = ")); s.append(String(3*w));
+    s.append(span("m","  which leaves ")); s.append(String((3*w)%(3*P))); s.append(span("m"," by "+(3*P)));
+  }
+  $("mm").addEventListener("input",drawM); drawM();
+
+  const D=window.MERSENNE, box=$("mers");
+  D.rows.forEach(r=>{
+    const p=r.p, even=1/p, dp=r.primes.map(x=>(x-even)*100), dn=r.nomult.map(x=>(x-even)*100);
+    const lim=Math.max(...dp.map(Math.abs),...dn.map(Math.abs))*1.25||1;
+    const card=document.createElement("div"); card.className="mini"; card.style.cursor="default";
+    const t=document.createElement("b"); t.textContent=r.M+(r.M===2047?" = 23 × 89":"")+", value by "+(3*p); card.append(t);
+    const Wd=260,H=150,ml=46,mr=6,mt=8,mb=22, svg=el("svg",{viewBox:"0 0 "+Wd+" "+H,role:"img","aria-label":"Primes' lean by "+(3*p)+" next to the prediction from skipping multiples of "+r.M},card);
+    const y=v=>mt+(H-mt-mb)*(0.5-v/(2*lim)), bw=(Wd-ml-mr)/p, ax=el("g",{class:"ax"},svg);
+    const tk=+(lim/1.25).toPrecision(1);
+    [-tk,0,tk].forEach(v=>{ el("line",{class:v?"gridl":"zero",x1:ml,x2:Wd-mr,y1:y(v),y2:y(v)},ax); const tx=el("text",{x:ml-4,y:y(v)+4,"text-anchor":"end"},ax); tx.textContent=(v>0?"+":"")+v; });
+    for(let i=0;i<p;i++){ const x=ml+i*bw, v=dp[i], y0=y(0), y1=y(v);
+      el("rect",{class:"b-pr",x:x+bw*0.18,y:Math.min(y0,y1),width:bw*0.64,height:Math.max(1,Math.abs(y1-y0)),rx:3},svg);
+      el("circle",{cx:x+bw/2,cy:y(dn[i]),r:4,class:"dot",stroke:"var(--panel)","stroke-width":2},svg);
+      const tx=el("text",{x:x+bw/2,y:H-6,"text-anchor":"middle"},ax); tx.textContent=String(3*i); }
+    const dev=a=>Math.max(...a.map(Math.abs)).toFixed(p>5?3:2);
+    card.append(span("","primes lean "+dev(dp)+" points, skipping "+r.M+" predicts "+dev(dn)));
+    box.append(card);
+  });
+})();
+
 showMul(); showGroup(); showFactor(); showBin(); showTri();
 })();

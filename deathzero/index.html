@@ -112,7 +112,41 @@
     </div>
     <div class="fact">
       <h3>Why 7</h3>
-      <p>7 is 111 in binary, and both sides of the system repeat every three places: the new place values 3, 6, 9 leave 3, 6, 0 by 9, and the ordinary places 1, 2, 4 repeat by 7 every three places too. That shared three-step rhythm is the likely link. It's an observation from the counts here, not a proof.</p>
+      <p>7 is 111 in binary, one less than 8. Multiply anything by 7 and the bits arrange themselves so that the value leaves 0 by 9, exactly for the first eight multiples and often after that. The next section shows how, and that 31 and 127 do the same.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-mers">
+  <h2 id="h-mers">Not just 7: the Mersenne primes</h2>
+  <p>7 is 2<sup>3</sup> &minus; 1. Primes of that shape are called Mersenne primes, and the next two are 31 = 2<sup>5</sup> &minus; 1 and 127 = 2<sup>7</sup> &minus; 1. Each makes its own lean: 31 when the value is divided by 15, 127 when it's divided by 21. So far, each 2<sup>p</sup> &minus; 1 that is prime leans by 3p.</p>
+  <h3>How a multiple of 7 lands on 0</h3>
+  <p>7 &times; m is 8 &times; m &minus; m. For m up to 8 that means m &minus; 1 moved up three places, with the bottom three places holding m &minus; 1 flipped. Places three apart are worth 9 apart, so by 9 they count the same. Between the moved copy and its flip, each of the bottom three places is counted exactly once: 3 + 6 + 9 = 18, which leaves 0 by 9. Every time.</p>
+  <div class="chips" id="mmchips" role="group" aria-label="Mersenne number"></div>
+  <div class="ins"><label for="mm">m<input id="mm" type="range" min="1" max="8" value="5"></label><span class="mono" id="mmlab"></span></div>
+  <div class="tiles" id="mmtiles" aria-hidden="true"></div>
+  <p class="sum" id="mmsum" aria-live="polite"></p>
+  <p class="klegend"><span><i class="ksq m7"></i>m &minus; 1, moved up</span><span><i class="ksq pr"></i>m &minus; 1, flipped</span></p>
+  <h3>The leans, and what skipping each Mersenne prime predicts</h3>
+  <p>Every prime from 8,192 to 2<sup>26</sup> (about 67 million), nearly 4 million of them. The bars show how far the primes sit above or below an even share in each remainder. The dots are the prediction: the same shares for odd numbers that just skip the multiples of that one Mersenne number. Each chart has its own scale, since the leans shrink fast.</p>
+  <p class="klegend"><span><i class="ksq pr"></i>primes</span><span><i class="kdot" style="--c:var(--fg)"></i>odd numbers skipping its multiples</span></p>
+  <div class="minis" id="mers"></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Why the size shrinks</h3>
+      <p>Skipping the multiples of 2<sup>p</sup> &minus; 1 removes only one number in 2<sup>p</sup> &minus; 1, so the lean is the multiples' own lean divided by 2<sup>p</sup> &minus; 2. About 2.6 percentage points for 7, 0.43 for 31, 0.09 for 127.</p>
+    </div>
+    <div class="fact">
+      <h3>Why 3 doesn't do it</h3>
+      <p>3 is 2<sup>2</sup> &minus; 1, also a Mersenne prime. But the bottom places add up to 3 + 6 = 9, which doesn't leave 0 by 6. In general the bottom p places add up to 3 &times; p(p + 1)/2, and that's a multiple of 3p only when p is odd. Below 2<sup>26</sup> the multiples of 3 split exactly evenly.</p>
+    </div>
+    <div class="fact">
+      <h3>2047 isn't prime</h3>
+      <p>2<sup>11</sup> &minus; 1 = 2047 = 23 &times; 89. Its multiples still pile up on 0 by 33, but primes skip far more than just those, and the lean it predicts (about 0.01 points) is smaller than the random wobble in these counts. So the last chart shows nothing you could separate from chance.</p>
+    </div>
+    <div class="fact">
+      <h3>What's proven here</h3>
+      <p>The first 2<sup>p</sup> multiples of 2<sup>p</sup> &minus; 1 always land on 0, for odd p: the moved copy and its flip cover each bottom place once. Past that, borrowing scrambles the bits, and the pile-up is measured, not proven: 48% for 7, 33% for 31, 26% for 127, against even shares of 33%, 20% and 14%.</p>
     </div>
   </div>
 </section>
@@ -127,6 +161,7 @@
   <p class="muted small">Everything on this page is worked out in your browser. Reading 0 as 1 is a rule about digits, not a claim that the numbers 0 and 1 are equal: if they were, every number would equal every other. None of this has been reviewed by a mathematician.</p>
 </footer>
 </div>
+<script src="mersenne.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
