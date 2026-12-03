@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 3 at the End</title>
+<meta name="description" content="Move the 3 to the end of the 369, so the places are worth 6, 9, 12 and then 3, and leave binary the usual way. 13 reads as 21, 21 reads as itself, and every number ends at 9, 21, 63 or the loop 30, 39.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 3 at the End</p>
+  <h1>The 3 <em>at the end</em></h1>
+  <p class="lede">The 369 starts at 3: its places are worth 3, 6, 9, 12. Start at 6 instead, and put the 3 last. Binary stays the usual way, so the 1's place sits on the 6, the 2's place on the 9, and the top place on the 3. It's the partner of <a href="../oneend/">The 1 at the End</a>, with the other row moved.</p>
+  <div class="hero369">
+    <div><b>13 <i>&rarr;</i> 21</b><small>13 reads as 21</small></div>
+    <div><b>21 <i>&rarr;</i> 21</b><small>21 reads as itself</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Translate a number</h2>
+  <div class="ins"><label for="num">Number<input id="num" value="13" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+  <p class="tilehead">The number in binary: places 1, 2, 4, 8</p>
+  <div class="tiles" id="t1" aria-hidden="true"></div>
+  <p class="tilehead">The same string, read in 6, 9, 12 ... 3</p>
+  <div class="tiles" id="t2" aria-hidden="true"></div>
+  <p class="readout" id="out" aria-live="polite"></p>
+  <p class="tilehead">Keep translating the answer</p>
+  <div class="chain" id="chain"></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>13 reads as 21</h3>
+      <p>13 is 1 0 1 1, smallest place first. The 1's place sits on the 6, the 4's place on the 12, and the top place on the 3. That's 6 + 12 + 3 = 21. And 21 is 1 0 1 0 1, which reads as 6 + 12 + 3 again. So 13 lands on 21 in one step and stays there.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>13 is the first one in</h3>
+      <p id="s-21"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">Where every number ends</h2>
+  <p>Translate a number, then translate the answer, and keep going until a number comes round again. Every number up to a million was followed. There are four endings.</p>
+  <div id="ends"></div>
+  <h3 class="deeph">The map of 1 to 10,000</h3>
+  <p>Each square is the numbers 1 to 10,000, a hundred to a row, with one ending lit up: the numbers that finish there. Move over a square to read off any number.</p>
+  <p class="readout" id="mapout" aria-live="polite"></p>
+  <div class="mapgrid" id="maps"></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Four endings and no others</h3>
+      <p>A number 8 bits long is at least 128. Moving the 3 doesn't change which places there are, only their order, so the most an 8-bit string can read is still 3 + 6 + ... + 24 = 108. Longer numbers fall short by more. So every chain drops below 128, and all 127 of those were followed by a program that stops with an error if anything else turns up. It finds 9, 21, 63 and the loop 30, 39.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>9 is the 1null1 ending</h3>
+      <p>A 1 at each end with zeros between is the <a href="../101/">1null1 family</a>: 3, 5, 9, 17, 33, 65. The bottom 1 sits on the 6 and the top 1 on the 3, so every one of them reads as 9, whatever its length. They're the only numbers that read as 9, and 9 is one of them, so it stays put.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>21 is the signal shape</h3>
+      <p>21 is 10101, the 0101 pattern, and 42 is the same pattern with a 0 on the end. Strings of that shape are 5, 21, 85, 341 and they read as 9, 21, 39, 63. The number and its reading meet once, at 21, and after that the number pulls away for good. All four of those readings turn up in the endings above.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>63 never moves</h3>
+      <p>63 is 111111. With a 1 in every place the order of the places can't matter, so it reads as 3 + 6 + 9 + 12 + 15 + 18 = 63 however the two rows are lined up. It's the one ending all the line-ups below share.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-four">
+  <h2 id="h-four">Four ways to line them up</h2>
+  <p>There are two rows, binary and the 369, and either can have its first place moved to the end. That makes four line-ups.</p>
+  <div class="tblwrap"><table class="cmp" id="fourtbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Move both and nothing has moved</h3>
+      <p>With the 1 and the 3 both at the end, the 2 sits on the 6, the 4 on the 9, and the 1 sits on the 3 at the far end. Every bit is back on the place it started with, so it's the usual reading again. Checked for every number up to a million.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The signal loop comes apart</h3>
+      <p>With the 1 at the end, 27, 39 and 42 chase each other round. Here 42 reads as 27, 27 reads as 33, and 33 reads as 9. So two of the three end on 9, and 39 goes to the loop with 30.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>30 and 33 swap jobs</h3>
+      <p>With the 1 at the end, 30 and 33 both read as themselves. With the 3 at the end neither does: 33 is a 1null1 number, so it reads as 9, and 30 becomes half of the only loop.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>The usual way is nearly all loop</h3>
+      <p id="s-usual"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The translator and the maps are worked out in your browser. The counts to a million, the check that moving both is the usual reading, and the finite check behind the four endings come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/threeend.py">tools/threeend.py</a>. The argument is the same one used for the 1 at the end on <a href="../proofs/">the proofs page</a>. It hasn't been read by a mathematician, and a result this elementary may already be known.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

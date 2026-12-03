@@ -194,6 +194,14 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   (30 = 11110, 33 = 100001, 63 = 111111), the three shapes for every step to 200, and the
   finite check behind the two proofs come from `tools/oneend_shapes.py`; the length-by-length
   run to 28 bits (the 1 at the end is not a cleaner channel) from `tools/oneend_long.py`.
+- **The 3 at the End** (`threeend/`): the partner of the 1 at the end, with the other row moved.
+  The 369 places go 6, 9, 12 ... and the 3 last, and binary stays the usual way, so the 1's bit
+  sits on the 6 and the top bit on the 3. 13 reads as 21 and 21 reads as itself. Repeating the
+  translation sends every number to 9, 21, 63 or the loop 30, 39 (same bound as the 1 at the end,
+  then all 127 small numbers followed). Every 1null1 number reads as 9. A table of the four
+  line-ups (neither moved, the 1, the 3, both) shows that moving both is the usual reading again,
+  and that the usual reading is 98% one loop, 27 and 36. Data from `tools/threeend.py`; the
+  translator and the map of 1 to 10,000 are drawn in the browser.
 - **The 7 14 21** (`seven/`): the 369 with 7 in place of 3 (places 7, 14, 21, 28, and a
   version with a 1 in front). Both systems are a multiple of one number, the sum of the
   positions that hold a 1, so the 369's lean by 9 turns up unchanged as a lean by 3, still
