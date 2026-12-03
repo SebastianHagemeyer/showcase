@@ -104,6 +104,12 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the eight families with no echo were first noticed. Data `repdigits/data.js` from
   `tools/repdigit_families.py`.
 
+- **30, 33 and 63** (`selfread/`): the three numbers that read as themselves in the 369 with the 1
+  at the end, on a page of their own: a translator, a chart for each shape showing the number
+  and its reading meeting once, why no number of 8 bits or more can do it, why 3 is the only
+  step with all three shapes, how they tie to the 1null1 family and the signal loop, and a check
+  of whether reading as itself goes with being level in base ten (three for three in the 3s,
+  nothing general across steps 1 to 200; `tools/selfread.py`).
 - **Not Luck** (`notluck/`): the plain-words case that the no-echo families are not a fluke. What
   "statistically significant" means, what an echo is shown on a family's actual rows with their
   endings picked out, five much wilder families (37, 5, 640, 25, 625), a live count of any family next to an ordinary family and

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30, 33 and 63</title>
+<meta name="description" content="In the 369 with the 1 at the end, exactly three numbers read as themselves: 30, 33 and 63. Why, with the proof in plain steps, why 3 is the step that gets all three, and how they tie the other pages together.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / 30, 33 and 63</p>
+  <h1>30, 33 <em>and 63</em></h1>
+  <p class="lede">Translate a number into the 369 with its 1 at the end and you nearly always get a different number. Three numbers come back as themselves, and only three. This isn't a count that might change with more searching. It's proved, and the proof is short enough to follow here.</p>
+  <div class="heroes">
+    <div><b>30</b><span class="hb">11110</span><small>all 1s, then a 0</small></div>
+    <div><b>33</b><span class="hb">100001</span><small>a 1 at each end, 0s between</small></div>
+    <div><b>63</b><span class="hb">111111</span><small>all 1s</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-watch">
+  <h2 id="h-watch">Watch one come back</h2>
+  <p>Line the number up with its 1's place last, then read that string with places worth 3, 6, 9, 12 and on. Try the three, then try any other number and watch it miss.</p>
+  <div class="ins"><label for="num">Number<input id="num" value="33" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+  <p class="tilehead">The usual way: places 1, 2, 4, 8</p>
+  <div class="tiles" id="t1" aria-hidden="true"></div>
+  <p class="tilehead">The 1 at the end, read in 3 6 9 12</p>
+  <div class="tiles" id="t2" aria-hidden="true"></div>
+  <p class="readout" id="out" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why each one works, and only once</h2>
+  <p>Each shape has a simple formula for its reading. As the shape gets longer, the number doubles but the reading only climbs steadily. So the two can meet once, and after that the number is ahead for good.</p>
+  <p class="klegend"><span><i class="ksq" style="background:var(--lo)"></i>the number itself</span><span><i class="ksq" style="background:var(--lg)"></i>what it reads as</span></p>
+  <div class="races" id="races"></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>They meet once and never again</h3>
+      <p>Adding a bit more than doubles an all-1s number. It multiplies the reading by less than 2. So once the number is ahead, at 7 bits, it stays ahead. The same argument closes the other two shapes. The full steps are on <a href="../proofs/#p6">the proofs page</a>.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The three sums</h3>
+      <p>30 is 3 &times; 10, and 10 is 1 + 2 + 3 + 4. 33 is 3 &times; 11, and 11 is 5 + 6. 63 is 3 &times; 21, and 21 is 1 + 2 + 3 + 4 + 5 + 6. Those land exactly on 2<sup>5</sup> &minus; 2, 2<sup>5</sup> + 1 and 2<sup>6</sup> &minus; 1.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-only">
+  <h2 id="h-only">Why there can't be a fourth</h2>
+  <div class="races" id="cap"></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Big numbers always fall short</h3>
+      <p>The most any string can read is when every place holds a 1. At 8 bits that's 108, and the smallest 8-bit number is 128. From there the gap only widens. So a number of 8 bits or more can never read as itself.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>That leaves 127 numbers to check</h3>
+      <p>Every number below 128 was followed by a program that stops with an error if anything unexpected turns up. It finds 30, 33 and 63, and one loop: 27, 39, 42. Nothing else. Written out on <a href="../proofs/#p5">the proofs page</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-three">
+  <h2 id="h-three">Why it's the 3s</h2>
+  <p>Swap the 3 for any other step, so the places are worth the step, twice the step, three times the step, and ask the same of each shape.</p>
+  <div class="tblwrap"><table class="cmp" id="shapetbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>3 is the only step that gets all three</h3>
+      <p id="s-three"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">not proved</p>
+      <h3>How far that's been checked</h3>
+      <p id="s-range"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ties">
+  <h2 id="h-ties">How it ties the other pages together</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>33 is a 1null1 number</h3>
+      <p>A 1 at each end with zeros between is the <a href="../101/">1null1 family</a>: 3, 5, 9, 17, 33, 65. 33 is the member with four zeros, and it's the only one that reads as itself in the 369.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>33 and 63 are the two ends of a row</h3>
+      <p>Six-bit odd numbers run from 33 to 63. The two that read as themselves are the first and the last. Count odd numbers from zero and they sit at positions 16 and 31, which are 10000 and 11111: the two ends again.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>13 is the door to the loop</h3>
+      <p>The numbers that don't come back to themselves end up in the signal loop, 27, 39, 42. The first number through is 13, because 13 with its 1 at the end is 0 1 1 1, the only four-place string that reads as 27.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>67 sits at position 33</h3>
+      <p>67 is 2 &times; 33 + 1, so it's odd number 33. With the 1 at the end it reads as 42, and joins the loop. More on <a href="../oneend/">The 1 at the End</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-echo">
+  <h2 id="h-echo">All three are calm in base ten as well</h2>
+  <p>This is a different question from a different part of the site. Send a number's bits over and over and count the ordinary digits that come out. Most numbers stay lopsided for ever, which is an echo. A few settle to perfectly level. See <a href="../notluck/">Not Luck</a> for what that means.</p>
+  <div class="tblwrap"><table class="cmp" id="echotbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Three for three</h3>
+      <p id="e-three"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved, separately</p>
+      <h3>33 is special twice over</h3>
+      <p>33 settling to level in base ten has its own proof, on <a href="../echo/">The Ones That Don't Echo</a>: it belongs to an endless run of 1null1 numbers that are level after the last digit. So 33 reads as itself in the 369 for one proved reason, and is calm in base ten for another.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">tested, nothing general</p>
+      <h3>But one doesn't explain the other</h3>
+      <p id="e-gen"></p>
+    </div>
+    <div class="fact">
+      <h3>So what can be claimed</h3>
+      <p>The proof explains why 33 comes back to 33. It doesn't explain why the 1null1 numbers are calm in base ten: that needs the carry argument on the echo page. What the two share is the shape. A number with only two 1s, one at each end, is about the simplest thing either calculation can be given, and 33 is where both come out clean.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The translator and the charts are worked out in your browser. The table of steps comes from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend_shapes.py">tools/oneend_shapes.py</a> and the base ten comparison from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/selfread.py">tools/selfread.py</a>. The two proofs are written out, dated, on <a href="../proofs/">the proofs page</a>. They haven't been read by a mathematician, and a result this elementary may already be known.</p>
+</footer>
+</div>
+<script src="../oneend/shapes.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
