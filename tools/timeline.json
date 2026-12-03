@@ -936,6 +936,15 @@
    "page": "deathzero",
    "commit": "38d1c37",
    "known": false
+  },
+  {
+   "t": "2026-12-04T00:38",
+   "kind": "found",
+   "title": "Interlocking blocks: silence survives unless 5 gets in",
+   "note": "Build a family from two no-echo blocks in an order that never repeats. In Fibonacci order all 650 pairs head for level. In Thue-Morse order 164 keep an echo, exactly the pairs whose join is a multiple of 5. The Thue-Morse bits on their own end in six digits twice as often as the other four.",
+   "page": "interlock",
+   "commit": "97ae0d2",
+   "known": false
   }
  ]
 }

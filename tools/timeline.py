@@ -336,6 +336,9 @@ E = [
     ("38d1c37", "found", "The 7 lean, one length at a time",
      "Counted exactly to 48 bits: the multiples of 7 start all on remainder 0 and swap places every 3 bits on the way to a third each, and the primes sit on the skip-the-7s forecast at every length.",
      "deathzero", False),
+    ("97ae0d2", "found", "Interlocking blocks: silence survives unless 5 gets in",
+     "Build a family from two no-echo blocks in an order that never repeats. In Fibonacci order all 650 pairs head for level. In Thue-Morse order 164 keep an echo, exactly the pairs whose join is a multiple of 5. The Thue-Morse bits on their own end in six digits twice as often as the other four.",
+     "interlock", False),
 ]
 
 KINDS = [
