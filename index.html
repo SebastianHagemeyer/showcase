@@ -15,25 +15,46 @@
   <header>
     <p class="eyebrow">Showcase</p>
     <h1>Things I've <em>built</em></h1>
-    <p class="lede">Small interactive projects. Each one is a plain HTML, CSS and JS folder you can open on its own.</p>
+    <p class="lede">Small interactive projects. Each one is a plain HTML, CSS and JS folder you can open on its own. Search them, or jump to a group.</p>
   </header>
 
-  <main class="grid">
-    <!-- One <a class="card"> per project. Copy this block to add another. -->
+  <div class="finder">
+    <label class="search" for="q">Search<input id="q" type="search" placeholder="Search all 50 pages" autocomplete="off" spellcheck="false"></label>
+    <nav class="cats" aria-label="Categories">
+      <a href="#cat-families">Echoes and families <span>17</span></a>
+      <a href="#cat-three">The number 3 <span>11</span></a>
+      <a href="#cat-proofs">Proofs and tested rules <span>6</span></a>
+      <a href="#cat-primes">Where the primes land <span>10</span></a>
+      <a href="#cat-nozero">Numbers without a zero <span>5</span></a>
+    </nav>
+    <p class="found" id="found" aria-live="polite"></p>
+  </div>
+
+  <main>
+    <!-- One <section class="cat"> per category, one <a class="card"> per project inside its grid.
+         To add a page, copy a card block into the right section. -->
+    <section class="cat" id="cat-start" aria-labelledby="h-start">
+      <div class="cat-head"><h2 id="h-start">Start here</h2><p>One page that maps everything else.</p></div>
+      <div class="grid">
     <a class="card" href="atlas/">
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-on-a" cx="40" cy="60" r="8"/><circle class="t-on-b" cx="70" cy="150" r="8"/><circle class="t-off" cx="110" cy="40" r="8"/><circle class="t-on-a" cx="150" cy="120" r="8"/><circle class="t-on-b" cx="100" cy="100" r="8"/><circle class="t-off" cx="160" cy="60" r="8"/><circle class="t-on-a" cx="50" cy="110" r="8"/><circle class="t-on-b" cx="130" cy="165" r="8"/><circle class="t-off" cx="85" cy="70" r="8"/><circle class="t-on-a" cx="120" cy="85" r="8"/><circle class="t-on-b" cx="170" cy="150" r="8"/><circle class="t-off" cx="30" cy="160" r="8"/><circle class="t-on-a" cx="145" cy="30" r="8"/></svg>
       <div class="card-text">
         <p class="tag">Start here</p>
-        <h2>The Whole Map</h2>
+        <h3>The Whole Map</h3>
         <p>All thirteen families in one place: what each one is, which rules survive, how they're related, and where to find everything.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
+      </div>
+    </section>
+    <section class="cat" id="cat-families" aria-labelledby="h-families">
+      <div class="cat-head"><h2 id="h-families">Echoes and families</h2><p>The binary families, the 67s and 97s among them, the digits each one favours, and the echoes they leave behind.</p></div>
+      <div class="grid">
     <a class="card" href="holy1010/">
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g class="t-lines"><line x1="145.0" y1="46.4" x2="168.9" y2="87.8"/><line x1="168.9" y1="87.8" x2="123.9" y2="165.8"/><line x1="123.9" y1="165.8" x2="55.0" y2="46.4"/><line x1="55.0" y1="46.4" x2="31.1" y2="87.8"/><line x1="31.1" y1="87.8" x2="76.1" y2="165.8"/><line x1="76.1" y1="165.8" x2="145.0" y2="46.4"/><line x1="160.6" y1="135.0" x2="39.4" y2="135.0"/></g><g class="t-god"><circle cx="145.0" cy="46.4" r="15"/><text x="145.0" y="51.9">1</text></g><g class="t-evil"><circle cx="168.9" cy="87.8" r="15"/><text x="168.9" y="93.3">2</text></g><g class="t-good"><circle cx="160.6" cy="135.0" r="15"/><text x="160.6" y="140.5">3</text></g><g class="t-evil"><circle cx="123.9" cy="165.8" r="15"/><text x="123.9" y="171.3">4</text></g><g class="t-neutral"><circle cx="76.1" cy="165.8" r="15"/><text x="76.1" y="171.3">5</text></g><g class="t-good"><circle cx="39.4" cy="135.0" r="15"/><text x="39.4" y="140.5">6</text></g><g class="t-best"><circle cx="31.1" cy="87.8" r="15"/><text x="31.1" y="93.3">7</text></g><g class="t-gate"><circle cx="55.0" cy="46.4" r="15"/><text x="55.0" y="51.9">8</text></g><g class="t-good"><circle cx="100.0" cy="30.0" r="15"/><text x="100.0" y="35.5">9</text></g></svg>
       <div class="card-text">
         <p class="tag">Maths</p>
-        <h2>Holy 1010 Digit Families</h2>
+        <h3>Holy 1010 Digit Families</h3>
         <p>Two families of binary numbers, the decimal digits each one favours, and why 4 2 1, 3 6 9 and 8 behave so differently.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -42,7 +63,7 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><path class="t-wave t-a" d="M16,60 H44 V90 H72 V60 H100 V90 H128 V60 H156 V90 H184"/><path class="t-wave t-b" d="M16,150 H44 V120 H72 V150 H100 V120 H128 V150 H156 V120 H184"/></svg>
       <div class="card-text">
         <p class="tag">Binary</p>
-        <h2>The 101010 Signal</h2>
+        <h3>The 101010 Signal</h3>
         <p>42, 21 and 67 as square waves. Why 101010 is the busiest signal a wire can carry, where 3 and 6 hide in it, and why 67 is lopsided.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -51,7 +72,7 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-on-a" cx="28" cy="72" r="8.5"/><circle class="t-on-a" cx="52" cy="72" r="8.5"/><circle class="t-off" cx="76" cy="72" r="8.5"/><circle class="t-off" cx="100" cy="72" r="8.5"/><circle class="t-off" cx="124" cy="72" r="8.5"/><circle class="t-off" cx="148" cy="72" r="8.5"/><circle class="t-on-a" cx="172" cy="72" r="8.5"/><circle class="t-on-b" cx="28" cy="128" r="8.5"/><circle class="t-off" cx="52" cy="128" r="8.5"/><circle class="t-off" cx="76" cy="128" r="8.5"/><circle class="t-off" cx="100" cy="128" r="8.5"/><circle class="t-off" cx="124" cy="128" r="8.5"/><circle class="t-on-b" cx="148" cy="128" r="8.5"/><circle class="t-on-b" cx="172" cy="128" r="8.5"/></svg>
       <div class="card-text">
         <p class="tag">Binary</p>
-        <h2>The 67 Families</h2>
+        <h3>The 67 Families</h3>
         <p>67 and its mirror image 97, each stretched into a family of numbers. Two walls of bits, and whether their digits pile up differently.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -60,7 +81,7 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><rect class="t-offr" x="22" y="62" width="21" height="21" rx="4"/><rect class="t-offr" x="49" y="62" width="21" height="21" rx="4"/><rect class="t-offr" x="76" y="62" width="21" height="21" rx="4"/><rect class="t-on-a" x="103" y="62" width="21" height="21" rx="4"/><rect class="t-on-a" x="130" y="62" width="21" height="21" rx="4"/><rect class="t-on-a" x="157" y="62" width="21" height="21" rx="4"/><rect class="t-on-b" x="22" y="117" width="21" height="21" rx="4"/><rect class="t-on-b" x="49" y="117" width="21" height="21" rx="4"/><rect class="t-on-b" x="76" y="117" width="21" height="21" rx="4"/><rect class="t-offr" x="103" y="117" width="21" height="21" rx="4"/><rect class="t-offr" x="130" y="117" width="21" height="21" rx="4"/><rect class="t-offr" x="157" y="117" width="21" height="21" rx="4"/></svg>
       <div class="card-text">
         <p class="tag">Binary</p>
-        <h2>The 111000 Families</h2>
+        <h3>The 111000 Families</h3>
         <p>Three bits on, three bits off. One family ends in every odd digit, the other in every even digit, and their endings run in a fixed loop of six.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -69,7 +90,7 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-on-a" cx="28" cy="72" r="8.5"/><circle class="t-off" cx="52" cy="72" r="8.5"/><circle class="t-off" cx="76" cy="72" r="8.5"/><circle class="t-off" cx="100" cy="72" r="8.5"/><circle class="t-off" cx="124" cy="72" r="8.5"/><circle class="t-off" cx="148" cy="72" r="8.5"/><circle class="t-on-a" cx="172" cy="72" r="8.5"/><circle class="t-off" cx="28" cy="128" r="8.5"/><circle class="t-on-b" cx="52" cy="128" r="8.5"/><circle class="t-on-b" cx="76" cy="128" r="8.5"/><circle class="t-on-b" cx="100" cy="128" r="8.5"/><circle class="t-on-b" cx="124" cy="128" r="8.5"/><circle class="t-on-b" cx="148" cy="128" r="8.5"/><circle class="t-off" cx="172" cy="128" r="8.5"/></svg>
       <div class="card-text">
         <p class="tag">Binary</p>
-        <h2>The 1null1 Families</h2>
+        <h3>The 1null1 Families</h3>
         <p>The weakest signal: a 1 at each end and nothing in between, and its mirror image. Two walls of bits, and the plainest digits of any family here.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -78,7 +99,7 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-on-a" cx="28" cy="28" r="5.5"/><circle class="t-on-a" cx="28" cy="44" r="5.5"/><circle class="t-off" cx="44" cy="44" r="5.5"/><circle class="t-on-a" cx="28" cy="60" r="5.5"/><circle class="t-off" cx="44" cy="60" r="5.5"/><circle class="t-on-a" cx="60" cy="60" r="5.5"/><circle class="t-on-a" cx="28" cy="76" r="5.5"/><circle class="t-off" cx="44" cy="76" r="5.5"/><circle class="t-on-a" cx="60" cy="76" r="5.5"/><circle class="t-off" cx="76" cy="76" r="5.5"/><circle class="t-on-a" cx="28" cy="92" r="5.5"/><circle class="t-off" cx="44" cy="92" r="5.5"/><circle class="t-on-a" cx="60" cy="92" r="5.5"/><circle class="t-off" cx="76" cy="92" r="5.5"/><circle class="t-off" cx="92" cy="92" r="5.5"/><circle class="t-on-a" cx="28" cy="108" r="5.5"/><circle class="t-off" cx="44" cy="108" r="5.5"/><circle class="t-on-a" cx="60" cy="108" r="5.5"/><circle class="t-off" cx="76" cy="108" r="5.5"/><circle class="t-off" cx="92" cy="108" r="5.5"/><circle class="t-on-a" cx="108" cy="108" r="5.5"/><circle class="t-on-a" cx="28" cy="124" r="5.5"/><circle class="t-off" cx="44" cy="124" r="5.5"/><circle class="t-on-a" cx="60" cy="124" r="5.5"/><circle class="t-off" cx="76" cy="124" r="5.5"/><circle class="t-off" cx="92" cy="124" r="5.5"/><circle class="t-on-a" cx="108" cy="124" r="5.5"/><circle class="t-on-a" cx="124" cy="124" r="5.5"/><circle class="t-on-a" cx="28" cy="140" r="5.5"/><circle class="t-off" cx="44" cy="140" r="5.5"/><circle class="t-on-a" cx="60" cy="140" r="5.5"/><circle class="t-off" cx="76" cy="140" r="5.5"/><circle class="t-off" cx="92" cy="140" r="5.5"/><circle class="t-on-a" cx="108" cy="140" r="5.5"/><circle class="t-on-a" cx="124" cy="140" r="5.5"/><circle class="t-off" cx="140" cy="140" r="5.5"/><circle class="t-on-a" cx="28" cy="156" r="5.5"/><circle class="t-off" cx="44" cy="156" r="5.5"/><circle class="t-on-a" cx="60" cy="156" r="5.5"/><circle class="t-off" cx="76" cy="156" r="5.5"/><circle class="t-off" cx="92" cy="156" r="5.5"/><circle class="t-on-a" cx="108" cy="156" r="5.5"/><circle class="t-on-a" cx="124" cy="156" r="5.5"/><circle class="t-off" cx="140" cy="156" r="5.5"/><circle class="t-on-a" cx="156" cy="156" r="5.5"/><circle class="t-on-a" cx="28" cy="172" r="5.5"/><circle class="t-off" cx="44" cy="172" r="5.5"/><circle class="t-on-a" cx="60" cy="172" r="5.5"/><circle class="t-off" cx="76" cy="172" r="5.5"/><circle class="t-off" cx="92" cy="172" r="5.5"/><circle class="t-on-a" cx="108" cy="172" r="5.5"/><circle class="t-on-a" cx="124" cy="172" r="5.5"/><circle class="t-off" cx="140" cy="172" r="5.5"/><circle class="t-on-a" cx="156" cy="172" r="5.5"/><circle class="t-off" cx="172" cy="172" r="5.5"/></svg>
       <div class="card-text">
         <p class="tag">Binary</p>
-        <h2>The 666 Families</h2>
+        <h3>The 666 Families</h3>
         <p>666 in binary, written out one bit at a time and repeated for ever. The first family that grows on the right, and it breaks three of the eight rules.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -87,7 +108,7 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-on-a" cx="28" cy="28" r="5.5"/><circle class="t-on-a" cx="28" cy="44" r="5.5"/><circle class="t-on-a" cx="44" cy="44" r="5.5"/><circle class="t-on-a" cx="28" cy="60" r="5.5"/><circle class="t-on-a" cx="44" cy="60" r="5.5"/><circle class="t-on-a" cx="60" cy="60" r="5.5"/><circle class="t-on-a" cx="28" cy="76" r="5.5"/><circle class="t-on-a" cx="44" cy="76" r="5.5"/><circle class="t-on-a" cx="60" cy="76" r="5.5"/><circle class="t-off" cx="76" cy="76" r="5.5"/><circle class="t-on-a" cx="28" cy="92" r="5.5"/><circle class="t-on-a" cx="44" cy="92" r="5.5"/><circle class="t-on-a" cx="60" cy="92" r="5.5"/><circle class="t-off" cx="76" cy="92" r="5.5"/><circle class="t-on-a" cx="92" cy="92" r="5.5"/><circle class="t-on-a" cx="28" cy="108" r="5.5"/><circle class="t-on-a" cx="44" cy="108" r="5.5"/><circle class="t-on-a" cx="60" cy="108" r="5.5"/><circle class="t-off" cx="76" cy="108" r="5.5"/><circle class="t-on-a" cx="92" cy="108" r="5.5"/><circle class="t-off" cx="108" cy="108" r="5.5"/><circle class="t-on-a" cx="28" cy="124" r="5.5"/><circle class="t-on-a" cx="44" cy="124" r="5.5"/><circle class="t-on-a" cx="60" cy="124" r="5.5"/><circle class="t-off" cx="76" cy="124" r="5.5"/><circle class="t-on-a" cx="92" cy="124" r="5.5"/><circle class="t-off" cx="108" cy="124" r="5.5"/><circle class="t-off" cx="124" cy="124" r="5.5"/><circle class="t-on-a" cx="28" cy="140" r="5.5"/><circle class="t-on-a" cx="44" cy="140" r="5.5"/><circle class="t-on-a" cx="60" cy="140" r="5.5"/><circle class="t-off" cx="76" cy="140" r="5.5"/><circle class="t-on-a" cx="92" cy="140" r="5.5"/><circle class="t-off" cx="108" cy="140" r="5.5"/><circle class="t-off" cx="124" cy="140" r="5.5"/><circle class="t-on-a" cx="140" cy="140" r="5.5"/><circle class="t-on-a" cx="28" cy="156" r="5.5"/><circle class="t-on-a" cx="44" cy="156" r="5.5"/><circle class="t-on-a" cx="60" cy="156" r="5.5"/><circle class="t-off" cx="76" cy="156" r="5.5"/><circle class="t-on-a" cx="92" cy="156" r="5.5"/><circle class="t-off" cx="108" cy="156" r="5.5"/><circle class="t-off" cx="124" cy="156" r="5.5"/><circle class="t-on-a" cx="140" cy="156" r="5.5"/><circle class="t-off" cx="156" cy="156" r="5.5"/><circle class="t-on-a" cx="28" cy="172" r="5.5"/><circle class="t-on-a" cx="44" cy="172" r="5.5"/><circle class="t-on-a" cx="60" cy="172" r="5.5"/><circle class="t-off" cx="76" cy="172" r="5.5"/><circle class="t-on-a" cx="92" cy="172" r="5.5"/><circle class="t-off" cx="108" cy="172" r="5.5"/><circle class="t-off" cx="124" cy="172" r="5.5"/><circle class="t-on-a" cx="140" cy="172" r="5.5"/><circle class="t-off" cx="156" cy="172" r="5.5"/><circle class="t-off" cx="172" cy="172" r="5.5"/></svg>
       <div class="card-text">
         <p class="tag">Binary</p>
-        <h2>The Fibonacci Family</h2>
+        <h3>The Fibonacci Family</h3>
         <p>A 1 on every Fibonacci row and a 0 everywhere else. A pattern that never repeats, with primes on rows 2, 3, 5, 8 and 13.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -96,17 +117,17 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-on-a" cx="30" cy="58" r="8"/><circle class="t-off" cx="50" cy="58" r="8"/><circle class="t-on-a" cx="70" cy="58" r="8"/><circle class="t-off" cx="90" cy="58" r="8"/><circle class="t-on-a" cx="110" cy="58" r="8"/><circle class="t-off" cx="130" cy="58" r="8"/><circle class="t-on-a" cx="150" cy="58" r="8"/><circle class="t-off" cx="170" cy="58" r="8"/><circle class="t-on-b" cx="30" cy="100" r="8"/><circle class="t-off" cx="50" cy="100" r="8"/><circle class="t-off" cx="70" cy="100" r="8"/><circle class="t-off" cx="90" cy="100" r="8"/><circle class="t-off" cx="110" cy="100" r="8"/><circle class="t-off" cx="130" cy="100" r="8"/><circle class="t-off" cx="150" cy="100" r="8"/><circle class="t-on-b" cx="170" cy="100" r="8"/><circle class="t-off" cx="30" cy="142" r="8"/><circle class="t-off" cx="50" cy="142" r="8"/><circle class="t-on-a" cx="70" cy="142" r="8"/><circle class="t-off" cx="90" cy="142" r="8"/><circle class="t-on-a" cx="110" cy="142" r="8"/><circle class="t-off" cx="130" cy="142" r="8"/><circle class="t-on-a" cx="150" cy="142" r="8"/><circle class="t-on-a" cx="170" cy="142" r="8"/></svg>
       <div class="card-text">
         <p class="tag">Binary</p>
-        <h2>Mixing the Families</h2>
+        <h3>Mixing the Families</h3>
         <p>Invert one family by another, or subtract them. New families fall out, some of them famous, plus what can actually be proved about them.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
-    <a class="card" href="modulo/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-off" cx="100.0" cy="28.0" r="8"/><circle class="t-on-a" cx="118.6" cy="30.5" r="8"/><circle class="t-off" cx="136.0" cy="37.6" r="8"/><circle class="t-off" cx="150.9" cy="49.1" r="8"/><circle class="t-off" cx="162.4" cy="64.0" r="8"/><circle class="t-on-a" cx="169.5" cy="81.4" r="8"/><circle class="t-off" cx="172.0" cy="100.0" r="8"/><circle class="t-on-a" cx="169.5" cy="118.6" r="8"/><circle class="t-off" cx="162.4" cy="136.0" r="8"/><circle class="t-off" cx="150.9" cy="150.9" r="8"/><circle class="t-off" cx="136.0" cy="162.4" r="8"/><circle class="t-on-a" cx="118.6" cy="169.5" r="8"/><circle class="t-off" cx="100.0" cy="172.0" r="8"/><circle class="t-on-a" cx="81.4" cy="169.5" r="8"/><circle class="t-off" cx="64.0" cy="162.4" r="8"/><circle class="t-off" cx="49.1" cy="150.9" r="8"/><circle class="t-off" cx="37.6" cy="136.0" r="8"/><circle class="t-on-a" cx="30.5" cy="118.6" r="8"/><circle class="t-off" cx="28.0" cy="100.0" r="8"/><circle class="t-on-a" cx="30.5" cy="81.4" r="8"/><circle class="t-off" cx="37.6" cy="64.0" r="8"/><circle class="t-off" cx="49.1" cy="49.1" r="8"/><circle class="t-off" cx="64.0" cy="37.6" r="8"/><circle class="t-on-a" cx="81.4" cy="30.5" r="8"/></svg>
+    <a class="card" href="families/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-off" cx="37" cy="37" r="6.5"/><circle class="t-on-a" cx="55" cy="37" r="6.5"/><circle class="t-off" cx="73" cy="37" r="6.5"/><circle class="t-on-a" cx="91" cy="37" r="6.5"/><circle class="t-off" cx="109" cy="37" r="6.5"/><circle class="t-on-a" cx="127" cy="37" r="6.5"/><circle class="t-off" cx="145" cy="37" r="6.5"/><circle class="t-on-a" cx="163" cy="37" r="6.5"/><circle class="t-on-b" cx="37" cy="55" r="6.5"/><circle class="t-off" cx="55" cy="55" r="6.5"/><circle class="t-on-b" cx="73" cy="55" r="6.5"/><circle class="t-off" cx="91" cy="55" r="6.5"/><circle class="t-on-b" cx="109" cy="55" r="6.5"/><circle class="t-off" cx="127" cy="55" r="6.5"/><circle class="t-on-b" cx="145" cy="55" r="6.5"/><circle class="t-off" cx="163" cy="55" r="6.5"/><circle class="t-on-a" cx="37" cy="73" r="6.5"/><circle class="t-on-a" cx="55" cy="73" r="6.5"/><circle class="t-off" cx="73" cy="73" r="6.5"/><circle class="t-off" cx="91" cy="73" r="6.5"/><circle class="t-off" cx="109" cy="73" r="6.5"/><circle class="t-off" cx="127" cy="73" r="6.5"/><circle class="t-off" cx="145" cy="73" r="6.5"/><circle class="t-on-a" cx="163" cy="73" r="6.5"/><circle class="t-on-b" cx="37" cy="91" r="6.5"/><circle class="t-off" cx="55" cy="91" r="6.5"/><circle class="t-off" cx="73" cy="91" r="6.5"/><circle class="t-off" cx="91" cy="91" r="6.5"/><circle class="t-off" cx="109" cy="91" r="6.5"/><circle class="t-off" cx="127" cy="91" r="6.5"/><circle class="t-on-b" cx="145" cy="91" r="6.5"/><circle class="t-on-b" cx="163" cy="91" r="6.5"/><circle class="t-on-a" cx="37" cy="109" r="6.5"/><circle class="t-off" cx="55" cy="109" r="6.5"/><circle class="t-off" cx="73" cy="109" r="6.5"/><circle class="t-off" cx="91" cy="109" r="6.5"/><circle class="t-off" cx="109" cy="109" r="6.5"/><circle class="t-off" cx="127" cy="109" r="6.5"/><circle class="t-off" cx="145" cy="109" r="6.5"/><circle class="t-on-a" cx="163" cy="109" r="6.5"/><circle class="t-off" cx="37" cy="127" r="6.5"/><circle class="t-on-b" cx="55" cy="127" r="6.5"/><circle class="t-on-b" cx="73" cy="127" r="6.5"/><circle class="t-on-b" cx="91" cy="127" r="6.5"/><circle class="t-on-b" cx="109" cy="127" r="6.5"/><circle class="t-on-b" cx="127" cy="127" r="6.5"/><circle class="t-on-b" cx="145" cy="127" r="6.5"/><circle class="t-off" cx="163" cy="127" r="6.5"/><circle class="t-on-a" cx="37" cy="145" r="6.5"/><circle class="t-on-a" cx="55" cy="145" r="6.5"/><circle class="t-off" cx="73" cy="145" r="6.5"/><circle class="t-off" cx="91" cy="145" r="6.5"/><circle class="t-off" cx="109" cy="145" r="6.5"/><circle class="t-on-a" cx="127" cy="145" r="6.5"/><circle class="t-on-a" cx="145" cy="145" r="6.5"/><circle class="t-on-a" cx="163" cy="145" r="6.5"/><circle class="t-off" cx="37" cy="163" r="6.5"/><circle class="t-off" cx="55" cy="163" r="6.5"/><circle class="t-on-b" cx="73" cy="163" r="6.5"/><circle class="t-on-b" cx="91" cy="163" r="6.5"/><circle class="t-on-b" cx="109" cy="163" r="6.5"/><circle class="t-off" cx="127" cy="163" r="6.5"/><circle class="t-off" cx="145" cy="163" r="6.5"/><circle class="t-off" cx="163" cy="163" r="6.5"/></svg>
       <div class="card-text">
-        <p class="tag">Numbers</p>
-        <h2>Modulo</h2>
-        <p>A 24-hour clock that shows where primes can live, a pattern that never repeats, and a pen that draws 4,232 pictures from one number.</p>
+        <p class="tag">Binary</p>
+        <h3>All the Families</h3>
+        <p>All eight families side by side, and the eight rules that hold for every one of them.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
@@ -114,71 +135,8 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><text x="100" y="92" text-anchor="middle" style="font:500 30px 'IBM Plex Mono',monospace;fill:var(--fg)">(4ᵏ − 1)</text><line x1="38" y1="108" x2="162" y2="108" style="stroke:var(--fg);stroke-width:2.5"/><text x="100" y="146" text-anchor="middle" style="font:500 30px 'IBM Plex Mono',monospace;fill:var(--fg)">3</text></svg>
       <div class="card-text">
         <p class="tag">Numbers</p>
-        <h2>The Formulas</h2>
+        <h3>The Formulas</h3>
         <p>Every family written as a one-line formula, checked live against the pattern it describes, plus the ones that have no formula at all.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="counters/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="60" cy="46" r="11" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle cx="100" cy="46" r="11" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="140" cy="46" r="11"/><circle cx="60" cy="82" r="11" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="100" cy="82" r="11"/><circle class="t-on-a" cx="140" cy="82" r="11"/><circle class="t-on-a" cx="60" cy="118" r="11"/><circle cx="100" cy="118" r="11" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="140" cy="118" r="11"/><circle class="t-on-a" cx="60" cy="154" r="11"/><circle class="t-on-a" cx="100" cy="154" r="11"/><circle cx="140" cy="154" r="11" style="fill:none;stroke:var(--edge);stroke-width:2.5"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>The Counters</h2>
-        <p>Counters whose lanes each have their own size: 4 2 1, 3 6 9, and 8 4 2 1 for ever. What each one shows about the primes.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="clock/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-on-a" cx="100" cy="38" r="9"/><circle cx="131" cy="46" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="154" cy="69" r="9"/><circle class="t-on-a" cx="162" cy="100" r="9"/><circle cx="154" cy="131" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle cx="131" cy="154" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="100" cy="162" r="9"/><circle cx="69" cy="154" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="46" cy="131" r="9"/><circle class="t-on-a" cx="38" cy="100" r="9"/><circle cx="46" cy="69" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle cx="69" cy="46" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>The Clock in Base 60</h2>
-        <p>Every known prime in the 67s and 97s, their powers in base 60, and the odds each hour has of holding the next one.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="nozero/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="46" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><line x1="52" y1="148" x2="148" y2="52" style="stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="100" cy="100" r="16"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>Ten Without a Zero</h2>
-        <p>What if a 0 didn't wipe out a multiplication? Remove zero from the digits and the ten takes over its job exactly.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="clocks/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="116" cy="40" r="9"/><circle class="t-on-a" cx="84" cy="40" r="9"/><circle class="t-on-a" cx="160" cy="84" r="9"/><circle class="t-on-a" cx="160" cy="116" r="9"/><circle class="t-on-a" cx="116" cy="160" r="9"/><circle class="t-on-a" cx="84" cy="160" r="9"/><circle class="t-on-a" cx="40" cy="84" r="9"/><circle class="t-on-a" cx="40" cy="116" r="9"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>Which Clock?</h2>
-        <p>On a 24-hour clock the primes sit either side of 0, 6, 12 and 18. Try any size of clock, and see which families point only at prime hours.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="gaps/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="stroke:var(--edge);stroke-width:2.5"><line x1="30" y1="100" x2="170" y2="100"/></g><circle class="t-on-a" cx="36" cy="100" r="9"/><circle class="t-on-a" cx="56" cy="100" r="9"/><circle class="t-on-a" cx="96" cy="100" r="9"/><circle class="t-on-a" cx="116" cy="100" r="9"/><circle class="t-on-a" cx="166" cy="100" r="9"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>The Gaps Between Primes</h2>
-        <p>Every gap up to ten million, written in base 2 and base 5, and the mark each small prime leaves on them.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="wheel/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><polyline points="140,45 60,75 140,105 60,135 140,165"/></g><circle class="t-on-a" cx="140" cy="45" r="9"/><circle class="t-on-a" cx="60" cy="75" r="9"/><circle class="t-on-a" cx="140" cy="105" r="9"/><circle class="t-on-a" cx="60" cy="135" r="9"/><circle cx="140" cy="165" r="9" style="fill:var(--panel);stroke:var(--edge);stroke-width:2.5"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>The 67s and 97s on the Wheel</h2>
-        <p>Every 67s number is 6n &plusmn; 1, switching sides each step, and every 97s number is 6n + 1. A small rabbit hole: six questions that follow.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="sixn/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="58" y="87" width="26" height="26" rx="4"/><rect x="87" y="87" width="26" height="26" rx="4"/><rect x="116" y="87" width="26" height="26" rx="4"/><rect x="174" y="87" width="26" height="26" rx="4" transform="translate(-0 0)"/></g><rect class="t-on-a" x="29" y="87" width="26" height="26" rx="4"/><rect class="t-on-a" x="145" y="87" width="26" height="26" rx="4"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>6n &plusmn; 1 in Binary</h2>
-        <p>Every prime past 3 is one more or one less than a multiple of 6. The six-bit pattern behind that rule, and what it can't do.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
@@ -186,8 +144,26 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="42" y="52" width="26" height="26" rx="4"/><rect x="87" y="52" width="26" height="26" rx="4"/><rect x="132" y="52" width="26" height="26" rx="4"/><rect x="42" y="122" width="26" height="26" rx="4"/><rect x="132" y="122" width="26" height="26" rx="4"/></g><rect class="t-on-a" x="87" y="122" width="26" height="26" rx="4"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Every Repeated Digit</h2>
+        <h3>Every Repeated Digit</h3>
         <p>The 45 families from 1, 11, 111 up to 99999. The table where eight families with no echo were first spotted.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="counters/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="60" cy="46" r="11" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle cx="100" cy="46" r="11" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="140" cy="46" r="11"/><circle cx="60" cy="82" r="11" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="100" cy="82" r="11"/><circle class="t-on-a" cx="140" cy="82" r="11"/><circle class="t-on-a" cx="60" cy="118" r="11"/><circle cx="100" cy="118" r="11" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="140" cy="118" r="11"/><circle class="t-on-a" cx="60" cy="154" r="11"/><circle class="t-on-a" cx="100" cy="154" r="11"/><circle cx="140" cy="154" r="11" style="fill:none;stroke:var(--edge);stroke-width:2.5"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>The Counters</h3>
+        <p>Counters whose lanes each have their own size: 4 2 1, 3 6 9, and 8 4 2 1 for ever. What each one shows about the primes.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="bases/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="stroke:var(--edge);stroke-width:5;stroke-linecap:round"><line x1="52" y1="52" x2="52" y2="92"/><line x1="70" y1="52" x2="70" y2="92"/><line x1="88" y1="52" x2="88" y2="92"/><line x1="106" y1="52" x2="106" y2="92"/><line x1="124" y1="52" x2="124" y2="92"/><line x1="142" y1="52" x2="142" y2="92"/><line x1="160" y1="52" x2="160" y2="92"/></g><rect class="t-on-a" x="46" y="116" width="30" height="30" rx="4"/><rect class="t-on-a" x="85" y="116" width="30" height="30" rx="4"/><rect class="t-on-a" x="124" y="116" width="30" height="30" rx="4"/></svg>
+      <div class="card-text">
+        <p class="tag">Bases</p>
+        <h3>Bases 0, 1, 2 and 8</h3>
+        <p>Tally marks read in another base turn into the families, and base 8 shows each family's fingerprint.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
@@ -195,26 +171,8 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="44"/></g><circle class="t-on-a" cx="100" cy="100" r="24"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>The Ones That Don't Echo</h2>
+        <h3>The Ones That Don't Echo</h3>
         <p>Most bit patterns leave lopsided digits in every place. A few leave none. The rule that picks them out, from doubling by hand.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="echo-nozero/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="30" y="44" width="20" height="56" rx="4"/><rect x="62" y="74" width="20" height="26" rx="4"/><rect x="94" y="88" width="20" height="12" rx="4"/><rect x="126" y="94" width="20" height="6" rx="4"/><rect x="62" y="130" width="20" height="26" rx="4"/><rect x="126" y="140" width="20" height="16" rx="4"/></g><rect class="t-on-a" x="30" y="100" width="20" height="56" rx="4"/><rect class="t-on-a" x="94" y="132" width="20" height="24" rx="4"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>The Echo Without a Zero</h2>
-        <p>The same families written with 1 to 9 and A. The last digit doesn't change, no family stays level, and the steady fade by 5 breaks.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="echo-fade/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="14"/></g><circle class="t-on-a" cx="100" cy="100" r="42" style="fill:none;stroke:var(--best);stroke-width:8"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>Every Echo Is Two Numbers</h2>
-        <p>Once an echo settles, each place is exactly a fifth as lopsided as the last. Where it starts and how loud, for every family up to 4,095.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
@@ -222,61 +180,75 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="62" y="96" width="20" height="60" rx="4"/><rect x="94" y="122" width="20" height="34" rx="4"/><rect x="126" y="136" width="20" height="20" rx="4"/><rect x="158" y="144" width="20" height="12" rx="4"/></g><rect class="t-on-a" x="30" y="44" width="20" height="112" rx="4"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Visualising the Echo</h2>
+        <h3>Visualising the Echo</h3>
         <p>What a digit echo looks like: one small chart for each place, the fade from place to place, and two echoes that cancel.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
-    <a class="card" href="carry/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="22" y="118" width="40" height="40" rx="8"/><rect x="80" y="118" width="40" height="40" rx="8"/><path d="M142 116 C142 76 112 66 100 92"/><path d="M142 116 C142 52 60 40 42 92"/></g><rect class="t-on-a" x="138" y="118" width="40" height="40" rx="8"/></svg>
+    <a class="card" href="echo-fade/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="14"/></g><circle class="t-on-a" cx="100" cy="100" r="42" style="fill:none;stroke:var(--best);stroke-width:8"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Change the Carry</h2>
-        <p>Multiply in base 3 the school way, but change where the carry goes. Each rule makes a new number system with primes of its own.</p>
+        <h3>Every Echo Is Two Numbers</h3>
+        <p>Once an echo settles, each place is exactly a fifth as lopsided as the last. Where it starts and how loud, for every family up to 4,095.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
-    <a class="card" href="race/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><path d="M20 120 H180"/><path d="M20 120 L50 116 L70 122 L90 110 L110 114 L130 96 L150 104 L165 80 L180 88"/></g><path class="t-on-a" d="M20 120 L50 116 L70 120 L90 110 L110 114 L130 96 L150 104 L165 80 L180 88 L180 120 Z"/></svg>
+    <a class="card" href="echo-nozero/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="30" y="44" width="20" height="56" rx="4"/><rect x="62" y="74" width="20" height="26" rx="4"/><rect x="94" y="88" width="20" height="12" rx="4"/><rect x="126" y="94" width="20" height="6" rx="4"/><rect x="62" y="130" width="20" height="26" rx="4"/><rect x="126" y="140" width="20" height="16" rx="4"/></g><rect class="t-on-a" x="30" y="100" width="20" height="56" rx="4"/><rect class="t-on-a" x="94" y="132" width="20" height="24" rx="4"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>The Race</h2>
-        <p>Sort the primes by remainder and the teams finish level, but the remainders that aren't squares stay a nose ahead. Every divisor from 3 to 21, to 10 million.</p>
+        <h3>The Echo Without a Zero</h3>
+        <p>The same families written with 1 to 9 and A. The last digit doesn't change, no family stays level, and the steady fade by 5 breaks.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
+      </div>
+    </section>
+    <section class="cat" id="cat-three" aria-labelledby="h-three">
+      <div class="cat-head"><h2 id="h-three">The number 3</h2><p>The 369, its spellings and its leans, and everything that happens in base 3.</p></div>
+      <div class="grid">
     <a class="card" href="369/">
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="22" y="120" width="34" height="40" rx="7"/><rect x="64" y="100" width="34" height="60" rx="7"/><rect x="106" y="80" width="34" height="80" rx="7"/></g><rect class="t-on-a" x="148" y="52" width="34" height="108" rx="7"/><path d="M40 60 L80 60" style="stroke:var(--edge);stroke-width:2.5"/><path d="M48 44 L72 76 M72 44 L48 76" style="stroke:var(--edge);stroke-width:2.5"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>The 369</h2>
+        <h3>The 369</h3>
         <p>369 kill the 10: places worth 3, 6, 9, 12, with a bump at any spacing. See whether 10 survives, how the primes lean, and the system's own sines and cosines.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
-    <a class="card" href="angles/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="100" cy="100" r="70"/><path d="M100 100 L100 30"/><path d="M100 30 L166.6 78.4 L58.9 156.6 L141.1 156.6"/></g><circle class="t-on-a" cx="58.9" cy="156.6" r="10"/></svg>
+    <a class="card" href="one369/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="60" y="112" width="30" height="48" rx="7"/><rect x="98" y="88" width="30" height="72" rx="7"/><rect x="136" y="60" width="30" height="100" rx="7"/></g><rect class="t-on-a" x="22" y="140" width="30" height="20" rx="7"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Primes as Angles</h2>
-        <p>Give a prime a dial with that many spokes. Each binary place is a turn, a number is the sum of its turns, and the echo, the right angle and the pentagon fall out.</p>
+        <h3>The 369 With a 1</h3>
+        <p>Start the places at 1, 3, 6, 9 and handle the tens two ways: restart at each ten, or never count one. The 1 brings the 10 back and nearly fills the number line.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
-    <a class="card" href="gap3/">
+    <a class="card" href="spellings/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="24" y="48" width="36" height="36" rx="8"/><rect x="24" y="116" width="36" height="36" rx="8"/><rect x="72" y="116" width="36" height="36" rx="8"/><path d="M128 66 H150 M128 134 H150"/><path d="M166 66 V134"/></g><rect class="t-on-a" x="150" y="84" width="32" height="32" rx="8"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>Spellings</h3>
+        <p>In binary every number has one spelling. In the 369 families 9 is also 3 + 6, and it only grows. Every family, every value, every spelling, and where the first repeat falls.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="gap3/" data-k="369">
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><path d="M20 160 H180"/><path d="M40 160 V130"/><path d="M80 160 V100"/><path d="M120 160 V70"/></g><rect class="t-on-a" x="150" y="40" width="14" height="120" rx="6"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>The Gap of 3</h2>
+        <h3>The Gap of 3</h3>
         <p>Binary read with places 3, 6, 9, 12: every value is a group of spellings with fixed slots for a power of 2, a Fermat number, a 67 and a 97. Plus 13 in place of 12.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
-    <a class="card" href="deathzero/">
+    <a class="card" href="deathzero/" data-k="369">
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><ellipse cx="62" cy="100" rx="30" ry="44"/><path d="M48 70 L76 130"/><path d="M118 70 L138 58 L138 142"/><path d="M118 142 H158"/></g><path class="t-on-a" d="M150 64 L166 64 L166 136 L150 136 Z"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>The Death of Zero</h2>
+        <h3>The Death of Zero</h3>
         <p>Read every 0 as a 1: ten vanishes, 11 becomes 2 times 5, and a new set of primes appears. Plus binary places worth 3, 6, 9, 12, which start repeating at 4.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -285,17 +257,35 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="22" y="40" width="44" height="50" rx="9"/><rect x="78" y="40" width="44" height="50" rx="9"/><rect x="40" y="120" width="30" height="30" rx="6"/><rect x="85" y="120" width="30" height="30" rx="6"/><rect x="130" y="120" width="30" height="30" rx="6"/></g><rect class="t-on-a" x="134" y="40" width="44" height="50" rx="9"/><rect class="t-on-a" x="130" y="160" width="30" height="30" rx="6"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Reading a Number in Base 3</h2>
+        <h3>Reading a Number in Base 3</h3>
         <p>Write a number in zero-free base 3 and read its remainders by 3, 4, 9 and 12 straight off the digits: the last digit, and the digits with alternating signs.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
-    <a class="card" href="zfmod/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="18" y="70" width="48" height="36" rx="8"/><rect x="76" y="70" width="48" height="36" rx="8"/><rect x="134" y="70" width="48" height="36" rx="8"/><path d="M42 118 L100 150 L158 118"/></g><rect class="t-on-a" x="76" y="150" width="48" height="30" rx="8"/></svg>
+    <a class="card" href="carry/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="22" y="118" width="40" height="40" rx="8"/><rect x="80" y="118" width="40" height="40" rx="8"/><path d="M142 116 C142 76 112 66 100 92"/><path d="M142 116 C142 52 60 40 42 92"/></g><rect class="t-on-a" x="138" y="118" width="40" height="40" rx="8"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Remainders Without a Zero</h2>
-        <p>Casting out nines for any base, with or without a zero: cut the digits into blocks and add them, or alternate the signs. Every base and divisor up to 16.</p>
+        <h3>Change the Carry</h3>
+        <p>Multiply in base 3 the school way, but change where the carry goes. Each rule makes a new number system with primes of its own.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="carryless3/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g><rect class="t-off" x="30" y="30" width="26" height="26" rx="4"/><rect class="t-on-a" x="67" y="30" width="26" height="26" rx="4"/><rect class="t-on-a" x="104" y="30" width="26" height="26" rx="4"/><rect class="t-off" x="141" y="30" width="26" height="26" rx="4"/><rect class="t-on-a" x="30" y="67" width="26" height="26" rx="4"/><rect class="t-off" x="67" y="67" width="26" height="26" rx="4"/><rect class="t-off" x="104" y="67" width="26" height="26" rx="4"/><rect class="t-on-a" x="141" y="67" width="26" height="26" rx="4"/><rect class="t-off" x="30" y="104" width="26" height="26" rx="4"/><rect class="t-on-b" x="67" y="104" width="26" height="26" rx="4"/><rect class="t-off" x="104" y="104" width="26" height="26" rx="4"/><rect class="t-on-a" x="141" y="104" width="26" height="26" rx="4"/><rect class="t-on-a" x="30" y="141" width="26" height="26" rx="4"/><rect class="t-off" x="67" y="141" width="26" height="26" rx="4"/><rect class="t-on-b" x="104" y="141" width="26" height="26" rx="4"/><rect class="t-off" x="141" y="141" width="26" height="26" rx="4"/></g></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>Carryless Base 3</h3>
+        <p>Multiply in base 3 without a zero and drop the carries. 3 turns into a zero, every prime gets a mirror twin, and 13 splits into 5 &otimes; 5. Primes of its own, set against the ordinary ones.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="root3/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><path d="M40 120 L62 120 L80 160 L112 48 L168 48"/></g><circle class="t-on-a" cx="80" cy="160" r="9"/><circle class="t-on-b" cx="168" cy="48" r="9"/><text x="140" y="120" style="fill:var(--fg);font:500 34px var(--display)">3</text></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>The Root 3 World</h3>
+        <p>Let 3 carry two columns over and numbers become a + b&radic;3. Primes 1 or 11 past a multiple of 12 split in two, carryless arithmetic agrees, every 97s prime splits, and a 67s prime splits only for odd powers.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
@@ -303,7 +293,7 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="100.0" cy="30.0" r="9"/><circle cx="157.6" cy="60.2" r="9"/><circle cx="146.4" cy="152.4" r="9"/><circle cx="116.8" cy="168.0" r="9"/><circle cx="83.2" cy="168.0" r="9"/><circle cx="53.6" cy="152.4" r="9"/><circle cx="42.4" cy="60.2" r="9"/></g><circle class="t-on-a" cx="132.5" cy="38.0" r="9"/><circle class="t-on-a" cx="169.5" cy="91.6" r="9"/><circle class="t-on-a" cx="165.5" cy="124.8" r="9"/><circle class="t-on-a" cx="34.5" cy="124.8" r="9"/><circle class="t-on-a" cx="30.5" cy="91.6" r="9"/><circle class="t-on-a" cx="67.5" cy="38.0" r="9"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>The Power-of-3 Primes</h2>
+        <h3>The Power-of-3 Primes</h3>
         <p>2,053 primes below 200,000 where telling whether another prime splits comes down to powers of 3. 13 is the first, and the only one readable off the digits.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -312,17 +302,144 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="20" y="80" width="48" height="40" rx="8"/><rect x="76" y="80" width="48" height="40" rx="8"/></g><rect class="t-on-a" x="132" y="80" width="48" height="40" rx="8"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Which Primes Split, Read in Base 3</h2>
+        <h3>Which Primes Split, Read in Base 3</h3>
         <p>13 is 111 in base 3. Fold a prime's base 3 digits in threes: it splits in the root 13 world exactly when the block left is all 0s and 1s.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
-    <a class="card" href="translate/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="28"/></g><path class="t-on-a" d="M100 100 L80.3 26.6 A76 76 0 0 1 119.7 26.6 Z"/></svg>
+      </div>
+    </section>
+    <section class="cat" id="cat-proofs" aria-labelledby="h-proofs">
+      <div class="cat-head"><h2 id="h-proofs">Proofs and tested rules</h2><p>Things that are proved, and rules that were tried on numbers they had never seen.</p></div>
+      <div class="grid">
+    <a class="card" href="proofs/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><rect x="46" y="34" width="108" height="132" rx="10" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><line x1="64" y1="64" x2="136" y2="64" style="stroke:var(--edge);stroke-width:3"/><line x1="64" y1="86" x2="136" y2="86" style="stroke:var(--edge);stroke-width:3"/><line x1="64" y1="108" x2="120" y2="108" style="stroke:var(--edge);stroke-width:3"/><rect class="t-on-a" x="118" y="124" width="24" height="24" rx="3"/></svg>
+      <div class="card-text">
+        <p class="tag">Proofs</p>
+        <h3>The Proofs</h3>
+        <p>Written out and dated: why the 97s and 67s hold their patterns for ever, and why the 0101 echo never stops.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="holes/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="60" cy="64" r="20"/><circle cx="100" cy="64" r="20"/><circle cx="140" cy="64" r="20"/><circle cx="60" cy="126" r="20"/><circle cx="140" cy="126" r="20"/></g><circle class="t-on-a" cx="100" cy="126" r="20"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>One Slot, Three Bases</h2>
-        <p>A 67s number's last digit in base 13 fixes its last digit in base 5 and base 7, and those two fix it back. Then base 61 does the same for the 60-hour clock.</p>
+        <h3>Seven Rabbit Holes</h3>
+        <p>Seven attempts at a rule for where primes fall, each tested on numbers it had never seen.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="race/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><path d="M20 120 H180"/><path d="M20 120 L50 116 L70 122 L90 110 L110 114 L130 96 L150 104 L165 80 L180 88"/></g><path class="t-on-a" d="M20 120 L50 116 L70 120 L90 110 L110 114 L130 96 L150 104 L165 80 L180 88 L180 120 Z"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>The Race</h3>
+        <p>Sort the primes by remainder and the teams finish level, but the remainders that aren't squares stay a nose ahead. Every divisor from 3 to 21, to 10 million.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="angles/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="100" cy="100" r="70"/><path d="M100 100 L100 30"/><path d="M100 30 L166.6 78.4 L58.9 156.6 L141.1 156.6"/></g><circle class="t-on-a" cx="58.9" cy="156.6" r="10"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>Primes as Angles</h3>
+        <p>Give a prime a dial with that many spokes. Each binary place is a turn, a number is the sum of its turns, and the echo, the right angle and the pentagon fall out.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="zfmod/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="18" y="70" width="48" height="36" rx="8"/><rect x="76" y="70" width="48" height="36" rx="8"/><rect x="134" y="70" width="48" height="36" rx="8"/><path d="M42 118 L100 150 L158 118"/></g><rect class="t-on-a" x="76" y="150" width="48" height="30" rx="8"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>Remainders Without a Zero</h3>
+        <p>Casting out nines for any base, with or without a zero: cut the digits into blocks and add them, or alternate the signs. Every base and divisor up to 16.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="carries/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><line x1="30" y1="150" x2="170" y2="150"/><path d="M150 120 C 130 80, 110 80, 100 110"/><path d="M110 120 C 90 70, 70 70, 60 110"/></g><rect class="t-on-a" x="140" y="124" width="22" height="22" rx="4"/><rect class="t-on-b" x="100" y="124" width="22" height="22" rx="4"/><rect class="t-off" x="60" y="124" width="22" height="22" rx="4"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>Where the Carries Go</h3>
+        <p>Ordinary against carryless multiplication in binary, ternary and decimal: a short tail of digits agrees, then the carries scramble everything. The exact formula for the difference.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+      </div>
+    </section>
+    <section class="cat" id="cat-primes" aria-labelledby="h-primes">
+      <div class="cat-head"><h2 id="h-primes">Where the primes land</h2><p>Clocks, wheels, registers and gaps: the places a prime can and can't be.</p></div>
+      <div class="grid">
+    <a class="card" href="primes/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-off" cx="28" cy="28" r="5.5"/><circle class="t-on-a" cx="44" cy="28" r="5.5"/><circle class="t-on-a" cx="60" cy="28" r="5.5"/><circle class="t-off" cx="76" cy="28" r="5.5"/><circle class="t-on-a" cx="92" cy="28" r="5.5"/><circle class="t-off" cx="108" cy="28" r="5.5"/><circle class="t-on-a" cx="124" cy="28" r="5.5"/><circle class="t-off" cx="140" cy="28" r="5.5"/><circle class="t-off" cx="156" cy="28" r="5.5"/><circle class="t-off" cx="172" cy="28" r="5.5"/><circle class="t-on-a" cx="28" cy="44" r="5.5"/><circle class="t-off" cx="44" cy="44" r="5.5"/><circle class="t-on-a" cx="60" cy="44" r="5.5"/><circle class="t-off" cx="76" cy="44" r="5.5"/><circle class="t-off" cx="92" cy="44" r="5.5"/><circle class="t-off" cx="108" cy="44" r="5.5"/><circle class="t-on-a" cx="124" cy="44" r="5.5"/><circle class="t-off" cx="140" cy="44" r="5.5"/><circle class="t-on-a" cx="156" cy="44" r="5.5"/><circle class="t-off" cx="172" cy="44" r="5.5"/><circle class="t-off" cx="28" cy="60" r="5.5"/><circle class="t-off" cx="44" cy="60" r="5.5"/><circle class="t-on-a" cx="60" cy="60" r="5.5"/><circle class="t-off" cx="76" cy="60" r="5.5"/><circle class="t-off" cx="92" cy="60" r="5.5"/><circle class="t-off" cx="108" cy="60" r="5.5"/><circle class="t-off" cx="124" cy="60" r="5.5"/><circle class="t-off" cx="140" cy="60" r="5.5"/><circle class="t-on-a" cx="156" cy="60" r="5.5"/><circle class="t-off" cx="172" cy="60" r="5.5"/><circle class="t-on-a" cx="28" cy="76" r="5.5"/><circle class="t-off" cx="44" cy="76" r="5.5"/><circle class="t-off" cx="60" cy="76" r="5.5"/><circle class="t-off" cx="76" cy="76" r="5.5"/><circle class="t-off" cx="92" cy="76" r="5.5"/><circle class="t-off" cx="108" cy="76" r="5.5"/><circle class="t-on-a" cx="124" cy="76" r="5.5"/><circle class="t-off" cx="140" cy="76" r="5.5"/><circle class="t-off" cx="156" cy="76" r="5.5"/><circle class="t-off" cx="172" cy="76" r="5.5"/><circle class="t-on-a" cx="28" cy="92" r="5.5"/><circle class="t-off" cx="44" cy="92" r="5.5"/><circle class="t-on-a" cx="60" cy="92" r="5.5"/><circle class="t-off" cx="76" cy="92" r="5.5"/><circle class="t-off" cx="92" cy="92" r="5.5"/><circle class="t-off" cx="108" cy="92" r="5.5"/><circle class="t-on-a" cx="124" cy="92" r="5.5"/><circle class="t-off" cx="140" cy="92" r="5.5"/><circle class="t-off" cx="156" cy="92" r="5.5"/><circle class="t-off" cx="172" cy="92" r="5.5"/><circle class="t-off" cx="28" cy="108" r="5.5"/><circle class="t-off" cx="44" cy="108" r="5.5"/><circle class="t-on-a" cx="60" cy="108" r="5.5"/><circle class="t-off" cx="76" cy="108" r="5.5"/><circle class="t-off" cx="92" cy="108" r="5.5"/><circle class="t-off" cx="108" cy="108" r="5.5"/><circle class="t-off" cx="124" cy="108" r="5.5"/><circle class="t-off" cx="140" cy="108" r="5.5"/><circle class="t-on-a" cx="156" cy="108" r="5.5"/><circle class="t-off" cx="172" cy="108" r="5.5"/><circle class="t-on-a" cx="28" cy="124" r="5.5"/><circle class="t-off" cx="44" cy="124" r="5.5"/><circle class="t-off" cx="60" cy="124" r="5.5"/><circle class="t-off" cx="76" cy="124" r="5.5"/><circle class="t-off" cx="92" cy="124" r="5.5"/><circle class="t-off" cx="108" cy="124" r="5.5"/><circle class="t-on-a" cx="124" cy="124" r="5.5"/><circle class="t-off" cx="140" cy="124" r="5.5"/><circle class="t-off" cx="156" cy="124" r="5.5"/><circle class="t-off" cx="172" cy="124" r="5.5"/><circle class="t-on-a" cx="28" cy="140" r="5.5"/><circle class="t-off" cx="44" cy="140" r="5.5"/><circle class="t-on-a" cx="60" cy="140" r="5.5"/><circle class="t-off" cx="76" cy="140" r="5.5"/><circle class="t-off" cx="92" cy="140" r="5.5"/><circle class="t-off" cx="108" cy="140" r="5.5"/><circle class="t-off" cx="124" cy="140" r="5.5"/><circle class="t-off" cx="140" cy="140" r="5.5"/><circle class="t-on-a" cx="156" cy="140" r="5.5"/><circle class="t-off" cx="172" cy="140" r="5.5"/><circle class="t-off" cx="28" cy="156" r="5.5"/><circle class="t-off" cx="44" cy="156" r="5.5"/><circle class="t-on-a" cx="60" cy="156" r="5.5"/><circle class="t-off" cx="76" cy="156" r="5.5"/><circle class="t-off" cx="92" cy="156" r="5.5"/><circle class="t-off" cx="108" cy="156" r="5.5"/><circle class="t-off" cx="124" cy="156" r="5.5"/><circle class="t-off" cx="140" cy="156" r="5.5"/><circle class="t-on-a" cx="156" cy="156" r="5.5"/><circle class="t-off" cx="172" cy="156" r="5.5"/><circle class="t-off" cx="28" cy="172" r="5.5"/><circle class="t-off" cx="44" cy="172" r="5.5"/><circle class="t-off" cx="60" cy="172" r="5.5"/><circle class="t-off" cx="76" cy="172" r="5.5"/><circle class="t-off" cx="92" cy="172" r="5.5"/><circle class="t-off" cx="108" cy="172" r="5.5"/><circle class="t-on-a" cx="124" cy="172" r="5.5"/><circle class="t-off" cx="140" cy="172" r="5.5"/><circle class="t-off" cx="156" cy="172" r="5.5"/><circle class="t-off" cx="172" cy="172" r="5.5"/></svg>
+      <div class="card-text">
+        <p class="tag">Primes</p>
+        <h3>Primes in the Families</h3>
+        <p>Every prime up to 100,000, which ones sit in the binary families, and a search of 120,001 family numbers for more.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="modulo/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-off" cx="100.0" cy="28.0" r="8"/><circle class="t-on-a" cx="118.6" cy="30.5" r="8"/><circle class="t-off" cx="136.0" cy="37.6" r="8"/><circle class="t-off" cx="150.9" cy="49.1" r="8"/><circle class="t-off" cx="162.4" cy="64.0" r="8"/><circle class="t-on-a" cx="169.5" cy="81.4" r="8"/><circle class="t-off" cx="172.0" cy="100.0" r="8"/><circle class="t-on-a" cx="169.5" cy="118.6" r="8"/><circle class="t-off" cx="162.4" cy="136.0" r="8"/><circle class="t-off" cx="150.9" cy="150.9" r="8"/><circle class="t-off" cx="136.0" cy="162.4" r="8"/><circle class="t-on-a" cx="118.6" cy="169.5" r="8"/><circle class="t-off" cx="100.0" cy="172.0" r="8"/><circle class="t-on-a" cx="81.4" cy="169.5" r="8"/><circle class="t-off" cx="64.0" cy="162.4" r="8"/><circle class="t-off" cx="49.1" cy="150.9" r="8"/><circle class="t-off" cx="37.6" cy="136.0" r="8"/><circle class="t-on-a" cx="30.5" cy="118.6" r="8"/><circle class="t-off" cx="28.0" cy="100.0" r="8"/><circle class="t-on-a" cx="30.5" cy="81.4" r="8"/><circle class="t-off" cx="37.6" cy="64.0" r="8"/><circle class="t-off" cx="49.1" cy="49.1" r="8"/><circle class="t-off" cx="64.0" cy="37.6" r="8"/><circle class="t-on-a" cx="81.4" cy="30.5" r="8"/></svg>
+      <div class="card-text">
+        <p class="tag">Numbers</p>
+        <h3>Modulo</h3>
+        <p>A 24-hour clock that shows where primes can live, a pattern that never repeats, and a pen that draws 4,232 pictures from one number.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="clocks/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="116" cy="40" r="9"/><circle class="t-on-a" cx="84" cy="40" r="9"/><circle class="t-on-a" cx="160" cy="84" r="9"/><circle class="t-on-a" cx="160" cy="116" r="9"/><circle class="t-on-a" cx="116" cy="160" r="9"/><circle class="t-on-a" cx="84" cy="160" r="9"/><circle class="t-on-a" cx="40" cy="84" r="9"/><circle class="t-on-a" cx="40" cy="116" r="9"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>Which Clock?</h3>
+        <p>On a 24-hour clock the primes sit either side of 0, 6, 12 and 18. Try any size of clock, and see which families point only at prime hours.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="clock/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-on-a" cx="100" cy="38" r="9"/><circle cx="131" cy="46" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="154" cy="69" r="9"/><circle class="t-on-a" cx="162" cy="100" r="9"/><circle cx="154" cy="131" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle cx="131" cy="154" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="100" cy="162" r="9"/><circle cx="69" cy="154" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="46" cy="131" r="9"/><circle class="t-on-a" cx="38" cy="100" r="9"/><circle cx="46" cy="69" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><circle cx="69" cy="46" r="9" style="fill:none;stroke:var(--edge);stroke-width:2.5"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>The Clock in Base 60</h3>
+        <p>Every known prime in the 67s and 97s, their powers in base 60, and the odds each hour has of holding the next one.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="gaps/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="stroke:var(--edge);stroke-width:2.5"><line x1="30" y1="100" x2="170" y2="100"/></g><circle class="t-on-a" cx="36" cy="100" r="9"/><circle class="t-on-a" cx="56" cy="100" r="9"/><circle class="t-on-a" cx="96" cy="100" r="9"/><circle class="t-on-a" cx="116" cy="100" r="9"/><circle class="t-on-a" cx="166" cy="100" r="9"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>The Gaps Between Primes</h3>
+        <p>Every gap up to ten million, written in base 2 and base 5, and the mark each small prime leaves on them.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="wheel/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><polyline points="140,45 60,75 140,105 60,135 140,165"/></g><circle class="t-on-a" cx="140" cy="45" r="9"/><circle class="t-on-a" cx="60" cy="75" r="9"/><circle class="t-on-a" cx="140" cy="105" r="9"/><circle class="t-on-a" cx="60" cy="135" r="9"/><circle cx="140" cy="165" r="9" style="fill:var(--panel);stroke:var(--edge);stroke-width:2.5"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>The 67s and 97s on the Wheel</h3>
+        <p>Every 67s number is 6n &plusmn; 1, switching sides each step, and every 97s number is 6n + 1. A small rabbit hole: six questions that follow.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="sixn/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="58" y="87" width="26" height="26" rx="4"/><rect x="87" y="87" width="26" height="26" rx="4"/><rect x="116" y="87" width="26" height="26" rx="4"/><rect x="174" y="87" width="26" height="26" rx="4" transform="translate(-0 0)"/></g><rect class="t-on-a" x="29" y="87" width="26" height="26" rx="4"/><rect class="t-on-a" x="145" y="87" width="26" height="26" rx="4"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>6n &plusmn; 1 in Binary</h3>
+        <p>Every prime past 3 is one more or one less than a multiple of 6. The six-bit pattern behind that rule, and what it can't do.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="register/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="47" y="72" width="22" height="22" rx="5"/><rect x="75" y="72" width="22" height="22" rx="5"/><rect x="159" y="72" width="22" height="22" rx="5"/><rect x="75" y="106" width="22" height="22" rx="5"/><rect x="103" y="106" width="22" height="22" rx="5"/><rect x="131" y="106" width="22" height="22" rx="5"/><rect x="159" y="106" width="22" height="22" rx="5"/></g><rect class="t-on-a" x="19" y="72" width="22" height="22" rx="5"/><rect class="t-on-a" x="103" y="72" width="22" height="22" rx="5"/><rect class="t-on-a" x="131" y="72" width="22" height="22" rx="5"/><rect class="t-on-a" x="19" y="106" width="22" height="22" rx="5"/><rect class="t-on-a" x="47" y="106" width="22" height="22" rx="5"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>The Twelve-Slot Register</h3>
+        <p>Line the powers of the 67s up twelve to a row and the primes only land in five columns. The 97s use the same five, backwards.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
@@ -330,8 +447,31 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><path d="M124.1 25.8 A78 78 0 0 1 152.2 42.0 L130.8 65.8 A46 46 0 0 0 114.2 56.3 Z"/><path d="M158.0 47.8 A78 78 0 0 1 174.2 75.9 L143.7 85.8 A46 46 0 0 0 134.2 69.2 Z"/><path d="M152.2 158.0 A78 78 0 0 1 124.1 174.2 L114.2 143.7 A46 46 0 0 0 130.8 134.2 Z"/><path d="M42.0 152.2 A78 78 0 0 1 25.8 124.1 L56.3 114.2 A46 46 0 0 0 65.8 130.8 Z"/><path d="M23.7 116.2 A78 78 0 0 1 23.7 83.8 L55.0 90.4 A46 46 0 0 0 55.0 109.6 Z"/><path d="M25.8 75.9 A78 78 0 0 1 42.0 47.8 L65.8 69.2 A46 46 0 0 0 56.3 85.8 Z"/><path d="M47.8 42.0 A78 78 0 0 1 75.9 25.8 L85.8 56.3 A46 46 0 0 0 69.2 65.8 Z"/></g><path class="t-on-a" d="M83.8 23.7 A78 78 0 0 1 116.2 23.7 L109.6 55.0 A46 46 0 0 0 90.4 55.0 Z"/><path class="t-on-a" d="M176.3 83.8 A78 78 0 0 1 176.3 116.2 L145.0 109.6 A46 46 0 0 0 145.0 90.4 Z"/><path class="t-on-a" d="M174.2 124.1 A78 78 0 0 1 158.0 152.2 L134.2 130.8 A46 46 0 0 0 143.7 114.2 Z"/><path class="t-on-a" d="M116.2 176.3 A78 78 0 0 1 83.8 176.3 L90.4 145.0 A46 46 0 0 0 109.6 145.0 Z"/><path class="t-on-a" d="M75.9 174.2 A78 78 0 0 1 47.8 158.0 L69.2 134.2 A46 46 0 0 0 85.8 143.7 Z"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Reading the Register in Base 13</h2>
+        <h3>Reading the Register in Base 13</h3>
         <p>Write a 67s number in base 13 and its last digit names its slot on the register. Every known prime ends in one of five digits.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="translate/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="28"/></g><path class="t-on-a" d="M100 100 L80.3 26.6 A76 76 0 0 1 119.7 26.6 Z"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>One Slot, Three Bases</h3>
+        <p>A 67s number's last digit in base 13 fixes its last digit in base 5 and base 7, and those two fix it back. Then base 61 does the same for the 60-hour clock.</p>
+        <span class="go">Open &rarr;</span>
+      </div>
+    </a>
+      </div>
+    </section>
+    <section class="cat" id="cat-nozero" aria-labelledby="h-nozero">
+      <div class="cat-head"><h2 id="h-nozero">Numbers without a zero</h2><p>Number systems that drop the zero, or drop the carry.</p></div>
+      <div class="grid">
+    <a class="card" href="nozero/">
+      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="46" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><line x1="52" y1="148" x2="148" y2="52" style="stroke:var(--edge);stroke-width:2.5"/><circle class="t-on-a" cx="100" cy="100" r="16"/></svg>
+      <div class="card-text">
+        <p class="tag">Experiments</p>
+        <h3>Ten Without a Zero</h3>
+        <p>What if a 0 didn't wipe out a multiplication? Remove zero from the digits and the ten takes over its job exactly.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
@@ -339,17 +479,8 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78" style="fill:none;stroke:var(--edge);stroke-width:2"/><circle class="t-off" cx="100" cy="30" r="9"/><circle class="t-on-a" cx="135" cy="39.4" r="11"/><circle class="t-off" cx="160.6" cy="65" r="9"/><circle class="t-off" cx="170" cy="100" r="9"/><circle class="t-off" cx="160.6" cy="135" r="9"/><circle class="t-on-a" cx="135" cy="160.6" r="11"/><circle class="t-off" cx="100" cy="170" r="9"/><circle class="t-on-a" cx="65" cy="160.6" r="11"/><circle class="t-off" cx="39.4" cy="135" r="9"/><circle class="t-off" cx="30" cy="100" r="9"/><circle class="t-off" cx="39.4" cy="65" r="9"/><circle class="t-on-a" cx="65" cy="39.4" r="11"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Base 13 Without a Zero</h2>
+        <h3>Base 13 Without a Zero</h3>
         <p>The primes in base 13 with digits 1 to D and no 0. Their digital roots are only ever 5, 7, B or D, and the root says which primes split once 3 carries two columns over.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="carryless3/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g><rect class="t-off" x="30" y="30" width="26" height="26" rx="4"/><rect class="t-on-a" x="67" y="30" width="26" height="26" rx="4"/><rect class="t-on-a" x="104" y="30" width="26" height="26" rx="4"/><rect class="t-off" x="141" y="30" width="26" height="26" rx="4"/><rect class="t-on-a" x="30" y="67" width="26" height="26" rx="4"/><rect class="t-off" x="67" y="67" width="26" height="26" rx="4"/><rect class="t-off" x="104" y="67" width="26" height="26" rx="4"/><rect class="t-on-a" x="141" y="67" width="26" height="26" rx="4"/><rect class="t-off" x="30" y="104" width="26" height="26" rx="4"/><rect class="t-on-b" x="67" y="104" width="26" height="26" rx="4"/><rect class="t-off" x="104" y="104" width="26" height="26" rx="4"/><rect class="t-on-a" x="141" y="104" width="26" height="26" rx="4"/><rect class="t-on-a" x="30" y="141" width="26" height="26" rx="4"/><rect class="t-off" x="67" y="141" width="26" height="26" rx="4"/><rect class="t-on-b" x="104" y="141" width="26" height="26" rx="4"/><rect class="t-off" x="141" y="141" width="26" height="26" rx="4"/></g></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>Carryless Base 3</h2>
-        <p>Multiply in base 3 without a zero and drop the carries. 3 turns into a zero, every prime gets a mirror twin, and 13 splits into 5 &otimes; 5. Primes of its own, set against the ordinary ones.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
@@ -357,7 +488,7 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g><circle class="t-on-a" cx="62" cy="70" r="26"/><circle class="t-on-b" cx="138" cy="70" r="26"/><circle class="t-off" cx="62" cy="140" r="26"/><circle class="t-off" cx="138" cy="140" r="26"/></g><line x1="100" y1="40" x2="100" y2="170" style="stroke:var(--edge);stroke-width:2.5"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Bases 6 and 9 Without a Zero</h2>
+        <h3>Bases 6 and 9 Without a Zero</h3>
         <p>Drop the carries and base 6 turns out to be base 2 and base 3 glued together, while base 9 breaks unless its digits multiply like i. Base 9's last digit is the decimal digital root.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -366,7 +497,7 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="100" cy="100" r="74"/></g><circle class="t-off" cx="100" cy="26" r="11"/><circle class="t-off" cx="157.9" cy="53.9" r="11"/><circle class="t-off" cx="172.1" cy="116.5" r="11"/><circle class="t-on-a" cx="132.1" cy="166.7" r="13"/><circle class="t-off" cx="67.9" cy="166.7" r="11"/><circle class="t-on-b" cx="27.9" cy="116.5" r="13"/><circle class="t-off" cx="42.1" cy="53.9" r="11"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Base 7 Without a Zero</h2>
+        <h3>Base 7 Without a Zero</h3>
         <p>Every prime above 3 has digital root 5 or 7, carryless base 7 has primes of its own, and 67, written 124, lands on 7 in base 7, 12 and 13.</p>
         <span class="go">Open &rarr;</span>
       </div>
@@ -375,84 +506,31 @@
       <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="28" y="60" width="144" height="80" rx="14"/><line x1="100" y1="60" x2="100" y2="140"/></g><text x="64" y="112" style="fill:var(--fg);font:500 38px var(--display)">2</text><text x="136" y="112" style="fill:var(--fg);font:500 38px var(--display)">5</text><circle class="t-on-a" cx="64" cy="170" r="9"/><circle class="t-on-b" cx="136" cy="170" r="9"/></svg>
       <div class="card-text">
         <p class="tag">Experiments</p>
-        <h2>Carryless Ten</h2>
+        <h3>Carryless Ten</h3>
         <p>Drop the carries and ten comes apart into base 2 and base 5, so its primes are fixed exactly. Carryless base 2's primes multiply to Mersenne numbers. Why ordinary ten stays hard.</p>
         <span class="go">Open &rarr;</span>
       </div>
     </a>
-    <a class="card" href="carries/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><line x1="30" y1="150" x2="170" y2="150"/><path d="M150 120 C 130 80, 110 80, 100 110"/><path d="M110 120 C 90 70, 70 70, 60 110"/></g><rect class="t-on-a" x="140" y="124" width="22" height="22" rx="4"/><rect class="t-on-b" x="100" y="124" width="22" height="22" rx="4"/><rect class="t-off" x="60" y="124" width="22" height="22" rx="4"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>Where the Carries Go</h2>
-        <p>Ordinary against carryless multiplication in binary, ternary and decimal: a short tail of digits agrees, then the carries scramble everything. The exact formula for the difference.</p>
-        <span class="go">Open &rarr;</span>
       </div>
-    </a>
-    <a class="card" href="root3/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><path d="M40 120 L62 120 L80 160 L112 48 L168 48"/></g><circle class="t-on-a" cx="80" cy="160" r="9"/><circle class="t-on-b" cx="168" cy="48" r="9"/><text x="140" y="120" style="fill:var(--fg);font:500 34px var(--display)">3</text></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>The Root 3 World</h2>
-        <p>Let 3 carry two columns over and numbers become a + b&radic;3. Primes 1 or 11 past a multiple of 12 split in two, carryless arithmetic agrees, every 97s prime splits, and a 67s prime splits only for odd powers.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="register/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><rect x="47" y="72" width="22" height="22" rx="5"/><rect x="75" y="72" width="22" height="22" rx="5"/><rect x="159" y="72" width="22" height="22" rx="5"/><rect x="75" y="106" width="22" height="22" rx="5"/><rect x="103" y="106" width="22" height="22" rx="5"/><rect x="131" y="106" width="22" height="22" rx="5"/><rect x="159" y="106" width="22" height="22" rx="5"/></g><rect class="t-on-a" x="19" y="72" width="22" height="22" rx="5"/><rect class="t-on-a" x="103" y="72" width="22" height="22" rx="5"/><rect class="t-on-a" x="131" y="72" width="22" height="22" rx="5"/><rect class="t-on-a" x="19" y="106" width="22" height="22" rx="5"/><rect class="t-on-a" x="47" y="106" width="22" height="22" rx="5"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>The Twelve-Slot Register</h2>
-        <p>Line the powers of the 67s up twelve to a row and the primes only land in five columns. The 97s use the same five, backwards.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="holes/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="fill:none;stroke:var(--edge);stroke-width:2.5"><circle cx="60" cy="64" r="20"/><circle cx="100" cy="64" r="20"/><circle cx="140" cy="64" r="20"/><circle cx="60" cy="126" r="20"/><circle cx="140" cy="126" r="20"/></g><circle class="t-on-a" cx="100" cy="126" r="20"/></svg>
-      <div class="card-text">
-        <p class="tag">Experiments</p>
-        <h2>Seven Rabbit Holes</h2>
-        <p>Seven attempts at a rule for where primes fall, each tested on numbers it had never seen.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="bases/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><g style="stroke:var(--edge);stroke-width:5;stroke-linecap:round"><line x1="52" y1="52" x2="52" y2="92"/><line x1="70" y1="52" x2="70" y2="92"/><line x1="88" y1="52" x2="88" y2="92"/><line x1="106" y1="52" x2="106" y2="92"/><line x1="124" y1="52" x2="124" y2="92"/><line x1="142" y1="52" x2="142" y2="92"/><line x1="160" y1="52" x2="160" y2="92"/></g><rect class="t-on-a" x="46" y="116" width="30" height="30" rx="4"/><rect class="t-on-a" x="85" y="116" width="30" height="30" rx="4"/><rect class="t-on-a" x="124" y="116" width="30" height="30" rx="4"/></svg>
-      <div class="card-text">
-        <p class="tag">Bases</p>
-        <h2>Bases 0, 1, 2 and 8</h2>
-        <p>Tally marks read in another base turn into the families, and base 8 shows each family's fingerprint.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="proofs/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><rect x="46" y="34" width="108" height="132" rx="10" style="fill:none;stroke:var(--edge);stroke-width:2.5"/><line x1="64" y1="64" x2="136" y2="64" style="stroke:var(--edge);stroke-width:3"/><line x1="64" y1="86" x2="136" y2="86" style="stroke:var(--edge);stroke-width:3"/><line x1="64" y1="108" x2="120" y2="108" style="stroke:var(--edge);stroke-width:3"/><rect class="t-on-a" x="118" y="124" width="24" height="24" rx="3"/></svg>
-      <div class="card-text">
-        <p class="tag">Proofs</p>
-        <h2>The Proofs</h2>
-        <p>Written out and dated: why the 97s and 67s hold their patterns for ever, and why the 0101 echo never stops.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="families/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-off" cx="37" cy="37" r="6.5"/><circle class="t-on-a" cx="55" cy="37" r="6.5"/><circle class="t-off" cx="73" cy="37" r="6.5"/><circle class="t-on-a" cx="91" cy="37" r="6.5"/><circle class="t-off" cx="109" cy="37" r="6.5"/><circle class="t-on-a" cx="127" cy="37" r="6.5"/><circle class="t-off" cx="145" cy="37" r="6.5"/><circle class="t-on-a" cx="163" cy="37" r="6.5"/><circle class="t-on-b" cx="37" cy="55" r="6.5"/><circle class="t-off" cx="55" cy="55" r="6.5"/><circle class="t-on-b" cx="73" cy="55" r="6.5"/><circle class="t-off" cx="91" cy="55" r="6.5"/><circle class="t-on-b" cx="109" cy="55" r="6.5"/><circle class="t-off" cx="127" cy="55" r="6.5"/><circle class="t-on-b" cx="145" cy="55" r="6.5"/><circle class="t-off" cx="163" cy="55" r="6.5"/><circle class="t-on-a" cx="37" cy="73" r="6.5"/><circle class="t-on-a" cx="55" cy="73" r="6.5"/><circle class="t-off" cx="73" cy="73" r="6.5"/><circle class="t-off" cx="91" cy="73" r="6.5"/><circle class="t-off" cx="109" cy="73" r="6.5"/><circle class="t-off" cx="127" cy="73" r="6.5"/><circle class="t-off" cx="145" cy="73" r="6.5"/><circle class="t-on-a" cx="163" cy="73" r="6.5"/><circle class="t-on-b" cx="37" cy="91" r="6.5"/><circle class="t-off" cx="55" cy="91" r="6.5"/><circle class="t-off" cx="73" cy="91" r="6.5"/><circle class="t-off" cx="91" cy="91" r="6.5"/><circle class="t-off" cx="109" cy="91" r="6.5"/><circle class="t-off" cx="127" cy="91" r="6.5"/><circle class="t-on-b" cx="145" cy="91" r="6.5"/><circle class="t-on-b" cx="163" cy="91" r="6.5"/><circle class="t-on-a" cx="37" cy="109" r="6.5"/><circle class="t-off" cx="55" cy="109" r="6.5"/><circle class="t-off" cx="73" cy="109" r="6.5"/><circle class="t-off" cx="91" cy="109" r="6.5"/><circle class="t-off" cx="109" cy="109" r="6.5"/><circle class="t-off" cx="127" cy="109" r="6.5"/><circle class="t-off" cx="145" cy="109" r="6.5"/><circle class="t-on-a" cx="163" cy="109" r="6.5"/><circle class="t-off" cx="37" cy="127" r="6.5"/><circle class="t-on-b" cx="55" cy="127" r="6.5"/><circle class="t-on-b" cx="73" cy="127" r="6.5"/><circle class="t-on-b" cx="91" cy="127" r="6.5"/><circle class="t-on-b" cx="109" cy="127" r="6.5"/><circle class="t-on-b" cx="127" cy="127" r="6.5"/><circle class="t-on-b" cx="145" cy="127" r="6.5"/><circle class="t-off" cx="163" cy="127" r="6.5"/><circle class="t-on-a" cx="37" cy="145" r="6.5"/><circle class="t-on-a" cx="55" cy="145" r="6.5"/><circle class="t-off" cx="73" cy="145" r="6.5"/><circle class="t-off" cx="91" cy="145" r="6.5"/><circle class="t-off" cx="109" cy="145" r="6.5"/><circle class="t-on-a" cx="127" cy="145" r="6.5"/><circle class="t-on-a" cx="145" cy="145" r="6.5"/><circle class="t-on-a" cx="163" cy="145" r="6.5"/><circle class="t-off" cx="37" cy="163" r="6.5"/><circle class="t-off" cx="55" cy="163" r="6.5"/><circle class="t-on-b" cx="73" cy="163" r="6.5"/><circle class="t-on-b" cx="91" cy="163" r="6.5"/><circle class="t-on-b" cx="109" cy="163" r="6.5"/><circle class="t-off" cx="127" cy="163" r="6.5"/><circle class="t-off" cx="145" cy="163" r="6.5"/><circle class="t-off" cx="163" cy="163" r="6.5"/></svg>
-      <div class="card-text">
-        <p class="tag">Binary</p>
-        <h2>All the Families</h2>
-        <p>All eight families side by side, and the eight rules that hold for every one of them.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="primes/">
-      <svg class="thumb" viewBox="0 0 200 200" aria-hidden="true"><circle class="t-off" cx="28" cy="28" r="5.5"/><circle class="t-on-a" cx="44" cy="28" r="5.5"/><circle class="t-on-a" cx="60" cy="28" r="5.5"/><circle class="t-off" cx="76" cy="28" r="5.5"/><circle class="t-on-a" cx="92" cy="28" r="5.5"/><circle class="t-off" cx="108" cy="28" r="5.5"/><circle class="t-on-a" cx="124" cy="28" r="5.5"/><circle class="t-off" cx="140" cy="28" r="5.5"/><circle class="t-off" cx="156" cy="28" r="5.5"/><circle class="t-off" cx="172" cy="28" r="5.5"/><circle class="t-on-a" cx="28" cy="44" r="5.5"/><circle class="t-off" cx="44" cy="44" r="5.5"/><circle class="t-on-a" cx="60" cy="44" r="5.5"/><circle class="t-off" cx="76" cy="44" r="5.5"/><circle class="t-off" cx="92" cy="44" r="5.5"/><circle class="t-off" cx="108" cy="44" r="5.5"/><circle class="t-on-a" cx="124" cy="44" r="5.5"/><circle class="t-off" cx="140" cy="44" r="5.5"/><circle class="t-on-a" cx="156" cy="44" r="5.5"/><circle class="t-off" cx="172" cy="44" r="5.5"/><circle class="t-off" cx="28" cy="60" r="5.5"/><circle class="t-off" cx="44" cy="60" r="5.5"/><circle class="t-on-a" cx="60" cy="60" r="5.5"/><circle class="t-off" cx="76" cy="60" r="5.5"/><circle class="t-off" cx="92" cy="60" r="5.5"/><circle class="t-off" cx="108" cy="60" r="5.5"/><circle class="t-off" cx="124" cy="60" r="5.5"/><circle class="t-off" cx="140" cy="60" r="5.5"/><circle class="t-on-a" cx="156" cy="60" r="5.5"/><circle class="t-off" cx="172" cy="60" r="5.5"/><circle class="t-on-a" cx="28" cy="76" r="5.5"/><circle class="t-off" cx="44" cy="76" r="5.5"/><circle class="t-off" cx="60" cy="76" r="5.5"/><circle class="t-off" cx="76" cy="76" r="5.5"/><circle class="t-off" cx="92" cy="76" r="5.5"/><circle class="t-off" cx="108" cy="76" r="5.5"/><circle class="t-on-a" cx="124" cy="76" r="5.5"/><circle class="t-off" cx="140" cy="76" r="5.5"/><circle class="t-off" cx="156" cy="76" r="5.5"/><circle class="t-off" cx="172" cy="76" r="5.5"/><circle class="t-on-a" cx="28" cy="92" r="5.5"/><circle class="t-off" cx="44" cy="92" r="5.5"/><circle class="t-on-a" cx="60" cy="92" r="5.5"/><circle class="t-off" cx="76" cy="92" r="5.5"/><circle class="t-off" cx="92" cy="92" r="5.5"/><circle class="t-off" cx="108" cy="92" r="5.5"/><circle class="t-on-a" cx="124" cy="92" r="5.5"/><circle class="t-off" cx="140" cy="92" r="5.5"/><circle class="t-off" cx="156" cy="92" r="5.5"/><circle class="t-off" cx="172" cy="92" r="5.5"/><circle class="t-off" cx="28" cy="108" r="5.5"/><circle class="t-off" cx="44" cy="108" r="5.5"/><circle class="t-on-a" cx="60" cy="108" r="5.5"/><circle class="t-off" cx="76" cy="108" r="5.5"/><circle class="t-off" cx="92" cy="108" r="5.5"/><circle class="t-off" cx="108" cy="108" r="5.5"/><circle class="t-off" cx="124" cy="108" r="5.5"/><circle class="t-off" cx="140" cy="108" r="5.5"/><circle class="t-on-a" cx="156" cy="108" r="5.5"/><circle class="t-off" cx="172" cy="108" r="5.5"/><circle class="t-on-a" cx="28" cy="124" r="5.5"/><circle class="t-off" cx="44" cy="124" r="5.5"/><circle class="t-off" cx="60" cy="124" r="5.5"/><circle class="t-off" cx="76" cy="124" r="5.5"/><circle class="t-off" cx="92" cy="124" r="5.5"/><circle class="t-off" cx="108" cy="124" r="5.5"/><circle class="t-on-a" cx="124" cy="124" r="5.5"/><circle class="t-off" cx="140" cy="124" r="5.5"/><circle class="t-off" cx="156" cy="124" r="5.5"/><circle class="t-off" cx="172" cy="124" r="5.5"/><circle class="t-on-a" cx="28" cy="140" r="5.5"/><circle class="t-off" cx="44" cy="140" r="5.5"/><circle class="t-on-a" cx="60" cy="140" r="5.5"/><circle class="t-off" cx="76" cy="140" r="5.5"/><circle class="t-off" cx="92" cy="140" r="5.5"/><circle class="t-off" cx="108" cy="140" r="5.5"/><circle class="t-off" cx="124" cy="140" r="5.5"/><circle class="t-off" cx="140" cy="140" r="5.5"/><circle class="t-on-a" cx="156" cy="140" r="5.5"/><circle class="t-off" cx="172" cy="140" r="5.5"/><circle class="t-off" cx="28" cy="156" r="5.5"/><circle class="t-off" cx="44" cy="156" r="5.5"/><circle class="t-on-a" cx="60" cy="156" r="5.5"/><circle class="t-off" cx="76" cy="156" r="5.5"/><circle class="t-off" cx="92" cy="156" r="5.5"/><circle class="t-off" cx="108" cy="156" r="5.5"/><circle class="t-off" cx="124" cy="156" r="5.5"/><circle class="t-off" cx="140" cy="156" r="5.5"/><circle class="t-on-a" cx="156" cy="156" r="5.5"/><circle class="t-off" cx="172" cy="156" r="5.5"/><circle class="t-off" cx="28" cy="172" r="5.5"/><circle class="t-off" cx="44" cy="172" r="5.5"/><circle class="t-off" cx="60" cy="172" r="5.5"/><circle class="t-off" cx="76" cy="172" r="5.5"/><circle class="t-off" cx="92" cy="172" r="5.5"/><circle class="t-off" cx="108" cy="172" r="5.5"/><circle class="t-on-a" cx="124" cy="172" r="5.5"/><circle class="t-off" cx="140" cy="172" r="5.5"/><circle class="t-off" cx="156" cy="172" r="5.5"/><circle class="t-off" cx="172" cy="172" r="5.5"/></svg>
-      <div class="card-text">
-        <p class="tag">Primes</p>
-        <h2>Primes in the Families</h2>
-        <p>Every prime up to 100,000, which ones sit in the binary families, and a search of 120,001 family numbers for more.</p>
-        <span class="go">Open &rarr;</span>
-      </div>
-    </a>
+    </section>
+    <p class="none" id="none" hidden>No page matches that. Try a shorter word.</p>
   </main>
 </div>
+<script>
+(function(){
+  var q=document.getElementById("q"), found=document.getElementById("found"), none=document.getElementById("none");
+  var cards=[].slice.call(document.querySelectorAll(".card")), cats=[].slice.call(document.querySelectorAll(".cat"));
+  var text=cards.map(function(c){ return (c.textContent+" "+c.getAttribute("href")+" "+(c.getAttribute("data-k")||"")).toLowerCase(); });
+  function run(){
+    var words=q.value.toLowerCase().split(/\s+/).filter(Boolean), n=0;
+    cards.forEach(function(c,i){ var ok=words.every(function(w){ return text[i].indexOf(w)>=0; }); c.hidden=!ok; if(ok) n++; });
+    cats.forEach(function(s){ s.hidden=!s.querySelector(".card:not([hidden])"); });
+    none.hidden=n>0;
+    found.textContent=words.length?n+(n===1?" page matches":" pages match"):"";
+  }
+  q.addEventListener("input",run);
+  document.addEventListener("keydown",function(e){ if(e.key==="/"&&document.activeElement!==q){ e.preventDefault(); q.focus(); } });
+})();
+</script>
 </body>
 </html>

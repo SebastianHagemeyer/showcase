@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 369 With a 1</title>
+<meta name="description" content="Put a 1 in front of the 369 and handle the tens two ways: restart at each ten, or never count a ten. What each version can make, whether 10 survives, and how the primes lean.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 369 With a 1</p>
+  <h1>The 369 <em>with a 1</em></h1>
+  <p class="lede">What if the thing the 369 is missing is 1? Start the places at 1, 3, 6, 9, then deal with the tens. There are two ways to do that: wipe and restart at each ten, or carry on counting and never count a ten. The second can be read two ways once it reaches 40. Here are all of them, next to the plain 369.</p>
+</header>
+
+<section aria-labelledby="h-ways">
+  <h2 id="h-ways">The ways to do it</h2>
+  <div class="chips" id="chips" role="group" aria-label="Version"></div>
+  <p class="verdict" id="rule" aria-live="polite"></p>
+  <p class="klegend"><span><i class="ksq sin"></i>odd place</span><span><i class="ksq cos"></i>even place</span></p>
+  <div class="rungs" id="rungs" aria-hidden="true"></div>
+  <p class="readout" id="made" aria-live="polite"></p>
+  <div class="stats" id="stats"></div>
+  <p class="muted small" id="note"></p>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">All of them side by side</h2>
+  <p>Leans are in percentage points, measured on the primes from 4,097 to 2<sup>24</sup>. Level means under 0.1. The number in brackets is the one prime whose multiples, when skipped, best reproduce the lean. Touch a row to see that version above.</p>
+  <div class="tblwrap"><table class="cmp" id="tbl"></table></div>
+</section>
+
+<section aria-labelledby="h-what">
+  <h2 id="h-what">What the 1 does</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>It brings the 10 back</h3>
+      <p>With a 1 among the places, 1 + 9 = 10 and 1 + 3 + 6 = 10. Every version on this page can make 10, two ways. The plain 369 is the only one here that kills it.</p>
+    </div>
+    <div class="fact">
+      <h3>It nearly fills the number line</h3>
+      <p>The plain 369 only makes multiples of 3. With a 1 in front it also makes everything one more than a multiple of 3. With either method for the tens, the only numbers that can't be made are 2, 5, 8 and 11.</p>
+    </div>
+    <div class="fact">
+      <h3>Method 1 leans in the last digit</h3>
+      <p>Restarting at each ten makes the places end in 3, 5, 8 over and over, a rhythm three places long. 7's echo is three places long too, so the value's last digit leans, and skipping the multiples of 7 predicts it. The old leans by 2 and by 9 go level.</p>
+    </div>
+    <div class="fact">
+      <h3>The two readings of method 2 differ</h3>
+      <p>Stepping past each ten (36, 41, 43, 46) keeps a faint last-digit lean from 7. Never counting a ten (36, 39, 42, 45) gives a run of plain multiples of 3 from 39 to 57, and that run brings back the 369's own lean by 9, from 7 again, at about a third of full strength.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">What each version can make is worked out in your browser. The leans come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/one369.py">tools/one369.py</a>. For how many ways each value can be spelled, see <a href="../spellings/">Spellings</a>. For the plain system, see <a href="../369/">The 369</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

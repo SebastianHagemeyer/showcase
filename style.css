@@ -17,7 +17,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
-h1,h2,p{margin:0}
+h1,h2,h3,p{margin:0}
 .wrap{max-width:1060px;margin:0 auto;padding-block:3rem 4rem;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   display:grid;gap:3rem}
@@ -33,7 +33,7 @@ h1 em{font-style:italic}
 .card:hover{border-color:var(--fg)}
 .card:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .card-text{display:grid;gap:.5rem;min-width:0}
-.card h2{font:500 1.55rem/1.12 var(--display);text-wrap:balance}
+.card h2,.card h3{font:500 1.55rem/1.12 var(--display);text-wrap:balance}
 .card p{color:var(--muted)}
 .card .tag{color:var(--muted)}
 .go{font:500 .9rem var(--mono)}
@@ -48,3 +48,21 @@ h1 em{font-style:italic}
 .thumb .t-on-a{fill:var(--best)} .thumb .t-on-b{fill:var(--good)} .thumb .t-off{fill:none;stroke:var(--edge);stroke-width:2}
 .thumb .t-offr{fill:none;stroke:var(--edge);stroke-width:2}
 @media (max-width:480px){.card{grid-template-columns:minmax(0,1fr)}.thumb{max-width:11rem}}
+
+/* search, category links and category sections */
+[hidden]{display:none!important}
+main{display:grid;gap:3.5rem}
+.finder{display:grid;gap:1rem}
+.search{display:grid;gap:.35rem;font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.search input{font:500 1.1rem var(--body);letter-spacing:0;text-transform:none;width:min(100%,32rem);padding:.7rem 1rem;border:1px solid var(--edge);border-radius:12px;background:var(--panel);color:var(--fg)}
+.search input:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.cats{display:flex;flex-wrap:wrap;gap:.5rem}
+.cats a{font:500 .9rem var(--body);padding:.45rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);text-decoration:none}
+.cats a:hover,.cats a:focus-visible{border-color:var(--fg);outline:none}
+.cats a span{font:400 .78rem var(--mono);color:var(--muted);margin-left:.25rem}
+.found{font:400 .9rem var(--mono);color:var(--muted);min-height:1.4rem}
+.cat{display:grid;gap:1.25rem;scroll-margin-top:1.5rem}
+.cat-head{display:grid;gap:.35rem;padding-bottom:.75rem;border-bottom:1px solid var(--line)}
+.cat-head h2{font:500 clamp(1.7rem,4vw,2.3rem)/1.1 var(--display)}
+.cat-head p{color:var(--muted);max-width:60ch}
+.none{color:var(--muted)}

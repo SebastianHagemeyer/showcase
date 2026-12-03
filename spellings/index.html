@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spellings</title>
+<meta name="description" content="In binary every number has one spelling. In the 369 families most values have several. Pick a family, see how many strings spell each value, where the first repeat happens, and every spelling of any value.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Spellings</p>
+  <h1>Spellings</h1>
+  <p class="lede">In binary every number has exactly one spelling. In the 369 families that stops being true: 9 is one place, and it's also 3 + 6, so two strings are worth the same and their difference is 0. Pick a family and see how many strings spell each value, where the first repeat happens, and every spelling of any value you like.</p>
+</header>
+
+<section aria-labelledby="h-fam">
+  <h2 id="h-fam">Pick a family</h2>
+  <div class="chips" id="chips" role="group" aria-label="Family"></div>
+  <div class="rungs" id="rungs" aria-hidden="true"></div>
+  <div class="stats" id="stats"></div>
+  <p class="verdict" id="first" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-chart">
+  <h2 id="h-chart">Spellings per value</h2>
+  <p>One bar for every value from 1 to 120. No bar means the value can't be made at all. Move along the chart to read it, and touch a bar to open that value below.</p>
+  <div class="chart" id="chart"><svg role="img" aria-label="How many strings spell each value from 1 to 120"></svg></div>
+  <p class="readout" id="cout" aria-live="polite">Move along the chart.</p>
+</section>
+
+<section aria-labelledby="h-open">
+  <h2 id="h-open">Open a value</h2>
+  <div class="ins"><label for="val">Value<input id="val" class="sm" value="30" inputmode="numeric" autocomplete="off"></label></div>
+  <p class="verdict" id="vhead" aria-live="polite"></p>
+  <div class="tblwrap"><table class="cmp" id="vtbl"></table></div>
+  <p class="muted small">Strings are written the usual way, with the smallest place on the right. Written smallest place first, the plain 369's first repeat reads 001 and 110: the same 9, so one minus the other is 0.</p>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">Every family side by side</h2>
+  <p>Touch a row to pick that family.</p>
+  <div class="tblwrap"><table class="cmp" id="all"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Why binary never repeats</h3>
+      <p>Each binary place is worth more than all the smaller places together, so the biggest place in a number can't be made up from the others. One number, one spelling.</p>
+    </div>
+    <div class="fact">
+      <h3>Why the 369 does</h3>
+      <p>Its places grow by adding, not doubling, so they're soon smaller than the places below them put together. 9 equals 3 + 6, and from there every value picks up more and more spellings.</p>
+    </div>
+    <div class="fact">
+      <h3>Bumps and a leading 1</h3>
+      <p>One bump at 13 leaves 9 = 3 + 6 alone and changes the later collisions. A bump every 2 or every 3 changes the small places themselves, so the first repeat moves out to 16 and to 15. Starting with a 1 keeps the repeat at 9 and adds new ones straight away: 1 + 9 and 1 + 3 + 6 are both 10.</p>
+    </div>
+    <div class="fact">
+      <h3>The count is a known one</h3>
+      <p>For the plain 369, the number of spellings of 3n is the number of ways to write n as a sum of different whole numbers. That count has been studied since Euler. The other families give their own versions of it.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. For the plain 369's groups and their primes, see <a href="../gap3/">The Gap of 3</a>. For the families that start with 1, see <a href="../one369/">The 369 With a 1</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

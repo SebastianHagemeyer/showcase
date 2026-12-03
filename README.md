@@ -141,6 +141,16 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the lead of the non-square remainders over the square ones, prime by prime up to 10
   million, how often the squares are ahead and how often the lead changes hands, final
   counts by remainder, and all nineteen races side by side. Data from `tools/race.py`.
+- **Spellings** (`spellings/`): how many binary strings give each value in every 369
+  family (plain, one bump, a bump every 2, 3 or 4, a 1 in front, the three "with a 1"
+  methods) next to ordinary binary. Spellings per value to 120, the first repeat
+  (9 = 3 + 6 for most), every spelling of any value, and a side by side table. In the
+  browser.
+- **The 369 With a 1** (`one369/`): places that start 1, 3, 6, 9, with the tens handled
+  by restarting at each ten (13, 15, 18, 23, 25, 28) or never counting a ten (13, 15,
+  18, 22, 24, 27), the second read two ways after 36. What each can make (10 comes
+  back; only 2, 5, 8, 11 are missing) and how the primes to 2^24 lean by 2, 9 and the
+  last digit, from `tools/one369.py`.
 - **The 369** (`369/`), in full "369 kill the 10": the place system 3, 6, 9, 12 with an
   optional bump (+1 on a place) once or every 2 to 8 places. For each: whether 10 can be
   made, how the primes to 2^24 lean by odd/even and by 3 and which single prime drives it
