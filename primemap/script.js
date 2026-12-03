@@ -17,21 +17,29 @@ const FAMS=[
   {name:"1 2 3 5 8",label:"Fibonacci numbers",place:k=>FIB[k]},
   {name:"1 4 9 16",label:"squares",place:k=>(k+1)*(k+1)}
 ];
-// the 1 at the end: drop the 1's bit and put it last, then read the string with the family's places
-function step(x,place){let s=0,k=0,first=x%2;x=Math.floor(x/2);while(x>0){if(x%2)s+=place(k);x=Math.floor(x/2);k++;}return s+(first?place(k):0);}
+// Three ways to line a number's bits up with a family's places.
+//   one    the 1 at the end: drop the 1's bit and put it last, then read the string with the places in order
+//   first  the first place at the end: bits the usual way, places worth 6, 9, 12 ... and then 3 under the top bit
+//   usual  neither moved
+function stepOne(x,place){let s=0,k=0,first=x%2;x=Math.floor(x/2);while(x>0){if(x%2)s+=place(k);x=Math.floor(x/2);k++;}return s+(first?place(k):0);}
+function stepFirst(x,place){let s=0,k=0;while(x>1){if(x%2)s+=place(k+1);x=Math.floor(x/2);k++;}return s+(x===1?place(0):0);}
+function stepUsual(x,place){let s=0,k=0;while(x>0){if(x%2)s+=place(k);x=Math.floor(x/2);k++;}return s;}
+const LU={one:{step:stepOne,chip:"the 1 at the end",say:f=>"read with the 1 at the end"},
+          first:{step:stepFirst,chip:"the first place at the end",say:f=>"read with the first place, worth "+f.place(0)+", moved to the end"},
+          usual:{step:stepUsual,chip:"neither moved",say:f=>"read the usual way, nothing moved"}};
 // where a number ends: a key naming the loop, smallest member first
-function ender(place){
+function ender(step){
   const home=new Map();
   return function(n){
     const path=[];let x=n,key=null;
-    while(!home.has(x)&&path.indexOf(x)<0){path.push(x);x=step(x,place);}
+    while(!home.has(x)&&path.indexOf(x)<0){path.push(x);x=step(x);}
     if(home.has(x))key=home.get(x);
     else{const loop=path.slice(path.indexOf(x)),i=loop.indexOf(Math.min.apply(null,loop));key=loop.slice(i).concat(loop.slice(0,i)).join(" → ");loop.forEach(y=>home.set(y,key));}
     path.forEach(y=>{if(!home.has(y))home.set(y,key);});
     return key;
   };
 }
-FAMS.forEach(f=>{f.end=ender(f.place);});
+FAMS.forEach(f=>{f.ends={};Object.keys(LU).forEach(k=>{f.ends[k]=ender(x=>LU[k].step(x,f.place));});});
 const nameOf=key=>key.indexOf("→")<0?"ends at "+key:"loop "+key;
 const short=key=>key.indexOf("→")<0?key:"loop "+key.split(" → ")[0];
 function css(){const c=getComputedStyle(document.documentElement),g=k=>c.getPropertyValue(k).trim();
@@ -44,7 +52,7 @@ for(let i=2;i<=TOP;i++)if(!SPF[i]){for(let j=i;j<=TOP;j+=i)if(!SPF[j])SPF[j]=i;}
 const isPrime=n=>n>1&&SPF[n]===n;
 
 /* ---------- state ---------- */
-const S={fam:1,key:null,width:256,step:2,show:"both",zoom:1,ox:0,oy:0};
+const S={fam:1,lu:"one",key:null,width:256,step:2,show:"both",zoom:1,ox:0,oy:0};
 const ZOOMS=[1,2,4,8,16,32,64];
 const STEPS=[
   ["as counted","counted along the rows in order"],
@@ -58,17 +66,25 @@ let G=null,off=null;
 // splits into a part that depends only on the column and a part that depends only on the row.
 function build(){
   const f=FAMS[S.fam],w=S.width,R=w,lg=Math.round(Math.log2(w));
-  const A=new Array(w),B=new Array(R);
-  for(let c=0;c<w;c++){let s=0;for(let k=0;k<lg;k++)if(c>>k&1)s+=f.place(k);A[c]=s;}
-  for(let r=1;r<R;r++){let s=0,len=0;for(let j=0;(r>>j)>0;j++){if(r>>j&1)s+=f.place(lg+j);len=j+1;}B[r]=s+f.place(lg+len);}
+  const A=new Array(w),B=new Array(R),rd=x=>LU[S.lu].step(x,f.place),P=f.place;
+  // the number is 2(W r + c) + 1: its 1's bit is set, the column fills the next lg bits and the row fills the rest
+  for(let c=0;c<w;c++){let s=S.lu==="usual"?P(0):S.lu==="first"?P(1):0;const sh=S.lu==="usual"?1:S.lu==="first"?2:0;for(let k=0;k<lg;k++)if(c>>k&1)s+=P(k+sh);A[c]=s;}
+  for(let r=1;r<R;r++){
+    let s=0,len=0;for(let j=0;(r>>j)>0;j++)len=j+1;
+    for(let j=0;j<len;j++)if(r>>j&1){
+      if(S.lu==="one")s+=P(lg+j);else if(S.lu==="usual")s+=P(lg+1+j);else if(j<len-1)s+=P(lg+2+j);
+    }
+    B[r]=s+(S.lu==="one"?P(lg+len):S.lu==="first"?P(0):0);
+  }
   B[0]=-1;                                        // the first row is short numbers; its reading is worked out directly
-  const reading=(r,c)=>r===0?step(2*c+1,f.place):A[c]+B[r];
-  for(let t=0;t<300;t++){const r=1+(t*37)%(R-1),c=(t*101)%w;if(reading(r,c)!==step(2*(w*r+c)+1,f.place))console.error("primemap: reading split is wrong at",r,c);}
+  const reading=(r,c)=>r===0?rd(2*c+1):A[c]+B[r];
+  for(let t=0;t<300;t++){const r=1+(t*37)%(R-1),c=(t*101)%w;if(reading(r,c)!==rd(2*(w*r+c)+1))console.error("primemap: reading split is wrong at",r,c);}
+  const end=f.ends[S.lu];
   const cols=[...Array(w).keys()],rowsI=[...Array(R).keys()];
   const keyOf=new Map(),count=new Map(),read=new Int32Array(w*R),ends=new Array(w*R),tally=new Map();
   for(let r=0;r<R;r++)for(let c=0;c<w;c++){
     const v=reading(r,c),i=r*w+c;read[i]=v;
-    let k=keyOf.get(v);if(k===undefined){k=f.end(v);keyOf.set(v,k);}
+    let k=keyOf.get(v);if(k===undefined){k=end(v);keyOf.set(v,k);}
     ends[i]=k;count.set(k,(count.get(k)||0)+1);
     const n=2*i+1;let t=tally.get(v);if(!t){t={v:v,n:0,p:0,key:k};tally.set(v,t);}t.n++;if(isPrime(n))t.p++;
   }
@@ -124,7 +140,7 @@ function describe(){
   const f=FAMS[S.fam],N=G.w*G.R;let pr=0,on=0,both=0;
   for(let i=0;i<N;i++){const p=isPrime(2*i+1),o=G.ends[i]===S.key;if(p)pr++;if(o)on++;if(p&&o)both++;}
   const pct=(a,b)=>b?(a/b*100).toFixed(1)+"%":"none";
-  $("what").textContent=f.name+" ("+f.label+"), "+nameOf(S.key)+". The first "+fmt(N)+" odd numbers, "+G.w+" to a row, "+STEPS[S.step][1]+". "+
+  $("what").textContent=f.name+" ("+f.label+"), "+LU[S.lu].say(f)+", "+nameOf(S.key)+". The first "+fmt(N)+" odd numbers, "+G.w+" to a row, "+STEPS[S.step][1]+". "+
     fmt(pr)+" of them are prime, "+pct(pr,N)+". "+fmt(on)+" end here, and "+pct(both,on)+" of those are prime, against "+pct(pr-both,N-on)+" of the rest."+(S.zoom>1&&S.step<3?" Zoomed in "+S.zoom+" times.":"");
   $("say1").textContent="For the map as it is set now: "+pct(both,on)+" of the "+fmt(on)+" numbers that end here are prime, and "+pct(pr-both,N-on)+" of the "+fmt(N-on)+
     " that don't. Try other families and endings. The two shares stay close, and the orange is spread through the green bands and the gaps between them alike.";
@@ -137,7 +153,7 @@ function endChips(){
 function refresh(rebuild){
   if(rebuild){build();endChips();}
   render();
-  press("fam",S.fam);press("end",S.key);press("step",S.step);press("show",S.show);press("width",S.width);press("zoom",S.zoom);
+  press("fam",S.fam);press("lu",S.lu);press("end",S.key);press("step",S.step);press("show",S.show);press("width",S.width);press("zoom",S.zoom);
   $("zoom").parentElement.style.visibility=S.step===3?"hidden":"";
   paint();describe();$("spot").textContent="";
 }
@@ -145,6 +161,7 @@ function refresh(rebuild){
 /* ---------- controls ---------- */
 function chips(id,list,label,on){list.forEach(v=>{const b=h("button",null,label(v),$(id));b.type="button";b.dataset.v=String(v);b.addEventListener("click",()=>on(v));});}
 chips("fam",FAMS.map((f,i)=>i),i=>FAMS[i].name,i=>{S.fam=i;S.key=null;refresh(true);});
+chips("lu",Object.keys(LU),k=>LU[k].chip,k=>{S.lu=k;S.key=null;refresh(true);});
 chips("step",[0,1,2,3],i=>(i+1)+". "+STEPS[i][0],i=>{S.step=i;refresh(false);});
 chips("show",["both","primes","ending","inside"],v=>({both:"ending and primes",primes:"primes only",ending:"ending only",inside:"only what ends here"})[v],v=>{S.show=v;refresh(false);});
 chips("width",[64,128,256,512],v=>String(v),v=>{S.width=v;S.zoom=1;S.ox=S.oy=0;refresh(true);});

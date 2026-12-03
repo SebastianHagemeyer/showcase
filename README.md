@@ -203,7 +203,8 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   adds plus what the row adds, so sorting both and then stacking by reading turns the picture
   into one bar per reading. Drawn in the browser.
 - **Where the Primes Fall** (`primemap/`): the gallery's aligned pictures with every prime marked
-  in orange. Odd numbers, a power of two to a row, for any family and ending; the same four
+  in orange. Odd numbers, a power of two to a row, for any family and ending, read three ways
+  (the 1 at the end, the first place at the end as on `threeend/`, or nothing moved); the same four
   line-up steps (as counted, columns sorted, rows sorted, stacked by reading); a zoom that goes
   down to the numbers themselves, with each one's factors, reading and ending on hover. The
   share of primes inside and outside the chosen ending is counted live. A picture, not a test.
