@@ -318,6 +318,9 @@ E = [
     ("916d416", "none", "A cleaner channel with the 1 at the end",
      "Up to 24 bits it looked as if 7 explained the whole lean once the 1 was moved. Run to 28 bits, the two alignments leave the same sliver. It was noise.",
      "oneend", False),
+    ("1ae9596", "found", "The 3 at the end: 13 reads as 21",
+     "Move the 3 instead of the 1: places worth 6, 9, 12 and the 3 last, binary the usual way. 13 reads as 21, 21 reads as itself, and every number ends at 9, 21, 63 or the loop 30, 39. Moving both the 1 and the 3 is the usual reading again.",
+     "threeend", False),
 ]
 
 KINDS = [
