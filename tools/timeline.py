@@ -304,7 +304,7 @@ E = [
      "Read a prime with places 2, 4, 8 and the 1 at the end. 65% are still prime at 12 bits and 18% at 13, and a forecast from small primes alone matches every length counted.",
      "rotate", False),
     ("98b7a3a", "found", "The 1 at the end: 67 reads as 42",
-     "Line a number up with places 2, 4, 8 and the 1's place last, then read it in the 369. 67 becomes 42, 33 stays 33, and every number to a million ends at 30, 33, 63 or the loop 27, 39, 42.",
+     "Line a number up with places 2, 4, 8 and the 1's place last, then read it in the 369. 67 becomes 42, 33 stays 33, and every number to a million ends at 30, 33, 63 or the signal loop: 27, 39, 42.",
      "oneend", False),
     ("98b7a3a", "found", "The primes with the 1 at the end",
      "7 is still the channel. Pooled, the lean halves because the remainder the primes avoid moves with the length, and what's left after 7 is inside chance. Length by length that part is mixed.",

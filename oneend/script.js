@@ -42,7 +42,7 @@ function run(){
   for(let i=0;i<60;i++){x=translate(x,KEY);if(seen.indexOf(x)>=0)break;seen.push(x);if(x===0)break;}
   const at=seen.indexOf(x);
   seen.forEach((y,i)=>{if(i)h("i",null,"→",ch);h("b",at>=0&&i>=at?"loop":null,fmt(y),ch);});
-  if(at>=0){h("i",null,"→",ch);h("i",null,seen.length-at===1?fmt(x)+" again: it reads as itself":"back to "+fmt(x),ch);}
+  if(at>=0){h("i",null,"→",ch);h("i",null,seen.length-at===1?fmt(x)+" again: it reads as itself":"back to "+fmt(x)+(KEY==="plain"&&[27,39,42].indexOf(x)>=0?": the signal loop":""),ch);}
 }
 [13,21,30,33,42,63,67,97,127].forEach(v=>{const b=h("button",null,String(v),$("quick"));b.type="button";b.addEventListener("click",()=>{$("num").value=v;run();});});
 Object.keys(FAM).forEach(k=>{const b=h("button",null,FAM[k].name,$("fams"));b.type="button";b.dataset.k=k;b.addEventListener("click",()=>{KEY=k;run();});});
@@ -51,9 +51,9 @@ $("num").addEventListener("input",run);run();
 /* ---------- where every number ends up ---------- */
 (function(){
   const total=D.ends.reduce((a,e)=>a+e.count,0);
-  const txt=D.ends.map(e=>(e.loop.length>1?"the loop "+e.loop.join(", "):e.loop[0])+" ("+(e.count/total*100<0.1?fmt(e.count)+" numbers":(e.count/total*100).toFixed(0)+"%")+")");
+  const txt=D.ends.map(e=>(e.loop.length>1?"the signal loop "+e.loop.join(", "):e.loop[0])+" ("+(e.count/total*100<0.1?fmt(e.count)+" numbers":(e.count/total*100).toFixed(0)+"%")+")");
   $("ends").textContent="Translate the answer again, and again. Every number up to "+fmt(D.limit)+" ends at one of these: "+txt.join(", ")+
-    ". 67 goes to 42 and joins the loop. Type any number above to follow its chain.";
+    ". 67 goes to 42 and joins the signal loop. Type any number above to follow its chain.";
 })();
 
 /* ---------- the primes ---------- */
