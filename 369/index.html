@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 369</title>
+<meta name="description" content="369 kill the 10: a number system with places worth 3, 6, 9, 12. Add a bump at any spacing, see whether 10 can still be made, how the primes lean, and the system's own trigonometry: a sine for every odd place and a cosine for every even one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 369</p>
+  <h1>The 369 <em>kill the 10</em></h1>
+  <p class="lede">A number system with no ten in it. A string of 0s and 1s is read with places worth 3, 6, 9, 12 and so on, so every value is a multiple of 3 and 10 can never be made. Add a bump, a place worth one more than it should be, and the system gets an echo of its own. It also has its own trigonometry: a sine for every odd place and a cosine for every even one.</p>
+</header>
+
+<section aria-labelledby="h-build">
+  <h2 id="h-build">Build a 369</h2>
+  <p>Choose where the bumps go. A bump adds 1 to a place, the way 13 stands in for 12.</p>
+  <div class="chips" id="schips" role="group" aria-label="Bump spacing"></div>
+  <p class="klegend"><span><i class="ksq sin"></i>odd place</span><span><i class="ksq cos"></i>even place</span><span><i class="ksq bmp"></i>bumped</span></p>
+  <div class="rungs" id="rungs" aria-hidden="true"></div>
+  <p class="verdict" id="ten" aria-live="polite"></p>
+  <div class="stats" id="sstats"></div>
+  <p class="muted small" id="snote"></p>
+</section>
+
+<section aria-labelledby="h-trig">
+  <h2 id="h-trig">Its own trigonometry</h2>
+  <p>Put the places on a prime's dial (see <a href="../angles/">Primes as Angles</a>). Each place sits at some fraction of a turn. An even place gives the cosine of half its angle, an odd place gives the sine, and the lean among that prime's multiples is all of them multiplied together. A bump swaps one cosine for a sine, and sine and cosine are a quarter turn apart: that's the right angle.</p>
+  <div class="chips" id="qchips" role="group" aria-label="Dial"></div>
+  <div class="ins"><label for="len">Length in bits<input id="len" type="range" min="6" max="48" value="24"></label><span class="mono" id="lenlab"></span></div>
+  <p class="klegend"><span><i class="ksq sin"></i>sine (odd place)</span><span><i class="ksq cos"></i>cosine (even place)</span><span><i class="ksq m7"></i>running product</span></p>
+  <div class="chart" id="trig"><svg role="img" aria-label="The sine or cosine factor of each place, and the running product"></svg></div>
+  <p class="readout" id="trigout" aria-live="polite">Move along the chart.</p>
+  <p class="big" id="trigres" aria-live="polite"></p>
+  <p class="muted small">The bars are the factors for the strongest wave on this dial. The share underneath uses every wave and their directions, and it's exact: it matches a direct count of the multiples.</p>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">Every spacing, measured on the primes</h2>
+  <p>All 1,077,307 primes from 4,097 to 2<sup>24</sup>, read in each system. The lean is how far their shares sit from a fair baseline, in percentage points. The driver is the one prime whose multiples, when skipped, best reproduce the lean. Touch a row to build that system above.</p>
+  <div class="tblwrap"><table class="cmp" id="alltbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Every 4 is the turning point</h3>
+      <p>A bump every 4 places cancels the odd and even lean from 5 almost completely, because 5's echo is 4 places long and the bumps land on the same step every time. A lean by 3 takes its place, driven by 17, whose echo is 8 places long.</p>
+    </div>
+    <div class="fact">
+      <h3>Every 2 wakes up 3</h3>
+      <p>With a bump every 2 places, every place is odd, so the value is odd exactly when the number has an odd count of 1s. That lean comes from 3, and it's a known result: Newman showed in 1969 that multiples of 3 prefer an even count of 1s.</p>
+    </div>
+    <div class="fact">
+      <h3>Every 5 and every 7 do nothing</h3>
+      <p>The system's pattern has to fit a small prime's echo for a lean to show. With 5 or 7 places between bumps, nothing small fits, and the primes come out level.</p>
+    </div>
+    <div class="fact">
+      <h3>All of it fades</h3>
+      <p>These are leans of small numbers. They swing as the length changes and shrink each time the echo goes round. Slide the length above to watch one fade.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ten">
+  <h2 id="h-ten">Which ones kill the 10</h2>
+  <p>With no bumps, every value is a multiple of 3, so 10 is impossible. A bump lets other numbers in, and some spacings let 10 back.</p>
+  <div class="tblwrap"><table class="cmp" id="tentbl"></table></div>
+</section>
+
+<footer>
+  <p class="muted small">The trigonometry and the table of what can be made are worked out in your browser. The prime leans come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/the369.py">tools/the369.py</a>. For where the system came from, see <a href="../deathzero/">The Death of Zero</a> and <a href="../gap3/">The Gap of 3</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

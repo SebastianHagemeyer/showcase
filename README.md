@@ -141,6 +141,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the lead of the non-square remainders over the square ones, prime by prime up to 10
   million, how often the squares are ahead and how often the lead changes hands, final
   counts by remainder, and all nineteen races side by side. Data from `tools/race.py`.
+- **The 369** (`369/`), in full "369 kill the 10": the place system 3, 6, 9, 12 with an
+  optional bump (+1 on a place) once or every 2 to 8 places. For each: whether 10 can be
+  made, how the primes to 2^24 lean by odd/even and by 3 and which single prime drives it
+  (`tools/the369.py`), and the system's own trigonometry: on a prime's dial an even place
+  gives a cosine and an odd place a sine of half its angle, and their product is the lean
+  (exact, in the browser). Every 4 cancels the lean from 5 and wakes 17; every 2 is
+  Newman's 1969 result for 3.
 - **Primes as Angles** (`angles/`): a prime q as a dial with q spokes. Each binary place
   turns the dial by 360 x 2^k / q degrees, so a number's remainder is where the turns of
   its 1s end, and a multiple of q ends back at the top. Walk any number round any dial,
