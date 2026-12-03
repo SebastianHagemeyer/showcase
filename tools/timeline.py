@@ -330,6 +330,12 @@ E = [
     ("a2a9830", "found", "An echo is one note",
      "Split a family's digit counts into tones, the way a spectrum splits a sound. Past the last digit 10,740 of 16,383 families sound only the even-against-odd tone, a fifth as loud each place, and the 390 no-echo families are silent. The echo page's rules again, in the language of sound.",
      "tones", True),
+    ("38d1c37", "proved", "What comes before what: 5/7 and 2/7",
+     "In the 369, one odd number to the next never leaves the same remainder by 9. It goes round 0, 6, 3 with chance 5/7 and 0, 3, 6 with chance 2/7, and the change is 6 less 3 for every pair of 1s the number ends in. Neighbouring primes follow the same fractions for their gap.",
+     "deathzero", False),
+    ("38d1c37", "found", "The 7 lean, one length at a time",
+     "Counted exactly to 48 bits: the multiples of 7 start all on remainder 0 and swap places every 3 bits on the way to a third each, and the primes sit on the skip-the-7s forecast at every length.",
+     "deathzero", False),
 ]
 
 KINDS = [

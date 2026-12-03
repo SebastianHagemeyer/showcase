@@ -918,6 +918,24 @@
    "page": "tones",
    "commit": "a2a9830",
    "known": true
+  },
+  {
+   "t": "2026-12-04T00:36",
+   "kind": "proved",
+   "title": "What comes before what: 5/7 and 2/7",
+   "note": "In the 369, one odd number to the next never leaves the same remainder by 9. It goes round 0, 6, 3 with chance 5/7 and 0, 3, 6 with chance 2/7, and the change is 6 less 3 for every pair of 1s the number ends in. Neighbouring primes follow the same fractions for their gap.",
+   "page": "deathzero",
+   "commit": "38d1c37",
+   "known": false
+  },
+  {
+   "t": "2026-12-04T00:36",
+   "kind": "found",
+   "title": "The 7 lean, one length at a time",
+   "note": "Counted exactly to 48 bits: the multiples of 7 start all on remainder 0 and swap places every 3 bits on the way to a third each, and the primes sit on the skip-the-7s forecast at every length.",
+   "page": "deathzero",
+   "commit": "38d1c37",
+   "known": false
   }
  ]
 }
