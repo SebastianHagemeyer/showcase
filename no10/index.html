@@ -133,6 +133,48 @@
   </div>
 </section>
 
+<section aria-labelledby="h-quilt">
+  <h2 id="h-quilt">A note: rediscovering Pascal's triangle, in binary</h2>
+  <p>This fell out of subtracting the pictures above. Read a number in the plain 369 with nothing moved, read it again with the 1 at the end, and take one from the other. What is left is a count of the number's 0s, and counting 0s is Pascal's triangle.</p>
+  <div class="viewer">
+    <div class="ins"><label for="qnum">Number<input id="qnum" value="67" inputmode="numeric" autocomplete="off"></label></div>
+    <p class="sumline" id="qsum"></p>
+    <div class="viewwrap pm"><canvas id="quilt" aria-label="Every odd number below 32,768, brighter the more 0s it has in binary"></canvas></div>
+    <p class="muted small">The quilt. Every odd number from 1 to 32,767, 128 to a row. The brighter the square, the more 0s the number has in binary, so the further apart its two readings are. Move over it to read off a number.</p>
+    <p class="readout" id="qspot" aria-live="polite"></p>
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Bits long</span><div class="chips" id="qbits" role="group" aria-label="How many bits long"></div></div></div>
+    <p class="sumline" id="qrow"></p>
+    <p class="muted small" id="qrowsay"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The two readings differ by 3 for every 0</h3>
+      <p>Take an odd number. Moving its 1 to the end slides every other 1 down one place, and each of those loses 3. The moved 1 goes from the first place, worth 3, to the last. Add that up and the reading with nothing moved is smaller by exactly 3 for each 0 in the number. For an even number there is no 1 to move, and it comes out the other way: bigger by 3 for each 1.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Any equal steps will do</h3>
+      <p>Nothing in that used the 3 except as the step between places. With places 7, 14, 21 the readings differ by 7 for every 0, and with places 1, 2, 3, 4 by 1. With the skip from this page the difference is one more: 1 less 3 for every 0.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The counts are a row of Pascal's triangle</h3>
+      <p>An odd number L bits long has a 1 at each end and L less 2 places between that are free to be 0 or 1. The number of ways to put k 0s in them is an entry of Pascal's triangle, in row L less 2. So among the odd numbers 9 bits long, the ones with 0, 1, 2 and so on 0s number 1, 7, 21, 35, 35, 21, 7, 1.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why it looks like a quilt</h3>
+      <p>Take any block of columns whose width is a power of 2, in any row but the first. Its right half is its left half with a 1 in place of one 0, so every square is one step dimmer. That is true at every size, which is what makes the same patch show up small, medium and large.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>This is long known</h3>
+      <p>Counting the strings of 0s and 1s with a given number of 0s is the oldest reading of Pascal's triangle there is. What is recorded here is only the way in: it turned up as the gap between two ways of lining a number up with the 369.</p>
+    </div>
+  </div>
+</section>
+
 <footer>
   <p class="muted small">Everything on this page is worked out in your browser. The counts under "What turned up" come from <code>tools/no10.py</code>. The plain translation, slowly, is on <a href="../into369/">From Ten to the 369</a>. Reading every 0 as a 1 is a different rule, on <a href="../deathzero/">The Death of Zero</a>. The pictures of where numbers end are on <a href="../primemap/">Where the Primes Fall</a>. None of this has been reviewed by a mathematician.</p>
 </footer>

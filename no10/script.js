@@ -183,4 +183,44 @@ $("num").addEventListener("input",steps);
 $("map").addEventListener("mousemove",spot);$("map").addEventListener("touchstart",spot,{passive:true});
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",ends);
 draw();
+
+/* ---------- a note: the quilt, and Pascal's triangle ---------- */
+const P3=k=>3*(k+1);
+const zerosOf=n=>{let z=0;while(n>0){if(n%2===0)z++;n=Math.floor(n/2);}return z;};
+function qsum(){
+  const v=Math.floor(Number(String($("qnum").value).replace(/[^\d]/g,""))),host=$("qsum");host.textContent="";
+  if(!(v>=1&&v<=1e12)){host.textContent="Type a whole number from 1 up to a trillion.";return;}
+  const u=next(v,P3,"usual","usual"),e=next(v,P3,"usual","one"),z=zerosOf(v),ones=v.toString(2).length-z;
+  host.append(fmt(v)+" is "+v.toString(2)+". Nothing moved it reads as "+fmt(u)+", with the 1 at the end as "+fmt(e)+". ");
+  if(v%2){host.append(fmt(e)+" − "+fmt(u)+" = "+fmt(e-u)+" = 3 × ");h("b",null,String(z),host);host.append(z===1?", and it has 1 zero.":", and it has "+z+" zeros.");}
+  else{host.append(fmt(u)+" − "+fmt(e)+" = "+fmt(u-e)+" = 3 × ");h("b",null,String(ones),host);host.append(". It is even, so this counts its 1s: it has "+ones+".");}
+}
+function quilt(){
+  const cv=$("quilt"),COLS=128,ROWS=128,C=4,col=css(),a=hex(col.bg),b=hex(col.lit);
+  cv.width=COLS*C;cv.height=ROWS*C;const g=cv.getContext("2d");g.fillStyle=col.bg;g.fillRect(0,0,cv.width,cv.height);
+  const shade=[];for(let z=0;z<=13;z++){const t=z/13;shade.push("rgb("+a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(",")+")");}
+  for(let i=0;i<COLS*ROWS;i++){g.fillStyle=shade[zerosOf(2*i+1)];g.fillRect((i%COLS)*C,Math.floor(i/COLS)*C,C,C);}
+}
+const hex=v=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(v)||[0,"80","80","80"];return [parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)];};
+function qspot(ev){
+  const cv=$("quilt"),r=cv.getBoundingClientRect(),p=ev.touches?ev.touches[0]:ev;
+  const c=Math.floor((p.clientX-r.left)/r.width*128),row=Math.floor((p.clientY-r.top)/r.height*128);
+  if(c<0||c>127||row<0||row>127)return;
+  const n=2*(row*128+c)+1,z=zerosOf(n),u=next(n,P3,"usual","usual"),e=next(n,P3,"usual","one");
+  $("qspot").textContent=fmt(n)+" is "+n.toString(2)+", with "+z+(z===1?" zero":" zeros")+". It reads as "+fmt(u)+" and "+fmt(e)+", which are "+fmt(e-u)+" apart.";
+}
+let QB=9;
+function qrow(){
+  document.querySelectorAll("#qbits button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.k)===QB)));
+  const count=new Array(QB-1).fill(0);
+  for(let n=Math.pow(2,QB-1)+1;n<Math.pow(2,QB);n+=2)count[zerosOf(n)]++;
+  $("qrow").textContent=count.map(fmt).join("   ");
+  $("qrowsay").textContent="The "+fmt(Math.pow(2,QB-2))+" odd numbers "+QB+" bits long, counted by how many 0s they have: none, one, two and so on up to "+(QB-2)+". Counted here one number at a time, and it is row "+(QB-2)+" of Pascal's triangle.";
+}
+for(let L=4;L<=16;L++){const b=h("button",null,String(L),$("qbits"));b.type="button";b.dataset.k=L;b.addEventListener("click",()=>{QB=L;qrow();});}
+$("qnum").addEventListener("input",qsum);
+$("quilt").addEventListener("mousemove",qspot);$("quilt").addEventListener("touchstart",qspot,{passive:true});
+matchMedia("(prefers-color-scheme: light)").addEventListener("change",quilt);
+$("qspot").textContent="Move over the quilt.";
+qsum();quilt();qrow();
 })();

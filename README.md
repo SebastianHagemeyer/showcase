@@ -237,7 +237,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the names change: it is the plain 369 again. Out of the adding only, the plain 369's endings
   change completely, four become nine with the 1 at the end, and five of the nine are the
   endings of 3 6 9 13. The rule depends on the order of adding. No ending separates primes of
-  either kind from look-alikes (`tools/no10.py`).
+  either kind from look-alikes (`tools/no10.py`). A note at the end, rediscovering Pascal's
+  triangle in binary: nothing moved and the 1 at the end differ by 3 for every 0 in an odd
+  number, so the gap, drawn, is a quilt whose counts are a row of Pascal's triangle.
 - **The 1 at the End** (`oneend/`): line a number up with places 2, 4, 8 ... and the 1's place
   last (13 is 0 1 1 1 instead of 1 0 1 1), then read that string in the 369 families. 67 reads
   as 42, 33 reads as 33, and repeating the translation sends every number to 30, 33, 63 or the

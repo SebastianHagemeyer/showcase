@@ -132,3 +132,14 @@ ex = [(x, read(x, PLACES["plain"], "usual", "usual")) for x in range(1, 40, 2) i
 print("odd numbers below 40 the rule leaves alone (nothing moved):", ex)
 for x in (67, 8, 9, 46):
     print(x, {lu: {add: (name(r) if add == "strict" else r) for add in ("usual", "cross", "strict") for r in [read(x, PLACES["plain"], lu, add)]} for lu in ("usual", "one", "first")})
+
+# ---- a note on the page: the two line-ups differ by 3 for every 0, and the counts are Pascal's triangle
+from math import comb
+plain = PLACES["plain"]; zeros = lambda x: x.bit_length() - bin(x).count("1")
+assert all(read(x, plain, "one", "usual") - read(x, plain, "usual", "usual") == 3 * zeros(x) for x in range(1, 1 << 18, 2))
+assert all(read(x, plain, "usual", "usual") - read(x, plain, "one", "usual") == 3 * bin(x).count("1") for x in range(2, 1 << 18, 2))
+for L in range(2, 19):
+    c = Counter(zeros(x) for x in range((1 << (L - 1)) + 1, 1 << L, 2))
+    assert all(c[k] == comb(L - 2, k) for k in range(L - 1))
+print("\nodd numbers: the 1 at the end reads 3 higher for every 0 (checked below 262,144); even numbers: 3 lower for every 1")
+print("odd numbers L bits long with k zeros number C(L-2, k), checked for L from 2 to 18")
