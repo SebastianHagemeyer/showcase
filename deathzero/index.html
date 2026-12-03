@@ -155,6 +155,28 @@
   <p>Every prime from 8,192 to 2<sup>26</sup> (about 67 million), nearly 4 million of them. The bars show how far the primes sit above or below an even share in each remainder. The dots are the prediction: the same shares for odd numbers that just skip the multiples of that one Mersenne number. Each chart has its own scale, since the leans shrink fast.</p>
   <p class="klegend"><span><i class="ksq pr"></i>primes</span><span><i class="kdot" style="--c:var(--fg)"></i>odd numbers skipping its multiples</span></p>
   <div class="minis" id="mers"></div>
+  <h3>Why the dots miss a little</h3>
+  <p>The dots skip one number. Primes skip every number, and three things move the bars away from the dots. Pick a number to see each bar on its own.</p>
+  <div class="chips" id="gapchips" role="group" aria-label="Mersenne number for the miss table"></div>
+  <div class="tblwrap"><table class="cmp" id="gaptbl"></table></div>
+  <p class="muted small" id="gapsum" aria-live="polite"></p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Partners</h3>
+      <p>In base 8, 7 is the top digit, and 777 is 511 = 7 &times; 73. So 73 is 111 in base 8, and its multiples lean by 9 as well. Primes skip those too. For 31 the partners are 11 and 151, from 1023 = 3 &times; 11 &times; 31 and 32,767 = 7 &times; 31 &times; 151. 127 has no partner big enough to see.</p>
+    </div>
+    <div class="fact">
+      <h3>Thinning</h3>
+      <p>Primes are more common among short numbers, and short numbers lean more (next table). The last column counts each number n as 1 &divide; ln n, the usual estimate of how common primes are near n.</p>
+    </div>
+    <div class="fact">
+      <h3>Noise</h3>
+      <p>With about 4 million primes, every bar wobbles by about 0.02 points whatever the number. What's left after partners and thinning is that size, so nothing here is unexplained. It's also why 2047 shows nothing: its predicted lean is half the wobble.</p>
+    </div>
+  </div>
+  <h3>The lean fades as numbers get longer</h3>
+  <p>The lean of odd numbers that skip the multiples, counted up to each length. The first 2<sup>p</sup> multiples land on 0 exactly. After that, borrowing scrambles the bits a little more with every place, so the 2.62 above belongs to numbers up to 2<sup>26</sup>, not to 7 itself.</p>
+  <div class="tblwrap"><table class="cmp" id="fadetbl"></table></div>
   <div class="facts">
     <div class="fact">
       <h3>Why the size shrinks</h3>
@@ -186,6 +208,7 @@
 </footer>
 </div>
 <script src="mersenne.js"></script>
+<script src="gap.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

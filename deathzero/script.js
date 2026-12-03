@@ -236,6 +236,32 @@ byW[Wa[2]]++; nP++;
   });
 })();
 
+// ---------- 6b. why the Mersenne dots miss, and the fade ----------
+(function(){
+  const G=window.MERSGAP; if(!G) return;
+  const sg=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(3);
+  let cur=G.rows[0];
+  const chips=$("gapchips"), tb=$("gaptbl"), sum=$("gapsum");
+  function draw(){
+    const r=cur, also=r.partners.length?" and "+r.partners.join(", "):"";
+    tb.innerHTML="<thead><tr><th>Remainder by "+(3*r.p)+"</th><th>Primes</th><th>Skip "+r.M+" only (the dots)</th><th>Skip "+r.M+also+", thinned</th></tr></thead>";
+    const body=document.createElement("tbody");
+    r.primes.forEach((v,i)=>{ const tr=document.createElement("tr");
+      tr.innerHTML="<th>"+(3*i)+"</th><td class='mono'>"+sg(v)+"</td><td class='mono'>"+sg(r.skip1[i])+"</td><td class='mono'>"+sg(r.skip2[i])+"</td>"; body.append(tr); });
+    tb.append(body);
+    sum.textContent="Points above or below an even share. Typical miss per bar: "+r.miss1.toFixed(3)+" for the dots, "+r.miss2.toFixed(3)+" for the last column. Wobble from counting "+fmt(G.primes)+" primes: "+r.noise.toFixed(3)+".";
+  }
+  G.rows.forEach(r=>{ const b=document.createElement("button"); b.type="button"; b.textContent=String(r.M); b.setAttribute("aria-pressed",r===cur);
+    b.addEventListener("click",()=>{ cur=r; chips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); draw(); }); chips.append(b); });
+  draw();
+  const ft=$("fadetbl");
+  ft.innerHTML="<thead><tr><th>Odd numbers below</th>"+G.rows.map(r=>"<th>Skipping "+r.M+"</th>").join("")+"</tr></thead>";
+  const fb=document.createElement("tbody");
+  for(let b=8;b<G.fade_from+G.rows[0].fade.length;b+=3){ const tr=document.createElement("tr");
+    tr.innerHTML="<th>2<sup>"+b+"</sup></th>"+G.rows.map(r=>"<td class='mono'>"+r.fade[b-G.fade_from].toFixed(r.p>5?3:2)+"</td>").join(""); fb.append(tr); }
+  ft.append(fb);
+})();
+
 // ---------- binary next to 3, 6, 9, 12 ----------
 (function(){
   const tb=$("vstbl"); tb.innerHTML="<thead><tr><th>Number</th><th>Binary</th><th>Worth in binary</th><th>Worth with 3, 6, 9, 12</th><th>Other strings worth the same</th></tr></thead>";
