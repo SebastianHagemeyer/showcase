@@ -32,6 +32,7 @@
     <li><a href="#p7">The Thue-Morse family ends in six digits twice as often as the other four</a><span class="when">4 Dec 2026</span></li>
     <li><a href="#p8">Two blocks in Thue-Morse order: what decides the last digit</a><span class="when">4 Dec 2026</span></li>
     <li><a href="#p9">Two blocks in Fibonacci order: the last digit settles, unless both are multiples of 5</a><span class="when">4 Dec 2026</span></li>
+    <li><a href="#p10">A rule that holds for 288 quadrillion numbers, and then fails</a><span class="when">4 Dec 2026</span></li>
   </ul>
   <p class="muted small">A caution that belongs at the top. These are my own write-ups. Every step has been checked against exact computer counts, listed under each proof. They have not been read by a mathematician, and results this elementary may well be known already. If you find a hole, it's a real one and I'd want to know.</p>
   <div class="facts">
@@ -243,6 +244,27 @@
     <h3>Checked by computer, and what isn't proved</h3>
     <p>The description in step 2 was checked for the first 100,000 blocks. Six pairs of blocks were run for half a million rows or more, and every digit's share came within 0.00002 of the predicted one. Two pairs that are both multiples of 5, which the claim leaves out, were 0.14 and 0.15 away, so the condition is needed.</p>
     <p>This is only about the last digit, and only about the long run: I haven't proved how fast it settles. In the counts the gap falls roughly in step with one over the number of rows. The proof leans on two standard results that I quote and don't prove here.</p>
+  </div>
+</section>
+
+<section class="pf" id="p10">
+  <h2>A rule that holds for 288 quadrillion numbers, and then fails</h2>
+  <p class="stamp"><span><b>Written</b> 4 December 2026</span></p>
+  <p class="claim">Read binary with places worth 1, 2, 1, 2 and so on, with the 1 at the end, and keep reading the answer. Every number ends at 1 or at 3. If the number with its 1 moved to the end is a multiple of 3, the number ends at 3. That is true for every number below <span class="mx">2<sup>58</sup> &minus; 1</span>, which is 288,230,376,151,711,743. It is false for that number, which ends at 1.</p>
+  <ol class="steps">
+    <li><b>Every chain ends at 1 or 3.</b> A number L bits long reads as at most the first L places added up, which is <span class="mx">3L &divide; 2</span> rounded down. From 4 bits on that is less than the number itself, so the chain keeps falling until it is below 8. Then by hand: 1 stays, 2 goes to 1, 3 stays, 4 goes to 2, 5 goes to 3, 6 goes to 3 and 7 goes to 4.</li>
+    <li><b>The reading leaves the same as the moved number.</b> Binary's own places, 1, 2, 4, 8 and so on, leave 1, 2, 1, 2 and so on when divided by 3. So a string read with places 1, 2, 1, 2 leaves the same, on division by 3, as the string read as an ordinary number. The string being read here is the number with its 1 moved to the end.</li>
+    <li><b>So the first reading is a multiple of 3.</b> By step 2, when the moved number is a multiple of 3, so is the reading.</li>
+    <li><b>Below <span class="mx">2<sup>58</sup> &minus; 1</span> the first reading is at most 86.</b> A number of 57 bits or fewer reads as at most 85. A 58-bit number reads as 87 only when every bit is a 1, and that number is <span class="mx">2<sup>58</sup> &minus; 1</span> itself. Any other 58-bit number reads as 86 at most.</li>
+    <li><b>Every multiple of 3 up to 84 ends at 3.</b> There are 28 of them and each was followed. By steps 3 and 4 the first reading is one of them, so the number ends at 3.</li>
+    <li><b>The first exception.</b> <span class="mx">2<sup>58</sup> &minus; 1</span> is 58 ones. Moving its 1 to the end changes nothing. It is a multiple of 3, because 4 leaves 1 on division by 3 and so does every power of 4. It reads as 87, which is 29 &times; 3. Now 87 is 1010111, and with its 1 moved to the end it is 1101011, which reads as 1 + 2 + 2 + 2 + 1 = 8. And 8 reads as 1. So it ends at 1.</li>
+  </ol>
+  <p class="qed">That completes it.</p>
+  <div class="check">
+    <h3>Checked by computer, and what isn't proved</h3>
+    <p>Every number below a million or so (1,048,576) was followed: 349,534 of them have a moved number that is a multiple of 3, and all 349,534 end at 3. So did 200,000 random numbers of up to 58 bits. The chain 288,230,376,151,711,743 to 87 to 8 to 1 was worked by machine as well as by hand.</p>
+    <p>Why it fails in the end: being a multiple of 3 is not handed down the chain. An odd multiple of 3 with an odd number of bits reads as something that leaves 2. For every multiple of 3 up to 84 the chain reaches 3 anyway. 87 is the first where it doesn't, and no number below <span class="mx">2<sup>58</sup> &minus; 1</span> can read as 87.</p>
+    <p>This says nothing about the numbers whose moved number is not a multiple of 3. Those end at 1 or at 3 in a mix, counted on <a href="../kaleidoscope/">Kaleidoscopes</a>.</p>
   </div>
 </section>
 

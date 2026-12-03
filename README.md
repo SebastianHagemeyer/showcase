@@ -225,7 +225,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   sorted picture is slanted stripes, flipped copies always join, repeating places make chunky
   blocks, and with nothing moved and a width whose bit count is a multiple of the repeat the
   picture is exactly its own mirror image. Places 1 2, 1 2 4 and 1 2 4 8 on repeat are the
-  digital root in base 4, 8 and 16, so their endings are the remainders by 3, 7 and 15.
+  digital root in base 4, 8 and 16, so their endings are the remainders by 3, 7 and 15. Places
+  1 2 read with the 1 at the end: a number whose moved form is a multiple of 3 ends at 3, for
+  every number below 2^58 - 1 and not for that one (`proofs/` #p10, `tools/onetwo_rule.py`).
   Drawn in the browser.
 - **The 1 at the End** (`oneend/`): line a number up with places 2, 4, 8 ... and the 1's place
   last (13 is 0 1 1 1 instead of 1 0 1 1), then read that string in the 369 families. 67 reads
