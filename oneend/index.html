@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 1 at the End</title>
+<meta name="description" content="Line a number up with places worth 2, 4, 8 and put the 1's place last, then read that string in the 369. 67 becomes 42, 33 stays 33, and every number ends at 30, 33, 63 or the loop 27, 39, 42.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 1 at the End</p>
+  <h1>The 1 <em>at the end</em></h1>
+  <p class="lede">Binary starts at 1: its places are worth 1, 2, 4, 8. Start at 2 instead, and put the 1's place last. The number doesn't change, but its string of 1s and 0s does: 13 is 1 0 1 1 the usual way and 0 1 1 1 this way. Then read that new string in the 369.</p>
+  <p class="hero369"><span>67 &rarr; 42</span><span>33 &rarr; 33</span><small>what 67 and 33 read as in the 369 with the 1 at the end</small></p>
+</header>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Translate a number</h2>
+  <div class="ins"><label for="num">Number<input id="num" value="67" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+  <p class="tilehead">The usual way: places 1, 2, 4, 8</p>
+  <div class="tiles" id="usual" aria-hidden="true"></div>
+  <p class="tilehead">The 1 at the end: places 2, 4, 8 ... 1</p>
+  <div class="tiles" id="moved" aria-hidden="true"></div>
+  <p class="tilehead">The same string, read in <span id="famname"></span></p>
+  <div class="chips" id="fams" role="group" aria-label="Family"></div>
+  <div class="tiles" id="fam" aria-hidden="true"></div>
+  <p class="readout" id="out" aria-live="polite"></p>
+  <div class="stats" id="stats"></div>
+  <p class="tilehead">Keep translating the answer</p>
+  <div class="chain" id="chain" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-fun">
+  <h2 id="h-fun">67 is 42</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>67 reads as 42</h3>
+      <p>67 the usual way is 1 1 0 0 0 0 1. With the 1 at the end it's 1 0 0 0 0 1 1, and in the 369 that's 3 + 18 + 21 = 42. And 42 is 101010 in binary, the signal this whole site started from. The usual alignment gives 30 instead.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>33 reads as 33</h3>
+      <p>33 is 1 0 0 0 0 1. With the 1 at the end it's 0 0 0 0 1 1: the fifth and sixth places, worth 15 and 18. So 33 translates to itself. Only two other numbers do that, 30 and 63.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Every number ends in one of four places</h3>
+      <p id="ends"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why it has to settle</h3>
+      <p>A number 8 bits long is at least 128, but in the 369 its string can't read higher than 108. So every big number drops, and keeps dropping until it's small. Down there the only places to stop are the three numbers that read as themselves and one loop of three.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">The primes, read this way</h2>
+  <p>Every prime from 4,097 to 2<sup>24</sup>, lined up both ways and read in three families. Leans are in percentage points. Level means under 0.1. The number in brackets is the one prime whose multiples, when skipped, best reproduce the lean.</p>
+  <div class="tblwrap"><table class="cmp" id="tbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>7 is still the channel</h3>
+      <p>Moving the 1 doesn't change which prime drives the lean. In the plain 369 and in 3 6 9 13 it's 7 for the lean by 9, and in 1 3 6 9 13 it's 7 for the last digit, the same as the usual alignment.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>The lean looks half the size, and isn't</h3>
+      <p id="half"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>7 accounts for all of it</h3>
+      <p id="left"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">not settled</p>
+      <h3>Length by length it's mixed</h3>
+      <p id="mixed"></p>
+    </div>
+  </div>
+  <h3 class="deeph">Length by length, the plain 369 by 9</h3>
+  <p class="muted small">"Left over" is the biggest gap between the primes' shares and the shares of odd numbers with the multiples of 7 taken out. "Chance leaves" is the same gap for random stand-ins drawn from those numbers, on average.</p>
+  <div class="tblwrap"><table class="cmp" id="len"></table></div>
+</section>
+
+<footer>
+  <p class="muted small">The translator runs in your browser. The prime leans and the count of where numbers end up come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/oneend.py">tools/oneend.py</a>. For the families, see <a href="../369/">The 369</a> and <a href="../one369/">The 369 With a 1</a>. An earlier reading of this idea, where the top 1 moves instead and the number itself changes, is on <a href="../rotate/">Moving the 1</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

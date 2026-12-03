@@ -1,0 +1,85 @@
+// The 1 at the End: places worth 2, 4, 8 ... then 1. The number is unchanged, its string is new,
+// and that string is read in the 369 families.
+(function(){
+"use strict";
+const D=window.ONEEND,$=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US");
+function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
+const M1=[1,3,6,9];for(let d=10;M1.length<64;d+=10)M1.push(d+3,d+5,d+8);
+const FAM={
+  plain:{name:"3 6 9 12",label:"the plain 369",place:k=>3*(k+1)},
+  bump:{name:"3 6 9 13",label:"one bump, at 13",place:k=>3*(k+1)+(k===3?1:0)},
+  m1:{name:"1 3 6 9 13",label:"a 1 in front",place:k=>M1[k]}
+};
+let KEY="plain";
+// bits smallest place first; the realigned string drops the 1's bit and puts it last
+const bitsOf=n=>{const b=[];while(n>0){b.push(n%2);n=Math.floor(n/2);}return b;};
+const realign=b=>b.slice(1).concat(b[0]);
+const readIn=(str,key)=>str.reduce((a,b,k)=>a+(b?FAM[key].place(k):0),0);
+const translate=(n,key)=>readIn(realign(bitsOf(n)),key);
+
+function tiles(host,str,vals,movedAt){
+  host.textContent="";
+  str.forEach((b,k)=>{const t=h("div","tile"+(b?" lit":" off")+(k===movedAt?" moved":""),null,host);h("span","sg","",t);h("div","dg",String(b),t);h("span","pv",fmt(vals[k]),t);});
+}
+function run(){
+  const n=Math.floor(Number(String($("num").value).replace(/[^\d]/g,"")));
+  document.querySelectorAll("#fams button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===KEY));
+  $("famname").textContent=FAM[KEY].name+", "+FAM[KEY].label;
+  if(!n||n<2||n>1e12){["usual","moved","fam","stats","chain"].forEach(id=>$(id).textContent="");$("out").textContent="Type a whole number from 2 up to a trillion.";return;}
+  const b=bitsOf(n),L=b.length,s=realign(b);
+  tiles($("usual"),b,b.map((_,k)=>Math.pow(2,k)),0);
+  tiles($("moved"),s,s.map((_,k)=>k===L-1?1:Math.pow(2,k+1)),L-1);
+  const pv=s.map((_,k)=>FAM[KEY].place(k));
+  tiles($("fam"),s,pv,L-1);
+  const parts=pv.filter((_,k)=>s[k]),v=readIn(s,KEY);
+  $("out").textContent=fmt(n)+" the usual way is "+b.join(" ")+". With the 1 at the end it's "+s.join(" ")+", which still makes "+fmt(n)+
+    ". Read in "+FAM[KEY].name+" that string is "+(parts.length?parts.join(" + "):"0")+" = "+fmt(v)+".";
+  const st=$("stats");st.textContent="";
+  Object.keys(FAM).forEach(k=>{const d=h("div","stat",null,st);h("b",null,fmt(readIn(s,k)),d);h("span",null,"in "+FAM[k].name+" with the 1 at the end (the usual way gives "+fmt(readIn(b,k))+")",d);});
+  // keep translating until a number comes round again
+  const ch=$("chain");ch.textContent="";const seen=[n];let x=n;
+  for(let i=0;i<60;i++){x=translate(x,KEY);if(seen.indexOf(x)>=0)break;seen.push(x);if(x===0)break;}
+  const at=seen.indexOf(x);
+  seen.forEach((y,i)=>{if(i)h("i",null,"→",ch);h("b",at>=0&&i>=at?"loop":null,fmt(y),ch);});
+  if(at>=0){h("i",null,"→",ch);h("i",null,seen.length-at===1?fmt(x)+" again: it reads as itself":"back to "+fmt(x),ch);}
+}
+[13,21,30,33,42,63,67,97,127].forEach(v=>{const b=h("button",null,String(v),$("quick"));b.type="button";b.addEventListener("click",()=>{$("num").value=v;run();});});
+Object.keys(FAM).forEach(k=>{const b=h("button",null,FAM[k].name,$("fams"));b.type="button";b.dataset.k=k;b.addEventListener("click",()=>{KEY=k;run();});});
+$("num").addEventListener("input",run);run();
+
+/* ---------- where every number ends up ---------- */
+(function(){
+  const total=D.ends.reduce((a,e)=>a+e.count,0);
+  const txt=D.ends.map(e=>(e.loop.length>1?"the loop "+e.loop.join(", "):e.loop[0])+" ("+(e.count/total*100<0.1?fmt(e.count)+" numbers":(e.count/total*100).toFixed(0)+"%")+")");
+  $("ends").textContent="Translate the answer again, and again. Every number up to "+fmt(D.limit)+" ends at one of these: "+txt.join(", ")+
+    ". 67 goes to 42 and joins the loop. Type any number above to follow its chain.";
+})();
+
+/* ---------- the primes ---------- */
+(function(){
+  const lean=x=>x.lean<0.1?"level":x.lean.toFixed(2)+(x.driver?" ("+x.driver+")":"");
+  const tb=$("tbl");
+  tb.innerHTML="<thead><tr><th>Family</th><th>Lean</th><th>Usual alignment</th><th>1 at the end</th></tr></thead>";
+  const body=h("tbody",null,null,tb),names={"2":"odd and even","9":"by 9","10":"last digit"};
+  D.rows.forEach(r=>{["2","9","10"].forEach((m,i)=>{
+    const tr=h("tr",null,null,body);h("th",null,i?"":FAM[r.key].name,tr);h("td",null,names[m],tr);
+    h("td","mono",lean(r.usual[m]),tr);h("td","mono",lean(r.end[m]),tr);});});
+  const p=D.rows.find(r=>r.key==="plain"),top=D.lengths[D.lengths.length-1],all=D.pooled;
+  $("half").textContent="Pooled over every length, the plain 369's lean by 9 is "+p.end["9"].lean.toFixed(2)+" with the 1 at the end, against "+p.usual["9"].lean.toFixed(2)+
+    " the usual way. But at "+top.label+" bits alone it's "+top.end.lean.toFixed(2)+" against "+top.usual.lean.toFixed(2)+
+    ". The remainder the primes avoid moves round as the number gets a bit longer, so the lengths partly cancel when they're added together.";
+  $("left").textContent="Take away what skipping the multiples of 7 predicts and see what's left. The usual way leaves "+all.usual.left.toFixed(2)+
+    ", more than chance leaves (about "+all.chance.toFixed(2)+", at most "+all.chance_max.toFixed(2)+"). With the 1 at the end "+all.end.left.toFixed(2)+" is left, which is inside chance.";
+  const better=D.lengths.filter(l=>l.end.left<l.usual.left).map(l=>l.label),worse=D.lengths.filter(l=>l.end.left>l.usual.left).map(l=>l.label);
+  $("mixed").textContent="Taken one length at a time, the leftover is smaller with the 1 at the end at "+better.join(", ")+" bits and bigger at "+worse.join(", ")+
+    " bits. So the clean pooled result may be the lengths cancelling, not a better fit. It needs longer numbers to settle.";
+  const lt=$("len");
+  lt.innerHTML="<thead><tr><th>Bits</th><th>Primes</th><th>Usual: lean</th><th>Usual: left over</th><th>1 at the end: lean</th><th>1 at the end: left over</th><th>Chance leaves</th></tr></thead>";
+  const lb=h("tbody",null,null,lt);
+  D.lengths.concat([all]).forEach(l=>{const tr=h("tr",l.label==="all"?"cur":null,null,lb);
+    h("th",null,l.label==="all"?"all":l.label,tr);h("td","mono",fmt(l.primes),tr);
+    h("td","mono",l.usual.lean.toFixed(2),tr);h("td","mono",l.usual.left.toFixed(2),tr);
+    h("td","mono",l.end.lean.toFixed(2),tr);h("td","mono",l.end.left.toFixed(2),tr);h("td","mono",l.chance.toFixed(2),tr);});
+})();
+})();
