@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gallery of Endings</title>
+<meta name="description" content="Maps of where numbers end when they are translated over and over with the 1 at the end. One picture for every ending in every family, with a viewer to zoom in and change the width of the rows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Gallery of Endings</p>
+  <h1>The gallery <em>of endings</em></h1>
+  <p class="lede">Put a number's 1 at the end, read it in a family, and keep translating the answer. It always ends somewhere. Lay the numbers out in rows and light up the ones that share an ending, and each ending draws its own picture. Here they all are, with a viewer to zoom in.</p>
+</header>
+
+<section aria-labelledby="h-view">
+  <h2 id="h-view">The viewer</h2>
+  <p class="readout" id="what" aria-live="polite"></p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Zoom</span><div class="chips" id="zoom" role="group" aria-label="Zoom"></div></div>
+      <div class="ctlgroup"><span class="lab">Row width</span><div class="chips" id="width" role="group" aria-label="Numbers in a row"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">How many</span><div class="chips" id="count" role="group" aria-label="How many numbers"></div></div>
+      <div class="ctlgroup"><span class="lab">Feed in</span><div class="chips" id="feed" role="group" aria-label="Which numbers"></div></div>
+    </div>
+    <div class="viewwrap"><canvas id="view" aria-label="Map of the chosen ending"></canvas></div>
+    <p class="muted small" id="under">Drag to move around. Double click, or double tap, to zoom in on a spot. Move over the map to read off a number.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>Where the patterns come from</h3>
+      <p>Where a number ends depends on its 1s and 0s, and binary repeats every 2, 4, 8, 16 numbers. A row of 100 doesn't line up with that, so the repeats drift sideways from one row to the next, and seen small they can look like curves and rings. Set the row width to 64, 128 or 256 and the rows do line up: the same picture turns into slanted bands and small tiles that repeat.</p>
+    </div>
+    <div class="fact">
+      <h3>What they are and aren't</h3>
+      <p>The pictures are real: every lit square is a number that truly ends there. But the shapes belong to binary and to the width you chose, not to anything about primes. Each family's endings are listed on <a href="../oneend/">The 1 at the End</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-wall">
+  <h2 id="h-wall">Every ending, family by family</h2>
+  <p>Each small picture is the numbers 1 to 10,000, a hundred to a row. Touch one to open it in the viewer.</p>
+  <div id="wall"></div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The families and their endings are explained on <a href="../oneend/">The 1 at the End</a>, and the two proofs about the plain 369 are on <a href="../proofs/">the proofs page</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
