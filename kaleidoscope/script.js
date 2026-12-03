@@ -98,9 +98,9 @@ function refresh(rebuild){
 function press(id,val){document.querySelectorAll("#"+id+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(val)));}
 function famName(){return S.fam.name+(S.fam.block?" on repeat":"");}
 function describe(){
-  const ends=G.keys.map(k=>short(k)+" ("+(G.count.get(k)/G.N*100).toFixed(G.count.get(k)/G.N<0.1?1:0)+"%)");
+  const ends=G.keys.map(k=>{const f=G.count.get(k)/G.N;return short(k)+" ("+(f*63).toFixed(f<0.1?1:0)+" of 63, "+(f*100).toFixed(f<0.1?1:0)+"%)";});
   const mir=G.keys.length<2?"There is only one ending, so the picture is one flat colour unless you shade by the reading.":
-    G.mirror===0?"It is exactly its own mirror image from corner to corner.":"Swapping rows and columns would change "+G.mirror.toFixed(1)+"% of the squares, so it is not quite its own mirror image.";
+    G.mirror===0?"It is exactly its own mirror image from corner to corner.":"Swapping rows and columns would change "+(G.mirror*0.63).toFixed(1)+" of every 63 squares ("+G.mirror.toFixed(1)+"%), so it is not quite its own mirror image.";
   $("what").textContent="Places "+famName()+", read with "+LU[S.lu].chip+". The first "+fmt(G.N)+" odd numbers, "+G.W+" to a row, columns and rows sorted. "+
     (G.keys.length===1?"Every number "+nameOf(G.keys[0])+".":"They end in "+G.keys.length+" places: "+ends.slice(0,8).join(", ")+(ends.length>8?" and more":"")+".")+
     " The columns add "+G.colAmounts+" different amounts and the rows "+G.rowAmounts+". "+mir+

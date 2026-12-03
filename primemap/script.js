@@ -140,7 +140,7 @@ function paint(){
 function describe(){
   const f=FAMS[S.fam],N=G.w*G.R;let pr=0,on=0,both=0;
   for(let i=0;i<N;i++){const p=isPrime(2*i+1),o=G.ends[i]===S.key;if(p)pr++;if(o)on++;if(p&&o)both++;}
-  const pct=(a,b)=>b?(a/b*100).toFixed(1)+"%":"none";
+  const pct=(a,b)=>b?(a/b*63).toFixed(1)+" of 63 ("+(a/b*100).toFixed(1)+"%)":"none";
   $("what").textContent=f.name+" ("+f.label+"), "+LU[S.lu].say(f)+", "+nameOf(S.key)+". The first "+fmt(N)+" odd numbers, "+G.w+" to a row, "+STEPS[S.step][1]+". "+
     fmt(pr)+" of them are prime, "+pct(pr,N)+". "+fmt(on)+" end here, and "+pct(both,on)+" of those are prime, against "+pct(pr-both,N-on)+" of the rest."+(S.zoom>1&&S.step<3?" Zoomed in "+S.zoom+" times.":"");
   $("say1").textContent="For the map as it is set now: "+pct(both,on)+" of the "+fmt(on)+" numbers that end here are prime, and "+pct(pr-both,N-on)+" of the "+fmt(N-on)+
@@ -158,15 +158,15 @@ function profile(){
     if(pr){nth++;const tw=isPrime(n-2)||isPrime(n+2);add(A,i,n);if(tw)A.twin++;seq(P,on);if(on){add(P,i,n);if(tw)P.twin++;if(pos.length<14)pos.push(nth);}}
     else if(SPF[n]>13){looks++;seq(L,on);if(on)add(L,i,n);}
   }
-  const pc=(a,b)=>b?(a/b*100).toFixed(1)+"%":"none",av=(a,b)=>b?(a/b).toFixed(2):"none",row=(name,a,b,c)=>{const tr=h("tr",null,null,tb);h("th",null,name,tr);[a,b,c].forEach(x=>h("td","mono",x,tr));};
+  const pc=(a,b)=>b?(a/b*63).toFixed(1)+" of 63 ("+(a/b*100).toFixed(1)+"%)":"none",p63=(a,b)=>b?(a/b*63).toFixed(1):"none",av=(a,b)=>b?(a/b).toFixed(2):"none",row=(name,a,b,c)=>{const tr=h("tr",null,null,tb);h("th",null,name,tr);[a,b,c].forEach(x=>h("td","mono",x,tr));};
   const hr=h("tr",null,null,h("thead",null,null,t));["","Primes that end here","Look-alikes that end here","All primes on the map"].forEach(x=>h("th",null,x,hr));
   const tb=h("tbody",null,null,t),dash="";
   row("How many",fmt(P.n),fmt(L.n),fmt(A.n));
   row("Share of its kind that ends here",pc(P.n,A.n),pc(L.n,looks),dash);
   row("Average number of 1s",av(P.ones,P.n),av(L.ones,L.n),av(A.ones,A.n));
   row("Average reading",av(P.read,P.n),av(L.read,L.n),av(A.read,A.n));
-  row("Last digit 1, 3, 7, 9",P.last.map(x=>pc(x,P.n)).join(" "),L.last.map(x=>pc(x,L.n)).join(" "),A.last.map(x=>pc(x,A.n)).join(" "));
-  row("Leaves 1 to 6 on dividing by 7",P.by7.slice(1).map(x=>pc(x,P.n)).join(" "),L.by7.slice(1).map(x=>pc(x,L.n)).join(" "),A.by7.slice(1).map(x=>pc(x,A.n)).join(" "));
+  row("Last digit 1, 3, 7, 9, each out of 63",P.last.map(x=>p63(x,P.n)).join("  "),L.last.map(x=>p63(x,L.n)).join("  "),A.last.map(x=>p63(x,A.n)).join("  "));
+  row("Leaves 1 to 6 on dividing by 7, each out of 63",P.by7.slice(1).map(x=>p63(x,P.n)).join("  "),L.by7.slice(1).map(x=>p63(x,L.n)).join("  "),A.by7.slice(1).map(x=>p63(x,A.n)).join("  "));
   row("The next one of its kind also ends here",pc(P.again,P.pairs),pc(L.again,L.pairs),dash);
   row("Longest run in a row",String(P.best),String(L.best),dash);
   row("Twins: the number 2 above or below is prime",pc(P.twin,P.n),dash,pc(A.twin,A.n));

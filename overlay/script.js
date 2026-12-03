@@ -121,7 +121,7 @@ function paint(){
 function describe(){
   const N=G.N;let lit=0,pr=0,both=0;
   for(let i=0;i<N;i++){const p=isPrime(2*i+1);if(G.lit[i])lit++;if(p)pr++;if(p&&G.lit[i])both++;}
-  const pct=(a,b)=>b?(a/b*100).toFixed(1)+"%":"none";
+  const pct=(a,b)=>b?(a/b*63).toFixed(1)+" of 63 ("+(a/b*100).toFixed(1)+"%)":"none";
   const how=S.mode==="A"?"A alone":S.mode==="B"?"B alone":S.mode==="and"?"where A and B are both lit":S.mode==="or"?"where A or B is lit":S.mode==="minus"?"A with B taken away":"where just one of A and B is lit";
   $("what").textContent="Green is "+how+". A: "+sayLayer(S.A)+"."+(S.mode==="A"?"":" B: "+sayLayer(S.B)+".")+" The first "+fmt(N)+" odd numbers, "+G.w+" to a row. "+
     fmt(lit)+" squares are green, "+pct(lit,N)+". "+pct(both,lit)+" of the green squares are prime, against "+pct(pr-both,N-lit)+" of the rest."+
@@ -201,15 +201,15 @@ PRESETS.forEach(p=>{const b=h("button",null,p[0],$("try"));b.type="button";b.add
   const tb=h("tbody",null,null,t);
   [["nothing",1],["3",3],["3 and 5",5],["3, 5 and 7",7],["every prime up to 17",17],["every prime up to 61",61],["every prime up to 727",727]].forEach(q=>{
     let left=0;for(let i=1;i<N;i++){const n=2*i+1;if(SPF[n]>q[1]||SPF[n]===n)left++;}
-    const tr=h("tr",null,null,tb);h("th",null,q[0],tr);h("td","mono",fmt(left),tr);h("td","mono",(pr/left*100).toFixed(1)+"%",tr);
+    const tr=h("tr",null,null,tb);h("th",null,q[0],tr);h("td","mono",fmt(left),tr);h("td","mono",(pr/left*63).toFixed(1)+" of 63 ("+(pr/left*100).toFixed(1)+"%)",tr);
   });
   const D=window.OVERLAY;if(!D)return;
-  const lay=x=>x[0]+" "+(x[0]==="3 6 9 12"&&x[1]===27?"signal loop":"ends at "+x[1]),sg=v=>(v>0?"+":"")+v.toFixed(2);
+  const lay=x=>x[0]+" "+(x[0]==="3 6 9 12"&&x[1]===27?"signal loop":"ends at "+x[1]),sg=v=>(v>0?"+":"")+(v*0.63).toFixed(2)+" of 63 ("+(v>0?"+":"")+v.toFixed(2)+" percentage points)";
   const a=D.slide.rows[0],b=D.subtract.rows[0];
-  $("m1").textContent="I slid each of "+D.layers.length+" endings by every amount from "+((D.slides-1)/2)+" squares one way to "+((D.slides-1)/2)+" the other, on the 22-bit numbers. About "+D.base+"% of those are prime. The best slide was "+
-    lay(a.b)+" moved by "+fmt(a.slide)+": the share of primes inside the green came out "+sg(a.gap)+" points against the rest. On the 23-bit numbers, which the search never saw, the same slide gave "+sg(a.fresh)+".";
+  $("m1").textContent="I slid each of "+D.layers.length+" endings by every amount from "+((D.slides-1)/2)+" squares one way to "+((D.slides-1)/2)+" the other, on the 22-bit numbers. About "+(D.base*0.63).toFixed(1)+" of every 63 of those are prime ("+D.base+"%). The best slide was "+
+    lay(a.b)+" moved by "+fmt(a.slide)+": the share of primes inside the green came out "+sg(a.gap)+" against the rest. On the 23-bit numbers, which the search never saw, the same slide gave "+sg(a.fresh)+".";
   $("m2").textContent="Then every 3 6 9 13 ending with every slid ending taken away: "+fmt(D.subtract.tries)+" tries. The best was "+lay(b.a)+" without "+lay(b.b)+" slid by "+fmt(b.slide)+", at "+sg(b.gap)+
-    " points. On fresh numbers it gave "+sg(b.fresh)+". Of the "+D.subtract.rows.length+" pairings, "+D.subtract.kept+" kept their direction on fresh numbers and stood clear of luck. "+D.subtract.rows.filter(r=>r.gap*r.fresh<0).length+" reversed.";
+    ". On fresh numbers it gave "+sg(b.fresh)+". Of the "+D.subtract.rows.length+" pairings, "+D.subtract.kept+" kept their direction on fresh numbers and stood clear of luck. "+D.subtract.rows.filter(r=>r.gap*r.fresh<0).length+" reversed.";
   const cb=Math.max(D.slide.c_best_score,D.subtract.c_best_score),cl=D.slide.c_fresh_clear+D.subtract.c_fresh_clear,cn=D.slide.rows.length+D.subtract.rows.length;
   $("m3").textContent="With every multiple of 3, 5, 7, 11 and 13 removed first, the best score over all those tries fell from "+Math.max(a.score,b.score).toFixed(1)+" to "+cb.toFixed(1)+
     ". The luckiest of that many tries scores about 5, so a little is left, and 17 and the primes above it are still in play. On fresh numbers "+cl+" of the "+cn+

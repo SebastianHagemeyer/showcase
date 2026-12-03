@@ -43,6 +43,7 @@
     </div>
     <p class="klegend"><span><i class="ksq" style="background:var(--lo)"></i>prime</span><span><i class="ksq" style="background:var(--lg)"></i>ends here, not prime</span><span><i class="ksq" style="background:var(--panel);border:1px solid var(--edge)"></i>neither</span></p>
     <p class="readout" id="what" aria-live="polite"></p>
+    <p class="muted small">Shares are given out of 63, with per cent beside them. 63 is 111111 in binary, it reads as itself in the 369, and it splits evenly into thirds, sevenths and ninths, so an even share by 3, 7 or 9 is a whole number: 21, 9 or 7.</p>
     <div class="viewwrap pm"><canvas id="view" aria-label="Map of the chosen ending with the primes marked"></canvas></div>
     <p class="muted small" id="under">Drag to move around. Double click, or double tap, to zoom in on a spot. Move over the map to read off a number.</p>
     <p class="readout" id="spot" aria-live="polite"></p>
@@ -58,19 +59,19 @@
     <div class="fact">
       <p class="kind">measured</p>
       <h3>Inside an ending, primes look like the look-alikes</h3>
-      <p>On a larger run, 2 million odd numbers in 3 6 9 13, the five endings held 38.6%, 31.1%, 15.2%, 10.1% and 5.1% of the primes, and 38.5%, 31.2%, 15.2%, 10.1% and 5.0% of the look-alikes. The largest difference was 0.2 points, right at the edge of luck. Their last digits and longest runs matched. The primes had very slightly fewer 1s, about 0.02 of a bit, also at the edge of luck.</p>
+      <p>On a larger run, 2 million odd numbers in 3 6 9 13, the five endings held 24.3, 19.6, 9.6, 6.3 and 3.2 of every 63 primes, and 24.2, 19.7, 9.6, 6.4 and 3.2 of every 63 look-alikes. In per cent that is 38.6, 31.1, 15.2, 10.1 and 5.1 against 38.5, 31.2, 15.2, 10.1 and 5.0. The largest difference was 0.1 of 63, right at the edge of luck. Their last digits and longest runs matched. The primes had very slightly fewer 1s, about 0.02 of a bit, also at the edge of luck.</p>
     </div>
     <div class="fact">
       <p class="kind">measured</p>
       <h3>What an ending does know: remainders by 7 and 3</h3>
-      <p>Among primes, each remainder by 7 should turn up 16.7% of the time. Among the primes that end at 33 it is 19.7% for a remainder of 1 and 14.1% for a remainder of 4. The look-alikes that end at 33 show the same 19.7% and 14.0%. So the ending is tied to the remainder by 7, for primes and non-primes alike. That is the small-prime link again.</p>
+      <p>Among primes, each remainder by 7 should turn up 9 times in 63 (16.7%). Among the primes that end at 33 it is 12.4 in 63 (19.7%) for a remainder of 1 and 8.9 in 63 (14.1%) for a remainder of 4. The look-alikes that end at 33 show the same 12.4 and 8.8. So the ending is tied to the remainder by 7, for primes and non-primes alike. That is the small-prime link again.</p>
     </div>
     <div class="fact">
       <h3>Runs happen, for both kinds</h3>
       <p>The next prime ends in the same place a little more or less often than a random deal would give, depending on the ending. Look-alikes do the same, in the same direction. Neighbouring numbers share most of their bits, so their readings are related whether or not they are prime.</p>
     </div>
   </div>
-  <p class="muted small">The table is counted live for the map above, so on 65,536 numbers the small endings wobble by a point or so. The larger run is <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/primemap_profile.py">tools/primemap_profile.py</a>.</p>
+  <p class="muted small">The table is counted live for the map above, so on 65,536 numbers the small endings wobble by about 1 in 63. The larger run is <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/primemap_profile.py">tools/primemap_profile.py</a>.</p>
 </section>
 
 <section aria-labelledby="h-how">
