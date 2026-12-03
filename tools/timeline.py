@@ -312,6 +312,12 @@ E = [
     ("d749a5c", "found", "Settle, loop or run away",
      "The same repeated translation in eight families. 3 6 9 13 has five stopping points and no loop, 1 3 6 9 13 is nearly all loop, and only places that grow faster than doubling, like powers of 3, run away.",
      "oneend", False),
+    ("916d416", "proved", "Three numbers read as themselves: 30, 33 and 63",
+     "In the 369 with the 1 at the end. In binary they are 11110, 100001 and 111111, and every chain ends on one of them or in the signal loop. 3 is the only step above 1 where all three shapes work.",
+     "oneend", False),
+    ("916d416", "none", "A cleaner channel with the 1 at the end",
+     "Up to 24 bits it looked as if 7 explained the whole lean once the 1 was moved. Run to 28 bits, the two alignments leave the same sliver. It was noise.",
+     "oneend", False),
 ]
 
 KINDS = [

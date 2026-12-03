@@ -864,6 +864,24 @@
    "page": "oneend",
    "commit": "d749a5c",
    "known": false
+  },
+  {
+   "t": "2026-12-03T18:58",
+   "kind": "proved",
+   "title": "Three numbers read as themselves: 30, 33 and 63",
+   "note": "In the 369 with the 1 at the end. In binary they are 11110, 100001 and 111111, and every chain ends on one of them or in the signal loop. 3 is the only step above 1 where all three shapes work.",
+   "page": "oneend",
+   "commit": "916d416",
+   "known": false
+  },
+  {
+   "t": "2026-12-03T18:58",
+   "kind": "none",
+   "title": "A cleaner channel with the 1 at the end",
+   "note": "Up to 24 bits it looked as if 7 explained the whole lean once the 1 was moved. Run to 28 bits, the two alignments leave the same sliver. It was noise.",
+   "page": "oneend",
+   "commit": "916d416",
+   "known": false
   }
  ]
 }

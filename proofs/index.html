@@ -139,7 +139,7 @@
 
 <section class="pf" id="p5">
   <h2>In the 369 with the 1 at the end, every number ends at 30, 33, 63 or in the signal loop</h2>
-  <p class="stamp"><span><b>Written</b> 3 December 2026</span><span><b>First posted</b> POSTEDWHEN (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/POSTEDHASH">public record POSTEDHASH</a></span></p>
+  <p class="stamp"><span><b>Written</b> 3 December 2026</span><span><b>First posted</b> 3 Dec 2026, 18:58 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/916d416">public record 916d416</a></span></p>
   <div class="check">
     <h3>The words used</h3>
     <p>Write a number in binary and number its places from the right: place 1 is the 1's place. Now line it up with the 1's place last: the bit from place 2 comes first, then place 3, and so on, and the bit from place 1 goes at the end. Read that string in the 369: the first position is worth 3, the second 6, the third 9, and so on, and the positions holding a 1 are added. For a number L bits long that is 3 &times; (1 &times; bit 2 + 2 &times; bit 3 + ... + (L &minus; 1) &times; bit L + L &times; bit 1). Call the answer the reading. The page for all of this is <a href="../oneend/">The 1 at the End</a>.</p>
@@ -164,7 +164,7 @@
 
 <section class="pf" id="p6">
   <h2>Three shapes read as themselves, each at one length only</h2>
-  <p class="stamp"><span><b>Written</b> 3 December 2026</span><span><b>First posted</b> POSTEDWHEN (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/POSTEDHASH">public record POSTEDHASH</a></span></p>
+  <p class="stamp"><span><b>Written</b> 3 December 2026</span><span><b>First posted</b> 3 Dec 2026, 18:58 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/916d416">public record 916d416</a></span></p>
   <p class="claim">In the 369 with the 1 at the end, a number that is all 1s in binary reads as itself only when it is 63. A number that is all 1s followed by a 0 reads as itself only when it is 30. A number with a 1 at each end and 0s between reads as itself only when it is 33.</p>
   <ol class="steps">
     <li><b>All 1s.</b> The number is <span class="mx">2<sup>L</sup> &minus; 1</span>. Every position of its string holds a 1, whichever way it is lined up, so it reads as <span class="mx">3 &times; L(L + 1) &divide; 2</span>. For L from 1 to 7 the readings are 3, 9, 18, 30, 45, 63, 84 and the numbers are 1, 3, 7, 15, 31, 63, 127. They agree at L = 6 only.</li>
