@@ -348,6 +348,9 @@ E = [
     ("1e34e3d", "found", "Seams and streaks",
      "A 369 picture has seams because its places keep growing. The primes' streaks have none because dividing by 3, 5 or 7 is a reading whose places repeat: 1 2 1 2, 1 2 4 3, 1 2 4. Overlay every such family and take them away and what is left is the primes: the sieve.",
      "overlay", True),
+    ("161cf39", "found", "Kaleidoscopes: what every family's picture shares",
+     "Sorted, every family's picture is slanted stripes, and four copies with every other one flipped always join. Places on repeat give chunky blocks, and read with nothing moved at a matching width the picture is exactly its own mirror image. Places 1 2 4 on repeat turn out to be casting out sevens: the digital root in base 8, which is long known.",
+     "kaleidoscope", False),
 ]
 
 KINDS = [

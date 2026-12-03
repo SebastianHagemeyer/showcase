@@ -972,6 +972,15 @@
    "page": "overlay",
    "commit": "1e34e3d",
    "known": true
+  },
+  {
+   "t": "2026-12-04T02:34",
+   "kind": "found",
+   "title": "Kaleidoscopes: what every family's picture shares",
+   "note": "Sorted, every family's picture is slanted stripes, and four copies with every other one flipped always join. Places on repeat give chunky blocks, and read with nothing moved at a matching width the picture is exactly its own mirror image. Places 1 2 4 on repeat turn out to be casting out sevens: the digital root in base 8, which is long known.",
+   "page": "kaleidoscope",
+   "commit": "161cf39",
+   "known": false
   }
  ]
 }
