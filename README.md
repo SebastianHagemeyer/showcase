@@ -196,7 +196,8 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   The number in every family side by side, the rules that follow (multiples of 3, the place sum
   formula, doubling, why it can't be done digit by digit), every number that shares a reading,
   and a lookup table of a hundred numbers from any start. In the browser.
-- **The Gallery of Endings** (`gallery/`): a picture for every ending in every family (the numbers
+- **The Gallery of Endings** (`gallery/`): a picture for every ending in every family, now with
+  the 1 3 7 family (places worth 1, 3, 7 on repeat) alongside the others (the numbers
   that finish there, lit on a grid), with a viewer to zoom in, change the row width (64, 100,
   128, 200, 256), feed in every number or odd numbers only, and go out to 160,000 numbers.
   "Aligning the loops" straightens the slanted lines in four steps: a reading is what the column

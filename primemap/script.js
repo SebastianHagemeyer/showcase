@@ -10,6 +10,7 @@ const FAMS=[
   {name:"3 6 9 12",label:"the plain 369",place:k=>3*(k+1)},
   {name:"3 6 9 13",label:"one bump, at 13",place:k=>3*(k+1)+(k===3?1:0)},
   {name:"1 3 6 9 13",label:"a 1 in front",place:k=>M1[k]},
+  {name:"1 3 7 1 3 7",label:"1 3 7 on repeat",place:k=>[1,3,7][k%3]},
   {name:"7 14 21",label:"the 7 14 21",place:k=>7*(k+1)},
   {name:"5 10 15",label:"the 5s",place:k=>5*(k+1)},
   {name:"8 16 24",label:"the 8s",place:k=>8*(k+1)},

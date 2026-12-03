@@ -11,6 +11,7 @@ const FAMS=[
   {name:"3 6 9 12",place:k=>3*(k+1)},
   {name:"3 6 9 13",place:k=>3*(k+1)+(k===3?1:0)},
   {name:"1 3 6 9 13",place:k=>M1[k]},
+  {name:"1 3 7 1 3 7",place:k=>[1,3,7][k%3]},
   {name:"7 14 21",place:k=>7*(k+1)},
   {name:"5 10 15",place:k=>5*(k+1)},
   {name:"8 16 24",place:k=>8*(k+1)},
