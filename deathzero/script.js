@@ -236,5 +236,37 @@ byW[Wa[2]]++; nP++;
   });
 })();
 
+// ---------- binary next to 3, 6, 9, 12 ----------
+(function(){
+  const tb=$("vstbl"); tb.innerHTML="<thead><tr><th>Number</th><th>Binary</th><th>Worth in binary</th><th>Worth with 3, 6, 9, 12</th><th>Other strings worth the same</th></tr></thead>";
+  const body=document.createElement("tbody");
+  for(let n=1;n<=16;n++){
+    const w=W(n), others=spellings(w,50).filter(v=>v!==n);
+    const tr=document.createElement("tr"); tr.dataset.n=n; tr.style.cursor="pointer"; tr.tabIndex=0;
+    tr.innerHTML="<th>"+n+"</th><td class='mono'>"+n.toString(2)+"</td><td class='mono'>"+n+"</td><td class='mono'>"+(3*w)+"</td><td class='mono'>"+(others.length?others.map(v=>v.toString(2)+" ("+v+")").join(", "):"<span class='muted'>none</span>")+"</td>";
+    const go=()=>{ $("tnum").value=n; showTri(); $("h-369").scrollIntoView({behavior:"smooth"}); };
+    tr.addEventListener("click",go); tr.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+    body.append(tr);
+  }
+  tb.append(body);
+  const svg=$("vschart").querySelector("svg"), Wd=900,H=280,ml=54,mr=12,mt=14,mb=40, WM=30;
+  svg.setAttribute("viewBox","0 0 "+Wd+" "+H);
+  const maxC=q[WM], y=v=>mt+(H-mt-mb)*(1-v/maxC), bw=(Wd-ml-mr)/WM, ax=el("g",{class:"ax"},svg);
+  const step=[50,100,200,500,1000].find(v=>maxC/v<=6);
+  for(let t=0;t<=maxC;t+=step){ el("line",{class:"gridl",x1:ml,x2:Wd-mr,y1:y(t),y2:y(t)},ax); const tx=el("text",{x:ml-6,y:y(t)+4,"text-anchor":"end"},ax); tx.textContent=fmt(t); }
+  const bars=[];
+  for(let w=1;w<=WM;w++){ const x=ml+(w-1)*bw;
+    bars.push(el("rect",{class:"hb",x:x+bw*.15,y:y(q[w]),width:bw*.7,height:Math.max(1,y(0)-y(q[w])),rx:3},svg));
+    if(w%3===0){ const tx=el("text",{x:x+bw/2,y:H-mb+18,"text-anchor":"middle"},ax); tx.textContent=3*w; } }
+  el("line",{x1:ml,x2:Wd-mr,y1:y(1),y2:y(1),stroke:"var(--lo)","stroke-width":2},svg);
+  const bl=el("text",{class:"bl",x:ml+6,y:y(1)-6},svg); bl.textContent="binary: always 1";
+  const xl=el("text",{x:ml+(Wd-ml-mr)/2,y:H-6,"text-anchor":"middle"},ax); xl.textContent="value";
+  const hit=el("rect",{x:ml,y:mt,width:Wd-ml-mr,height:H-mt-mb,fill:"transparent"},svg); let cur=null;
+  const move=e=>{ const r=svg.getBoundingClientRect(), x=(e.clientX-r.left)*Wd/r.width, w=Math.max(1,Math.min(WM,1+Math.floor((x-ml)/bw)));
+    if(cur) cur.classList.remove("hot"); cur=bars[w-1]; cur.classList.add("hot");
+    $("vsout").textContent="Value "+(3*w)+": "+fmt(q[w])+(q[w]===1?" spelling":" spellings")+" with 3, 6, 9, 12. In binary, every number has 1."; };
+  hit.addEventListener("pointermove",move); hit.addEventListener("pointerdown",move);
+})();
+
 showMul(); showGroup(); showFactor(); showBin(); showTri();
 })();

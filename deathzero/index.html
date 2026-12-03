@@ -69,6 +69,30 @@
   <div class="spell" id="tspell"></div>
 </section>
 
+<section aria-labelledby="h-vs">
+  <h2 id="h-vs">Binary next to 3, 6, 9, 12</h2>
+  <p>The same strings of 0s and 1s, read two ways. In binary the places are worth 1, 2, 4, 8, so every string means a different number and every number has one spelling. With places worth 3, 6, 9, 12, strings start to share a value as soon as the 4's place arrives (100 is worth 9, the same as 11), and the sharing only grows.</p>
+  <div class="tblwrap"><table class="cmp" id="vstbl"></table></div>
+  <h3>Spellings per value</h3>
+  <p>How many strings spell each value with the new places. In binary the answer is always 1. Move along the chart to read it.</p>
+  <div class="chart" id="vschart"><svg role="img" aria-label="Number of binary strings that spell each value with places worth 3, 6, 9, 12, against 1 for binary"></svg></div>
+  <p class="readout" id="vsout" aria-live="polite">Move along the chart.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>Does 10 ever show up?</h3>
+      <p>Never, however far it goes. Every place is a multiple of 3, so every total is a multiple of 3, and 10 isn't one. The system makes every multiple of 3 and nothing else: no 1, 2, 4, 5, 7, 8, 10, 11, ever.</p>
+    </div>
+    <div class="fact">
+      <h3>Where 10 is hiding</h3>
+      <p>Divide every place by 3 and they're just 1, 2, 3, 4, and so on. The first four together make 1 + 2 + 3 + 4 = 10, so the string 1111 is worth 30, which is 3 &times; 10. Its group holds a power of 2 (512), a Fermat prime (257) and 67 itself, from the 67s family.</p>
+    </div>
+    <div class="fact">
+      <h3>Only in the names</h3>
+      <p>Written in base 10, a few values do contain the digits 1 and 0 side by side: 102, 105, 108, 210. That's the naming, not the system. Written as strings of places, nothing in it is ten.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-four">
   <h2 id="h-four">4 is where the repeats start</h2>
   <div class="facts">
