@@ -321,6 +321,9 @@ E = [
     ("1ae9596", "found", "The 3 at the end: 13 reads as 21",
      "Move the 3 instead of the 1: places worth 6, 9, 12 and the 3 last, binary the usual way. 13 reads as 21, 21 reads as itself, and every number ends at 9, 21, 63 or the loop 30, 39. Moving both the 1 and the 3 is the usual reading again.",
      "threeend", False),
+    ("1e2bf8f", "found", "The Fibonacci pattern repeats itself",
+     "Binary read with places worth 1, 2, 3, 5, 8. With the columns and rows sorted the picture is full of twin rows and shifted copies, because Fibonacci numbers add up to each other. The 369 has twins too but makes stripes, since its row amounts step by 3.",
+     "fibpattern", False),
 ]
 
 KINDS = [

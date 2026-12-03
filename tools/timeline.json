@@ -891,6 +891,15 @@
    "page": "threeend",
    "commit": "1ae9596",
    "known": false
+  },
+  {
+   "t": "2026-12-03T22:39",
+   "kind": "found",
+   "title": "The Fibonacci pattern repeats itself",
+   "note": "Binary read with places worth 1, 2, 3, 5, 8. With the columns and rows sorted the picture is full of twin rows and shifted copies, because Fibonacci numbers add up to each other. The 369 has twins too but makes stripes, since its row amounts step by 3.",
+   "page": "fibpattern",
+   "commit": "1e2bf8f",
+   "known": false
   }
  ]
 }
