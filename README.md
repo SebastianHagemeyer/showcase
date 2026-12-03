@@ -219,6 +219,14 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   (the sieve); live columns at widths 105 and 255, the primes' own "sort the columns". Searches
   over 32,776 slides and 163,880 subtractions (`tools/overlay_search.py`): the best gaps are a
   point or two, none keeps its direction on fresh numbers, and most of it goes with the small primes.
+- **Kaleidoscopes** (`kaleidoscope/`): every family's sorted picture, tiled with every other copy
+  flipped, for 19 families (7 with growing places, 12 with places on repeat, plus your own) read
+  three ways, coloured by ending or by reading, with a wall of them. What holds for all: the
+  sorted picture is slanted stripes, flipped copies always join, repeating places make chunky
+  blocks, and with nothing moved and a width whose bit count is a multiple of the repeat the
+  picture is exactly its own mirror image. Places 1 2, 1 2 4 and 1 2 4 8 on repeat are the
+  digital root in base 4, 8 and 16, so their endings are the remainders by 3, 7 and 15.
+  Drawn in the browser.
 - **The 1 at the End** (`oneend/`): line a number up with places 2, 4, 8 ... and the 1's place
   last (13 is 0 1 1 1 instead of 1 0 1 1), then read that string in the 369 families. 67 reads
   as 42, 33 reads as 33, and repeating the translation sends every number to 30, 33, 63 or the

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaleidoscopes</title>
+<meta name="description" content="Every family's sorted picture, tiled with every other copy flipped. Which families give blocks, which are exactly their own mirror image, and why the 1 2 4 family is casting out sevens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Kaleidoscopes</p>
+  <h1>Kaleidoscopes: <em>every family, tiled</em></h1>
+  <p class="lede">Sort a family's picture by what each column and each row adds, and it turns into slanted stripes. Lay four copies together with every other one flipped and the stripes close into diamonds and stars. This works for every family. What changes from one to the next is how chunky the blocks are and whether the picture is its own mirror image.</p>
+</header>
+
+<section aria-labelledby="h-view">
+  <h2 id="h-view">The kaleidoscope</h2>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Places repeat</span><div class="chips" id="repeat" role="group" aria-label="Families whose places repeat"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Places grow</span><div class="chips" id="grow" role="group" aria-label="Families whose places keep growing"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup lay"><span class="lab">Your own</span><label class="slide"><span>places on repeat</span><input id="own" class="wide" inputmode="numeric" placeholder="1 3 7" autocomplete="off" spellcheck="false" aria-label="Your own places, repeated"></label></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Read</span><div class="chips" id="lu" role="group" aria-label="How the bits are lined up with the places"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Colour</span><div class="chips" id="mode" role="group" aria-label="What the colour shows"></div></div>
+      <div class="ctlgroup" id="endrow"><span class="lab">Ending</span><div class="chips" id="end" role="group" aria-label="Ending"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Tiles</span><div class="chips" id="tiles" role="group" aria-label="How many copies"></div></div>
+      <div class="ctlgroup"><span class="lab">Row width</span><div class="chips" id="width" role="group" aria-label="Odd numbers in a row"></div></div>
+    </div>
+    <p class="klegend" id="leg"></p>
+    <p class="readout" id="what" aria-live="polite"></p>
+    <div class="viewwrap pm"><canvas id="view" aria-label="The chosen family's sorted picture, tiled"></canvas></div>
+    <p class="muted small">Move over the picture to read off a number. Each square is one odd number.</p>
+    <p class="readout" id="spot" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">What holds for every family</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The sorted picture is always slanted stripes</h3>
+      <p>A number's reading is what its column adds plus what its row adds, and where it ends depends only on the reading. So every square on the same slanted line has the same colour. This is true for any places at all and for all three ways of reading. The picture is one short list, the readings that lead to each ending, swept from corner to corner.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Flipped copies always join</h3>
+      <p>A flipped copy puts each edge column against itself, so nothing can change at the join. That works for any picture. It looks good here because the stripes are slanted, and four flipped copies turn slants into diamonds.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Repeating places make the blocks chunky</h3>
+      <p>A block is as wide as the number of columns that add the same amount. When the places repeat, many columns add the same amount and the blocks are wide. With 64 to a row the 1 2 family has only 10 different column amounts, so its blocks average six squares across. The squares family has 52, so its stripes are barely more than one square wide.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>When the picture is its own mirror image</h3>
+      <p>Read with nothing moved, and choose a row width whose number of bits is a multiple of the repeat. Then the column bits and the row bits sit on the same places, so columns and rows add the same amounts in the same order, and the picture is identical when rows and columns are swapped. 1 3 7 repeats every 3, so it is exact at 64 to a row, which is 6 bits, and not at 256, which is 8.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-roots">
+  <h2 id="h-roots">The 1 2 4 family is casting out sevens</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Three families that are remainders in disguise</h3>
+      <p>Read with nothing moved, places 1 2 on repeat send every number to 1, 2 or 3, a third each. Places 1 2 4 send every number to one of 1 to 7, a seventh each. Places 1 2 4 8 send every number to one of 1 to 15. Each ending is the number's remainder on dividing by 3, by 7 or by 15, with the top value standing in for a remainder of 0.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why: it is the digital root in another base</h3>
+      <p>Places 1 2 4 on repeat add up a number's digits in base 8, three bits at a time. Doing that over and over is the digital root in base 8, and a digital root in base 8 is the remainder by 7, exactly as the ordinary one in base 10 is the remainder by 9. So these families are the dial from <a href="../holy1010/">Holy 1010</a> on a different clock.</p>
+    </div>
+    <div class="fact">
+      <h3>Which is why they draw the cleanest pictures</h3>
+      <p>Every ending gets an equal share and the picture is an exact mirror. They are also the families behind the primes' streaks on <a href="../overlay/">Overlays</a>: the squares that end at the top value are the multiples of 3, of 7 or of 15, and no prime past those can sit on them.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-wall">
+  <h2 id="h-wall">The wall</h2>
+  <p>Every family here, read all three ways, as four flipped copies at 64 to a row. Touch one to open it above.</p>
+  <p id="wallnote"></p>
+  <div class="wall" id="wall"></div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The single pictures, with the primes on top, are on <a href="../primemap/">Where the Primes Fall</a>, and the steps that sort them are in <a href="../gallery/">The Gallery of Endings</a>. The statements marked exact follow from the way a reading is added up. The base 8 fact is ordinary arithmetic and long known. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
