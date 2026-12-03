@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An Echo Is One Note</title>
+<meta name="description" content="A spectrum splits a sound into pure tones. Do the same to the digits of a family and the echo is a single note that dies away, a fifth as loud each place. The no-echo families are silent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Tones</p>
+  <h1>An echo is <em>one note</em></h1>
+  <p class="lede">A spectrum splits a sound into pure tones and says how loud each one is. Do the same to the digits of a family and the echo turns out to be a single note that dies away, a fifth as loud each time. The families with no echo are silent. This page is an analogy, but the numbers under it are exact.</p>
+  <div class="bigfig" id="big"></div>
+</header>
+
+<section aria-labelledby="h-what">
+  <h2 id="h-what">What a spectrum is</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Any repeating sound is a stack of pure tones</h3>
+      <p>A piano note and a flute note at the same pitch sound different because each is a different mix of pure tones. The list of how loud each tone is, is the sound's spectrum. Instruments from Bell's spectrophone to modern synthesizers are built on that one idea.</p>
+    </div>
+    <div class="fact">
+      <h3>Digits can be split the same way</h3>
+      <p>Take a family and count how often each digit, 0 to 9, turns up in one place. Those ten counts split into tones exactly as a sound does. There are nine, but they come in mirror pairs that are always equally loud, so there are five to look at: tones 1 to 5.</p>
+    </div>
+    <div class="fact">
+      <h3>Level means silence</h3>
+      <p>If every digit turns up equally often, every tone is exactly zero. And it works the other way round: if every tone is zero, the digits must be level. So "no echo" and "total silence" are the same statement.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-hear">
+  <h2 id="h-hear">See and hear a family</h2>
+  <p>A family is a number's bits sent over and over, one more bit on each row, with each row read as an ordinary number. Type a number. Each box below is one digit place of its family, split into its five tones.</p>
+  <div class="ins"><label for="num">A number to try<input id="num" value="8" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+  <p class="klegend"><span><i class="ksq" style="background:var(--lo)"></i>tone 5: even digits against odd</span><span><i class="ksq" style="background:var(--lg)"></i>tones 1 to 4</span></p>
+  <div class="tgrid" id="spec"></div>
+  <div class="chips"><button id="play" type="button">Play the four places</button></div>
+  <p class="readout" id="specout" aria-live="polite"></p>
+  <p class="muted">The play button sounds the four places one after another, starting with the last digit. A soft tick marks each one, so a silent place is a tick with nothing after it. The pitches are my choice. Only the loudness comes from the family.</p>
+</section>
+
+<section aria-labelledby="h-clock">
+  <h2 id="h-clock">How a tone is measured</h2>
+  <p>Put the digits round a clock and let every row of the family pull the hand towards its digit. If the pulls cancel, the hand stays in the middle: silence. If some digits turn up more than others, the hand is dragged off centre. How far it goes is how loud the tone is.</p>
+  <p>Tone 1 puts the ten digits once round the clock. Tone 2 walks round twice as fast, so two digits share each spot. Tone 5 walks five times as fast, which lands every even digit at the top and every odd digit at the bottom.</p>
+  <div class="ctlrow" style="display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center">
+    <span class="tilehead" style="margin:0">Which tone</span><div class="chips" id="tone" role="group" aria-label="Which tone"></div>
+    <span class="tilehead" style="margin:0">Which place</span><div class="chips" id="place" role="group" aria-label="Which place of the number"></div>
+  </div>
+  <div class="clockwrap"><div id="clock"></div><p class="readout" id="clockout" aria-live="polite"></p></div>
+</section>
+
+<section aria-labelledby="h-say">
+  <h2 id="h-say">What the tones say</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Past the last digit there is one note</h3>
+      <p id="s1"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>It dies away by a fifth</h3>
+      <p id="s2"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>The silent ones are the no-echo families</h3>
+      <p id="s3"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved elsewhere</p>
+      <h3>Why it's tone 5</h3>
+      <p>Each row is the row before, doubled. Double a number by hand and a digit comes out odd only when a 1 is carried in from its right. So the one thing doubling hands on from place to place is even against odd, and that is exactly what tone 5 hears. The proof is on <a href="../echo/">The Ones That Don't Echo</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-music">
+  <h2 id="h-music">Does it line up with music?</h2>
+  <p>Partly. It lines up with how sound behaves. It doesn't line up with musical scales.</p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">lines up</p>
+      <h3>The fading is how a real echo fades</h3>
+      <p>A real echo loses the same share of its loudness at every bounce. Tone 5 does exactly that: a fifth as loud in each place, which is 14 decibels quieter each time. A delay pedal with its feedback set to 20% makes the same shape.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">lines up</p>
+      <h3>Tone 5 is the highest note ten digits can carry</h3>
+      <p>Ten spots round a clock can't hold a tone faster than 5. Tone 6 lands on the same spots as tone 4 run backwards, which is why the tones come in mirror pairs. Sound engineers know this ceiling as the Nyquist limit. The note at the ceiling is the plain on, off, on, off: even, odd, even, odd.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">my choice</p>
+      <h3>The chord is real, but I picked it</h3>
+      <p>I gave tones 1 to 5 the pitches of a low C and its first overtones: C, C, G, C, E. Those are the natural overtones of any note, so the choice is a fair one, but it is a choice. With it, the last digit of the family of 67 plays a full C major chord, 37 plays the chord without its E, and 8 plays the E alone.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">doesn't line up</p>
+      <h3>No link to scales</h3>
+      <p>Music divides the octave into 12 notes and the digits divide the clock into 10, so nothing here matches a scale. "A fifth as loud" is a share of loudness. The musical interval called a fifth is a different thing with the same name.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-honest">
+  <h2 id="h-honest">What's exact and what's analogy</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The tones are exact</h3>
+      <p>Splitting counts into tones is a standard tool called the discrete Fourier transform. Nothing about it is mine. Every check on this page was done on whole-number counts, so no figure depends on rounding.</p>
+    </div>
+    <div class="fact">
+      <h3>The sound is an analogy</h3>
+      <p>A table of digit counts isn't a sound wave. I chose the pitches so you can hear the pattern, and a different choice would sound different. What carries over honestly is the loudness of each tone and the way it fades.</p>
+    </div>
+    <div class="fact">
+      <h3>It isn't a new finding</h3>
+      <p>This says again, in the language of sound, what the echo page already proves: the even and odd digits share equally past the last digit, and the lean shrinks to a fifth each place. It says nothing about primes.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The tones of the family you type are worked out in your browser. The counts over every family come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/tones.py">tools/tones.py</a>. The rules and the proof are on <a href="../echo/">The Ones That Don't Echo</a>, and the case that it isn't luck is on <a href="../notluck/">Not Luck</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
