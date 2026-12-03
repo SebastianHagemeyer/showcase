@@ -141,6 +141,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the lead of the non-square remainders over the square ones, prime by prime up to 10
   million, how often the squares are ahead and how often the lead changes hands, final
   counts by remainder, and all nineteen races side by side. Data from `tools/race.py`.
+- **The Death of Zero** (`deathzero/`): read every 0 digit as a 1 and multiply. Ten
+  vanishes, 11 = 2 x 5, grouping stops being safe, and the zero-free numbers to 10,000
+  get a new set of primes (835, against 1,010 ordinary ones). Binary read the same way
+  collapses to 2^n - 1, while digits 1 and 2 lose nothing. Then binary places worth 3,
+  6, 9, 12: repeats start at the 4's place, every spelling of a value is listed, and
+  primes below 2^21 lean away from values that are multiples of 9, a lean that comes
+  entirely from skipping multiples of 7. All in the browser.
 - **Reading a Number in Base 3** (`read3/`): any number written in zero-free base 3
   and its remainders read off the digits. The last digit gives mod 3, the alternating
   digit sum gives mod 4, the last two digits give mod 9, and the pair picks the mod 12

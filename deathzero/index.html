@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Death of Zero</title>
+<meta name="description" content="Read every 0 as a 1 and do ordinary arithmetic. Ten disappears, 11 becomes 2 times 5, a new list of primes appears, and a place system worth 3, 6, 9, 12 starts repeating at its 4's place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Death of Zero</p>
+  <h1>The death <em>of zero</em></h1>
+  <p class="lede">One rule: wherever a 0 appears in a number, read it as a 1, then do ordinary arithmetic. 100 &times; 10 becomes 111 &times; 11 = 1221, and 12 &times; 12 is still 144. Ten disappears, 11 becomes 2 times 5, and a new list of primes falls out. Then a second idea: binary places worth 3, 6, 9, 12, and the place where it starts to repeat.</p>
+</header>
+
+<section aria-labelledby="h-rule">
+  <h2 id="h-rule">Read every 0 as a 1</h2>
+  <p>Multiply, then rewrite any 0 in the answer as a 1, so every answer stays inside the zero-free numbers.</p>
+  <div class="calc ins">
+    <label for="ma">a<input id="ma" class="sm" value="100" inputmode="numeric" autocomplete="off"></label>
+    <span class="op">&times;</span>
+    <label for="mb">b<input id="mb" class="sm" value="10" inputmode="numeric" autocomplete="off"></label>
+  </div>
+  <div class="chips" id="mchips" role="group" aria-label="Examples"></div>
+  <div class="readout steps" id="msteps" aria-live="polite"></div>
+  <h3>Does the order matter?</h3>
+  <p>In ordinary arithmetic (a &times; b) &times; c is always a &times; (b &times; c). With the rule it often isn't, because a 0 can appear halfway through one route and not the other.</p>
+  <div class="calc ins">
+    <label for="ga">a<input id="ga" class="sm" value="5" inputmode="numeric" autocomplete="off"></label>
+    <span class="op">&times;</span>
+    <label for="gb">b<input id="gb" class="sm" value="2" inputmode="numeric" autocomplete="off"></label>
+    <span class="op">&times;</span>
+    <label for="gc">c<input id="gc" class="sm" value="3" inputmode="numeric" autocomplete="off"></label>
+  </div>
+  <div class="cmp2" id="group" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">The new primes</h2>
+  <p>Call a zero-free number a new prime if it can't be made as a &times; b with the rule, from two smaller zero-free numbers. 11 is out, because 2 &times; 5 = 10 reads as 11. So are 31, 41, 61, 71: each is a multiple of ten in disguise. Going the other way, numbers like 327 = 3 &times; 109 become new primes, because their only factor pairs contain a 0.</p>
+  <div class="stats" id="pstats"></div>
+  <p class="klegend"><span><i class="ksq both"></i>prime both ways</span><span><i class="ksq lost"></i>ordinary prime, factors with the rule</span><span><i class="ksq gain"></i>new prime only</span><span><i class="ksq comp"></i>composite both ways</span></p>
+  <div class="pstrip" id="pstrip"></div>
+  <div class="ins"><label for="fnum">Factor a zero-free number<input id="fnum" class="sm" value="11" inputmode="numeric" autocomplete="off"></label></div>
+  <div class="readout" id="fout" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-bin">
+  <h2 id="h-bin">Binary without a zero</h2>
+  <p>Read binary's 0s as 1s and every number of the same length collapses to the same string: 8, 12, 13 and 15 all become 1111. What's left is 1, 3, 7, 15, 31, the numbers one less than a power of 2. But there's a second way to drop the zero that loses nothing: digits 1 and 2 instead of 0 and 1, where each 0 becomes a 2 and the place to its left drops by one.</p>
+  <div class="ins"><label for="bnum">Number<input id="bnum" class="sm" value="13" inputmode="numeric" autocomplete="off"></label></div>
+  <div class="cmp2" id="bout" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-369">
+  <h2 id="h-369">Places worth 3, 6, 9, 12</h2>
+  <p>Keep binary's 0s and 1s but make each place worth 3 more than the one before: 3, 6, 9, 12, 15, and so on. Type a number: it's written in binary and read with the new place values. Below are all the other binary strings that come out the same, with the primes among them marked.</p>
+  <div class="ins"><label for="tnum">Number<input id="tnum" class="sm" value="13" inputmode="numeric" autocomplete="off"></label></div>
+  <div class="chips" id="tchips" role="group" aria-label="Examples"></div>
+  <div class="tiles" id="ttiles" aria-hidden="true"></div>
+  <p class="sum" id="tsum" aria-live="polite"></p>
+  <p id="tcount"></p>
+  <div class="spell" id="tspell"></div>
+</section>
+
+<section aria-labelledby="h-four">
+  <h2 id="h-four">4 is where the repeats start</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Ordinary binary never repeats</h3>
+      <p>Each place is worth more than all the smaller places put together: 2 is more than 1, 4 is more than 1 + 2, 8 is more than 1 + 2 + 4. So the biggest place in a number can't be faked by the smaller ones, and every number has exactly one spelling.</p>
+    </div>
+    <div class="fact">
+      <h3>Here the 4's place ties</h3>
+      <p>The 4's place is worth 9, and the two places below it add up to 3 + 6 = 9. So 3 (written 11) and 4 (written 100) both come out as 9. That's the first repeat. From there it only gets worse: 18 has 4 spellings, 30 has 8, and by 300 there are more than four hundred thousand.</p>
+    </div>
+    <div class="fact">
+      <h3>Ten fits exactly</h3>
+      <p>In base 10 each digit goes up to 9, so the most the smaller places can reach is 9, then 99, then 999. The next place is worth exactly one more: 10, 100, 1000. No gap and no overlap, which is why every number has one spelling. Ten is exactly the point where the places stop overlapping.</p>
+    </div>
+    <div class="fact">
+      <h3>What the rule does to 10</h3>
+      <p>Reading 0 as 1 turns 10 into 11, so ten itself is gone. The zero-free base that keeps ten, keeps every number and keeps ordinary arithmetic gives ten a digit of its own, A: ten is A, twenty is 1A, a hundred is 9A. See <a href="../echo-nozero/">the zero-free echo</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">Every prime, read with 3, 6, 9, 12</h2>
+  <p>Every prime below 2<sup>21</sup> (about two million) written in binary and read with the new place values. They land on 3 &times; a whole number, and the chart counts how many primes land on each value. Move along it to read the counts. Look closely: the grey bars, the values that are multiples of 9, tend to come up shorter than their neighbours. That's the pattern in the next section.</p>
+  <p class="klegend"><span><i class="ksq hbo"></i>other values</span><span><i class="ksq hb9"></i>multiples of 9</span></p>
+  <div class="chart" id="hist"><svg role="img" aria-label="How many primes below two million land on each value"></svg></div>
+  <p class="readout" id="hout" aria-live="polite">Move along the chart.</p>
+</section>
+
+<section aria-labelledby="h-lean">
+  <h2 id="h-lean">The pattern: a lean, and it comes from 7</h2>
+  <p>Divide each prime's new value by 9 instead, and look at the remainder (0, 3 or 6, since every value is a multiple of 3). For ordinary odd numbers the three come out exactly even. For primes they don't: the remainder 0 is short and 6 is ahead.</p>
+  <p class="klegend"><span><i class="ksq pr"></i>primes</span><span><i class="ksq odd"></i>all odd numbers</span><span><i class="ksq m7"></i>odd multiples of 7</span></p>
+  <div class="chart" id="lean"><svg role="img" aria-label="Share of primes, odd numbers and odd multiples of 7 by remainder of the new value divided by 9"></svg></div>
+  <div class="tblwrap"><table class="cmp" id="leantbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <h3>It's all 7</h3>
+      <p>Take every odd number that isn't a multiple of 3, or of 5, or of 9, or of 15: the remainders stay perfectly even. Take every odd number that isn't a multiple of 7, and the lean appears at exactly the size the primes show. The primes lean because they skip the multiples of 7, and the multiples of 7 pile up on remainder 0 more than half the time.</p>
+    </div>
+    <div class="fact">
+      <h3>Why 7</h3>
+      <p>7 is 111 in binary, and both sides of the system repeat every three places: the new place values 3, 6, 9 leave 3, 6, 0 by 9, and the ordinary places 1, 2, 4 repeat by 7 every three places too. That shared three-step rhythm is the likely link. It's an observation from the counts here, not a proof.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-first">
+  <h2 id="h-first">The first primes and all their spellings</h2>
+  <p>Each prime's new value, how many binary strings spell that value, and how many of those strings are prime themselves. Touch a row to see the spellings above.</p>
+  <div class="tblwrap"><table class="cmp" id="ftbl"></table></div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. Reading 0 as 1 is a rule about digits, not a claim that the numbers 0 and 1 are equal: if they were, every number would equal every other. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
