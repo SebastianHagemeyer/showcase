@@ -309,6 +309,9 @@ E = [
     ("98b7a3a", "found", "The primes with the 1 at the end",
      "7 is still the channel. Pooled, the lean halves because the remainder the primes avoid moves with the length, and what's left after 7 is inside chance. Length by length that part is mixed.",
      "oneend", False),
+    ("d749a5c", "found", "Settle, loop or run away",
+     "The same repeated translation in eight families. 3 6 9 13 has five stopping points and no loop, 1 3 6 9 13 is nearly all loop, and only places that grow faster than doubling, like powers of 3, run away.",
+     "oneend", False),
 ]
 
 KINDS = [
