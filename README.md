@@ -125,6 +125,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   random digits, four reasons (exactly level, a rule with no misses on 16,383 families, tests on
   fresh numbers, a proved mechanism), and where the case stops: every prime test is within luck.
   Figures gathered by `tools/notluck.py` from the echo tools' results.
+- **An Echo Is One Note** (`tones/`): the echo as a spectrum. A family's digit counts in each
+  place are split into tones (the discrete Fourier transform on the ten digits), drawn live for
+  any number, with a play button and a clock that shows how one tone is measured. Past the last
+  digit 10,740 of 16,383 families sound tone 5 (even against odd) and nothing else, a fifth as
+  loud each place; 390 are silent everywhere, the same 390 as the no-echo families; the 3,344
+  with other tones are all built on 5. A restatement of the echo page's rules, not a new finding.
+  Figures from `tools/tones.py`, checked on whole-number counts.
 - **The Ones That Don't Echo** (`echo/`): which numbers, sent as bits on repeat, leave no
   lopsided decimal digits behind. The carry law (a doubled digit is even unless the digit
   on its right is 5 or more), two rules that pick out the level families, and a count of

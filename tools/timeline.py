@@ -327,6 +327,9 @@ E = [
     ("82fda73", "proved", "The mirror law: 30 follows from 33",
      "In the 369 with the 1 at the end, swap every 0 and 1 of an odd number and the two readings add up to every place for that length. At 6 bits that total is 63, so once 33 reads as itself its mirror 30 must too. And 67 and its mirror 60 both read as 42, half of 84.",
      "selfread", False),
+    ("a2a9830", "found", "An echo is one note",
+     "Split a family's digit counts into tones, the way a spectrum splits a sound. Past the last digit 10,740 of 16,383 families sound only the even-against-odd tone, a fifth as loud each place, and the 390 no-echo families are silent. The echo page's rules again, in the language of sound.",
+     "tones", True),
 ]
 
 KINDS = [

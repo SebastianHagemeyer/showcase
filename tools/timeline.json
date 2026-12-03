@@ -909,6 +909,15 @@
    "page": "selfread",
    "commit": "82fda73",
    "known": false
+  },
+  {
+   "t": "2026-12-03T23:57",
+   "kind": "found",
+   "title": "An echo is one note",
+   "note": "Split a family's digit counts into tones, the way a spectrum splits a sound. Past the last digit 10,740 of 16,383 families sound only the even-against-odd tone, a fifth as loud each place, and the 390 no-echo families are silent. The echo page's rules again, in the language of sound.",
+   "page": "tones",
+   "commit": "a2a9830",
+   "known": true
   }
  ]
 }
