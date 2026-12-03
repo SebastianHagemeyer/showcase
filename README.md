@@ -115,7 +115,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   and its reading meeting once, why no number of 8 bits or more can do it, why 3 is the only
   step with all three shapes, how they tie to the 1null1 family and the signal loop, and a check
   of whether reading as itself goes with being level in base ten (three for three in the 3s,
-  nothing general across steps 1 to 200; `tools/selfread.py`).
+  nothing general across steps 1 to 200; `tools/selfread.py`). Also the mirror law: swap every
+  0 and 1 of an odd number and the two readings add up to every place for that length, so 30 is
+  forced once 33 reads as itself (63 - 33), and 67 and its mirror 60 both read as 42, half of 84
+  (`tools/selfread_mirror.py`).
 - **Not Luck** (`notluck/`): the plain-words case that the no-echo families are not a fluke. What
   "statistically significant" means, what an echo is shown on a family's actual rows with their
   endings picked out, five much wilder families (37, 5, 640, 25, 625), a live count of any family next to an ordinary family and

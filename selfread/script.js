@@ -64,6 +64,38 @@ function race(host,title,sub,lens,num,rd,note,labels){
     "Up to 7 bits a number can read as more than itself. From 8 bits the smallest number, 128, is already past the biggest reading, 108.",["smallest number","biggest reading"]);
 })();
 
+/* ---------- the mirror ---------- */
+(function(){
+  const M=window.SELFMIRROR,len=n=>bitsOf(n).length,flip=n=>Math.pow(2,len(n))-1-n,total=L=>3*L*(L+1)/2;
+  const bin=(n,L)=>{let s=n.toString(2);while(s.length<L)s="0"+s;return s;};
+  const tb=$("mirtbl");
+  tb.innerHTML="<thead><tr><th>Number</th><th>In binary</th><th>Reads as</th><th>Its mirror</th><th>In binary</th><th>Mirror reads as</th><th>Together</th></tr></thead>";
+  const body=h("tbody",null,null,tb);
+  function row(n,cur){
+    const L=len(n),m=flip(n),a=reading(n),b=m?reading(m):0,tr=h("tr",cur?"cur":null,null,body);
+    h("th",null,fmt(n),tr);h("td","mono",bin(n,L),tr);h("td","mono",fmt(a),tr);h("td","mono",fmt(m),tr);h("td","mono",bin(m,L),tr);h("td","mono",fmt(b),tr);h("td","mono",fmt(a+b),tr);
+    return {L:L,m:m,a:a,b:b};
+  }
+  function draw(){
+    body.textContent="";
+    const fixed=[13,33,63,67];fixed.forEach(n=>row(n,false));
+    const n=Math.floor(Number(String($("mnum").value).replace(/[^\d]/g,"")));
+    if(!n||n<3||n>1e12){$("mirout").textContent="Type an odd number from 3 up to a trillion.";return;}
+    const r=fixed.indexOf(n)<0?row(n,true):{L:len(n),m:flip(n),a:reading(n),b:flip(n)?reading(flip(n)):0},T=total(r.L);
+    $("mirout").textContent=n%2
+      ?fmt(n)+" is "+r.L+" bits long. It reads as "+fmt(r.a)+" and its mirror, "+fmt(r.m)+", reads as "+fmt(r.b)+". Together that's "+fmt(r.a+r.b)+", which is every place up to "+fmt(3*r.L)+" added together."+(r.a===r.b?" Both read the same: this number sits exactly on the halfway mark.":"")
+      :fmt(n)+" is even, and the law is for odd numbers. Its mirror, "+fmt(r.m)+", is odd and shorter, so the mirror's 1 lands on a lower place. Here the readings add up to "+fmt(r.a+r.b)+", and every place together would be "+fmt(T)+".";
+  }
+  $("mnum").addEventListener("input",draw);draw();
+  const hits=M.same.filter(x=>x.count>0);
+  $("m-half").textContent="The total has to be even, which happens when the length is a multiple of 4, or one less. "+M.same.filter(x=>x.count===0).map(x=>x.bits+" bits").join(" and ")+
+    " are too short for any odd number to read that low. After that: "+hits.map(x=>x.bits+" bits, halfway "+x.half+", "+(x.count===1?"one number ("+x.numbers[0]+")":x.count+" numbers ("+x.numbers.slice(0,2).map(fmt).join(", ")+(x.count>2?" ...":"")+")")).join("; ")+".";
+  const P=M.pooled,lo=M.by_length.reduce((a,x)=>x.same<a.same?x:a),hi=M.by_length.reduce((a,x)=>x.same>a.same?x:a);
+  $("m-ends").textContent="Does a number end where its mirror ends? Over the "+fmt(P.pairs)+" odd numbers up to "+M.bits+" bits, "+(P.same*100).toFixed(1)+"% do, where chance gives "+(P.chance*100).toFixed(1)+
+    "%. But length by length it swings from "+(lo.same*100).toFixed(0)+"% at "+lo.bits+" bits to "+(hi.same*100).toFixed(0)+"% at "+hi.bits+" bits, so there's no steady pull. One near miss: up to "+M.bits+
+    " bits no number that ends at 63 has a mirror that ends at 63, where chance would give about "+fmt(Math.round(P.both63_chance))+". That isn't a law. Few readings lead to 63, and from "+M.first63+" bits on two of them can add up to the total.";
+})();
+
 /* ---------- why it's the 3s ---------- */
 (function(){
   const reads={"all 1s":"step x L(L + 1) / 2","all 1s then a 0":"step x (L - 1)L / 2","a 1 at each end":"step x (2L - 1)"};
