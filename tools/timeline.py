@@ -354,6 +354,9 @@ E = [
     ("ad20fd4", "proved", "A rule that holds for 288 quadrillion numbers, then fails",
      "Places 1 2 on repeat, read with the 1 at the end. If a number with its 1 moved to the end is a multiple of 3, it ends at 3. True for every number below 2^58 - 1. That number, 58 ones in a row, reads as 87, then 8, then 1.",
      "proofs", False),
+    ("51a9f4c", "proved", "Places 1 2 4 on repeat are casting out sevens",
+     "Read with nothing moved, the reading adds up a number's digits in base 8, so the chain stops at the remainder by 7. Places 1 2 give the remainder by 3 and 1 2 4 8 the remainder by 15. It is the digital root in another base, long known.",
+     "proofs", True),
 ]
 
 KINDS = [

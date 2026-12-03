@@ -990,6 +990,15 @@
    "page": "proofs",
    "commit": "ad20fd4",
    "known": false
+  },
+  {
+   "t": "2026-12-04T08:03",
+   "kind": "proved",
+   "title": "Places 1 2 4 on repeat are casting out sevens",
+   "note": "Read with nothing moved, the reading adds up a number's digits in base 8, so the chain stops at the remainder by 7. Places 1 2 give the remainder by 3 and 1 2 4 8 the remainder by 15. It is the digital root in another base, long known.",
+   "page": "proofs",
+   "commit": "51a9f4c",
+   "known": true
   }
  ]
 }

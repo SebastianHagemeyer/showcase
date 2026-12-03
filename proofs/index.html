@@ -271,7 +271,7 @@
 
 <section class="pf" id="p11">
   <h2>Places 1 2 4 on repeat are casting out sevens</h2>
-  <p class="stamp"><span><b>Written</b> 4 December 2026</span></p>
+  <p class="stamp"><span><b>Written</b> 4 December 2026</span><span><b>First posted</b> 4 Dec 2026, 08:03 (Melbourne time)</span><span><a href="https://github.com/SebastianHagemeyer/showcase/commit/51a9f4c">public record 51a9f4c</a></span></p>
   <p class="claim">Read binary with places worth 1, 2, 4, 1, 2, 4 and so on, nothing moved, and keep reading the answer. Every number ends at one of 1 to 7 and stays there. The ending is the number's remainder on dividing by 7, with 7 standing in for a remainder of 0. The same holds for places 1 2 with 3 in place of 7, for places 1 2 4 8 with 15, and for any run of doubling places <span class="mx">1, 2, 4 ... 2<sup>p&minus;1</sup></span> with <span class="mx">2<sup>p</sup> &minus; 1</span>.</p>
   <ol class="steps">
     <li><b>The reading is a digit sum in base 8.</b> Cut the number's bits into groups of three, starting from the 1's place. Each group, read with places 1, 2, 4, is a number from 0 to 7, and those are the digits of the number written in base 8. So reading with places 1, 2, 4 on repeat adds up the base 8 digits.</li>
