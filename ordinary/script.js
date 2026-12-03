@@ -58,8 +58,10 @@ add();
     for(let x=0;x<b;x++)for(let y=0;y<b;y++){if(x+y>=b)fresh++;if(x+y+1>=b)after++;}
     const pf=fresh/(b*b),pa=after/(b*b),long=pf/(pf+1-pa),tr=h("tr",null,null,body);
     h("th","rl",String(b),tr);h("td","t",String(b*b),tr);
-    [pf,pa,long].forEach(v=>{const td=h("td","t",pct(v)+"%",tr);td.style.setProperty("--k",(v*70).toFixed(1)+"%");});
-    h("td","t",Number((1/(1-pa)).toFixed(2))+" columns",tr);
+    const g=(p,q)=>q?g(q,p%q):p,fr=(p,q)=>{const d=g(p,q);return q/d===1?String(p/d):(p/d)+"/"+(q/d);};
+    [[pf,fresh,b*b],[pa,after,b*b],[long,1,2]].forEach(r=>{const td=h("td","t",fr(r[1],r[2])+" = "+pct(r[0])+"%",tr);td.style.setProperty("--k",(r[0]*70).toFixed(1)+"%");});
+    const whole=(b*b)%(b*b-after)===0;
+    h("td","t",fr(b*b,b*b-after)+(whole?"":" = "+Number((1/(1-pa)).toFixed(2)))+" columns",tr);
   });
 })();
 
