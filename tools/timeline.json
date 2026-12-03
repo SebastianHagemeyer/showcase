@@ -1008,6 +1008,15 @@
    "page": "no10",
    "commit": "bb87536",
    "known": false
+  },
+  {
+   "t": "2026-12-04T10:30",
+   "kind": "found",
+   "title": "Rediscovering Pascal's triangle, in binary",
+   "note": "Read an odd number in the plain 369 with nothing moved and again with the 1 at the end. The two differ by 3 for every 0 in the number. Draw the gap and it is a quilt, and the odd numbers of one length, counted by how many 0s they have, are a row of Pascal's triangle. Long known: this is only the way in.",
+   "page": "no10",
+   "commit": "bff42c2",
+   "known": true
   }
  ]
 }

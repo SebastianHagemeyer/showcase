@@ -360,6 +360,9 @@ E = [
     ("bb87536", "found", "The 369 without a 10",
      "Take the 10 out of the places, the adding and the names together and nothing changes but the names: it is the plain 369 again. Take it out of the adding only and the plain 369's endings change completely. With the 1 at the end four endings become nine, and five of the nine are the endings of 3 6 9 13.",
      "no10", False),
+    ("bff42c2", "found", "Rediscovering Pascal's triangle, in binary",
+     "Read an odd number in the plain 369 with nothing moved and again with the 1 at the end. The two differ by 3 for every 0 in the number. Draw the gap and it is a quilt, and the odd numbers of one length, counted by how many 0s they have, are a row of Pascal's triangle. Long known: this is only the way in.",
+     "no10", True),
 ]
 
 KINDS = [
