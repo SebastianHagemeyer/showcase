@@ -202,6 +202,15 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   line-ups (neither moved, the 1, the 3, both) shows that moving both is the usual reading again,
   and that the usual reading is 98% one loop, 27 and 36. Data from `tools/threeend.py`; the
   translator and the map of 1 to 10,000 are drawn in the browser.
+- **The Fibonacci Pattern** (`fibpattern/`): binary read with places worth 1, 2, 3, 5, 8 in
+  three line-ups (neither moved, binary's 1 at the end, the places' 1 at the end). Two sorted
+  pictures side by side, the first 65,536 odd numbers with columns and rows in order of what
+  they add, show the picture repeating itself: twin rows and columns (55 + 89 = 144), and rows
+  that repeat part of the row above. Against the plain 369, which has even more twin rows but
+  makes stripes because its row amounts step by 3. Endings to a million: the usual way every
+  number from 3 up ends at 3; with binary's 1 at the end 3, 1 or 5; with the places' 1 at the
+  end 1 or 3, close to half each. The several-spellings fact is classical (Zeckendorf). Data
+  from `tools/fibpattern.py`; pictures drawn in the browser.
 - **The 7 14 21** (`seven/`): the 369 with 7 in place of 3 (places 7, 14, 21, 28, and a
   version with a 1 in front). Both systems are a multiple of one number, the sum of the
   positions that hold a 1, so the 369's lean by 9 turns up unchanged as a lean by 3, still

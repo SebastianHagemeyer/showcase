@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Fibonacci Pattern</title>
+<meta name="description" content="Read binary with places worth the Fibonacci numbers 1, 2, 3, 5, 8, in three line-ups. Sort the picture by columns and rows and it repeats itself, because Fibonacci numbers add up to each other. Side by side with the 1 moved in either row, and against the 369.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Fibonacci Pattern</p>
+  <h1>The Fibonacci <em>pattern</em></h1>
+  <p class="lede">Swap the 369 for the Fibonacci numbers, so the places are worth 1, 2, 3, 5, 8, 13. Read a number's binary string in those places and keep translating the answer. Lay the numbers out, sort the columns and the rows, and the picture starts repeating itself. This page is about that repeat: what it looks like in each line-up, and why it's there.</p>
+  <div class="hero369">
+    <div><b>55 <i>+</i> 89 <i>=</i> 144</b><small>two places add up to the next one, so different strings read the same</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Translate a number</h2>
+  <p>There are two rows, binary and the Fibonacci places, and either can have its 1 moved to the end. Moving binary's 1 is the move from <a href="../oneend/">The 1 at the End</a>. Moving the places' 1 is the move from <a href="../threeend/">The 3 at the End</a>.</p>
+  <div class="ins"><label for="num">Number<input id="num" value="13" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="lineups" role="group" aria-label="Line-up"></div></div>
+  <p class="tilehead" id="th1"></p>
+  <div class="tiles" id="t1" aria-hidden="true"></div>
+  <p class="tilehead" id="th2"></p>
+  <div class="tiles" id="t2" aria-hidden="true"></div>
+  <p class="readout" id="out" aria-live="polite"></p>
+  <p class="tilehead">Keep translating the answer</p>
+  <div class="chain" id="chain"></div>
+</section>
+
+<section aria-labelledby="h-side">
+  <h2 id="h-side">Side by side: the 1 moved in each row</h2>
+  <p>Each picture is the first 65,536 odd numbers, 256 to a row. A square is lit if that number finishes at the chosen ending. A number's reading is what its column adds plus what its row adds, so the columns and the rows can each be put in order of what they add.</p>
+  <div class="ctl"><div><span class="lab">Step</span><div class="chips" id="steps" role="group" aria-label="Sorting step"></div></div></div>
+  <div class="pair">
+    <div class="panel">
+      <h3>Binary's 1 at the end</h3>
+      <p class="sub">binary 2 4 8 ... 1, places 1 2 3 5 8</p>
+      <div class="chips" id="endsA" role="group" aria-label="Ending, left picture"></div>
+      <canvas id="cvA" aria-label="Fibonacci places with binary's 1 at the end"></canvas>
+      <p class="readout" id="outA" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <h3>Fibonacci's 1 at the end</h3>
+      <p class="sub">binary 1 2 4 8, places 2 3 5 8 ... 1</p>
+      <div class="chips" id="endsB" role="group" aria-label="Ending, right picture"></div>
+      <canvas id="cvB" aria-label="Fibonacci places with their 1 at the end"></canvas>
+      <p class="readout" id="outB" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Rows that are exact twins</h3>
+      <p id="s-twins"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Columns come in twins too</h3>
+      <p id="s-cols"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A row repeats part of the row above</h3>
+      <p id="s-slide"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Moving Fibonacci's 1 repeats more</h3>
+      <p id="s-fam"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why it repeats</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Fibonacci numbers add up to each other</h3>
+      <p>Every Fibonacci number is the two before it added together: 3 + 5 = 8, 55 + 89 = 144. So a string with 1s on the 55 and the 89 reads the same as a string with one 1 on the 144. Different strings, same reading. Wherever that happens two rows, or two columns, come out identical.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Binary can't do that</h3>
+      <p>In binary each place is worth more than all the smaller places put together: 8 is more than 1 + 2 + 4. So no two strings ever read the same, and there are no twins. The Fibonacci places grow by about 1.6 each time, not by 2, which leaves room for overlaps.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">known</p>
+      <h3>This part is old news</h3>
+      <p>That a number can be written with Fibonacci numbers in several ways is well known. The classic result, Zeckendorf's theorem, says there is exactly one way if no two neighbouring Fibonacci numbers are used. Allow neighbours, as binary strings do, and the extra spellings are the twins in the picture.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The repeat is in the sorting, not the endings</h3>
+      <p>Any picture that lights a square when "column amount plus row amount" is on a list will repeat like this. Which readings are on the list, the ones that finish at 3 say, is a separate question, and that list still has no formula.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-369">
+  <h2 id="h-369">Against the 369</h2>
+  <p>The same picture for the plain 369, with binary's 1 at the end in both. Sorted the same way.</p>
+  <div class="pair">
+    <div class="panel">
+      <h3>Fibonacci places</h3>
+      <p class="sub">1 2 3 5 8, numbers that end at 3</p>
+      <canvas id="cvC" aria-label="Fibonacci places, sorted"></canvas>
+    </div>
+    <div class="panel">
+      <h3>The plain 369</h3>
+      <p class="sub">3 6 9 12, numbers that end in the signal loop 27, 39, 42</p>
+      <canvas id="cvD" aria-label="The plain 369, sorted"></canvas>
+    </div>
+  </div>
+  <div class="tblwrap"><table class="cmp" id="vs"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why the 369 makes stripes</h3>
+      <p id="s-369"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why Fibonacci makes tiles</h3>
+      <p id="s-tiles"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Both have twins</h3>
+      <p id="s-both"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">Where every number ends</h2>
+  <p>Every number up to a million, in each line-up. With Fibonacci places nothing loops: every ending is a number that reads as itself.</p>
+  <div class="tblwrap"><table class="cmp" id="endtbl"></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>These are all the endings</h3>
+      <p>A number 7 bits long is at least 64. The first seven places are 1, 2, 3, 5, 8, 13 and 21, which add up to 53, and moving a place doesn't change the total. Longer numbers fall short by more. So every chain drops below 64, and all 63 of those were followed in each line-up by a program that stops with an error if anything else turns up.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>The usual way, everything ends at 3</h3>
+      <p>With neither row moved, 1 reads as 1 and 2 reads as 2, and nothing else can read as either: a reading of 1 or 2 needs a single 1 on that place. Every number from 3 up ends at 3, which is 1 1 and reads as 1 + 2.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Fibonacci's 1 at the end splits half and half</h3>
+      <p id="s-half"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>What decides it</h3>
+      <p>With Fibonacci's 1 at the end, the top place is worth 1. A power of 2 is a lone 1 in the top place, so it reads as 1. Anything else reads as 3 or more. So a number ends at 1 if its chain ever lands on a power of 2, and at 3 if it never does.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The translator and the pictures are worked out in your browser. The counts to a million, the twin counts and the finite check come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/fibpattern.py">tools/fibpattern.py</a>. The pictures first turned up in <a href="../gallery/">The Gallery of Endings</a>. Nothing here has been read by a mathematician, and the part about Fibonacci spellings is long known.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
