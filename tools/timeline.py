@@ -357,6 +357,9 @@ E = [
     ("51a9f4c", "proved", "Places 1 2 4 on repeat are casting out sevens",
      "Read with nothing moved, the reading adds up a number's digits in base 8, so the chain stops at the remainder by 7. Places 1 2 give the remainder by 3 and 1 2 4 8 the remainder by 15. It is the digital root in another base, long known.",
      "proofs", True),
+    ("bb87536", "found", "The 369 without a 10",
+     "Take the 10 out of the places, the adding and the names together and nothing changes but the names: it is the plain 369 again. Take it out of the adding only and the plain 369's endings change completely. With the 1 at the end four endings become nine, and five of the nine are the endings of 3 6 9 13.",
+     "no10", False),
 ]
 
 KINDS = [

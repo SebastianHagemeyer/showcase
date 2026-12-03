@@ -999,6 +999,15 @@
    "page": "proofs",
    "commit": "51a9f4c",
    "known": true
+  },
+  {
+   "t": "2026-12-04T10:20",
+   "kind": "found",
+   "title": "The 369 without a 10",
+   "note": "Take the 10 out of the places, the adding and the names together and nothing changes but the names: it is the plain 369 again. Take it out of the adding only and the plain 369's endings change completely. With the 1 at the end four endings become nine, and five of the nine are the endings of 3 6 9 13.",
+   "page": "no10",
+   "commit": "bb87536",
+   "known": false
   }
  ]
 }
