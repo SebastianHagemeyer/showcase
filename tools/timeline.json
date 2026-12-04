@@ -1113,6 +1113,15 @@
    "page": "limit12",
    "commit": "0fcba9e",
    "known": true
+  },
+  {
+   "t": "2026-12-05T09:38",
+   "kind": "found",
+   "title": "The ring of a times table is a seesaw",
+   "note": "Open the outer ring of a times table out flat at its corner, with each square marked new or already inside. The two arms always match, because 3 x 7 is 7 x 3, so the ring balances on the seesaw at every size. Every arm ends with two new squares and starts with one only for a prime. It follows from the table being symmetric.",
+   "page": "ringsaw",
+   "commit": "ff2b42e",
+   "known": true
   }
  ]
 }

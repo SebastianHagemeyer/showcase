@@ -387,6 +387,9 @@ E = [
     ("0fcba9e", "found", "A ring of the times table is all new exactly when its number is prime",
      "Put the 13s round a 12 x 12 table like a ring. Every square of the ring is the square inside it plus the edge number, so no multiplying is needed. Whether a ring's numbers are new is another matter: the 13 ring brings 13 new numbers and the 12 ring only 6. Checked for every ring up to 400. It is the sieve, seen as rings.",
      "limit12", True),
+    ("ff2b42e", "found", "The ring of a times table is a seesaw",
+     "Open the outer ring of a times table out flat at its corner, with each square marked new or already inside. The two arms always match, because 3 x 7 is 7 x 3, so the ring balances on the seesaw at every size. Every arm ends with two new squares and starts with one only for a prime. It follows from the table being symmetric.",
+     "ringsaw", True),
 ]
 
 KINDS = [
