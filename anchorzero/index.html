@@ -42,6 +42,16 @@
   <div class="chips" id="carries" role="group" aria-label="Carry zeros"></div>
   <div class="grp" id="tiles" aria-hidden="true"></div>
   <p class="readout" id="out" aria-live="polite"></p>
+  <p class="tilehead">Every zero at once</p>
+  <div class="seg" id="zl" role="group" aria-label="How many places"></div>
+  <div class="strips">
+    <div><h4 id="zbh"></h4><div class="tblwrap"><canvas id="zb"></canvas></div></div>
+    <div><h4 id="zch"></h4><div class="tblwrap"><canvas id="zc"></canvas></div></div>
+  </div>
+  <p class="muted small">Each column is one string that makes 0, with its furthest left place at the top. The line across the middle is the anchor. A block-built string looks the same above and below the line. A carry string never does.</p>
+  <p class="tilehead">Where they sit among all the numbers</p>
+  <div class="tblwrap"><svg class="chart" id="zline" viewBox="0 0 1000 130" role="img" aria-label="Where the zeros sit on the number line"></svg></div>
+  <p class="readout" id="zout" aria-live="polite"></p>
 </section>
 
 <section aria-labelledby="h-side">
@@ -56,6 +66,9 @@
     <tr><td>Depend on the 10</td><td class="l">no, same strings whatever the sets are scaled by</td><td class="l">yes, they are the 10</td></tr>
   </tbody></table></div>
   <div class="tblwrap"><table class="cmp"><thead><tr><th>Places</th><th>All zeros</th><th>Block-built</th><th>Carry</th><th>Carry, multiple of 3</th><th>Carry, prime</th><th>Size alone says</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="tilehead">Share of the zeros of each kind</p>
+  <div class="sharebars" id="shares"></div>
+  <p class="legend"><span class="a">block-built</span><span class="b">carry</span></p>
   <p class="muted small">"Size alone says" is how many primes you'd expect among the carry zeros that aren't multiples of 2 or 3, going only by how big they are.</p>
   <div class="facts">
     <div class="fact">
@@ -79,6 +92,24 @@
 <section aria-labelledby="h-count">
   <h2 id="h-count">How many, exactly</h2>
   <p>With k sets of six places, the number of strings that make 0 is (3 &times; 6<sup>k</sup> + 2) / 5. That gives 4, 22, 130, 778, 4,666. Of those, 4<sup>k</sup> are block-built, so the carry zeros take over fast.</p>
+  <p class="tilehead">What's owed, from one set to the next</p>
+  <div class="tblwrap"><svg class="chart" viewBox="0 0 800 330" role="img" aria-label="The carry table drawn as three circles with arrows">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+    <path class="arrow" marker-end="url(#ah)" d="M118 128 C80 40 200 40 162 128"/><text class="big" x="140" y="52" text-anchor="middle">2</text>
+    <path class="arrow" marker-end="url(#ah)" d="M378 128 C340 40 460 40 422 128"/><text class="big" x="400" y="52" text-anchor="middle">4</text>
+    <path class="arrow" marker-end="url(#ah)" d="M638 128 C600 40 720 40 682 128"/><text class="big" x="660" y="52" text-anchor="middle">2</text>
+    <path class="arrow" marker-end="url(#ah)" d="M188 158 Q270 122 352 158"/><text class="big" x="270" y="130" text-anchor="middle">3</text>
+    <path class="arrow" marker-end="url(#ah)" d="M352 184 Q270 220 188 184"/><text class="big" x="270" y="228" text-anchor="middle">1</text>
+    <path class="arrow" marker-end="url(#ah)" d="M448 158 Q530 122 612 158"/><text class="big" x="530" y="130" text-anchor="middle">1</text>
+    <path class="arrow" marker-end="url(#ah)" d="M612 184 Q530 220 448 184"/><text class="big" x="530" y="228" text-anchor="middle">3</text>
+    <path class="arrow" marker-start="url(#ah)" marker-end="url(#ah)" d="M152 220 Q400 340 648 220"/><text class="big" x="400" y="302" text-anchor="middle">1 each way</text>
+    <circle class="node" cx="140" cy="170" r="48"/><text class="big" x="140" y="166" text-anchor="middle">owes</text><text class="big" x="140" y="186" text-anchor="middle">-1</text>
+    <circle class="node" cx="400" cy="170" r="48"/><text class="big" x="400" y="166" text-anchor="middle">nothing</text><text class="big" x="400" y="186" text-anchor="middle">owed</text>
+    <circle class="node" cx="660" cy="170" r="48"/><text class="big" x="660" y="166" text-anchor="middle">owes</text><text class="big" x="660" y="186" text-anchor="middle">1</text>
+  </svg></div>
+  <p class="muted small">The number on an arrow is how many switch patterns of one set make that move. Every circle sends out 6. A string makes 0 when it starts and ends on "nothing owed".</p>
+  <p class="tilehead">What one set makes, inside the carry zeros of 24 places</p>
+  <div class="tblwrap"><svg class="chart" id="insbars" viewBox="0 0 1000 250" role="img" aria-label="What one set makes inside a carry zero"></svg></div>
   <div class="facts">
     <div class="fact">
       <p class="kind">exact</p>
@@ -104,6 +135,9 @@
   <h2 id="h-base">Change the ten</h2>
   <p>The sets don't have to be ten times apart. Make each further set 2, 3, 4 ... times the size and count the zeros again. The block-built zeros never change. The carry zeros change every time, and at 14 they vanish.</p>
   <div class="tblwrap"><table class="cmp"><thead><tr><th>Each set is</th><th>1 set</th><th>2 sets</th><th>3 sets</th><th>4 sets</th><th>5 sets</th><th>Grows by</th></tr></thead><tbody id="bases"></tbody></table></div>
+  <p class="tilehead">Zeros with 3 sets, for each size of step</p>
+  <div class="tblwrap"><svg class="chart" id="basechart" viewBox="0 0 1000 300" role="img" aria-label="How many zeros for each multiplier"></svg></div>
+  <p class="muted small">Bar heights are on a doubling scale. The dashed line is 64, the block-built zeros, which never change. At 14 and beyond nothing is left above it.</p>
   <div class="facts">
     <div class="fact">
       <p class="kind">exact</p>
@@ -127,6 +161,8 @@
   <h2 id="h-echo">The blocks are echo numbers</h2>
   <p>Read as ordinary binary, each block is a power of 2 times a number of the shape 2<sup>m</sup> + 1. A prime's echo is how long 2 takes to come back round to 1 when you keep doubling and dividing by that prime. The primes inside the blocks have echoes that climb in steps of 12, one step for every set.</p>
   <div class="tblwrap"><table class="cmp"><thead><tr><th>Set</th><th class="l">Inner pair</th><th class="l">Primes and echoes</th><th class="l">Outer four</th><th class="l">Primes and echoes</th></tr></thead><tbody id="echo"></tbody></table></div>
+  <div class="tblwrap"><svg class="chart" id="echochart" viewBox="0 0 1000 280" role="img" aria-label="The echoes climb by 12 each set"></svg></div>
+  <p class="legend"><span class="a">newest prime in the inner pair</span><span class="b">newest prime in the outer four</span></p>
   <p class="muted small">17 and 65,537 are Fermat primes. The newest prime in each inner pair has echo 2, 14, 26, 38, and in each outer four 8, 20, 32, 44.</p>
 </section>
 
@@ -134,6 +170,8 @@
   <h2 id="h-ben">First bits, and Benford's law</h2>
   <p>Benford's law says first digits aren't evenly shared: small ones come up more. In binary the first bit is always 1, so the law starts at the second bit. A number should start 10 more often than 11, in the shares below. Fibonacci numbers and powers of 3 follow it very closely.</p>
   <div class="tblwrap"><table class="cmp"><thead><tr><th>Starts with</th><th>The law says</th><th>Fibonacci numbers</th><th>Powers of 3</th></tr></thead><tbody id="ben"></tbody></table></div>
+  <div class="tblwrap"><svg class="chart" id="benchart" viewBox="0 0 1000 280" role="img" aria-label="First bits: the law against Fibonacci numbers and powers of 3"></svg></div>
+  <p class="legend"><span>the law</span><span class="a">Fibonacci numbers</span><span class="b">powers of 3</span></p>
   <div class="facts">
     <div class="fact">
       <p class="kind">known</p>

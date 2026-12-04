@@ -53,8 +53,8 @@ drawBuilder();
 /* ---------- side by side ---------- */
 const rows=D.rows,last=rows[rows.length-1];
 rows.forEach(r=>{const tr=h("tr",null,null,$("rows"));
-  [r.places,fmt(r.total),fmt(r.block),fmt(r.carry),r.carry?fmt(r.carry3)+" ("+(100*r.carry3/r.carry).toFixed(0)+"%)":"0",fmt(r.primes),r.carry?String(r.bySize):"0"].forEach(v=>h("td",null,String(v),tr));});
-$("c3").textContent="more than half, and falling as the string grows: "+rows.filter(r=>r.carry).map(r=>(100*r.carry3/r.carry).toFixed(0)+"%").join(", ");
+  [r.places,fmt(r.total),fmt(r.block),fmt(r.carry),r.carry?fmt(r.carry3)+": "+of63(100*r.carry3/r.carry):"0",fmt(r.primes),r.carry?String(r.bySize):"0"].forEach(v=>h("td",null,String(v),tr));});
+$("c3").textContent="more than half, and falling as the string grows: from "+of63(100*rows[1].carry3/rows[1].carry)+" at 12 places to "+of63(100*last.carry3/last.carry)+" at "+last.places;
 $("cp").textContent="yes, from 18 places on: "+rows.filter(r=>r.primes).map(r=>fmt(r.primes)).join(", ");
 const pos=D.inside.filter(v=>v>0);
 $("ins").textContent="0, "+pos.join(", ")+" or an opposite";
@@ -74,4 +74,75 @@ D.blocks.forEach(b=>{const tr=h("tr",null,null,$("echo"));h("td",null,String(b.s
 
 /* ---------- first bits ---------- */
 D.benford.forEach(r=>{const tr=h("tr",null,null,$("ben"));h("td",null,r.bits,tr);[r.law,r.fib,r.pow3].forEach(v=>h("td",null,(63*v/100).toFixed(2)+" of 63 ("+v.toFixed(2)+"%)",tr));});
+/* ---------- graphs ---------- */
+const NS="http://www.w3.org/2000/svg";
+function sv(tag,attrs,txt,p){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
+const cssv=name=>getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const isBlock=z=>z.slice(1).every(d=>d===0);
+
+// every zero at once: one column per string, and where they sit on the number line
+let ZL="18";
+function drawZeros(){
+  const L=+ZL,list=D.lists[ZL],blocks=list.filter(isBlock),carry=list.filter(z=>!isBlock(z));
+  const cw={12:16,18:6,24:2}[L],ch={12:14,18:9,24:7}[L],bg=cssv("--panel"),fg=cssv("--fg");
+  [["zb",blocks,cssv("--lg")],["zc",carry,cssv("--lo")]].forEach(([id,arr,col])=>{
+    const cv=$(id);cv.width=arr.length*cw;cv.height=L*ch+1;cv.style.width=cv.width+"px";cv.style.height=cv.height+"px";
+    const g=cv.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);g.fillStyle=col;
+    arr.forEach((z,i)=>{for(let b=0;b<L;b++)if(Math.floor(z[0]/Math.pow(2,b))%2){const row=L-1-b;g.fillRect(i*cw,row*ch+(row>=L/2?1:0),cw-(cw>3?1:0),ch-(ch>7?1:0));}});
+    g.fillStyle=fg;g.fillRect(0,(L/2)*ch,cv.width,1);
+  });
+  $("zbh").textContent=fmt(blocks.length)+" block-built zeros";$("zch").textContent=fmt(carry.length)+" carry zeros";
+  const s=$("zline"),top=Math.pow(2,L)-1,x=n=>24+n/top*952;s.textContent="";
+  sv("line",{"class":"axis",x1:24,x2:976,y1:62,y2:62},null,s);
+  list.forEach(z=>{const b=isBlock(z);sv("rect",{"class":b?"a":"b",x:(x(z[0])-0.6).toFixed(1),y:b?22:66,width:1.2,height:36},null,s);});
+  sv("text",{x:24,y:122},"0",s);sv("text",{x:976,y:122,"text-anchor":"end"},fmt(top),s);sv("text",{x:500,y:122,"text-anchor":"middle"},"halfway",s);
+  sv("line",{"class":"dash",x1:500,x2:500,y1:14,y2:108},null,s);
+  $("zout").textContent="At "+L+" places there are "+fmt(list.length)+" zeros among the numbers 0 to "+fmt(top)+": "+fmt(blocks.length)+" block-built (above the line) and "+fmt(carry.length)+
+    " carry (below). The picture is the same from both ends, because the flip of a zero is a zero.";
+  [...$("zl").children].forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.l===ZL)));
+}
+["12","18","24"].forEach(l=>{const b=h("button",null,l+" places",$("zl"));b.type="button";b.dataset.l=l;b.onclick=()=>{ZL=l;drawZeros();};});
+drawZeros();
+
+// share of each kind
+rows.forEach(r=>{const row=h("div",null,null,$("shares"));h("span",null,r.places+" places",row);
+  const bar=h("i",null,null,row),a=h("b",null,null,bar);a.style.width=(100*r.block/r.total).toFixed(2)+"%";h("u",null,null,bar);
+  h("small",null,"block-built "+of63(100*r.block/r.total)+", carry "+of63(100*r.carry/r.total),row);});
+
+// a plain bar chart: items {label, value, cls, show}
+function bars(id,items,opt){
+  const s=$(id),W=1000,H=+s.getAttribute("viewBox").split(" ")[3],L=40,R=20,T=28,B=H-46,n=items.length,step=(W-L-R)/n,bw=Math.min(step*0.66,70);
+  const f=opt&&opt.scale?opt.scale:(v=>v),top=Math.max.apply(null,items.map(it=>f(it.value)))*1.05;s.textContent="";
+  sv("line",{"class":"axis",x1:L,x2:W-R,y1:B,y2:B},null,s);
+  items.forEach((it,i)=>{const cx=L+step*(i+.5),hh=f(it.value)/top*(B-T);
+    sv("rect",{"class":it.cls||"a",x:(cx-bw/2).toFixed(1),y:(B-hh).toFixed(1),width:bw.toFixed(1),height:Math.max(hh,1).toFixed(1),rx:3},null,s);
+    sv("text",{"class":"v",x:cx.toFixed(1),y:(B-hh-6).toFixed(1),"text-anchor":"middle"},it.show!=null?it.show:fmt(it.value),s);
+    sv("text",{x:cx.toFixed(1),y:B+18,"text-anchor":"middle"},it.label,s);});
+  if(opt&&opt.dash!=null){const y=B-f(opt.dash)/top*(B-T);sv("line",{"class":"dash",x1:L,x2:W-R,y1:y,y2:y},null,s);}
+  if(opt&&opt.xlabel)sv("text",{x:(W+L-R)/2,y:H-6,"text-anchor":"middle"},opt.xlabel,s);
+}
+// what one set makes inside the carry zeros of 24 places
+(function(){const cnt={};D.lists["24"].filter(z=>!isBlock(z)).forEach(z=>z.slice(1).forEach(d=>{cnt[d]=(cnt[d]||0)+1;}));
+  bars("insbars",D.inside.map(v=>({label:String(v),value:cnt[v]||0,cls:v===0?"c":"b"})),{xlabel:"what the set adds up to"});})();
+// change the ten
+bars("basechart",D.bases.map(r=>({label:"\u00D7"+r.base,value:r.counts[2],cls:r.counts[2]===64?"a":r.base===10?"b":"c"})),{scale:v=>Math.log2(v),dash:64,xlabel:"each set is this many times the last"});
+
+// echoes: the newest prime in each block
+(function(){const s=$("echochart"),L=60,R=40,T=24,B=232,x=i=>L+(i+.5)*(1000-L-R)/D.blocks.length,y=v=>B-v/48*(B-T);
+  for(let v=0;v<=48;v+=12){sv("line",{"class":v?"grid":"axis",x1:L,x2:1000-R,y1:y(v),y2:y(v)},null,s);sv("text",{x:L-8,y:y(v)+4,"text-anchor":"end"},String(v),s);}
+  [["innerF","la","a",-12],["outerF","lb","b",-12]].forEach(([key,lc,dc,dy])=>{
+    const pts=D.blocks.map((b,i)=>[x(i),y(Math.max.apply(null,b[key].map(f=>f.echo))),Math.max.apply(null,b[key].map(f=>f.echo))]);
+    sv("polyline",{"class":lc,points:pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")},null,s);
+    pts.forEach(p=>{sv("circle",{"class":dc,cx:p[0],cy:p[1],r:6},null,s);sv("text",{"class":"v",x:p[0],y:p[1]+(dc==="a"?22:-12),"text-anchor":"middle"},String(p[2]),s);});});
+  D.blocks.forEach((b,i)=>sv("text",{x:x(i),y:B+20,"text-anchor":"middle"},"set "+b.set,s));
+  sv("text",{x:500,y:272,"text-anchor":"middle"},"echo of the newest prime, set by set",s);})();
+
+// first bits: three bars for each start
+(function(){const s=$("benchart"),L=50,R=20,T=26,B=228,n=D.benford.length,step=(1000-L-R)/n,bw=step*0.22,top=40,y=v=>B-v/top*(B-T);
+  for(let v=0;v<=40;v+=10){sv("line",{"class":v?"grid":"axis",x1:L,x2:1000-R,y1:y(v),y2:y(v)},null,s);sv("text",{x:L-8,y:y(v)+4,"text-anchor":"end"},String(v),s);}
+  D.benford.forEach((r,i)=>{const cx=L+step*(i+.5);
+    [[r.law,"c"],[r.fib,"a"],[r.pow3,"b"]].forEach(([v,c],j)=>{const val=63*v/100,xx=cx+(j-1.5)*bw*1.12;sv("rect",{"class":c,x:xx.toFixed(1),y:y(val).toFixed(1),width:bw.toFixed(1),height:(B-y(val)).toFixed(1),rx:3},null,s);});
+    sv("text",{"class":"v",x:cx,y:y(63*r.law/100)-7,"text-anchor":"middle"},(63*r.law/100).toFixed(1),s);
+    sv("text",{x:cx,y:B+18,"text-anchor":"middle"},"starts "+r.bits,s);});
+  sv("text",{x:500,y:272,"text-anchor":"middle"},"share out of 63",s);})();
 })();

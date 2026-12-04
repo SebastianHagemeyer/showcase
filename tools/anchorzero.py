@@ -63,7 +63,9 @@ ben = []
 for m, pats in ((2, (2, 3)), (3, (4, 5, 6, 7))):
     cf = Counter(lead(n, m) for n in fib); c3 = Counter(lead(n, m) for n in p3)
     for p in pats: ben.append({"bits": format(p, "b"), "law": round(100 * math.log2((p + 1) / p), 2), "fib": round(100 * cf[p] / len(fib), 2), "pow3": round(100 * c3[p] / len(p3), 2)})
-D = {"rows": rows, "carry12": carry12, "inside": inside, "bases": bases, "blocks": blocks, "benford": ben, "sample": len(fib)}
+# every zero at 12, 18 and 24 places, for the pictures: [number, what each set makes (inner set first)]
+lists = {str(6 * k): [[n] + list(ds) for n, ds in sorted(zeros(k))] for k in (2, 3, 4)}
+D = {"rows": rows, "carry12": carry12, "inside": inside, "bases": bases, "blocks": blocks, "benford": ben, "sample": len(fib), "lists": lists}
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "anchorzero", "data.js")
 with open(out, "w", encoding="utf-8", newline="\n") as fh: fh.write("window.ANCHORZERO=" + json.dumps(D, separators=(",", ":")) + ";\n")
 print("carry zeros at 12 places:", carry12); print("a set inside a zero only ever makes:", inside)
