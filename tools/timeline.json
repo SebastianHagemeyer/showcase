@@ -33,6 +33,14 @@
    "A made-up balanced system in the plane. Pairs of bits point along three arms a third of a turn apart, and every point of the grid gets exactly one number. Replace a number by the squared distance of its point from the pin, and repeat: nearly every number ends at 7, 27 or 1. Whether every number ends is not known.",
    "threearms",
    false
+  ],
+  [
+   "a0e4fdb",
+   "found",
+   "The seesaw",
+   "Fold a binary number at its middle onto places 3, 9, 27: the right adds, the left takes away, and the tilt goes back on the seesaw. A string that reads the same both ways balances. Below 65,536, 33.6 of 63 end rocking between 12 and -12, 21.7 of 63 balance, and the rest stick at 21 or 87. Only 12 rocks, only 21 and 87 stick.",
+   "seesaw",
+   false
   ]
  ],
  "items": [
