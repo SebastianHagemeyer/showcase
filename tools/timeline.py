@@ -378,6 +378,12 @@ E = [
     ("880426e", "found", "The zeros dodge the notes of prime bases",
      "A base's note is the wave that repeats each time a number gains one digit. Of the first 600 zeros, 68 sit near a note of base 2 where chance gives 120, and bases 3, 7 and 11 are the same. Bases 6 and 10 show nothing. Landau's formula, from 1911.",
      "riemann", True),
+    ("6a6dfe2", "found", "The 13 times table holds 72 numbers",
+     "Every product from 1 x 1 to 13 x 13 fills 169 cells with only 72 different numbers. 97 of the numbers up to 169 never appear, and 16 of those are built from small primes but need a side longer than 13. How many numbers a multiplication table holds is an old question, asked by Erdos in 1955.",
+     "times13", True),
+    ("6a6dfe2", "found", "A zero of Riemann's draws rings on the times table",
+     "A zero's wave depends only on the product, so on a multiplication table it makes the same rounded rings as the lines where the product gains a bit, at its own spacing: 0.64 of a bit for the first zero. The two never lock together. All 600 zeros added light the primes on the edges and the squares of primes on the diagonal.",
+     "times13", False),
 ]
 
 KINDS = [

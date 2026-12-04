@@ -1078,6 +1078,24 @@
    "page": "riemann",
    "commit": "880426e",
    "known": true
+  },
+  {
+   "t": "2026-12-04T18:05",
+   "kind": "found",
+   "title": "The 13 times table holds 72 numbers",
+   "note": "Every product from 1 x 1 to 13 x 13 fills 169 cells with only 72 different numbers. 97 of the numbers up to 169 never appear, and 16 of those are built from small primes but need a side longer than 13. How many numbers a multiplication table holds is an old question, asked by Erdos in 1955.",
+   "page": "times13",
+   "commit": "6a6dfe2",
+   "known": true
+  },
+  {
+   "t": "2026-12-04T18:05",
+   "kind": "found",
+   "title": "A zero of Riemann's draws rings on the times table",
+   "note": "A zero's wave depends only on the product, so on a multiplication table it makes the same rounded rings as the lines where the product gains a bit, at its own spacing: 0.64 of a bit for the first zero. The two never lock together. All 600 zeros added light the primes on the edges and the squares of primes on the diagonal.",
+   "page": "times13",
+   "commit": "6a6dfe2",
+   "known": false
   }
  ]
 }
