@@ -41,6 +41,14 @@
    "Fold a binary number at its middle onto places 3, 9, 27: the right adds, the left takes away, and the tilt goes back on the seesaw. A string that reads the same both ways balances. Below 65,536, 33.6 of 63 end rocking between 12 and -12, 21.7 of 63 balance, and the rest stick at 21 or 87. Only 12 rocks, only 21 and 87 stick.",
    "seesaw",
    false
+  ],
+  [
+   "96e6bf2",
+   "found",
+   "The crossings",
+   "The anchor, the seesaw and three arms, lined up against the 369. A binary palindrome padded to even length balances the seesaw and only a palindrome does (33 is 100001). Moving the 1 to the end collapses Three Arms from 22 endings to 2. The echo family is a straight ray on arm 1. The squared distance is a multiple of 3 exactly when the count of on switches is.",
+   "crossings",
+   false
   ]
  ],
  "items": [
