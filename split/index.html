@@ -80,9 +80,57 @@
   </div>
 </section>
 
+<section aria-labelledby="h-method">
+  <h2 id="h-method">How 3 6 9 13 reads a number</h2>
+  <p>3 6 9 13 is one of the site's 369 family: the plain 369 with its fourth place bumped from 12 to 13 (it comes from <a href="../oneend/">The 1 at the End</a>). It has nothing to do with Three Arms. No arms, no distances, just places added up, and its 1 at the end is its own move, not the one Three Arms makes. It reads a number in three steps.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">step 1</p>
+      <h3>Line it up with the 1 at the end</h3>
+      <p>Write the number's binary starting from the 2's place, and put the 1's place last: places 2, 4, 8, 16 and so on, then 1. 13 is 8 + 4 + 1, so it lines up as 0 1 1 1.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">step 2</p>
+      <h3>Add up the places 3, 6, 9, 13</h3>
+      <p>Under that string write the places 3, 6, 9, 13, then 15, 18, 21 and on up in threes. Add up the places that sit under a 1. 0 1 1 1 gives 6 + 9 + 13 = 28.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">step 3</p>
+      <h3>Again, until it stops</h3>
+      <p>Read the answer the same way. 3 6 9 13 never loops: every number stops at one of five numbers that read as themselves, 22, 28, 33, 55 or 61. 28 lines up as 0 1 1 1 0, which gives 6 + 9 + 13 = 28 again.</p>
+    </div>
+  </div>
+  <div class="viewer">
+    <div class="ins"><label for="rnum">Number<input id="rnum" value="7" inputmode="numeric" autocomplete="off"></label>
+      <div class="chips" id="rquick" role="group" aria-label="Try one"></div></div>
+    <p class="muted small">Top: what each bit is worth in binary. Middle: the bit. Bottom: what it is worth in 3 6 9 13. The orange-edged bit is the 1's place, moved to the end.</p>
+    <div class="tiles" id="rtiles"></div>
+    <p class="sum" id="rsum" aria-live="polite"></p>
+    <div class="walk" id="rchain"></div>
+  </div>
+</section>
+
 <section aria-labelledby="h-perfect">
   <h2 id="h-perfect">The perfect split</h2>
   <p>Read the five doors in the site's <a href="../oneend/">3 6 9 13</a>, with the 1 at the end, and they sort themselves exactly the way Three Arms sorts them. Every door to 1 ends at 22. Every door to 7 ends at 28.</p>
+  <div class="splitpanels">
+    <div class="spanel e7">
+      <h3>Goes to 7</h3>
+      <p class="lane">Three Arms</p>
+      <div class="walk"><b class="door e7">13</b><i>&rarr;</i><b class="door fin e7">7</b><small>and 7 stays</small></div>
+      <p class="lane">3 6 9 13</p>
+      <div class="walk"><b class="door e7">7</b><i>&rarr;</i><b>18</b><i>&rarr;</i><b>16</b><i>&rarr;</i><b class="door e7">13</b><i>&rarr;</i><b class="fin e7">28</b></div>
+    </div>
+    <div class="spanel e1">
+      <h3>Goes to 1</h3>
+      <p class="lane">Three Arms</p>
+      <div class="walk"><b class="door e1">3</b><i>&rarr;</i><b class="door fin e1">1</b><small>and 9 &rarr; 1, and 1 stays</small></div>
+      <p class="lane">3 6 9 13</p>
+      <div class="walk"><b class="door e1">1</b><i>&rarr;</i><b class="door e1">3</b><i>&rarr;</i><b class="door e1">9</b><i>&rarr;</i><b class="fin e1">22</b></div>
+    </div>
+  </div>
+  <p class="muted small">Ringed numbers are the five doors. Filled numbers are where each reading stops.</p>
+  <p>Look at the bottom row of each panel. In 3 6 9 13 the three doors to 1 are one single chain: 1 reads as 3, 3 reads as 9, and 9 reads as 22. The two doors to 7 are one chain too: 7 reads as 18, then 16, then 13, then 28. Three Arms sends the same doors to the same side.</p>
   <div class="tblwrap"><table class="cmp">
     <thead><tr><th scope="col">Door</th><th scope="col">Binary</th><th scope="col">Three Arms ends at</th><th scope="col">3 6 9 13 reads it as</th><th scope="col">3 6 9 13 ends at</th></tr></thead>
     <tbody>
@@ -106,6 +154,24 @@
 <section aria-labelledby="h-stop">
   <h2 id="h-stop">Where the perfect split stops</h2>
   <p>It does not last. Go on through every odd squared distance below 64. The first clash comes at 25, which is 5 &times; 5: 3 6 9 13 sends it to 22, the 1 side, but Three Arms sends it to 7. 37 clashes the same way, and 43 and 63 clash the other way round. Some, like 19 and 31, end at a third 3 6 9 13 stop the split never covered.</p>
+  <div class="viewer">
+    <div class="ctlrow"><span class="lab">Odd squared distances below</span><div class="chips" id="wtop" role="group" aria-label="How far to go"></div></div>
+    <div class="klegend"><span class="e7"><i></i>7 in Three Arms, 28 in 3 6 9 13</span><span class="e1"><i></i>1 in Three Arms, 22 in 3 6 9 13</span><span class="eo"><i></i>a third 3 6 9 13 stop (33, 55 or 61)</span><span><i class="cl"></i>a clash</span></div>
+    <div class="wall2" id="wall"></div>
+    <p class="muted small">Each tile is one number. Its top half is where Three Arms, with the 1 moved, ends it. Its bottom half is where 3 6 9 13 ends it. Matching halves mean the split holds. Hover a tile for its number.</p>
+    <p class="sumline" id="wsay" aria-live="polite"></p>
+  </div>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Odd squared distances</th><th scope="col">Holds</th><th scope="col">Clashes</th><th scope="col">Agree, of those ending at 22 or 28</th><th scope="col">If the two ignored each other</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">below 16</th><td>5</td><td>0</td><td>63 of 63 (100%)</td><td>about 33 of 63</td></tr>
+      <tr><th scope="row">below 64</th><td>8</td><td>4</td><td>42.0 of 63 (66.7%)</td><td>about 31 of 63</td></tr>
+      <tr><th scope="row">below 256</th><td>24</td><td>18</td><td>36.0 of 63 (57.1%)</td><td>about 31 of 63</td></tr>
+      <tr><th scope="row">below 1,024</th><td>76</td><td>58</td><td>35.7 of 63 (56.7%)</td><td>about 32 of 63</td></tr>
+      <tr><th scope="row">below 4,096</th><td>259</td><td>211</td><td>34.7 of 63 (55.1%)</td><td>about 32 of 63</td></tr>
+    </tbody>
+  </table></div>
+  <p>The split starts perfect and drifts down toward what two unrelated readings would give by chance. At 4,096 it is still 2.7 of 63 above chance, which for 470 numbers is at the edge of luck. The table below lists the first seventeen.</p>
   <div class="tblwrap"><table class="cmp">
     <thead><tr><th scope="col">Number</th><th scope="col">Three Arms ends at</th><th scope="col">3 6 9 13 ends at</th><th scope="col">The split</th></tr></thead>
     <tbody id="stopbody">
@@ -170,7 +236,7 @@
     <div class="fact">
       <p class="kind">suggestive</p>
       <h3>3 6 9 13 splits the doors perfectly</h3>
-      <p>All three doors to 1 end at 22 and both doors to 7 end at 28. That is five small numbers, and it breaks at 25, so it is a lean, not a law.</p>
+      <p>All three doors to 1 end at 22 and both doors to 7 end at 28. That is five small numbers. It breaks at 25 and fades toward chance further out: below 4,096, 34.7 of 63 agree against about 32 by chance. A lean, not a law.</p>
     </div>
     <div class="fact">
       <p class="kind">exact</p>

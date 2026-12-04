@@ -90,6 +90,47 @@ function bands(){
   svg.addEventListener("mouseleave",()=>{tip.hidden=true;pts.forEach(p=>p.classList.remove("cur"));});
 }
 
-follow();doors();bands();
+
+/* ---------- how 3 6 9 13 reads a number ---------- */
+function lineup(n){const b=n.toString(2);return b.slice(0,-1).split("").reverse().concat([b.slice(-1)]).map(Number);}  // places 2, 4, 8 ... then 1
+const side=e=>e===28?"e7":e===22?"e1":"eo";
+function reader(){
+  const v=Math.floor(Number(String($("rnum").value).replace(/[^\d]/g,""))),tl=$("rtiles"),sm=$("rsum"),ch=$("rchain");
+  tl.textContent="";sm.textContent="";ch.textContent="";
+  if(!(v>=1&&v<=1e9)){sm.textContent="Type a whole number from 1 up to a billion.";return;}
+  const bits=lineup(v),last=bits.length-1;
+  bits.forEach((bit,i)=>{const t=h("div","tile"+(bit?" lit":"")+(i===last?" moved":""),null,tl);
+    h("span","sg",fmt(i===last?1:Math.pow(2,i+1)),t);h("span","dg",String(bit),t);h("span","pv",String(P13(i)),t);});
+  const parts=[];bits.forEach((b,i)=>{if(b)parts.push(P13(i));});
+  sm.textContent=fmt(v)+" lines up as "+bits.join(" ")+" and reads as "+parts.join(" + ")+" = "+fmt(r13(v));
+  const seq=[v];let x=v;while(r13(x)!==x){x=r13(x);seq.push(x);}
+  seq.forEach((y,i)=>{if(i)h("i",null,"→",ch);h("b",i===seq.length-1?"fin "+side(y):null,fmt(y),ch);});
+  h("small",null,"stops: "+fmt(x)+" reads as itself",ch);
+}
+[7,13,1,3,9,25,1000000].forEach(n=>{const b=h("button",null,fmt(n),$("rquick"));b.type="button";b.addEventListener("click",()=>{$("rnum").value=n;reader();});});
+$("rnum").addEventListener("input",reader);
+
+/* ---------- where the perfect split stops: the wall ---------- */
+let WTOP=64;
+function oddNorms(top){const R=Math.ceil(Math.sqrt(4*top/3))+2,S=new Set();for(let x=-R;x<=R;x++)for(let y=-R;y<=R;y++){const v=x*x-x*y+y*y;if(v%2&&v<top)S.add(v);}return Array.from(S).sort((a,b)=>a-b);}
+function wall(){
+  const box=$("wall");box.textContent="";const ds=oddNorms(WTOP),big=WTOP>64;box.classList.toggle("big",big);
+  let hold=0,clash=0,third=0;
+  ds.forEach(v=>{
+    const a=endOf(v),e=end13(v),k=(e===22||e===28)?(((e===28)===(a===7))?"hold":"clash"):"third";
+    if(k==="hold")hold++;else if(k==="clash")clash++;else third++;
+    const cell=h("div","wcell",null,box),t=h("span","wt"+(k==="clash"?" clash":""),null,cell);
+    t.style.setProperty("--a",a===7?"var(--lg)":"var(--lo)");
+    t.style.setProperty("--b",e===28?"var(--lg)":e===22?"var(--lo)":"var(--edge)");
+    cell.title=v+": Three Arms ends at "+a+", 3 6 9 13 ends at "+e+(k==="hold"?", the split holds":k==="clash"?", a clash":", a third stop");
+    if(!big)h("span",null,String(v),cell);
+  });
+  const ag=hold/(hold+clash);
+  $("wsay").textContent=fmt(ds.length)+" odd squared distances below "+fmt(WTOP)+": "+hold+" hold, "+clash+" clash, "+third+" stop somewhere else. Of the ones ending at 22 or 28, "+(ag*63).toFixed(1)+" of 63 ("+(ag*100).toFixed(1)+"%) agree.";
+}
+[16,64,256,1024,4096].forEach(n=>{const b=h("button",null,fmt(n),$("wtop"));b.type="button";b.setAttribute("aria-pressed",String(n===WTOP));
+  b.addEventListener("click",()=>{WTOP=n;Array.from($("wtop").children).forEach(c=>c.setAttribute("aria-pressed",String(c===b)));wall();});});
+
+follow();doors();bands();reader();wall();
 let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{doors();bands();},150);});
 })();

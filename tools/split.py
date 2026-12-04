@@ -107,6 +107,24 @@ for d in odd64:
     if clash and first is None: first = d
     print(f"     {d:>2}: three arms {a}, 3 6 9 13 {e}" + ("   <- clash" if clash else ""))
 print("   first clash:", first)
+def chain13(n):
+    s = [n]; x = n
+    while r13(x) != x: x = r13(x); s.append(x)
+    return s
+print("   3 6 9 13 chains from the doors:", {d: chain13(d) for d in odd16})
+assert chain13(1) == [1, 3, 9, 22] and chain13(7) == [7, 18, 16, 13, 28]
+print("   the doors to 1 are one chain, 1 -> 3 -> 9 -> 22; the doors to 7 are one chain, 7 -> 18 -> 16 -> 13 -> 28")
+print("   how far the split holds (odd squared distances; agree = of those ending at 22 or 28):")
+for top in (16, 64, 256, 1024, 4096):
+    ds = [v for v in sorted({x * x - x * y + y * y for x in range(-80, 81) for y in range(-80, 81)}) if v % 2 and v < top]
+    p7 = sum(end(v) == 7 for v in ds) / len(ds); h = c = 0; ex = 0.0
+    for v in ds:
+        e = chain13(v)[-1]
+        if e in (22, 28):
+            if (e == 28) == (end(v) == 7): h += 1
+            else: c += 1
+            ex += p7 if e == 28 else 1 - p7
+    print(f"     below {top:>5}: holds {h:>3}, clashes {c:>3}, agree {of63(h, h + c):5.1f} of 63, if unrelated about {of63(ex, h + c):4.1f} of 63")
 
 # ---- 5. the not perfect split: the 369 family knows nothing about the ending
 print("\n5. share going to 7, by 369-family ending (every number below 1,048,576)")
