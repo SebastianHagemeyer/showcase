@@ -369,6 +369,9 @@ E = [
     ("5a68291", "found", "The zeros of the anchor come in two kinds",
      "With k sets of six switches exactly (3 x 6^k + 2) / 5 strings make 0. 4^k of them cancel inside each set: always the same backwards, always multiples of 3, never prime. The rest are carry zeros, where one set pays off the next, and they exist only while sets are under 14 times apart.",
      "anchorzero", False),
+    ("368c5a5", "found", "The staircase: 27, 39, 42",
+     "With the 1 at the end a step is the ordinary reading plus 3 for every 0. 27, 39 and 42 all read as 36 and have one, two and three 0s, so the loop is up 3, up 6, down 9. Among places in equal steps of 1 to 60, only the 3 has a loop whose numbers all read the same.",
+     "no10", False),
 ]
 
 KINDS = [

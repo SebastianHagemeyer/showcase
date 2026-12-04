@@ -1035,6 +1035,15 @@
    "page": "anchorzero",
    "commit": "5a68291",
    "known": false
+  },
+  {
+   "t": "2026-12-04T15:18",
+   "kind": "found",
+   "title": "The staircase: 27, 39, 42",
+   "note": "With the 1 at the end a step is the ordinary reading plus 3 for every 0. 27, 39 and 42 all read as 36 and have one, two and three 0s, so the loop is up 3, up 6, down 9. Among places in equal steps of 1 to 60, only the 3 has a loop whose numbers all read the same.",
+   "page": "no10",
+   "commit": "368c5a5",
+   "known": false
   }
  ]
 }
