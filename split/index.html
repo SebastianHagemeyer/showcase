@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Split</title>
+<meta name="description" content="Three Arms with the 1 moved to the end sends about two in three numbers to 7. Five small doors decide it. 3 6 9 13 splits those doors perfectly, then the split breaks, and the share sits just off two in three.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Split</p>
+  <h1>The perfect <em>split</em>, and the not perfect one</h1>
+  <p class="lede">In <a href="../threearms/">Three Arms</a>, moving the 1 to the end leaves only two endings, 7 and 1 (that was on <a href="../crossings/">The Crossings</a>). 7 takes about 42 of every 63 numbers, two in three, and 42 of 63 is 101010 of 111111. This page asks why. It finds a split that is perfect where it starts, and a share that is almost, but not quite, two in three.</p>
+  <div class="hero369">
+    <div><b>42<i>of</i>63</b><small>about how many go to 7 (about 67%)</small></div>
+    <div><b>5</b><small>doors every walk comes in through</small></div>
+    <div><b>+0.14</b><small>of 63 over two in three, at 22 bits</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-walk">
+  <h2 id="h-walk">The walk</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">step 1</p>
+      <h3>Move the 1</h3>
+      <p>Write the number in binary and move its leading 1 to the end. 13 is 1101, which becomes 1011, and that is 11.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">step 2</p>
+      <h3>Find the point</h3>
+      <p>Read the moved number in <a href="../threearms/">Three Arms</a>, where pairs of bits point along three arms, and take its squared distance from the pin. 11 lands at squared distance 7.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">step 3</p>
+      <h3>Again</h3>
+      <p>Do the same to the answer, and keep going. Every number settles at 7 or at 1, and both of those stay put.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-follow">
+  <h2 id="h-follow">Follow one number down</h2>
+  <p>Type any number and watch its walk. The ringed number is the first one below 16, its door. The filled one is where it ends. Hover a number to see its binary.</p>
+  <div class="viewer">
+    <div class="ins"><label for="num">Number<input id="num" class="wide" value="1000000" inputmode="numeric" autocomplete="off"></label>
+      <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+    <div class="walk" id="walk" aria-live="polite"></div>
+    <p class="sumline" id="say"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-doors">
+  <h2 id="h-doors">Five doors</h2>
+  <p>Every step lands on a squared distance, and with the 1 at the end it is always an odd one. Below 16 only five odd numbers are squared distances at all: 1, 3, 7, 9 and 13. So every walk, however long, has to come in through one of them. Two of the doors lead to 7. Three lead to 1.</p>
+  <div class="viewer">
+    <div class="doorbars" id="doorbars"></div>
+    <div class="klegend"><span class="e7"><i></i>goes to 7</span><span class="e1"><i></i>goes to 1</span></div>
+    <p class="muted small">Every 22-bit number, all 2,097,152 of them, sorted by the door its walk comes in through.</p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Two doors to 7, three to 1</h3>
+      <p>7 stays at 7, and 13 goes to 7 in one step: 1101 becomes 1011, at squared distance 7. 1 stays at 1, and 3 and 9 both go straight to 1: 1001 becomes 0011, which is 3, at distance 1. Through 7 or 13 come 42.1 of every 63 numbers (66.9%), and that is the whole of 7's share.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>It isn't just counting points</h3>
+      <p>7 and 13 each have 12 grid points at their distance, and 1, 3 and 9 have 6 each. If walks fell onto points at random, 7 would get 24 of the 42, which is 36 of 63 (57%), four in seven. It gets more. Which door a walk uses is decided by the numbers just above 16 and the doors they feed, so the share is set at the bottom and handed all the way up.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-perfect">
+  <h2 id="h-perfect">The perfect split</h2>
+  <p>Read the five doors in the site's <a href="../oneend/">3 6 9 13</a>, with the 1 at the end, and they sort themselves exactly the way Three Arms sorts them. Every door to 1 ends at 22. Every door to 7 ends at 28.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Door</th><th scope="col">Binary</th><th scope="col">Three Arms ends at</th><th scope="col">3 6 9 13 reads it as</th><th scope="col">3 6 9 13 ends at</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td class="mono">1</td><td class="e1">1</td><td>3</td><td class="e1">22</td></tr>
+      <tr><th scope="row">3</th><td class="mono">11</td><td class="e1">1</td><td>9</td><td class="e1">22</td></tr>
+      <tr><th scope="row">9</th><td class="mono">1001</td><td class="e1">1</td><td>22</td><td class="e1">22</td></tr>
+      <tr><th scope="row">7</th><td class="mono">111</td><td class="e7">7</td><td>18</td><td class="e7">28</td></tr>
+      <tr><th scope="row">13</th><td class="mono">1101</td><td class="e7">7</td><td>28</td><td class="e7">28</td></tr>
+    </tbody>
+  </table></div>
+  <p>The share splits perfectly too, in its own way. Two in three written in binary is 0.101010&hellip;, the pattern going on forever. So 42 of 63 is 101010 of 111111, and the other third, 21, is 010101: the echo number, 01 over and over. The two halves fill 63 between them, every other bit each.</p>
+  <div class="bin6" aria-label="42 is 101010, 21 is 010101, and together they make 63, 111111">
+    <span><i>101010</i><small>42, about what goes to 7</small></span>
+    <span><u>010101</u><small>21, about what goes to 1</small></span>
+    <hr>
+    <span>111111<small>63, everything</small></span>
+  </div>
+  <p>On the <a href="../seesaw/">seesaw</a>, 42 is 21 written backwards, so it tilts to &minus;21 where 21 tilts to +21.</p>
+</section>
+
+<section aria-labelledby="h-stop">
+  <h2 id="h-stop">Where the perfect split stops</h2>
+  <p>It does not last. Go on through every odd squared distance below 64. The first clash comes at 25, which is 5 &times; 5: 3 6 9 13 sends it to 22, the 1 side, but Three Arms sends it to 7. 37 clashes the same way, and 43 and 63 clash the other way round. Some, like 19 and 31, end at a third 3 6 9 13 stop the split never covered.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Number</th><th scope="col">Three Arms ends at</th><th scope="col">3 6 9 13 ends at</th><th scope="col">The split</th></tr></thead>
+    <tbody id="stopbody">
+      <tr><th scope="row">1</th><td class="e1">1</td><td class="e1">22</td><td><span class="ck ok">holds</span></td></tr>
+      <tr><th scope="row">3</th><td class="e1">1</td><td class="e1">22</td><td><span class="ck ok">holds</span></td></tr>
+      <tr><th scope="row">7</th><td class="e7">7</td><td class="e7">28</td><td><span class="ck ok">holds</span></td></tr>
+      <tr><th scope="row">9</th><td class="e1">1</td><td class="e1">22</td><td><span class="ck ok">holds</span></td></tr>
+      <tr><th scope="row">13</th><td class="e7">7</td><td class="e7">28</td><td><span class="ck ok">holds</span></td></tr>
+      <tr><th scope="row">19</th><td class="e7">7</td><td>33</td><td><span class="ck na">a third stop</span></td></tr>
+      <tr><th scope="row">21</th><td class="e7">7</td><td class="e7">28</td><td><span class="ck ok">holds</span></td></tr>
+      <tr class="clash"><th scope="row">25</th><td class="e7">7</td><td class="e1">22</td><td><span class="ck no">clash</span></td></tr>
+      <tr><th scope="row">27</th><td class="e1">1</td><td class="e1">22</td><td><span class="ck ok">holds</span></td></tr>
+      <tr><th scope="row">31</th><td class="e7">7</td><td>33</td><td><span class="ck na">a third stop</span></td></tr>
+      <tr class="clash"><th scope="row">37</th><td class="e7">7</td><td class="e1">22</td><td><span class="ck no">clash</span></td></tr>
+      <tr><th scope="row">39</th><td class="e1">1</td><td class="e1">22</td><td><span class="ck ok">holds</span></td></tr>
+      <tr class="clash"><th scope="row">43</th><td class="e1">1</td><td class="e7">28</td><td><span class="ck no">clash</span></td></tr>
+      <tr><th scope="row">49</th><td class="e7">7</td><td>33</td><td><span class="ck na">a third stop</span></td></tr>
+      <tr><th scope="row">57</th><td class="e7">7</td><td>55</td><td><span class="ck na">a third stop</span></td></tr>
+      <tr><th scope="row">61</th><td class="e1">1</td><td>61</td><td><span class="ck na">a third stop</span></td></tr>
+      <tr class="clash"><th scope="row">63</th><td class="e1">1</td><td class="e7">28</td><td><span class="ck no">clash</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">The not perfect split</h2>
+  <p>So is it two in three? Count every number of each length and the share starts near 16 of 63 at three bits, jumps and dips through the twenties, overshoots a little at 12 bits, and settles just above 42.</p>
+  <div class="viewer">
+    <div class="bandchart" id="bandchart"></div>
+    <p class="muted small">Each point is every number with that many bits, counted exactly, not sampled. Hover or tap a point for its value. The dashed line is exactly two in three.</p>
+  </div>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Bits</th><th scope="col">Going to 7</th><th scope="col">Two in three would be</th><th scope="col">Gap</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">18</th><td>87,338</td><td>87,381.3</td><td>&minus;0.02 of 63 (&minus;0.03 points)</td></tr>
+      <tr><th scope="row">20</th><td>350,598</td><td>349,525.3</td><td>+0.13 of 63 (+0.20 points)</td></tr>
+      <tr><th scope="row">22</th><td>1,402,778</td><td>1,398,101.3</td><td>+0.14 of 63 (+0.22 points)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Exactly two in three would need that gap to fade away. At 22 bits it is 4,677 numbers and has not shrunk, and random samples of 24 to 64 bits sit near 42.2 of 63 (67.0%). So the share is close to two in three but, as far as it can be followed, not on it. 42.22&hellip; of 63 would be 380 / 567, and that fits the measurements, but nothing in the walk points to it.</p>
+  <h3>The 369 knows nothing about it</h3>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Sorted by where it ends in</th><th scope="col">Groups, and how many of 63 go to 7</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The 369, nothing moved</th><td>the loop 27 &harr; 36: 42.06 of 63 (1,030,412 numbers); 63: 42.59 of 63 (18,163)</td></tr>
+      <tr><th scope="row">The 369, the 1 at the end</th><td>the loop 27, 39, 42: 42.10 of 63 (610,139); 33: 42.04 (384,239); 63: 41.93 (54,174)</td></tr>
+      <tr><th scope="row">3 6 9 13, the 1 at the end</th><td>28: 42.10 of 63 (411,269); 22: 42.03 (335,455); 33: 42.17 (150,327); 55: 41.91 (91,728); 61: 42.08 (59,796)</td></tr>
+      <tr><th scope="row">3 6 9 13, nothing moved</th><td>everything ends at 46, so it can't sort anything</td></tr>
+    </tbody>
+  </table></div>
+  <p>Sort every number below a million by where it ends in the 369 family and every group still sends about 42 of 63 to 7. So the perfect split at the doors is a fact about five small numbers, not a rule about the walk. The powers of 3 fall into the same trap: 1, 3, 9 and 27 all go to 1, and then 81 goes to 7.</p>
+</section>
+
+<section aria-labelledby="h-sum">
+  <h2 id="h-sum">What it adds up to</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Five doors decide everything</h3>
+      <p>Below 16 the walk can only stand on 1, 3, 7, 9 and 13. Which one it comes in through settles its ending, and 7's two doors carry about two in three of the traffic.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">suggestive</p>
+      <h3>3 6 9 13 splits the doors perfectly</h3>
+      <p>All three doors to 1 end at 22 and both doors to 7 end at 28. That is five small numbers, and it breaks at 25, so it is a lean, not a law.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Not quite two in three</h3>
+      <p>Counted exactly to 22 bits, the share is 0.14 of 63 above 42 and still edging up. The 42 is in the ruler: counting out of 63, all ones, makes two in three look like 101010.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>The doors are old numbers</h3>
+      <p>Numbers of the form x&sup2; &minus; xy + y&sup2; are the squared sizes of the Eisenstein integers, studied since Euler and Gauss. Which numbers can take that form is known. The walk, the moved 1 and the split are ours, and none of it has been checked against what is already written.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The walks on this page are worked out in your browser. The counts come from <code>tools/split.py</code>. Three Arms has its own page, <a href="../threearms/">Three Arms</a>, and the moved 1 and the line-ups are on <a href="../crossings/">The Crossings</a> and <a href="../oneend/">The 1 at the End</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

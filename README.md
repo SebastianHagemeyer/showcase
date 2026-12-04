@@ -249,6 +249,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   line-up reshapes the 369; the echo family is a straight ray out along arm 1 at (2^k + 1)/3; and
   the squared distance is a multiple of 3 exactly when the count of on switches is. 27 and 28 are
   both Three Arms fixed points and 369-world endings (`tools/crossings.py`).
+- **The Split** (`split/`): why Three Arms with the 1 moved to the end sends about two in three
+  numbers to 7. Every step lands on an odd squared distance, and below 16 there are only five: 1, 3,
+  7, 9 and 13. 7 and 13 go to 7, the rest to 1, and every walk comes in through one of them (13 and 7
+  carry 42.1 of 63 of the 22-bit numbers). Read in 3 6 9 13 with the 1 at the end, the doors split
+  perfectly, 22 for the doors to 1 and 28 for the doors to 7, until 25 breaks it. The share is
+  counted exactly to 22 bits and sits 0.14 of 63 above two in three; no 369 ending predicts it
+  (`tools/split.py`).
 - **The 369 Without a 10** (`no10/`): an experiment in taking the 10 out. Out of the places
   (3 6 9 13 16, skipped for good, against the site's one bump at 13), out of the adding (the
   first time a running total crosses 10 it jumps one further, so 9 + 2 = 12 and 6 + 4 = 11), or
