@@ -132,3 +132,37 @@ print("  fixed points below 100:", fixed)
 print("  in both:", [n for n in fixed if n in singled], "| chance ~", round(len(fixed) * len([s for s in singled if s < 100]) / 99, 1))
 for n in (27, 28):
     print(f"  {n} = {n:b}: a 369 world ending and a three-arms fixed point; point {point(n)}, squared distance {d2(n)}")
+
+# ---- 7. the balancers (padded palindromes) are a fractal in the arms
+print("\n7. the balancers as a fractal, grown ring by ring")
+TOP = 1 << 22
+bal = [n for n in range(1, TOP) if ispal(n)]
+print("  balancer == padded palindrome, checked below", f"{TOP:,}:", bal == [n for n in range(1, TOP) if tilt(n) == 0])
+# one ring out == one more pair of bits == padded length grows by 2
+def pairs(n):
+    c = 0
+    while n: c += 1; n >>= 2
+    return c
+lockstep = all(sum(1 for n in bal if pairs(n) <= k) == 3 * 2 ** (k - 1) - 2 for k in range(1, 11))
+band = all(sum(1 for n in bal if pairs(n) == k) == (1 if k == 1 else 3 * 2 ** (k - 2)) for k in range(1, 11))
+print("  below 4^k there are exactly 3*2^(k-1) - 2 balancers:", lockstep)
+print("  each ring adds a band of 3*2^(k-2), doubling every ring:", band)
+print("  bands, rings 1..10:", [sum(1 for n in bal if pairs(n) == k) for k in range(1, 11)])
+# the mirror: swapping the two bits inside every pair is a reflection across y = x
+def swap(n):
+    out = sh = 0
+    while n:
+        d = n & 3; d = {0: 0, 1: 2, 2: 1, 3: 3}[d]; out |= d << (2 * sh); sh += 1; n >>= 2
+    return out
+mirror = all(point(swap(n)) == (point(n)[1], point(n)[0]) for n in range(1, 1 << 16))
+closed = all(ispal(swap(n)) == ispal(n) for n in range(1, 1 << 16))
+print("  swapping the two bits of every pair == reflecting the point across y = x:", mirror)
+print("  the balancer cloud is closed under that mirror:", closed)
+onaxis = [n for n in bal[:400] if swap(n) == n]
+print("  balancers on the mirror line (pairs all 00 or 11), first few:", onaxis[:12])
+# 33's siblings, and 63 the star, pushed far out
+TRI = 1 << 26
+trio = [n for n in range(1, TRI) if ispal(n) and read369end(n) == n]
+star = [n for n in range(1, TRI) if ispal(n) and read369end(n) == n and read369(n) == n]
+print("  balance AND self-end the 369 with the 1 at the end, below", f"{TRI:,}:", trio)
+print("  of those, also fixed by the plain 369 with nothing moved:", star, "   (63 = 111111, ends at", endarm(63), "in the arms)")

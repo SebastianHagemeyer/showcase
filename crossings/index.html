@@ -37,12 +37,44 @@
     <div class="fact">
       <p class="kind">exact</p>
       <h3>A palindrome balances the seesaw, and only a palindrome</h3>
-      <p>Pad the binary to an even length and the tilt is 0 exactly when the string reads the same both ways. Checked for every number below 65,536. 33 is 100001, 45 is 101101, 63 is 111111: all balance.</p>
+      <p>Pad the binary to an even length and the tilt is 0 exactly when the string reads the same both ways. Checked for every number below four million. 33 is 100001, 45 is 101101, 63 is 111111: all balance. The pad is not for show: it is what lets even numbers like 6 = 110, which becomes 0110, in.</p>
     </div>
     <div class="fact">
       <p class="kind">exact</p>
       <h3>Turn a number round and the balance flips</h3>
       <p>On the seesaw, writing a string backwards turns its tilt into the opposite. A palindrome is its own reverse, so its tilt is its own opposite, which can only be 0. The same reversal is what the 369 line-ups do when they move the 1 from front to back.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>33 has two siblings, and 63 is the star</h3>
+      <p>Checked as far as 67 million, just three numbers both balance the seesaw and stop on themselves in the 369 with the 1 at the end: 30, 33 and 63. One goes further. 63 is 111111: it balances, it stops on itself in the 369 both with the 1 moved and with nothing moved, and it ends at 7 in the arms. The all-ones string is the one every reading leaves alone. It is the 63 these shares are counted out of.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-frac">
+  <h2 id="h-frac">The balancers are a fractal in the arms</h2>
+  <p>Every number is one point in the Three Arms plane, so the balancing numbers are already in there, sitting among the rest. They are not sitting at random. One more ring out from the pin is one more pair of bits, which is the binary growing by two, so the balancers that fit inside a given ring are exactly the ones below four to that power. Grow the fractal ring by ring and the balancers light up band by band, none early, none missed. Grow it forever and you have every one of them.</p>
+  <div class="viewer">
+    <div class="ctlrow"><span class="lab">Rings out</span><div class="chips" id="rings" role="group" aria-label="How many rings to grow"></div></div>
+    <div class="viewwrap pm cloudwrap"><canvas id="cloud" aria-label="The balancing numbers lit up inside the Three Arms fractal, growing ring by ring, mirror symmetric about a line sixty degrees up from the pin"></canvas></div>
+    <p class="muted small" id="cloudsay" aria-live="polite"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>One ring per pair, and the count doubles</h3>
+      <p>Below four to the k there are 3&#215;2<sup>k&minus;1</sup> &minus; 2 balancers, and each new ring adds a fresh band of 3&#215;2<sup>k&minus;2</sup>, so the count doubles every ring. The first ten rings hold 1, 4, 10, 22, 46, 94, 190, 382, 766, 1534 of them. They thin out like the square root of how far you count: endless, but ever rarer.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why three in four, not half</h3>
+      <p>A palindrome of a given length is pinned entirely by its right half, so there are plenty. But a number owns its padded form only if it has at most one leading zero, and that rules out exactly the quarter whose right half ends in two zeros. Three in four survive, which is why each band is 3&#215;2<sup>k&minus;2</sup>, not 2<sup>k&minus;1</sup>.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A mirror down the 60 degree line</h3>
+      <p>The seesaw's fold, left against right, is the move that swaps the two bits inside every pair. On the arms that swap is a reflection across the line sixty degrees up from the pin, the dashed line above. So the lit cloud is mirror symmetric about it. The ones that sit on the line, like 63 = 111111, are the strings whose pairs are all 00 or 11. Balancing picks the shape, not the ending: 44.5 of 63 (70.6%) of them still finish at 7 in the arms.</p>
     </div>
   </div>
 </section>
