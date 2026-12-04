@@ -1122,6 +1122,15 @@
    "page": "ringsaw",
    "commit": "ff2b42e",
    "known": true
+  },
+  {
+   "t": "2026-12-05T10:21",
+   "kind": "found",
+   "title": "The seesaw's tilt is two numbers",
+   "note": "Cut a binary string in half, turn the right half round, and read each half with places 1, 3, 9, 27. The tilt is three times the difference, and it tips towards whichever half is the bigger ordinary number. With one half across and the other up, the numbers that balance are the diagonal of a square. It is the seesaw's own rule rearranged.",
+   "page": "tiltsquare",
+   "commit": "9479847",
+   "known": true
   }
  ]
 }

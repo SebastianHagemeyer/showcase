@@ -390,6 +390,9 @@ E = [
     ("ff2b42e", "found", "The ring of a times table is a seesaw",
      "Open the outer ring of a times table out flat at its corner, with each square marked new or already inside. The two arms always match, because 3 x 7 is 7 x 3, so the ring balances on the seesaw at every size. Every arm ends with two new squares and starts with one only for a prime. It follows from the table being symmetric.",
      "ringsaw", True),
+    ("9479847", "found", "The seesaw's tilt is two numbers",
+     "Cut a binary string in half, turn the right half round, and read each half with places 1, 3, 9, 27. The tilt is three times the difference, and it tips towards whichever half is the bigger ordinary number. With one half across and the other up, the numbers that balance are the diagonal of a square. It is the seesaw's own rule rearranged.",
+     "tiltsquare", True),
 ]
 
 KINDS = [
