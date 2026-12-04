@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Crossings</title>
+<meta name="description" content="Where the balanced number systems meet the 369. One number read three ways, binary palindromes that balance everywhere, the echo family as a straight ray, and casting out threes underneath it all.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Crossings</p>
+  <h1>The <em>crossings</em></h1>
+  <p class="lede">The site has three balanced ways of reading a number: the <a href="../anchor/">anchor</a> on a line, the <a href="../seesaw/">seesaw</a> folded at its middle, and <a href="../threearms/">three arms</a> in the plane. They were built apart, but they keep landing on the same few numbers the <a href="../primemap/">369</a> already singled out. This page is where they cross.</p>
+</header>
+
+<section aria-labelledby="h-one">
+  <h2 id="h-one">One number, three readings</h2>
+  <p>Type a number and read it three ways at once. The green badge marks a number whose binary, padded to even length, reads the same both ways: a palindrome.</p>
+  <div class="viewer">
+    <div class="ins"><label for="num">Number<input id="num" value="33" inputmode="numeric" autocomplete="off"></label>
+      <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+    <div class="three" id="three"></div>
+    <p class="sumline" id="say" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-pal">
+  <h2 id="h-pal">33, and the palindromes</h2>
+  <p>You spotted 33 on the Three Arms grid. In the 369 it was one of the numbers that stop on themselves, and the reason is plain once the systems are side by side: 33 is 100001, the same forwards and backwards. A palindrome has a matching weight on each side of the seesaw, so it balances at once. It reads the same when you turn it round, so it cannot drift. That one shape is why the same handful of numbers keep coming back.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A palindrome balances the seesaw, and only a palindrome</h3>
+      <p>Pad the binary to an even length and the tilt is 0 exactly when the string reads the same both ways. Checked for every number below 65,536. 33 is 100001, 45 is 101101, 63 is 111111: all balance.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Turn a number round and the balance flips</h3>
+      <p>On the seesaw, writing a string backwards turns its tilt into the opposite. A palindrome is its own reverse, so its tilt is its own opposite, which can only be 0. The same reversal is what the 369 line-ups do when they move the 1 from front to back.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-line">
+  <h2 id="h-line">The line-up decides how many endings there are</h2>
+  <p>Three Arms has a line-up too, just like the 369. Change how the bits sit under the switches and the whole map of endings changes. Reading the pairs from the right, the page's way, gives 22 endings. Moving the leading 1 to the end collapses them to just two.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Line-up</th><th scope="col">How many endings</th><th scope="col">The largest</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pairs from the right (the page)</th><td>22</td><td>7 takes 33.8 of 63 (53.7%)</td></tr>
+      <tr><th scope="row">Pairs from the left</th><td>63</td><td>7 takes 17.1 of 63 (27.1%)</td></tr>
+      <tr class="cur"><th scope="row">The 1 moved to the end</th><td>2</td><td>7 takes 41.8 of 63 (66.4%), 1 takes the rest</td></tr>
+    </tbody>
+  </table></div>
+  <p>This is the same thing the 369 does: moving the 1 turns four endings into nine on one page, and here it turns twenty-two into two. The line-up, not the places, sets the shape.</p>
+</section>
+
+<section aria-labelledby="h-ray">
+  <h2 id="h-ray">The echo family is a straight ray</h2>
+  <p>Repeat a block of switches and the copies march out from the pin along one line. Repeat the smallest block, a single 1 every other pair, and the numbers are 1, 5, 21, 85, 341: the copies land on arm 1 at 1, 3, 11, 43, 171, which are (2 to the power, plus 1, over 3). Those are the echo numbers, the growing 1null1 family from the rest of the site, standing in a row.</p>
+  <div class="viewer">
+    <div class="viewwrap pm raywrap"><canvas id="ray" aria-label="The echo family marching out along arm 1 of the Three Arms plane"></canvas></div>
+    <p class="muted small">The echo family lit along arm 1, the orange dot the pin. Each green point is the one before it with another block added on, so they flip from side to side and march outward.</p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Any block makes a ray</h3>
+      <p>Take any block of switches and repeat it. Each copy sits at the block's own point times a fixed run of numbers, 1, then times about seven, and so on, all along one line out from the pin. The block decides the direction, the repeats decide how far.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>One arm is the lopsided counter</h3>
+      <p>Switch only arm 1, never the others, and six switches reach every whole number from -42 to 21, each once. That is the off-centre counter -32, -8, -2, then 1, 4, 16, the same one that turned up when the circle was rebuilt on 3.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-three">
+  <h2 id="h-three">Underneath: casting out threes</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The distance knows its remainder by 3</h3>
+      <p>In Three Arms, the squared distance from the pin is a multiple of 3 exactly when the count of switches that are on is a multiple of 3. Otherwise it leaves 1, never 2. It is the 369's own three worlds, drawn as rings in the plane.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">suggestive</p>
+      <h3>27 and 28 are fixed points and endings both</h3>
+      <p>The numbers that are their own squared distance below 100 are 1, 4, 7, 16, 27, 28, 64. Two of them, 27 and 28, are also where numbers come to rest in the 369 and in 3 6 9 13. Chance alone would put about one and a half of the singled-out numbers here, so two is a lean, not a law.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">what's ours</p>
+      <h3>Three builds, one skeleton</h3>
+      <p>The anchor, the seesaw and three arms were made as separate toys. Lined up, they share a spine: a palindrome stops them all, the line-up sets their endings, the echo family is a ray, and casting out threes sorts their rings. None of it has been checked against what is already written.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The checks come from <code>tools/crossings.py</code>. The three systems have their own pages: <a href="../anchor/">The Anchor</a>, <a href="../seesaw/">The Seesaw</a> and <a href="../threearms/">Three Arms</a>. The 369 endings they echo are on <a href="../primemap/">Where the Primes Fall</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

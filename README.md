@@ -242,6 +242,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   the pin, and repeat. Of the numbers below 1,048,576 with the last switch on, 44.8 of 63 end at
   7, 14.1 of 63 at 27 and 4.1 of 63 at 1. Whether every number ends is not known
   (`tools/threearms.py`).
+- **The Crossings** (`crossings/`): where the three balanced systems meet the 369. One number read
+  three ways at once (the 369 with the 1 at the end, the seesaw tilt, the Three Arms ending); a
+  binary palindrome, padded to even length, balances the seesaw and only a palindrome does (33 is
+  100001); moving the 1 to the end collapses Three Arms from 22 endings to 2, the same way the
+  line-up reshapes the 369; the echo family is a straight ray out along arm 1 at (2^k + 1)/3; and
+  the squared distance is a multiple of 3 exactly when the count of on switches is. 27 and 28 are
+  both Three Arms fixed points and 369-world endings (`tools/crossings.py`).
 - **The 369 Without a 10** (`no10/`): an experiment in taking the 10 out. Out of the places
   (3 6 9 13 16, skipped for good, against the site's one bump at 13), out of the adding (the
   first time a running total crosses 10 it jumps one further, so 9 + 2 = 12 and 6 + 4 = 11), or
