@@ -341,6 +341,16 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   each ring that is new up to ring 3,000 (primes always all, the rest sliding from 35 to 25 of
   63, level lines at small numbers times a prime, lowest at 2,520), and where one arm alone
   ends on the seesaw. Data `ringsaw/data.js` from `tools/ringsaw.py`.
+- **The Tilt From Outside** (`tiltsquare/`): the seesaw's tilt (`seesaw/`) taken apart. Cut the
+  binary string in half, turn the right half round, read each half with places 1, 3, 9, 27, and
+  the tilt is 3 x (right - left). Which way it tips is just which half is the bigger ordinary
+  number. A four-step walkthrough for any number, then every number of 8 to 16 bits as a point
+  in a square (left half across, right half turned round up the side): the balanced numbers are
+  the diagonal, above it tips right and below tips left. A flat view beside it explains the
+  slanted bands on the seesaw page. Primes sit in the top half; every odd number with an odd
+  count of bits tips right; and with the turn switched off the multiples of 3, 5 and 7 are
+  slanted lines with the primes in the gaps. A rearrangement of the seesaw's own rule, nothing
+  new. Worked out in the browser.
 - **The Fibonacci Pattern** (`fibpattern/`): binary read with places worth 1, 2, 3, 5, 8 in
   three line-ups (neither moved, binary's 1 at the end, the places' 1 at the end). Two sorted
   pictures side by side, the first 65,536 odd numbers with columns and rows in order of what

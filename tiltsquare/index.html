@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Tilt From Outside</title>
+<meta name="description" content="The seesaw's tilt is two numbers, not one: the left half of a binary string and the right half reversed. Put one across and one up and every number is a point in a square, the balanced numbers are its diagonal, and the multiples of each prime are slanted lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Tilt From Outside</p>
+  <h1>The tilt <em>from outside</em></h1>
+  <p class="lede">On <a href="../seesaw/">The Seesaw</a> every number gets a tilt, and the picture of all the tilts looks like slanted bands. The bands are a flat view of something with two directions. A number's tilt is its right half against its left half. Put one across and the other up, and every number is a point in a square.</p>
+  <div class="hero369">
+    <div><b>tilt <i>=</i> 3 &times; (right - left)</b><small>each half read as a base-3 number, the right one reversed first</small></div>
+    <div><b>the diagonal</b><small>is every number that balances</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-step">
+  <h2 id="h-step">One number, step by step</h2>
+  <p>Type any whole number, or pick one. The four steps below are the whole machine.</p>
+  <div class="ins"><label for="num">Number<input id="num" value="379" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+  <div class="steps">
+    <div class="step">
+      <h3><span>1</span>Write it in binary and cut it in half</h3>
+      <div class="tiles sm" id="s1" aria-hidden="true"></div>
+      <p class="muted small" id="s1t"></p>
+    </div>
+    <div class="step">
+      <h3><span>2</span>Turn the right half round</h3>
+      <div class="tiles sm" id="s2" aria-hidden="true"></div>
+      <p class="muted small" id="s2t"></p>
+    </div>
+    <div class="step">
+      <h3><span>3</span>Read each half with places 1, 3, 9, 27</h3>
+      <div class="tiles sm" id="s3" aria-hidden="true"></div>
+      <p class="muted small" id="s3t"></p>
+    </div>
+    <div class="step">
+      <h3><span>4</span>Take one from the other, and times 3</h3>
+      <svg class="saw" id="saw" viewBox="0 0 400 150" role="img" aria-label="The seesaw for this number"></svg>
+      <p class="readout" id="s4t" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>It's the seesaw's own rule, rearranged</h3>
+      <p id="checkline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Which way it tips needs no base 3</h3>
+      <p>Reading a string of 1s and 0s in base 3 keeps the order: a bigger binary number always gives a bigger reading. So to know which way a number tips, compare the two halves from step 2 as ordinary numbers. The bigger one goes down.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-sq">
+  <h2 id="h-sq">Every number as a point</h2>
+  <p>Now do it for every number of a given size at once. Across is the left half. Up is the right half, turned round. Each little square is one number. Move over it to read a number off, or click to send it to the steps above.</p>
+  <div class="controls">
+    <div class="seg" id="ksize" role="group" aria-label="How many bits"></div>
+    <div class="seg" id="kmode" role="group" aria-label="Colours"></div>
+  </div>
+  <div class="controls">
+    <label class="toggle"><input type="checkbox" id="tprime"> show the primes</label>
+    <label class="toggle"><input type="checkbox" id="trev" checked> turn the right half round</label>
+    <label class="toggle"><input type="checkbox" id="t3"> multiples of 3</label>
+    <label class="toggle"><input type="checkbox" id="t5"> multiples of 5</label>
+    <label class="toggle"><input type="checkbox" id="t7"> multiples of 7</label>
+  </div>
+  <canvas class="bigsq" id="sq" width="768" height="768" role="img" aria-label="Every number as a point: left half across, right half up"></canvas>
+  <div class="axes"><span>left half: 0</span><span id="axmid"></span><span id="axmax"></span></div>
+  <p class="legend"><span class="a">tips right</span><span class="b">tips left</span><span>balanced: the dark diagonal</span></p>
+  <p class="readout" id="sqout" aria-live="polite"></p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The diagonal is the balanced numbers</h3>
+      <p>On the diagonal the left half and the turned-round right half are the same. That's a string that reads the same forwards and backwards, and those are exactly the numbers that balance.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Above the diagonal tips right, below tips left</h3>
+      <p>Above the line the right half is the bigger of the two, so the right side goes down. The whole picture is one straight cut.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>How this size splits</h3>
+      <p id="splitline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">try it</p>
+      <h3>The turn is what makes it simple</h3>
+      <p>Untick "turn the right half round". The one clean diagonal breaks into a comb of bars of different lengths. Every row still has its own cut, but the cuts are shuffled, because the last bit of a number carries the most weight on the seesaw and the least in ordinary counting. Turning the half round puts the heavy bit where a big number has it.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-flat">
+  <h2 id="h-flat">The flat view, and why it slants</h2>
+  <p>The same numbers the way the seesaw page draws them: across is the number, up is its tilt. The marked number is the one from the steps above.</p>
+  <canvas class="flat" id="flat" width="768" height="300" role="img" aria-label="The same numbers drawn flat: across is the number, up is its tilt"></canvas>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The slant is the left half growing</h3>
+      <p>Count upwards and the left half creeps up slowly, one step for every full run of the right half. A bigger left half pulls the tilt down, so the blocks step downhill from left to right.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The two bands are odd and even</h3>
+      <p>The last bit of a number sits furthest out on the right arm, where the place is biggest. An odd number has that bit on, which lifts it a whole band above the even number next to it.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Flat hides one direction</h3>
+      <p>In the square, the left half and the right half each get their own direction. Drawn flat, both are squashed onto one line, and the right half's fast jumps show up as the speckle inside each block.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-prime">
+  <h2 id="h-prime">Where the primes fall</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Always in the top half</h3>
+      <p>A prime past 2 is odd, so its last bit is on. Turned round, that bit leads the right half, which puts every prime in the top half of the square. Tick "show the primes" to see it.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>An odd count of bits always tips right</h3>
+      <p id="oddline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Otherwise they split like any odd numbers</h3>
+      <p id="primeline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">try it</p>
+      <h3>The crossing lines are the sieve</h3>
+      <p>Untick the turn, then tick the multiples of 3, 5 and 7 with the primes showing. The tilt colours step aside so the lines stand out. Each one is a set of slanted lines at its own angle. The primes sit only in the gaps that all the lines leave. That's the old sieve, drawn in two directions. It shows where primes can't be, and it doesn't say which gaps they take.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The rule is the one on <a href="../seesaw/">The Seesaw</a>, rearranged. Nothing here is new.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
