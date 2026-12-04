@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 13 Times Table</title>
+<meta name="description" content="Every product from 1 x 1 to 13 x 13. 169 cells but only 72 different numbers, six primes, and 97 numbers up to 169 that never appear. With the multiples of 13 in binary and a map of what is in the table and what is not.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 13 Times Table</p>
+  <h1>The 13 <em>times table</em></h1>
+  <p class="lede">Every product from 1 &times; 1 up to 13 &times; 13, laid out as a multiplication table. It has 169 cells, but far fewer different numbers, and most of the numbers up to 169 never show up at all. The primes are the ones it can't make.</p>
+  <div class="hero369">
+    <div><b>169 <i>cells</i></b><small>13 rows of 13</small></div>
+    <div><b id="hd">72</b><small>different numbers in them</small></div>
+    <div><b id="hm">97</b><small>numbers up to 169 that never appear</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-table">
+  <h2 id="h-table">The table</h2>
+  <p>Pick any cell. Every other cell holding the same product lights up. The green row and column are the multiples of 13, and the orange numbers are primes.</p>
+  <div class="tblwrap"><div class="tt" id="tt"></div></div>
+  <p class="readout" id="ttout" aria-live="polite"></p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Primes only sit on the edge</h3>
+      <p>The only primes in the table are 2, 3, 5, 7, 11 and 13, and each appears twice: once in the first row and once in the first column. A prime is a number with no other place to go.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The table is its own mirror</h3>
+      <p>3 &times; 7 and 7 &times; 3 are the same, so the table reads the same across and down. That leaves 91 cells that matter: the diagonal and one side of it.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Once, and six times</h3>
+      <p id="oncemost"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-mult">
+  <h2 id="h-mult">The multiples of 13</h2>
+  <p>The last row on its own: 1 &times; 13 up to 13 &times; 13.</p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th></th><th>Product</th><th>In binary</th><th>Last digit</th><th>Digits added up</th></tr></thead><tbody id="mult"></tbody></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The last digits start 3, 6, 9</h3>
+      <p>13 ends in 3, so its multiples end the same way the multiples of 3 do: 3, 6, 9, 2, 5, 8, 1, 4, 7, 0. Every digit turns up once before the pattern starts again.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The digit sums step by 4</h3>
+      <p>Add up the digits of each multiple until one digit is left: 4, 8, 3, 7, 2, 6, 1, 5, 9. That's counting in 4s and casting out nines, because 1 + 3 = 4. All nine digits again.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Doubling adds a 0</h3>
+      <p>13 is 1101 in binary. 26, 52 and 104 are 1101 with zeros after it. Only the odd multiples bring a new pattern of bits: 13, 39, 65, 91, 117, 143, 169.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Where 13 comes back round</h3>
+      <p>13 &times; 315 = 4,095, which is twelve 1s in binary. 13 &times; 76,923 = 999,999, which is six 9s. So 13's echo is 12 long in binary and 6 long in decimal: the first multiple of 13 that is all 1s, or all 9s.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-map">
+  <h2 id="h-map">What's in it, and what isn't</h2>
+  <p>Every number from 1 to 169, thirteen to a row. A number is lit if it appears somewhere in the table, and brighter the more times it appears. Pick one to see why it's in or out.</p>
+  <div class="tblwrap"><div class="nm" id="nm"></div></div>
+  <p class="readout" id="nmout" aria-live="polite"></p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Most numbers never appear</h3>
+      <p id="missline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Two ways to be left out</h3>
+      <p id="twoways"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The last column is the 13 times table</h3>
+      <p>With thirteen numbers to a row, the last column of the map is 13, 26, 39 and so on down to 169. Every one of them is lit, and it's the only column that is lit all the way down.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-loop">
+  <h2 id="h-loop">The table in the loop systems</h2>
+  <p>Every product can be translated in one of this site's systems, and the answer translated again, until it stops on one number or goes round a loop. Here each cell of the table is coloured by where its product ends. The table is its own mirror across the diagonal, so laying copies together with every other one flipped makes every edge meet, the same way the <a href="../kaleidoscope/">kaleidoscopes</a> do.</p>
+  <p class="tilehead">System</p>
+  <div class="chips" id="ksys" role="group" aria-label="System"></div>
+  <p class="tilehead">Line-up</p>
+  <div class="chips" id="klu" role="group" aria-label="Line-up"></div>
+  <div class="controls">
+    <div class="seg" id="ksize" role="group" aria-label="Size of the table"></div>
+    <div class="seg" id="ktiles" role="group" aria-label="Copies"></div>
+    <div class="seg" id="kmode" role="group" aria-label="Colours"></div>
+    <div class="seg" id="kedge" role="group" aria-label="Numbers along the edges"></div>
+    <label class="toggle"><input type="checkbox" id="kdiag" checked> mark the diagonal</label>
+    <label class="toggle"><input type="checkbox" id="kbits"> mark where the product gains a bit</label>
+  </div>
+  <p class="tilehead">Riemann's zeros</p>
+  <div class="chips" id="kzero" role="group" aria-label="Which zero"></div>
+  <canvas class="kal" id="kview" width="624" height="624" role="img" aria-label="The multiplication table coloured by where each product ends"></canvas>
+  <p class="readout" id="kout" aria-live="polite"></p>
+  <div class="klegend" id="kleg"></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>What loops, and what doesn't</h3>
+      <p id="kloop"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>The diagonal against the rest</h3>
+      <p id="kdiagline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The repeat families make a plaid</h3>
+      <p>With nothing moved, places 1 2 on repeat give a number's remainder by 3, and remainders multiply. So the picture repeats exactly every 3 rows and 3 columns: every third line is one colour and the rest is a two-colour check. Places 1 2 4 repeat every 7 and 1 2 4 8 every 15. Move the 1 to the end and the plaid breaks up.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A zero draws rings on the table</h3>
+      <p id="kzero-line"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>All the zeros together light the primes</h3>
+      <p>Add the waves of the first 600 zeros and a number scores about 1 if it's prime, about a half if it's the square of a prime, a third for a cube, and about 0 otherwise. On the table that lights the primes along the two edges, and fainter spots where a product is a power of one prime, like 2 &times; 4 or 3 &times; 3. It's sharp for products up to about 300 and blurs beyond, as on <a href="../riemann/">The Zeros Behind the Primes</a>.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">known</p>
+      <h3>The zeros keep off the bit squares</h3>
+      <p>A zero whose wave turned a whole number of times per doubling would sit exactly on the bit squares. The first ten zeros turn 1.56, 2.32, 2.76, 3.36, 3.63, 4.15, 4.51, 4.78, 5.30 and 5.49 times. None lands on a whole number, and the zeros are known to avoid it: among the first 600, 68 come near one where chance would put 120.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Products with a prime on each side</h3>
+      <p id="ktwin"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured, explained</p>
+      <h3>The table is good at sitting between two primes</h3>
+      <p>In the 13 &times; 13 table nine products sit exactly between two primes: 4, 6, 12, 18, 30, 42, 60, 72 and 108. Only twelve numbers up to 169 do. In a 300 &times; 300 table it's 621 of the multiples of 6, where numbers of the same size predict 551. The cause is small factors: a multiple of 5 can't have a multiple of 5 next to it, so it sits between two primes twice as often (7.9 of 63 against 3.9 of 63 among multiples of 6). Match on the small factors and the gap is gone.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">tested, nothing</p>
+      <h3>The table doesn't pick its own endings</h3>
+      <p>The products of the table were compared with all the numbers from 1 to 169 in seventeen systems. They end in the same places in about the same shares. One lean, in the 369 with the 1 at the end, was followed into bigger tables and was gone by 300 &times; 300. The systems read a number's bits, and being in the table is about how a number factors.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-grow">
+  <h2 id="h-grow">Bigger tables, thinner coverage</h2>
+  <p>The same count for every table from 1 &times; 1 up to 30 &times; 30: what share of the cells hold a number not seen earlier in that table.</p>
+  <div class="tblwrap"><svg class="chart" id="grow" viewBox="0 0 1000 280" role="img" aria-label="Different products as a share of the cells, for tables of size 1 to 30"></svg></div>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Table</th><th>Cells</th><th>Different products</th><th>Share of the cells</th><th>Primes in it</th></tr></thead><tbody id="growrows"></tbody></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>The share slides down</h3>
+      <p id="growline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">known</p>
+      <h3>It's an old question</h3>
+      <p>How many different numbers a multiplication table holds was asked by Paul Erd&odblac;s in 1955. The share falls towards nothing as the table grows, but very slowly, and the exact rate was only pinned down in 2008. Nothing on this page is new.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-site">
+  <h2 id="h-site">13 elsewhere on this site</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">link</p>
+      <h3>The anchor reaches 13</h3>
+      <p>On <a href="../anchor/">The Anchor</a>, the switches -7 -5 -1 on one side and 1 3 9 on the other add up to 13 each, and they make every number from -13 to 13.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">link</p>
+      <h3>Counting in 13s</h3>
+      <p><a href="../base13/">Base 13</a> and <a href="../bijective13/">base 13 with no zero</a> write numbers with 13 as the step. In base 13 the last row of this table is 10, 20, 30 and so on.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is counted in your browser. It's a multiplication table: nothing here is new, and the question of how many different numbers such a table holds is a known one.</p>
+</footer>
+</div>
+<script src="zeros.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

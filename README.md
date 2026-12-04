@@ -304,6 +304,18 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   notes of prime bases and ignore those of 6 and 10. All of it long known (Riemann 1859, Landau
   1911), and the anchor systems say nothing about the tally. Data `riemann/data.js` from
   `tools/riemann.py`; the zeros come from mpmath and are kept in `tools/riemann_zeros.json`.
+- **The 13 Times Table** (`times13/`): every product from 1 x 1 to 13 x 13. 169 cells hold 72
+  different numbers; 97 of the numbers up to 169 never appear, 16 of them built from small
+  primes (128 needs 8 x 16). The multiples of 13 in binary, a map of 1 to 169 by how often each
+  appears, and the same count for tables up to 30 x 30 (the multiplication table problem,
+  Erdos 1955). Then the table as a block in the loop systems: each cell coloured by where its
+  product ends in 26 systems (the 369 relatives, the 187 and 178 families, the repeat families,
+  the three anchors), tiled like the kaleidoscopes, with the diagonal marked, lines where the
+  product gains a bit, the first primes along the edges instead of 1 2 3, products with a
+  prime on both sides, and the waves of Riemann's zeros (one zero, or all 600 added, which
+  lights the edge primes and the squares of primes). Table products end like other numbers in
+  every system; they sit between two primes more often, which small factors explain. Counted
+  in the browser; `times13/zeros.js` is the list from `tools/riemann_zeros.json`.
 - **The Fibonacci Pattern** (`fibpattern/`): binary read with places worth 1, 2, 3, 5, 8 in
   three line-ups (neither moved, binary's 1 at the end, the places' 1 at the end). Two sorted
   pictures side by side, the first 65,536 odd numbers with columns and rows in order of what
