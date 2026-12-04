@@ -280,6 +280,17 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   are numbers of the shape 2^m + 1 whose primes have echoes climbing by 12 per set. A last
   section on Benford's law in binary, which holds for Fibonacci numbers and powers of 3 and is
   already a theorem for them. Data `anchorzero/data.js` from `tools/anchorzero.py`.
+- **The Zeros Behind the Primes** (`riemann/`): Riemann's zeros read off the primes with real
+  numbers only. One wave per prime power, weighted by ln p over the square root, with the plain
+  size of the numbers taken away: the spikes sit on the zeros (within 0.02 for primes up to a
+  million), and each spike grows by about ln 10 each time the primes go ten times further. The
+  same claim in whole numbers: the Mobius tally to 2^26 by bit length, never past 0.47 times the
+  square root after 1,000, wobbling at the zeros (the first is one wave per 0.64 of a bit). The
+  way back, scoring numbers from the first 600 zeros, which costs more zeros than it gives
+  primes. And the first 600 zeros against the notes of a base (2 pi / ln b): they avoid the
+  notes of prime bases and ignore those of 6 and 10. All of it long known (Riemann 1859, Landau
+  1911), and the anchor systems say nothing about the tally. Data `riemann/data.js` from
+  `tools/riemann.py`; the zeros come from mpmath and are kept in `tools/riemann_zeros.json`.
 - **The Fibonacci Pattern** (`fibpattern/`): binary read with places worth 1, 2, 3, 5, 8 in
   three line-ups (neither moved, binary's 1 at the end, the places' 1 at the end). Two sorted
   pictures side by side, the first 65,536 odd numbers with columns and rows in order of what

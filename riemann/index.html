@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Zeros Behind the Primes</title>
+<meta name="description" content="Add one wave for every prime and sharp spikes appear on Riemann's zeros. Drawn with ordinary numbers only, with the balance tally in binary, the way back from zeros to primes, and the zeros dodging the notes of prime bases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Zeros Behind the Primes</p>
+  <h1>The zeros <em>behind the primes</em></h1>
+  <p class="lede">Add up one wave for every prime and a row of sharp spikes appears. The spikes sit on Riemann's zeros, the numbers at the centre of the most famous open question in maths. Riemann found this link in 1859, so nothing here is new. This page is here because the whole picture can be drawn with ordinary numbers: primes, square roots and waves, and nothing imaginary.</p>
+  <div class="hero369">
+    <div><b id="hz">14.13</b><small>the first spike, and Riemann's first zero</small></div>
+    <div><b>0.64 <i>of a bit</i></b><small>one wave of the first zero, in the length of a number</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-spike">
+  <h2 id="h-spike">The spike signal</h2>
+  <p class="lede">Every prime gets a wave. Low primes are loud and high primes are quiet. Across the chart is the note being tested. Where the waves of all the primes pull the same way, the total spikes.</p>
+  <div class="controls">
+    <div class="seg" id="xs" role="group" aria-label="Primes up to"></div>
+    <label class="toggle"><input type="checkbox" id="showz" checked> mark Riemann's zeros</label>
+  </div>
+  <div class="tblwrap"><svg class="chart" id="spike" viewBox="0 0 1000 300" role="img" aria-label="The spike signal"></svg></div>
+  <p class="readout" id="spikeout" aria-live="polite"></p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">how it's made</p>
+      <h3>One wave per prime, nothing else</h3>
+      <p>For a note t, each prime p adds a wave worth cos(t &times; ln p), made quieter by ln p / &radic;p. Its powers (p &times; p and so on) add their own, quieter still. Flip the sign, and take away what the plain size of the numbers would give with no primes in it. What's left is the chart.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>The spikes land on the zeros</h3>
+      <p id="missline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">known</p>
+      <h3>The orange lines come from somewhere else</h3>
+      <p>The marked zeros were worked out the usual way, from the zeta function with imaginary numbers. The green curve never touches that function. It only knows the primes, and it finds the same places.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-claim">
+  <h2 id="h-claim">Riemann's claim, said with spikes</h2>
+  <p class="lede">How tall is each spike? Here are the first six, measured each time the primes go ten times further.</p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Primes up to</th><th>14.13</th><th>21.02</th><th>25.01</th><th>30.42</th><th>32.94</th><th>37.59</th></tr></thead><tbody id="grow"></tbody></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Every spike climbs by the same step</h3>
+      <p id="stepline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">the claim</p>
+      <h3>No spike ever runs away</h3>
+      <p>Riemann's hypothesis says every zero sits on one line. In this picture that means every spike keeps adding the same step for ever. A zero off the line would give a spike that multiplies each time instead, and it would soon tower over the rest.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">honest note</p>
+      <h3>A chart can't settle it</h3>
+      <p>Ten million primes is a tiny distance. The hypothesis has been checked by computer for trillions of zeros, and that isn't a proof either. This is a way to see the claim, not a way to decide it.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-tally">
+  <h2 id="h-tally">The same claim in whole numbers</h2>
+  <p class="lede">Give every number a score. +1 if it's made of an even count of different primes, -1 if the count is odd, and 0 if any prime is used twice. Keep a running tally. Riemann's hypothesis is the same as saying the tally never needs much more than half the bits of the count.</p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Numbers up to</th><th>Tally</th><th>Bits in the tally</th><th>Half the bits</th></tr></thead><tbody id="tally"></tbody></table></div>
+  <p class="tilehead">Tally divided by the square root, along the bit length</p>
+  <div class="tblwrap"><svg class="chart" id="walk" viewBox="0 0 1000 280" role="img" aria-label="The balance tally along the bit length"></svg></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>It stays inside the band</h3>
+      <p id="bandline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>The wobble is the zeros again</h3>
+      <p id="beatline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">in binary</p>
+      <h3>Each zero is a wave in the length of a number</h3>
+      <p id="bitline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">known</p>
+      <h3>How many numbers get a score</h3>
+      <p id="sqline"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-back">
+  <h2 id="h-back">From the zeros back to the primes</h2>
+  <p class="lede">It works the other way too. Give every number a score from the zeros alone, one wave per zero, and take the highest scores. No sieve and no dividing.</p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Zeros used</th><th id="b0"></th><th id="b1"></th><th id="b2"></th></tr></thead><tbody id="back"></tbody></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>The zeros do find the primes</h3>
+      <p id="backline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">the catch</p>
+      <h3>It costs more zeros than it gives primes</h3>
+      <p>To tell a number from its neighbour near x, the waves have to be fine enough to separate them. That takes zeros up to a height of about 6.28 times x (a full turn, 2 &times; &pi;). The primes and the zeros hold the same information in two forms, and changing one into the other is no cheaper than finding the primes directly.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-notes">
+  <h2 id="h-notes">The zeros dodge the notes of prime bases</h2>
+  <p class="lede">Every base has a note: the wave that repeats each time a number gains one digit in that base. For base 2 the notes are 9.06, 18.13, 27.19 and so on. For base 10 they are 2.73, 5.46, 8.19. Each panel shows where the first <span id="nz"></span> zeros fall between one note and the next.</p>
+  <div class="panels" id="notes"></div>
+  <p class="muted small">Left and right edges are "on a note", the middle is halfway between two. The dashed line is what you'd see if the zeros didn't care.</p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Prime bases: far fewer zeros than chance</h3>
+      <p id="noteline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Base 6 and base 10: nothing</h3>
+      <p id="flatline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">known</p>
+      <h3>It's the spike picture from the other side</h3>
+      <p>The primes ring at the zeros, so the zeros sit off the beat of each prime. This is Landau's formula from 1911. It fades slowly as the zeros get higher, which is why it shows so clearly in the first few hundred.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What this is, and isn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>Riemann's own discovery</h3>
+      <p>The link between primes and zeros is from 1859. Saying it with real numbers only isn't a more accurate version. It's the same statement, and each form here is known to be equal to the usual one.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">tested, nothing</p>
+      <h3>The anchor doesn't know the tally</h3>
+      <p id="anchorline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">what's ours</p>
+      <h3>The binary reading</h3>
+      <p>Measuring each zero in bits of length, and comparing the zeros with the notes of different bases, is how this site looks at everything else. It's the same kind of thing as the <a href="../echo-view/">echoes</a>: a wave that repeats as a number grows.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The charts are drawn in your browser from numbers worked out by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/riemann.py">tools/riemann.py</a>: primes to ten million for the spikes, every number to 2<sup>26</sup> for the tally, and the first 600 zeros (from the mpmath library) for the marks, the way back and the notes.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
