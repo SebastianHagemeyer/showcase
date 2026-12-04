@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Arms</title>
+<meta name="description" content="A made-up balanced number system in the plane. Pairs of bits are switches that point along three arms, every point gets exactly one number, and nearly every number ends at 7, 27 or 1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Three Arms</p>
+  <h1>Three <em>arms</em></h1>
+  <p class="lede">A made-up number system that balances on a pin. Cut a number's binary into pairs. Each pair is a switch that is off, or points along one of three arms a third of a turn apart. The number lives at the point its switches lead to. Every point gets exactly one number, and when you ask each number how far it is from the pin, nearly all of them end up at 7, 27 or 1.</p>
+  <div class="hero369">
+    <div><b>7</b><small>where most numbers end</small></div>
+    <div><b>27</b><small>next, and it is one of each arm</small></div>
+    <div><b>1</b><small>number for every point, no repeats</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">The rules</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">the switches</p>
+      <h3>Two bits make one switch</h3>
+      <p>Cut the binary into pairs from the right. 00 is off. 01 points along arm 1, 10 along arm 2 and 11 along arm 3. The arms are a third of a turn apart, so all three pulling the same amount cancel out. That is the balance.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">the lengths</p>
+      <h3>Twice as long, and facing the other way</h3>
+      <p>The switch at the right-hand end of the number is 1 step long. The next is 2 steps long and faces backwards. The next is 4 and faces forwards again, then 8 backwards, and so on.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">the point</p>
+      <h3>Walk the switches</h3>
+      <p>Start at the pin, which is 0. Walk each switch in turn. Where you stop is where the number lives.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-one">
+  <h2 id="h-one">One number, step by step</h2>
+  <div class="viewer">
+    <div class="ins"><label for="num">Number<input id="num" value="27" inputmode="numeric" autocomplete="off"></label>
+      <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+    <div class="tiles" id="tiles" aria-label="The number's switches, outermost first"></div>
+    <div class="viewwrap pm armwrap"><canvas id="walk" aria-label="The walk from the pin to the number's point"></canvas></div>
+    <div class="klegend"><span><i style="--c:var(--lg)"></i>arm 1</span><span><i style="--c:var(--lo)"></i>arm 2</span><span><i style="--c:var(--lv)"></i>arm 3</span><span>dashed: every point as far from the pin as this one</span></div>
+    <p class="sumline" id="where" aria-live="polite"></p>
+  </div>
+  <h3>Then ask how far it is, and keep asking</h3>
+  <p>The distance from the pin, squared, is always a whole number. So it is a number with a point of its own. Take that as the next number and go again.</p>
+  <div class="viewer">
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th scope="col">Number</th><th scope="col">Its switches, outermost first</th><th scope="col">Distance from the pin, squared</th></tr></thead>
+      <tbody id="chain"></tbody>
+    </table></div>
+    <p class="sumline" id="chainsay" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-map">
+  <h2 id="h-map">Every number has its own point</h2>
+  <p>Here are all the numbers that fit in a given count of switches, each drawn where it lives. No two share a point and no point inside is left empty. Move over the picture to read off a number.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Switches</span><div class="chips" id="ksw" role="group" aria-label="How many switches"></div></div>
+      <div class="ctlgroup"><span class="lab">Colour</span><div class="chips" id="kcol" role="group" aria-label="What the colour shows"></div></div>
+    </div>
+    <div class="viewwrap pm"><canvas id="map" aria-label="Every number drawn at its own point"></canvas></div>
+    <div class="klegend" id="maplegend"></div>
+    <p class="readout" id="spot" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">Where every number ends</h2>
+  <p>Every number with its last switch on, followed until it stops. A number stops when it is its own squared distance.</p>
+  <div class="viewer">
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Numbers below</span><div class="chips" id="etop" role="group" aria-label="How far to count"></div></div></div>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th scope="col">Ends at</th><th scope="col">Share of numbers</th><th scope="col"></th></tr></thead>
+      <tbody id="ends"></tbody>
+    </table></div>
+    <p class="muted small" id="endsay"></p>
+  </div>
+  <p>If the last switch is off, nothing new happens. The number is 4 times a smaller one, its point is twice as far out, and it ends at 4 times wherever the smaller one ends: 28, 108, 112 and so on.</p>
+</section>
+
+<section aria-labelledby="h-found">
+  <h2 id="h-found">What turned up</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>One number for every point</h3>
+      <p>The four settings of a switch are the four things that can be left over when a point is halved. So the last switch of any point is forced. Take it off and halve, and you have a point nearer the pin. Keep going until you are right beside the pin, where the six neighbours are 1, 2, 3, 5, 10 and 15. That reads off the one number that works.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Facing backwards is what makes it work</h3>
+      <p>Leave out the turn-around and the numbers still land on different points, but about a third of the points near the pin, 21.4 of 63 (34.0%), never get a number at all. The first is the point straight across from arm 1. Turning every other switch round is what lets three arms reach all six directions.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Every circle round the pin is one colour</h3>
+      <p>Where a number ends depends only on how far its point is from the pin. So colour the picture by ending and it comes out in rings. Turning every switch to the next arm spins a point a third of a turn and keeps its distance, which is why the picture has three matching parts.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Odd when the last switch is on</h3>
+      <p>The squared distance is odd exactly when the number's last switch is on. And 4 times a number gives 4 times the squared distance. Together they mean a number keeps its power of 4 all the way down, which is why the last switch can be left out of the count above.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>27 is one of each arm</h3>
+      <p>27 is 01 10 11: arm 1, arm 2, arm 3, once each. It lands 3 steps out along arm 1 and 3 steps back along arm 2, and the square of that distance is 27. 7 is 01 11, arm 1 then arm 3. 1 is arm 1 alone.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Nearly everything ends at 7, 27 or 1</h3>
+      <p>Of the 786,432 numbers below a million or so (1,048,576) with the last switch on, 44.8 of 63 (71.2%) end at 7, 14.1 of 63 (22.3%) at 27 and 4.1 of 63 (6.5%) at 1. That leaves 492 numbers, 0.04 of 63 (0.06%). The shares hardly move as the count goes up: 7 takes between 43.9 and 45.1 of 63 at every size tried.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>The rare ends</h3>
+      <p>Five more numbers below 1,048,576 are their own squared distance: 29,659, then 114,651, 118,593, 278,161 and 625,671. The second one's switches read the same both ways: 1 2 3 3 3 3 1 2 3. There is also one loop, seven numbers long, that starts at 278,077.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not known</p>
+      <h3>Does every number end?</h3>
+      <p>Every number below 1,048,576 does, and the longest takes 40 steps. On average a step shrinks a number to about 0.41 of its size, but a single step can nearly double it, so nothing here rules out a number that climbs for ever. There is no proof either way on this page.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">what's ours</p>
+      <h3>The system is known. The game is made up</h3>
+      <p>Naming the points of a triangle grid with switches like these is known mathematics. Asking each number for its squared distance and following the answers was made up for this page. It hasn't been checked against what is already written, so it may be known too.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The counts to a million come from <code>tools/threearms.py</code>. The balanced system on a line, with switches that add and take away, is on <a href="../anchor/">The Anchor</a>. Dials and thirds of a turn are on <a href="../angles/">Primes as Angles</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

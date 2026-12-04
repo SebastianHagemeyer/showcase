@@ -229,6 +229,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   1 2 read with the 1 at the end: a number whose moved form is a multiple of 3 ends at 3, for
   every number below 2^58 - 1 and not for that one (`proofs/` #p10, `tools/onetwo_rule.py`).
   Drawn in the browser.
+- **Three Arms** (`threearms/`): a made-up balanced number system in the plane. Pairs of bits are
+  switches that are off or point along one of three arms a third of a turn apart, each switch
+  twice as long as the last and facing the other way. Every point of the triangle grid gets
+  exactly one number. Then a game: replace a number by the squared distance of its point from
+  the pin, and repeat. Of the numbers below 1,048,576 with the last switch on, 44.8 of 63 end at
+  7, 14.1 of 63 at 27 and 4.1 of 63 at 1. Whether every number ends is not known
+  (`tools/threearms.py`).
 - **The 369 Without a 10** (`no10/`): an experiment in taking the 10 out. Out of the places
   (3 6 9 13 16, skipped for good, against the site's one bump at 13), out of the adding (the
   first time a running total crosses 10 it jumps one further, so 9 + 2 = 12 and 6 + 4 = 11), or
