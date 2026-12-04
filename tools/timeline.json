@@ -1104,6 +1104,15 @@
    "page": "times13",
    "commit": "6a6dfe2",
    "known": false
+  },
+  {
+   "t": "2026-12-05T08:33",
+   "kind": "found",
+   "title": "A ring of the times table is all new exactly when its number is prime",
+   "note": "Put the 13s round a 12 x 12 table like a ring. Every square of the ring is the square inside it plus the edge number, so no multiplying is needed. Whether a ring's numbers are new is another matter: the 13 ring brings 13 new numbers and the 12 ring only 6. Checked for every ring up to 400. It is the sieve, seen as rings.",
+   "page": "limit12",
+   "commit": "0fcba9e",
+   "known": true
   }
  ]
 }

@@ -384,6 +384,9 @@ E = [
     ("6a6dfe2", "found", "A zero of Riemann's draws rings on the times table",
      "A zero's wave depends only on the product, so on a multiplication table it makes the same rounded rings as the lines where the product gains a bit, at its own spacing: 0.64 of a bit for the first zero. The two never lock together. All 600 zeros added light the primes on the edges and the squares of primes on the diagonal.",
      "times13", False),
+    ("0fcba9e", "found", "A ring of the times table is all new exactly when its number is prime",
+     "Put the 13s round a 12 x 12 table like a ring. Every square of the ring is the square inside it plus the edge number, so no multiplying is needed. Whether a ring's numbers are new is another matter: the 13 ring brings 13 new numbers and the 12 ring only 6. Checked for every ring up to 400. It is the sieve, seen as rings.",
+     "limit12", True),
 ]
 
 KINDS = [
