@@ -260,6 +260,23 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   line-ups (neither moved, the 1, the 3, both) shows that moving both is the usual reading again,
   and that the usual reading is 98% one loop, 27 and 36. Data from `tools/threeend.py`; the
   translator and the map of 1 to 10,000 are drawn in the browser.
+- **The Anchor** (`anchor/`): six on/off places round an invisible anchor d. Places on the left
+  take away and places on the right add. Three systems side by side: 7 8 9 d 1 2 3, -5 -3 -1 d
+  1 7 9 (balance point 4), and -7 -5 -1 d 1 3 9, which reaches -13 to 13 and is the only split
+  of 1, 1, 3, 5, 7, 9 with 13 on each side. Every number's strings of 1s and 0s, the same
+  strings as ordinary binary, and a translator for bigger numbers where each further set of six
+  is ten times the size (this page's choice). Keeping the zeros in front gives a loop 1, 9, 8,
+  -1, -9, -8, and 11 and 109 read as themselves. Dropping them leaves only 0, 1 and -1. Counts
+  from `tools/anchor.py`; drawn in the browser.
+- **The Zeros of the Anchor** (`anchorzero/`): the strings that make 0 in -7 -5 -1 d 1 3 9, with
+  the zeros in front kept. With k sets of six there are exactly (3 x 6^k + 2) / 5, which follows
+  from a three-by-three carry table by induction. 4^k of them are built from blocks that cancel
+  inside each set: always the same backwards, always multiples of 3, never prime. The rest are
+  carry zeros, where one set pays off the next: never the same backwards, and prime as often as
+  their size predicts. Carry zeros exist only while sets are under 14 times apart. The blocks
+  are numbers of the shape 2^m + 1 whose primes have echoes climbing by 12 per set. A last
+  section on Benford's law in binary, which holds for Fibonacci numbers and powers of 3 and is
+  already a theorem for them. Data `anchorzero/data.js` from `tools/anchorzero.py`.
 - **The Fibonacci Pattern** (`fibpattern/`): binary read with places worth 1, 2, 3, 5, 8 in
   three line-ups (neither moved, binary's 1 at the end, the places' 1 at the end). Two sorted
   pictures side by side, the first 65,536 odd numbers with columns and rows in order of what

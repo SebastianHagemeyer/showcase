@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Anchor</title>
+<meta name="description" content="Six switches round an anchor: -7 -5 -1 on the left, 1 3 9 on the right. Left takes away, right adds. They make every number from -13 to 13, and every string of 1s and 0s is shown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Anchor</p>
+  <h1>The <em>anchor</em></h1>
+  <p class="lede">Binary with no front and no back. Put an anchor in the middle and let the places grow out both ways. A switch on the right adds its place, a switch on the left takes its place away. Six switches make every number from -13 to 13.</p>
+  <div class="hero369">
+    <div><b>-7 -5 -1 <i>d</i> 1 3 9</b><small>the places, with the anchor d in the middle</small></div>
+    <div><b>13 <i>and</i> 13</b><small>each side adds up to 13, so it balances on the anchor</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-flip">
+  <h2 id="h-flip">Flip the switches</h2>
+  <p>Pick a set of places, then switch them on and off. The total is underneath, along with what the same 1s and 0s are worth as ordinary binary.</p>
+  <div class="seg" id="sys" role="group" aria-label="Which places"></div>
+  <div class="sw" id="sw"></div>
+  <p class="readout" id="swout" aria-live="polite"></p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Swap the 3 and the 7 and it balances</h3>
+      <p>The first try was -5 -3 -1 d 1 7 9. It makes every number from -9 to 17, but it balances on 4, not on the anchor, because the places add up to 8. Moving a place across the anchor slides everything by that place's worth. The 7 going left and the 3 going right slides it 4, and that's the only swap that leaves 13 on each side.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Flip every switch, get the opposite</h3>
+      <p>With 13 on each side, turning every switch over turns a number into its opposite: 010d011 makes 7 and 101d100 makes -7. In the first try the same flip turns n into 8 - n, and in 7 8 9 d 1 2 3 it turns n into 30 - n.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">Every number in 1s and 0s</h2>
+  <p id="allnote"></p>
+  <div class="tblwrap"><table class="alltbl"><thead><tr><th>Number</th><th>The strings that make it</th><th>Ways</th></tr></thead><tbody id="all"></tbody></table></div>
+</section>
+
+<section aria-labelledby="h-back">
+  <h2 id="h-back">The same strings as ordinary binary</h2>
+  <p>Take the anchor out and each string is just a six-bit binary number, from 0 to 63. Here are all 64 in counting order, with what each one makes when the anchor goes back in. Pick one to see it with its flip.</p>
+  <div class="g64" id="grid"></div>
+  <p class="readout" id="gridout" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-zeros">
+  <h2 id="h-zeros">Do the zeros in front count?</h2>
+  <p>They do. The anchor sits in the middle of the string, so zeros in front move it. 13 is 1101 in binary. With the anchor in the middle of those four bits it makes -3. Written out to six places it's 001d101, which makes 9. This translator keeps the zeros: it fills the string out to 6, 12 or 18 places, puts the anchor in the middle, and reads it. Past six places a second set goes outside the first, ten times the size.</p>
+  <div class="ins"><label for="num">Number<input id="num" value="13" inputmode="numeric" autocomplete="off"></label>
+    <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+  <p class="tilehead">The string, zeros kept, anchor in the middle</p>
+  <div class="tiles sm" id="t1" aria-hidden="true"></div>
+  <p class="readout" id="out" aria-live="polite"></p>
+  <p class="tilehead">Keep translating the answer</p>
+  <div class="chain" id="chain"></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Keeping the zeros brings a loop back</h3>
+      <p>For -7 -5 -1 d 1 3 9, every number up to a million was followed. 31.9 of 63 (50.7%) end on 0. 28.9 of 63 (45.9%) fall into one loop: 1, 9, 8, then -1, -9, -8, and round again. A negative number is read as the opposite of its positive, which is why the loop has two halves.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>11 reads as itself</h3>
+      <p>11 is 001d011, and -1 + 3 + 9 = 11. Up to 100,000 only one other number reads as itself: 109. About 1.9 of 63 (3.1%) of numbers end on 11 or -11, and 0.2 of 63 (0.3%) on 109 or -109.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Drop the zeros and the loop goes</h3>
+      <p>Read the string without the zeros in front, with the anchor in the middle of whatever is left, and there are no loops at all. Every number ends on 0, 1 or -1. The strings that make exactly 0 have a page of their own: <a href="../anchorzero/">The Zeros of the Anchor</a>.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Primes don't stand out</h3>
+      <p>Primes were compared with numbers that have no small factor but aren't prime, up to 2<sup>27</sup>. They end in the same places in the same shares. Whatever leaning there is comes from small factors.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The counts to a million come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/anchor.py">tools/anchor.py</a>. It hasn't been read by a mathematician, and a result this elementary may already be known.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

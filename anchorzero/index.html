@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Zeros of the Anchor</title>
+<meta name="description" content="The strings that make 0 in -7 -5 -1 d 1 3 9 come in two kinds: zeros built from blocks that cancel inside a set, and carry zeros where one set pays off the next. There are exactly (3 x 6^k + 2) / 5 of them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Zeros of the Anchor</p>
+  <h1>The zeros <em>of the anchor</em></h1>
+  <p class="lede">On <a href="../anchor/">The Anchor</a>, six switches sit round an anchor: -7 -5 -1 d 1 3 9. Add more sets of six outside the first, each ten times the size, and ask one question: which strings make exactly 0? There are two kinds, and they behave nothing alike.</p>
+  <div class="hero369">
+    <div><b>(3 &times; 6<sup>k</sup> + 2) / 5</b><small>how many strings make 0 with k sets of six places</small></div>
+    <div><b>4<sup>k</sup> <i>built</i></b><small>from blocks. The rest are carry zeros.</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-kinds">
+  <h2 id="h-kinds">Two kinds of zero</h2>
+  <div class="two">
+    <div>
+      <h3><span>kind one</span>Block-built zeros</h3>
+      <p>Every set of six makes 0 by itself. Inside a set only two groups of switches cancel: the inner pair (-1 and 1), and the outer four (-7 and -5 against 3 and 9). Switch on any mix of those blocks and the string makes 0.</p>
+    </div>
+    <div>
+      <h3><span>kind two</span>Carry zeros</h3>
+      <p>No set needs to make 0. One set makes 10 and the next set out, where every place is ten times bigger, makes -1. The -1 is worth -10, so the two sets pay each other off. That is a carry: ten of these for one of those.</p>
+    </div>
+  </div>
+  <p class="tilehead">Build one from blocks</p>
+  <div class="seg" id="sets" role="group" aria-label="How many sets of six"></div>
+  <div class="chips" id="blocks" role="group" aria-label="Blocks"></div>
+  <p class="tilehead">Or pick a carry zero (12 places)</p>
+  <div class="chips" id="carries" role="group" aria-label="Carry zeros"></div>
+  <div class="grp" id="tiles" aria-hidden="true"></div>
+  <p class="readout" id="out" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-side">
+  <h2 id="h-side">Side by side</h2>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th></th><th class="l">Block-built zeros</th><th class="l">Carry zeros</th></tr></thead><tbody>
+    <tr><td>How they cancel</td><td class="l">inside each set</td><td class="l">across sets</td></tr>
+    <tr><td>Same forwards and backwards</td><td class="l">always</td><td class="l">never</td></tr>
+    <tr><td>Multiple of 3</td><td class="l">always</td><td class="l" id="c3"></td></tr>
+    <tr><td>Can be prime</td><td class="l">never</td><td class="l" id="cp"></td></tr>
+    <tr><td>Switches on</td><td class="l">always an even number</td><td class="l">odd or even</td></tr>
+    <tr><td>What a set makes</td><td class="l">0</td><td class="l" id="ins"></td></tr>
+    <tr><td>Depend on the 10</td><td class="l">no, same strings whatever the sets are scaled by</td><td class="l">yes, they are the 10</td></tr>
+  </tbody></table></div>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Places</th><th>All zeros</th><th>Block-built</th><th>Carry</th><th>Carry, multiple of 3</th><th>Carry, prime</th><th>Size alone says</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="muted small">"Size alone says" is how many primes you'd expect among the carry zeros that aren't multiples of 2 or 3, going only by how big they are.</p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why block-built zeros are never prime</h3>
+      <p>Each block switches on a place and its mirror place together, so the string reads the same both ways. A binary string of even length that reads the same both ways is always a multiple of 3: a mirror pair of places is one odd place and one even place, and those are worth 2 and 1 by 3.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Carry zeros can be prime, at the usual rate</h3>
+      <p id="s-prime"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>They come in flip pairs</h3>
+      <p>Each side of the anchor adds up to 13, so turning every switch over turns a number into its opposite. The opposite of 0 is 0, so the flip of a zero is a zero. At 12 places they pair up to 4,095: 468 with 3,627, and 1,070 with 3,025.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">How many, exactly</h2>
+  <p>With k sets of six places, the number of strings that make 0 is (3 &times; 6<sup>k</sup> + 2) / 5. That gives 4, 22, 130, 778, 4,666. Of those, 4<sup>k</sup> are block-built, so the carry zeros take over fast.</p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The carry table</h3>
+      <p>Work outward from the anchor. After each set, what's left to pay off is always -1, 0 or 1 of the next set, because one set only reaches 13. Counting the switch patterns for each case gives this table (rows: owed before, columns: owed after):</p>
+      <p class="form">2 3 1<br>1 4 1<br>1 3 2</p>
+      <p>Every row adds up to 6. That's the 6 in the formula, and the formula follows from the table by a short induction.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>One, three, one</h3>
+      <p>Run the table for a long time and the three cases settle into the mix 1 : 3 : 1. Three times in five nothing is owed, once in five a ten is owed, once in five a ten is owed the other way. The 3 and the 5 in the formula are that mix.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Only nine totals ever appear</h3>
+      <p id="s-ins"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-base">
+  <h2 id="h-base">Change the ten</h2>
+  <p>The sets don't have to be ten times apart. Make each further set 2, 3, 4 ... times the size and count the zeros again. The block-built zeros never change. The carry zeros change every time, and at 14 they vanish.</p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Each set is</th><th>1 set</th><th>2 sets</th><th>3 sets</th><th>4 sets</th><th>5 sets</th><th>Grows by</th></tr></thead><tbody id="bases"></tbody></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Carry zeros are the overlap between sets</h3>
+      <p>One set of six reaches from -13 to 13. If the next set is 14 or more times bigger, one set can never pay off a single step of the next, so there's nothing to carry and only the block-built zeros are left: 4, 16, 64. Below 14 the sets overlap, and every carry zero is one way of trading across that overlap.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>So is this how you change base?</h3>
+      <p>In one sense, yes. Changing base is nothing but carrying, and here every carry rule shows up as a string you can point at. But it's the ordinary rule seen from a new side, not a shortcut: the carry zeros tell you which trades are allowed, and you still have to make them one at a time.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>10 and 11 give the same count</h3>
+      <p>Sets 10 times apart and sets 11 times apart have exactly the same number of zeros at every size checked (up to 8 sets): 4, 22, 130, 778. The strings themselves are different. Sets 9 times apart give 4 &times; 7 &times; 7 ..., a clean 7 each time.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-echo">
+  <h2 id="h-echo">The blocks are echo numbers</h2>
+  <p>Read as ordinary binary, each block is a power of 2 times a number of the shape 2<sup>m</sup> + 1. A prime's echo is how long 2 takes to come back round to 1 when you keep doubling and dividing by that prime. The primes inside the blocks have echoes that climb in steps of 12, one step for every set.</p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Set</th><th class="l">Inner pair</th><th class="l">Primes and echoes</th><th class="l">Outer four</th><th class="l">Primes and echoes</th></tr></thead><tbody id="echo"></tbody></table></div>
+  <p class="muted small">17 and 65,537 are Fermat primes. The newest prime in each inner pair has echo 2, 14, 26, 38, and in each outer four 8, 20, 32, 44.</p>
+</section>
+
+<section aria-labelledby="h-ben">
+  <h2 id="h-ben">First bits, and Benford's law</h2>
+  <p>Benford's law says first digits aren't evenly shared: small ones come up more. In binary the first bit is always 1, so the law starts at the second bit. A number should start 10 more often than 11, in the shares below. Fibonacci numbers and powers of 3 follow it very closely.</p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Starts with</th><th>The law says</th><th>Fibonacci numbers</th><th>Powers of 3</th></tr></thead><tbody id="ben"></tbody></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">known</p>
+      <h3>For these families it's already proved</h3>
+      <p>Each Fibonacci number is about 1.618 times the last, which adds about 0.694 of a bit each step. That amount never lines up with a whole number of bits, so the leftover part spreads evenly, and an even spread of the leftover is exactly the law. The same goes for powers of 3. Powers of 2 are the exception: they always start 10.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>It explains a tilt in the readings</h3>
+      <p>Read through the anchor, Fibonacci numbers come out above 0 more often than below: 36.5 of 63 (57.9%). Numbers drawn straight from the law do the same: 36.4 of 63 (57.8%). The tilt is the first bits, not something about Fibonacci.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">honest note</p>
+      <h3>The zeros don't prove it</h3>
+      <p>The carry table above and Benford's law are both about what happens at the front of a number as it grows, but one doesn't give the other. The law for a family comes from how fast the family grows. The zeros come from how far one set of places reaches.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The builder runs in your browser. The counts, the base table, the echoes and the first-bit shares come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/anchorzero.py">tools/anchorzero.py</a>, which lists every zero up to 36 places and checks the formula against the list. Benford's law for Fibonacci numbers and powers is a known result. The rest hasn't been read by a mathematician, and results this elementary may already be known.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
