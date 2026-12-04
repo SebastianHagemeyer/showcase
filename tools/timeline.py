@@ -393,14 +393,6 @@ E = [
     ("9479847", "found", "The seesaw's tilt is two numbers",
      "Cut a binary string in half, turn the right half round, and read each half with places 1, 3, 9, 27. The tilt is three times the difference, and it tips towards whichever half is the bigger ordinary number. With one half across and the other up, the numbers that balance are the diagonal of a square. It is the seesaw's own rule rearranged.",
      "tiltsquare", True),
-]
-
-KINDS = [
-    ["found", "Pattern", "counted or measured"],
-    ["proved", "Proved", "settled for every row"],
-    ["held", "Held on fresh data", "built on one set of numbers, held on another"],
-    ["none", "Nothing there", "tested, and nothing was found"],
-    ["hunt", "Prime hunt", "a search or a run of tests"],
     ("8b624c5", "found", "Three arms",
      "A made-up balanced system in the plane. Pairs of bits point along three arms a third of a turn apart, and every point of the grid gets exactly one number. Replace a number by the squared distance of its point from the pin, and repeat: nearly every number ends at 7, 27 or 1. Whether every number ends is not known.",
      "threearms", False),
@@ -410,6 +402,17 @@ KINDS = [
     ("96e6bf2", "found", "The crossings",
      "The anchor, the seesaw and three arms, lined up against the 369. A binary palindrome padded to even length balances the seesaw and only a palindrome does (33 is 100001). Moving the 1 to the end collapses Three Arms from 22 endings to 2. The echo family is a straight ray on arm 1. The squared distance is a multiple of 3 exactly when the count of on switches is.",
      "crossings", False),
+    ("f233c9c", "found", "The perfect split, and the not perfect one",
+     "In Three Arms with the 1 moved to the end, every walk comes in through one of five doors below 16: 1, 3, 7, 9, 13. 7 and 13 lead to 7 and carry about two in three of the walks. Read in 3 6 9 13, the doors to 1 all end at 22 and the doors to 7 at 28, a perfect split until 25 breaks it. Counted exactly to 22 bits, the share sits 0.14 of 63 above two in three.",
+     "split", False),
+]
+
+KINDS = [
+    ["found", "Pattern", "counted or measured"],
+    ["proved", "Proved", "settled for every row"],
+    ["held", "Held on fresh data", "built on one set of numbers, held on another"],
+    ["none", "Nothing there", "tested, and nothing was found"],
+    ["hunt", "Prime hunt", "a search or a run of tests"],
 ]
 
 

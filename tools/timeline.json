@@ -25,30 +25,6 @@
    "hunt",
    "Prime hunt",
    "a search or a run of tests"
-  ],
-  [
-   "8b624c5",
-   "found",
-   "Three arms",
-   "A made-up balanced system in the plane. Pairs of bits point along three arms a third of a turn apart, and every point of the grid gets exactly one number. Replace a number by the squared distance of its point from the pin, and repeat: nearly every number ends at 7, 27 or 1. Whether every number ends is not known.",
-   "threearms",
-   false
-  ],
-  [
-   "a0e4fdb",
-   "found",
-   "The seesaw",
-   "Fold a binary number at its middle onto places 3, 9, 27: the right adds, the left takes away, and the tilt goes back on the seesaw. A string that reads the same both ways balances. Below 65,536, 33.6 of 63 end rocking between 12 and -12, 21.7 of 63 balance, and the rest stick at 21 or 87. Only 12 rocks, only 21 and 87 stick.",
-   "seesaw",
-   false
-  ],
-  [
-   "96e6bf2",
-   "found",
-   "The crossings",
-   "The anchor, the seesaw and three arms, lined up against the 369. A binary palindrome padded to even length balances the seesaw and only a palindrome does (33 is 100001). Moving the 1 to the end collapses Three Arms from 22 endings to 2. The echo family is a straight ray on arm 1. The squared distance is a multiple of 3 exactly when the count of on switches is.",
-   "crossings",
-   false
   ]
  ],
  "items": [
@@ -1088,6 +1064,24 @@
    "known": true
   },
   {
+   "t": "2026-12-04T17:33",
+   "kind": "found",
+   "title": "Three arms",
+   "note": "A made-up balanced system in the plane. Pairs of bits point along three arms a third of a turn apart, and every point of the grid gets exactly one number. Replace a number by the squared distance of its point from the pin, and repeat: nearly every number ends at 7, 27 or 1. Whether every number ends is not known.",
+   "page": "threearms",
+   "commit": "8b624c5",
+   "known": false
+  },
+  {
+   "t": "2026-12-04T17:59",
+   "kind": "found",
+   "title": "The seesaw",
+   "note": "Fold a binary number at its middle onto places 3, 9, 27: the right adds, the left takes away, and the tilt goes back on the seesaw. A string that reads the same both ways balances. Below 65,536, 33.6 of 63 end rocking between 12 and -12, 21.7 of 63 balance, and the rest stick at 21 or 87. Only 12 rocks, only 21 and 87 stick.",
+   "page": "seesaw",
+   "commit": "a0e4fdb",
+   "known": false
+  },
+  {
    "t": "2026-12-04T18:05",
    "kind": "found",
    "title": "The 13 times table holds 72 numbers",
@@ -1103,6 +1097,15 @@
    "note": "A zero's wave depends only on the product, so on a multiplication table it makes the same rounded rings as the lines where the product gains a bit, at its own spacing: 0.64 of a bit for the first zero. The two never lock together. All 600 zeros added light the primes on the edges and the squares of primes on the diagonal.",
    "page": "times13",
    "commit": "6a6dfe2",
+   "known": false
+  },
+  {
+   "t": "2026-12-04T18:16",
+   "kind": "found",
+   "title": "The crossings",
+   "note": "The anchor, the seesaw and three arms, lined up against the 369. A binary palindrome padded to even length balances the seesaw and only a palindrome does (33 is 100001). Moving the 1 to the end collapses Three Arms from 22 endings to 2. The echo family is a straight ray on arm 1. The squared distance is a multiple of 3 exactly when the count of on switches is.",
+   "page": "crossings",
+   "commit": "96e6bf2",
    "known": false
   },
   {
@@ -1131,6 +1134,15 @@
    "page": "tiltsquare",
    "commit": "9479847",
    "known": true
+  },
+  {
+   "t": "2026-12-05T10:22",
+   "kind": "found",
+   "title": "The perfect split, and the not perfect one",
+   "note": "In Three Arms with the 1 moved to the end, every walk comes in through one of five doors below 16: 1, 3, 7, 9, 13. 7 and 13 lead to 7 and carry about two in three of the walks. Read in 3 6 9 13, the doors to 1 all end at 22 and the doors to 7 at 28, a perfect split until 25 breaks it. Counted exactly to 22 bits, the share sits 0.14 of 63 above two in three.",
+   "page": "split",
+   "commit": "f233c9c",
+   "known": false
   }
  ]
 }
