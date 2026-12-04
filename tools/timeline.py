@@ -386,6 +386,9 @@ KINDS = [
     ["held", "Held on fresh data", "built on one set of numbers, held on another"],
     ["none", "Nothing there", "tested, and nothing was found"],
     ["hunt", "Prime hunt", "a search or a run of tests"],
+    ("8b624c5", "found", "Three arms",
+     "A made-up balanced system in the plane. Pairs of bits point along three arms a third of a turn apart, and every point of the grid gets exactly one number. Replace a number by the squared distance of its point from the pin, and repeat: nearly every number ends at 7, 27 or 1. Whether every number ends is not known.",
+     "threearms", False),
 ]
 
 
