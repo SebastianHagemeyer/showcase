@@ -331,6 +331,16 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   400), which is the sieve. Readings can't be forecast the same way: the count of 1s of 13 x k
   is the sum of the counts for 12 x k and k exactly when the addition needs no carry (155 of
   the first 1,000), and the seesaw and three arms almost never add. Counted in the browser.
+- **The Ring Is a Seesaw** (`ringsaw/`): the outer ring of a times table (`limit12/`), opened
+  out flat at its corner. Mark each square 1 if its number is new and 0 if it is already
+  inside; the two arms always match because the table is symmetric, so the ring reads the same
+  both ways and balances on the seesaw (`seesaw/`) at every size. Three more facts hold for
+  every ring: an arm ends 1 1 (the corner and the square beside it are always new), it starts
+  with a 1 only for a prime, and it cannot turn new before (N - 1) / the smallest factor. Every
+  arm stacked into one picture up to ring 800 (the primes are the solid rows), the share of
+  each ring that is new up to ring 3,000 (primes always all, the rest sliding from 35 to 25 of
+  63, level lines at small numbers times a prime, lowest at 2,520), and where one arm alone
+  ends on the seesaw. Data `ringsaw/data.js` from `tools/ringsaw.py`.
 - **The Fibonacci Pattern** (`fibpattern/`): binary read with places worth 1, 2, 3, 5, 8 in
   three line-ups (neither moved, binary's 1 at the end, the places' 1 at the end). Two sorted
   pictures side by side, the first 65,536 odd numbers with columns and rows in order of what

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ring Is a Seesaw</title>
+<meta name="description" content="The outer ring of a times table, unfolded at its corner, is a seesaw: two arms that always match, so it always balances. Which parts of that go on for ever, every arm stacked into one picture, and how much of a ring is new as the rings grow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Ring Is a Seesaw</p>
+  <h1>The ring <em>is a seesaw</em></h1>
+  <p class="lede">On <a href="../limit12/">Is 12 the Limit?</a> the next row and column of a times table go round the outside like a ring, with each square marked new or already inside. Open that ring out flat at its corner and it's a <a href="../seesaw/">seesaw</a>: a pivot with an arm each side. The two arms always match, so it always balances. This page asks how far that goes.</p>
+  <div class="hero369">
+    <div><b>tilt <i>0</i></b><small>every ring balances, whatever its size</small></div>
+    <div><b>1 1</b><small>how every arm ends: the corner and the square beside it are always new</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-unfold">
+  <h2 id="h-unfold">Unfold a ring</h2>
+  <p>Pick a ring. Orange squares hold a number that appears nowhere in the smaller table. Green squares hold one that's already inside. The corner of the ring is the pivot.</p>
+  <div class="chips" id="sizes" role="group" aria-label="Which ring"></div>
+  <div class="tblwrap"><svg class="beam" id="beam" viewBox="0 0 1000 170" role="img" aria-label="The ring opened out flat, with its corner as the pivot"></svg></div>
+  <p class="legend"><span class="b">new in this ring</span><span class="a">already inside</span></p>
+  <p class="readout" id="beamout" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-ever">
+  <h2 id="h-ever">Does it go on for ever?</h2>
+  <p>Four things about the ring hold for every size, and each has a reason that doesn't depend on the size. They were also checked on every ring up to <span id="topn"></span>.</p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact, for ever</p>
+      <h3>It always balances</h3>
+      <p>3 &times; 7 and 7 &times; 3 are the same number, so the table is its own mirror across the diagonal. The square k along the bottom of the ring and the square k up the side hold the same number. Whatever one arm does, the other does too, and a seesaw with matching arms has no tilt.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact, for ever</p>
+      <h3>Every arm ends 1 1</h3>
+      <p>The biggest number inside is the corner of the smaller table, (N - 1) &times; (N - 1). The last two squares of the ring, N &times; (N - 1) and N &times; N, are both bigger than that. So they can't be inside, and every ring brings at least two new numbers.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact, for ever</p>
+      <h3>An arm starts with a 1 only for a prime</h3>
+      <p>The first square of ring N holds N itself. It's new exactly when no two smaller numbers multiply to N, which is what prime means. And when the first square is new, every square is.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact, for ever</p>
+      <h3>The arm can't turn new too early</h3>
+      <p id="lateline"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">Every arm at once</h2>
+  <p>One row for each ring, from ring 1 at the top. Each row is that ring's arm, from the edge on the left to the corner on the right. Orange is new, green is already inside.</p>
+  <div class="seg" id="trisize" role="group" aria-label="How many rings"></div>
+  <canvas class="tri" id="tri" width="600" height="600" role="img" aria-label="Every arm stacked: one row per ring"></canvas>
+  <p class="readout" id="triout" aria-live="polite"></p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">what you're looking at</p>
+      <h3>Solid orange rows are the primes</h3>
+      <p>A prime ring is new from its first square to its last, so it shows as an unbroken orange line. The rows between them start green.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">what you're looking at</p>
+      <h3>The green wedge has straight edges</h3>
+      <p>An even ring stays green for at least half its arm, a ring that's a multiple of 3 for at least a third, a multiple of 5 for a fifth. Those edges are straight lines fanning out from the top corner, one for each small prime.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact, for ever</p>
+      <h3>The right-hand edge is always orange</h3>
+      <p>That's the "1 1" at the end of every arm: the corner and the square beside it.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-far">
+  <h2 id="h-far">How much of a ring is new, far out</h2>
+  <p>One dot for each ring up to <span id="topn2"></span>: across is the ring, up is the share of it that's new.</p>
+  <div class="tblwrap"><canvas class="scat2" id="far" width="1000" height="320" role="img" aria-label="Share of each ring that is new, up to ring 3000"></canvas></div>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Rings</th><th>Primes among them</th><th>Average share new, all rings</th><th>Average, leaving the primes out</th></tr></thead><tbody id="winrows"></tbody></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Two things happen at once</h3>
+      <p id="farline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The level lines are small numbers times a prime</h3>
+      <p id="bandline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>The ring that brings the least</h3>
+      <p id="lowline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">known</p>
+      <h3>Where it's heading</h3>
+      <p>The share of a whole times table that is different numbers is known to fall towards nothing as the table grows, very slowly. The rings are that same fact one layer at a time, so on average they thin out too. The prime rings never do.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-arm">
+  <h2 id="h-arm">One arm alone</h2>
+  <p>The whole ring balances because its arms match. One arm alone has no reason to. Write an arm as a binary number, 1 for new, and put it on the seesaw.</p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Rings</th><th>Balance</th><th>Rock between 12 and -12</th><th>Stick on 21 or -21</th><th>Stick on 87 or -87</th></tr></thead><tbody id="endrows"></tbody></table></div>
+  <p class="muted small">Those are the same four endings every number has on the <a href="../seesaw/">seesaw page</a>. The arms don't pick a favourite.</p>
+</section>
+
+<section aria-labelledby="h-what">
+  <h2 id="h-what">What this is</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>A times table is symmetric</h3>
+      <p>That the order of multiplying doesn't matter is the first thing anyone learns about a times table. The seesaw only makes it something you can see tip, or not tip.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>The primes are the solid rows</h3>
+      <p>Finding the primes as the rings that are new all the way along is the sieve again, drawn as stripes. It costs as much as building the table.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The rings up to 800 are counted in your browser. The counts up to 3,000 and the checks come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/ringsaw.py">tools/ringsaw.py</a>.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
