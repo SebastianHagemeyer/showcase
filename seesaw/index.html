@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Seesaw</title>
+<meta name="description" content="Fold a binary number at its middle and sit it on a seesaw. The right side adds, the left takes away. Follow the tilt and every number balances, rocks between 12 and -12 for ever, or sticks at 21 or 87.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Seesaw</p>
+  <h1>The <em>seesaw</em></h1>
+  <p class="lede">A made-up way to read a number. Write it in binary, fold the string at its middle and sit it on a seesaw. Every 1 is a weight. Weights on the right add, weights on the left take away, and the further out a weight sits the more it counts. The total is the tilt. Then put the tilt on the seesaw, and keep going. Every number does one of three things.</p>
+  <div class="hero369">
+    <div><b>0</b><small>it balances</small></div>
+    <div><b>12<i>&harr;</i>&minus;12</b><small>it rocks for ever</small></div>
+    <div><b>21<i>or</i>87</b><small>it sticks, tilted</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">The rules</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">the fold</p>
+      <h3>The pivot goes in the middle</h3>
+      <p>Write the number in binary. If it has an odd count of bits, put a 0 in front so the two sides match. The pivot sits between the two halves.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">the places</p>
+      <h3>3, 9, 27, growing outward</h3>
+      <p>The place next to the pivot is worth 3 on each side. The next one out is worth 9, then 27, then 81. A 1 on the right adds its place. A 1 on the left takes its place away.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">again</p>
+      <h3>Read the tilt the same way</h3>
+      <p>The tilt is a number, so it goes back on the seesaw. A tilt below zero is read as its positive and then turned over, the way a mirror would show it.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-one">
+  <h2 id="h-one">One number on the seesaw</h2>
+  <div class="viewer">
+    <div class="ins"><label for="num">Number<input id="num" value="67" inputmode="numeric" autocomplete="off"></label>
+      <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Places</span><div class="chips" id="pl" role="group" aria-label="What the places are worth, counting out from the pivot"></div></div></div>
+    <div class="tiles" id="tiles" aria-label="The folded string with its places"></div>
+    <div class="viewwrap pm armwrap"><canvas id="beam" aria-label="The number sitting on the seesaw"></canvas></div>
+    <div class="klegend"><span><i style="--c:var(--lg)"></i>on the right, adds</span><span><i style="--c:var(--lo)"></i>on the left, takes away</span></div>
+    <p class="sumline" id="sum" aria-live="polite"></p>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th scope="col">Number</th><th scope="col">Folded</th><th scope="col">Tilt</th></tr></thead>
+      <tbody id="chain"></tbody>
+    </table></div>
+    <p class="sumline" id="chainsay" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-graph">
+  <h2 id="h-graph">Every tilt at once</h2>
+  <p>Across is the number, up is its tilt. Above the line the right side is heavier, below it the left. Move over the picture to read off a number.</p>
+  <div class="viewer">
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Numbers up to</span><div class="chips" id="gtop" role="group" aria-label="How far across"></div></div></div>
+    <div class="viewwrap pm"><canvas id="graph" aria-label="The tilt of every number"></canvas></div>
+    <div class="klegend"><span><i style="--c:var(--lg)"></i>tips right</span><span><i style="--c:var(--lo)"></i>tips left</span><span><i style="--c:var(--fg)"></i>balanced</span></div>
+    <p class="readout" id="gspot" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-ends">
+  <h2 id="h-ends">Where every number ends</h2>
+  <p>Every number from 0 to 65,535, 256 to a row, coloured by what it does in the end.</p>
+  <div class="viewer">
+    <div class="viewwrap pm"><canvas id="ends" aria-label="Every number below 65,536 coloured by where it ends"></canvas></div>
+    <p class="readout" id="espot" aria-live="polite"></p>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th scope="col">In the end</th><th scope="col">Share of the numbers 1 to 65,535</th></tr></thead>
+      <tbody id="etbl"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-found">
+  <h2 id="h-found">What turned up</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The same both ways means balanced</h3>
+      <p>A string that reads the same forwards and backwards has a matching weight on the other side for every weight it has, so it balances at once. 33 is 100001 and it balances. Nothing else does: the tilt is 0 only for these strings.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Turn it round and it tips the other way</h3>
+      <p>Write the string backwards and the tilt becomes its opposite. Swap every 0 and 1 and the tilt becomes its opposite too. Do both and the tilt is back where it was.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Each pair is a three-way switch</h3>
+      <p>The two places the same distance from the pivot work as one switch with three settings: add, off, take away. Off can be made two ways, with both weights or with neither. So 12 bits make only 729 different tilts from 4,096 strings, and a tilt is made by 2 strings for every pair that cancels. Every tilt is a multiple of 3.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Only 12 rocks</h3>
+      <p>12 is 1100. Both weights are on the left, on places 3 and 9, so it tilts to -12. Turned over, -12 tilts to 12, and round it goes. 12 is the only number whose tilt is its own opposite.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Only 21 and 87 stick</h3>
+      <p>21 is 010101 and its tilt is 3 - 9 + 27, which is 21. 87 is 01010111 and its tilt is -3 + 9 + 81, which is 87. From 4,096 on, the biggest tilt a number can have is smaller than the number, so there can be no others further out. Every number was checked below that.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>About half of all numbers end up rocking</h3>
+      <p>Of the numbers 1 to 65,535, 33.6 of 63 (53.4%) end rocking between 12 and -12. 21.7 of 63 (34.4%) balance. 5.0 of 63 (7.9%) stick at 21 or -21 and 2.7 of 63 (4.3%) at 87 or -87. Up to a million or so (1,048,575) it is much the same: 33.5 of 63 (53.2%) rock and 22.2 of 63 (35.3%) balance. No number below 65,536 takes more than 8 steps.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Change the places and it changes character</h3>
+      <p>With places 3, 6, 9 every number balances in the end. With 1, 2, 3, which is a real seesaw where a weight counts for its distance, the numbers split into near thirds between 0, 1 and -1, and 1, 2, 4 does the same. With 1, 3, 9 they end at 0, 1 or -1 and 39.6 of 63 (62.8%) balance. With 1, 4, 16 two new numbers are their own tilt: 1,103 and 17,727. Pick a set of places above to see each one.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">what's ours</p>
+      <h3>Made up for this site</h3>
+      <p>Three-way switches on places 1, 3, 9 are an old idea, known as balanced ternary. Folding a binary string onto them and following the tilt was made up here. It is simple enough that it may well be known already, and it hasn't been checked against what is written.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The counts come from <code>tools/seesaw.py</code>. The same idea with six fixed switches round a pivot is on <a href="../anchor/">The Anchor</a>, and the version with three arms in the plane is on <a href="../threearms/">Three Arms</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

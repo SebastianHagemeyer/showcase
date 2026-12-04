@@ -229,6 +229,12 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   1 2 read with the 1 at the end: a number whose moved form is a multiple of 3 ends at 3, for
   every number below 2^58 - 1 and not for that one (`proofs/` #p10, `tools/onetwo_rule.py`).
   Drawn in the browser.
+- **The Seesaw** (`seesaw/`): fold a binary number at its middle and sit it on a seesaw with places
+  3, 9, 27 growing outward. A 1 on the right adds its place, a 1 on the left takes it away; the total
+  is the tilt, which goes back on the seesaw. A string that reads the same both ways balances (33
+  does); reversing or flipping a string gives the opposite tilt. Of the numbers 1 to 65,535, 33.6
+  of 63 end rocking between 12 and -12, 21.7 of 63 balance, and the rest stick at 21 or 87. Only 12
+  rocks and only 21 and 87 stick (`tools/seesaw.py`).
 - **Three Arms** (`threearms/`): a made-up balanced number system in the plane. Pairs of bits are
   switches that are off or point along one of three arms a third of a turn apart, each switch
   twice as long as the last and facing the other way. Every point of the triangle grid gets
