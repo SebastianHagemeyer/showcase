@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Is 12 the Limit?</title>
+<meta name="description" content="A times table stops at 12. Can the 13 ring round it be worked out from the table inside, without multiplying? Every cell can, by adding. What the inside can't give for free is which numbers are new, and that is where the primes are.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Is 12 the Limit?</p>
+  <h1>Is 12 <em>the limit?</em></h1>
+  <p class="lede">A times table at school stops at 12. Put the 13s round the outside of it like a ring. Can that ring be worked out from the 12 &times; 12 table inside, without doing any multiplying? Every cell of it can. What the inside can't hand over for free is which numbers in the ring are new, and that turns out to be the same question as which numbers are prime.</p>
+  <div class="hero369">
+    <div><b>13 &times; k <i>=</i> 12 &times; k + k</b><small>the ring is the ring inside it, plus the edge</small></div>
+    <div><b>13 <i>of</i> 13</b><small>numbers in the 13 ring that are new</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-ring">
+  <h2 id="h-ring">The ring</h2>
+  <p>Pick a size. The grey squares are the table inside. The coloured squares are the new ring: orange if the number appears nowhere inside, green if it's already in there. Pick a ring square to see it forecast.</p>
+  <div class="chips" id="sizes" role="group" aria-label="Which ring"></div>
+  <div class="tblwrap"><div class="ring" id="ring"></div></div>
+  <p class="legend"><span class="b">new in this ring</span><span class="a">already inside</span></p>
+  <p class="readout" id="ringout" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-add">
+  <h2 id="h-add">Forecast by adding</h2>
+  <p id="addlede"></p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Square</th><th>Ring inside</th><th>Edge</th><th>Forecast</th><th>In binary</th><th>Needed a carry</th><th>New?</th></tr></thead><tbody id="addrows"></tbody></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Each ring is the last ring plus the edge</h3>
+      <p>13 lots of something is 12 lots of it and one more. So every square in the 13 ring is the square next to it in the 12 ring, plus the number at the start of its row. No multiplying is needed, for any ring.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Or use two rings and no edge</h3>
+      <p>The rings go up in even steps, so the next one is twice the last minus the one before: 13 &times; 5 = 2 &times; 60 - 55. That works with nothing but the table itself.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The corner</h3>
+      <p>The corner square is the corner inside plus the two edges: 169 = 144 + 12 + 13. That's the old rule that each square number is the last one plus the next odd number.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-new">
+  <h2 id="h-new">What each ring brings</h2>
+  <p>How much of each ring is new: numbers that appear nowhere in the smaller table. The orange bars are the rings whose number is prime.</p>
+  <div class="tblwrap"><svg class="chart" id="newchart" viewBox="0 0 1000 290" role="img" aria-label="Share of each ring that is new, for rings 1 to 60"></svg></div>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Ring</th><th>New numbers</th><th>Share of the ring</th><th class="l">The new ones</th></tr></thead><tbody id="newrows"></tbody></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A ring is all new exactly when its number is prime</h3>
+      <p id="primeline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>So the inside does know about the next prime</h3>
+      <p>13 appears nowhere in the 12 &times; 12 table, and that is what makes it prime. 14, 15 and 16 are all in the table already. The next number missing is 17. But this is the sieve: "missing from every smaller table" is what prime means, and finding out costs a look through the table.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>12 brings the least</h3>
+      <p id="leastline"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-carry">
+  <h2 id="h-carry">Where the forecast stops</h2>
+  <p>The numbers can be forecast. Their readings can't. A reading of 13 &times; k is the reading of 12 &times; k plus the reading of k only when the adding needs no carry. Try a k.</p>
+  <div class="chips" id="ks" role="group" aria-label="Pick k"></div>
+  <div class="addup" id="addup" aria-live="polite"></div>
+  <p class="readout" id="carryout" aria-live="polite"></p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th class="l">Reading</th><th>Adds up, for k from 1 to 1,000</th></tr></thead><tbody id="carryrows"></tbody></table></div>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The count of 1s adds exactly when nothing carries</h3>
+      <p id="carryline"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>The folded readings almost never add</h3>
+      <p>The <a href="../seesaw/">seesaw</a> and <a href="../threearms/">three arms</a> depend on where the middle of the number is, or how its bits pair up. Adding the edge changes the length, so the whole line-up shifts. That's the same wall the carry zeros showed on <a href="../anchorzero/">The Zeros of the Anchor</a>: carrying is the one thing a place-by-place reading can't see ahead.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-so">
+  <h2 id="h-so">So, is 12 the limit?</h2>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">no</p>
+      <h3>Not for the numbers</h3>
+      <p>Any ring comes from the ring inside it by adding, so the table has no edge it can't grow past. 12 is only where school stops.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">yes</p>
+      <h3>For knowing what's new</h3>
+      <p>Whether a ring's numbers are new can't be read off the ring inside. It takes the whole table, and when every one is new the ring's number is prime. 13 is the first ring past 12, and it's one of those.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">link</p>
+      <h3>12 and 13 elsewhere</h3>
+      <p>13's echo is 12 long: 13 &times; 315 is twelve 1s in binary. On the <a href="../seesaw/">seesaw</a> the only number that rocks is 12. And in <a href="../times13/">the 13 times table</a>, 12 and 24 are the numbers made the most ways.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>This is how the table was always built</h3>
+      <p>Building a times table by adding, and finding primes as the numbers no smaller table holds, are both as old as the table. This page is here for the picture of the ring.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is counted in your browser.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

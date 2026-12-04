@@ -316,13 +316,21 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   primes (128 needs 8 x 16). The multiples of 13 in binary, a map of 1 to 169 by how often each
   appears, and the same count for tables up to 30 x 30 (the multiplication table problem,
   Erdos 1955). Then the table as a block in the loop systems: each cell coloured by where its
-  product ends in 26 systems (the 369 relatives, the 187 and 178 families, the repeat families,
-  the three anchors), tiled like the kaleidoscopes, with the diagonal marked, lines where the
+  product ends in 28 systems (the 369 relatives, the 187 and 178 families, the repeat families,
+  the three anchors, three arms and the seesaw), tiled like the kaleidoscopes, with the diagonal marked, lines where the
   product gains a bit, the first primes along the edges instead of 1 2 3, products with a
   prime on both sides, and the waves of Riemann's zeros (one zero, or all 600 added, which
   lights the edge primes and the squares of primes). Table products end like other numbers in
   every system; they sit between two primes more often, which small factors explain. Counted
   in the browser; `times13/zeros.js` is the list from `tools/riemann_zeros.json`.
+- **Is 12 the Limit?** (`limit12/`): the next ring of a times table, forecast from the table
+  inside it. Ring N is ring N - 1 plus the edge number (13 x k = 12 x k + k), or twice ring
+  N - 1 minus ring N - 2, so no multiplying is needed. A picture of any ring from 2 to 30 with
+  its new numbers marked, the forecast square by square with the carries, and a chart of how
+  much of each ring is new: a ring is all new exactly when its number is prime (checked to
+  400), which is the sieve. Readings can't be forecast the same way: the count of 1s of 13 x k
+  is the sum of the counts for 12 x k and k exactly when the addition needs no carry (155 of
+  the first 1,000), and the seesaw and three arms almost never add. Counted in the browser.
 - **The Fibonacci Pattern** (`fibpattern/`): binary read with places worth 1, 2, 3, 5, 8 in
   three line-ups (neither moved, binary's 1 at the end, the places' 1 at the end). Two sorted
   pictures side by side, the first 65,536 odd numbers with columns and rows in order of what

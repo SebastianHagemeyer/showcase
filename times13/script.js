@@ -89,7 +89,13 @@ drawAll();
     {name:"1 2 3 4",place:k=>k+1},{name:"1 2 3 5 8",place:k=>FIB[k]},{name:"1 4 9 16",place:k=>(k+1)*(k+1)},
     {name:"187: 1 8 17 21",place:k=>s187[k]},{name:"187: 1 9 16 17",place:k=>st187[k]},{name:"178: 1 7 8 11",place:k=>ten178[k]},{name:"178: 1 8 16 17",place:k=>st178[k]},{name:"16 32 48",place:k=>16*(k+1)}]
     .concat([[1,2],[1,2,4],[1,2,4,8],[1,3],[1,3,7],[1,2,3],[2,3,5],[1,4],[5,7],[1,5,9],[1,3,6,9]].map(rep))
-    .concat([{name:"anchor -7 -5 -1 d 1 3 9",anchor:[[-1,-5,-7],[1,3,9]]},{name:"anchor -5 -3 -1 d 1 7 9",anchor:[[-1,-3,-5],[1,7,9]]},{name:"anchor 7 8 9 d 1 2 3",anchor:[[9,8,7],[1,2,3]]}]);
+    .concat([{name:"anchor -7 -5 -1 d 1 3 9",anchor:[[-1,-5,-7],[1,3,9]]},{name:"anchor -5 -3 -1 d 1 7 9",anchor:[[-1,-3,-5],[1,7,9]]},{name:"anchor 7 8 9 d 1 2 3",anchor:[[9,8,7],[1,2,3]]},
+      {name:"three arms",custom:{lus:[["right","pairs cut from the right"],["left","pairs cut from the left"]],step:(x,lu)=>armsDist(lu==="left"&&x.toString(2).length%2?x*2:x)}},
+      {name:"seesaw 3 9 27",custom:{lus:[["fold","folded at the middle"]],step:x=>seesawTilt(x)}}]);
+  // three arms: pairs of bits are switches along one of three arms, each switch twice as long and facing the other way; a step is the squared distance from the pin
+  function armsDist(n){let x=0,y=0,m=1;while(n>0){const d=n%4;if(d===1)x+=m;else if(d===2)y+=m;else if(d===3){x-=m;y-=m;}m*=-2;n=Math.floor(n/4);}return x*x-x*y+y*y;}
+  // the seesaw: fold the string at its middle, places 3, 9, 27 growing outward, right adds and left takes away
+  function seesawTilt(n){if(n<0)return -seesawTilt(-n);let b=n.toString(2);if(b.length%2)b="0"+b;const k=b.length/2;let t=0;for(let i=0;i<k;i++)t+=((b[k+i]==="1"?1:0)-(b[k-1-i]==="1"?1:0))*Math.pow(3,i+1);return t;}
   function stepOne(x,place){let s=0,k=0,first=x%2;x=Math.floor(x/2);while(x>0){if(x%2)s+=place(k);x=Math.floor(x/2);k++;}return s+(first?place(k):0);}
   function stepFirst(x,place){let s=0,k=0;while(x>1){if(x%2)s+=place(k+1);x=Math.floor(x/2);k++;}return s+(x===1?place(0):0);}
   function stepUsual(x,place){let s=0,k=0;while(x>0){if(x%2)s+=place(k);x=Math.floor(x/2);k++;}return s;}
@@ -98,7 +104,7 @@ drawAll();
     for(let k=0;k<L;k++)if(Math.floor(x/Math.pow(2,k))%2){if(k<hf){const j=hf-1-k;t+=A[1][j%3]*Math.pow(10,Math.floor(j/3));}else{const j=k-hf;t+=A[0][j%3]*Math.pow(10,Math.floor(j/3));}}
     return t;}
   const LUS=[["usual","nothing moved"],["one","the 1 at the end"],["first","the first place at the end"]],ALU=[["keep","zeros in front kept"],["drop","zeros in front dropped"]];
-  const S={fam:0,lu:"one",alu:"keep",size:13,tiles:2,mode:"all",diag:true,edge:"count",bits:false,zero:0};
+  const S={fam:0,lu:"one",alu:"keep",clu:"right",size:13,tiles:2,mode:"all",diag:true,edge:"count",bits:false,zero:0};
   const Z=window.ZEROS||[],ZT=Z.length?Z[Z.length-1]/(2*Math.PI):1;
   const hex=c=>{c=c.replace("#","");if(c.length===3)c=c.split("").map(x=>x+x).join("");return [0,2,4].map(i=>parseInt(c.substr(i,2),16));};
   const mix=(a,b,t)=>"rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")";
@@ -108,7 +114,7 @@ drawAll();
   const PAL=["#2aa58c","#d9772f","#8a6fd8","#3b9fd8","#c4951c","#e2506a","#5fb04a","#b05fa8","#7d8597","#2f6fd9","#a8742b","#49b3b3"];
   let G=null;
   function build(){
-    const f=FAMS[S.fam],N=S.size,step=f.anchor?(x=>anchorRead(x,f.anchor,S.alu==="keep")):(x=>({usual:stepUsual,one:stepOne,first:stepFirst})[S.lu](x,f.place));
+    const f=FAMS[S.fam],N=S.size,step=f.anchor?(x=>anchorRead(x,f.anchor,S.alu==="keep")):f.custom?(x=>f.custom.step(x,S.clu)):(x=>({usual:stepUsual,one:stepOne,first:stepFirst})[S.lu](x,f.place));
     const home=new Map(),loops={};
     function end(n){const path=[];let x=n,key=null,guard=0;
       while(!home.has(x)&&path.indexOf(x)<0&&guard++<600&&Math.abs(x)<1e14){path.push(x);x=step(x);}
@@ -154,7 +160,7 @@ drawAll();
     else{G.keys.slice(0,10).forEach(k=>{const sp=h("span",null,null,leg),sw=h("i",null,null,sp);sw.style.background=colourOf(k);h("b",null,nameOf(k),sp);sp.append(" "+G.count[k]+" cells");});
       if(G.keys.length>10)h("span",null,"and "+(G.keys.length-10)+" rarer endings",leg);}
     let lp=0,stp=0,dl=0,ds=0;for(let a=1;a<=N;a++)for(let b=1;b<=N;b++){const k=G.cell[(a-1)*N+b-1],L=G.isLoop(k);if(a===b){L?dl++:ds++;}else{L?lp++:stp++;}}
-    const f=FAMS[S.fam],lab=f.name+", "+(f.anchor?ALU.find(x=>x[0]===S.alu)[1]:LUS.find(x=>x[0]===S.lu)[1]),off=N*N-N,edges=S.edge==="primes"?"the first "+N+" primes along each edge":"1 to "+N+" along each edge";
+    const f=FAMS[S.fam],lab=f.name+", "+(f.anchor?ALU.find(x=>x[0]===S.alu)[1]:f.custom?(f.custom.lus.find(x=>x[0]===S.clu)||f.custom.lus[0])[1]:LUS.find(x=>x[0]===S.lu)[1]),off=N*N-N,edges=S.edge==="primes"?"the first "+N+" primes along each edge":"1 to "+N+" along each edge";
     $("ktwin").textContent="With "+edges+", "+fmt(G.both)+" of the "+fmt(N*N)+" cells hold a product with a prime on both sides, and "+fmt(G.one)+" more have a prime on one side."+
       (S.edge==="primes"?" Two primes multiplied can only sit between two primes at 4 and 6, because past those the middle of such a pair is always a multiple of 6.":" Switch the colours to \"between two primes\" to see where they are.");
     const turns=zg*Math.LN2/(2*Math.PI);
@@ -164,10 +170,10 @@ drawAll();
       of63((lp+dl)/(N*N))+" loop.";
     $("kdiagline").textContent="On the diagonal ("+(S.edge==="primes"?"the squares of the primes":"the squares")+"), "+dl+" of "+N+" loop: "+of63(dl/N)+". Off it, "+fmt(lp)+" of "+fmt(off)+" loop: "+of63(lp/off)+".";
     $("kout").textContent=lab+". "+(T>1?T*T+" copies of the table, every other one flipped. ":"One copy of the table. ")+"Move over a square to read it off.";
-    [["ksys",S.fam],["klu",f.anchor?S.alu:S.lu],["ksize",S.size],["ktiles",S.tiles],["kmode",S.mode],["kedge",S.edge],["kzero",S.zero]].forEach(p=>[...$(p[0]).children].forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===String(p[1])))));
+    [["ksys",S.fam],["klu",f.anchor?S.alu:f.custom?(f.custom.lus.some(x=>x[0]===S.clu)?S.clu:f.custom.lus[0][0]):S.lu],["ksize",S.size],["ktiles",S.tiles],["kmode",S.mode],["kedge",S.edge],["kzero",S.zero]].forEach(p=>[...$(p[0]).children].forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===String(p[1])))));
   }
-  function lineups(){const host=$("klu");host.textContent="";(FAMS[S.fam].anchor?ALU:LUS).forEach(p=>{const b=h("button",null,p[1],host);b.type="button";b.dataset.v=p[0];
-    b.onclick=()=>{if(FAMS[S.fam].anchor)S.alu=p[0];else S.lu=p[0];build();draw();};});}
+  function lineups(){const host=$("klu"),f=FAMS[S.fam];host.textContent="";(f.anchor?ALU:f.custom?f.custom.lus:LUS).forEach(p=>{const b=h("button",null,p[1],host);b.type="button";b.dataset.v=p[0];
+    b.onclick=()=>{if(f.anchor)S.alu=p[0];else if(f.custom)S.clu=p[0];else S.lu=p[0];build();draw();};});}
   function chips(id,items,label,pick){items.forEach(v=>{const b=h("button",null,label(v),$(id));b.type="button";b.dataset.v=String(v);b.onclick=()=>pick(v);});}
   chips("ksys",FAMS.map((_,i)=>i),i=>FAMS[i].name,i=>{S.fam=i;lineups();build();draw();});
   chips("ksize",[13,26,52,104],v=>v+" \u00D7 "+v,v=>{S.size=v;build();draw();});
