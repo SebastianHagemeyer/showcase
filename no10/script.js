@@ -223,4 +223,48 @@ $("quilt").addEventListener("mousemove",qspot);$("quilt").addEventListener("touc
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",quilt);
 $("qspot").textContent="Move over the quilt.";
 qsum();quilt();qrow();
+
+/* ---------- the staircase: a loop is the ordinary reading plus a count ---------- */
+let SP="plain";
+const SPL=[["plain","3 6 9"],["seven","7 14 21"]],sgn=g=>(g<0?"\u2212":"+")+fmt(Math.abs(g));
+function stair(){
+  document.querySelectorAll("#splaces button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===SP)));
+  const place=PL[SP].place,d=place(0),body=$("sbody"),say=$("ssay"),pic=$("stair");
+  body.textContent="";say.textContent="";pic.textContent="";
+  const v=Math.floor(Number(String($("snum").value).replace(/[^\d]/g,"")));
+  if(!(v>=1&&v<=1e12)){say.textContent="Type a whole number from 1 up to a trillion.";return;}
+  const row=x=>{const u=next(x,place,"usual","usual"),e=next(x,place,"usual","one"),z=zerosOf(x),o=x.toString(2).length-z;
+    return {x,u,e,g:e-u,has:x%2?(z?z:"no")+(z===1?" zero":" zeros"):o+(o===1?" one":" ones")+", and it is even"};};
+  const chain=[];let x=v;
+  while(!chain.some(r=>r.x===x)&&chain.length<300){chain.push(row(x));x=chain[chain.length-1].e;}
+  const at=chain.findIndex(r=>r.x===x);let loop=chain.slice(at);
+  chain.forEach((r,i)=>{
+    const tr=h("tr",i>=at?"cur":null,null,body);
+    h("th",null,fmt(r.x),tr).scope="row";h("td","mono",r.x.toString(2),tr);h("td",null,fmt(r.u),tr);h("td",null,r.has,tr);
+    h("td","mono",fmt(r.u)+" "+sgn(r.g).replace(/^(.)/,"$1 ")+" = "+fmt(r.e),tr);h("td",null,fmt(r.e),tr);
+  });
+  const lo=loop.reduce((a,r,i)=>r.x<loop[a].x?i:a,0);loop=loop.slice(lo).concat(loop.slice(0,lo));
+  const us=loop.map(r=>r.u),same=us.every(u=>u===us[0]),steps=loop.map(r=>sgn(r.g)).join(", ");
+  if(loop.length===1){
+    const r=loop[0];
+    say.append(fmt(v)+(v===r.x?" stops where it is. ":" ends at "+fmt(r.x)+", which stops. ")+fmt(r.x)+" reads as "+fmt(r.u)+" and has "+r.has+": "+fmt(r.u)+" "+sgn(r.g).replace(/^(.)/,"$1 ")+" = ");h("b",null,fmt(r.e),say);say.append(".");
+  }else{
+    say.append(fmt(v)+" ends on the loop ");h("b",null,loop.map(r=>fmt(r.x)).join(" \u2192 "),say);say.append(". ");
+    if(same)say.append(({2:"Both",3:"All three",4:"All four"}[loop.length]||"All "+loop.length)+" read as "+fmt(us[0])+" the ordinary way, so the loop is nothing but the count: "+steps+".");
+    else say.append("Their ordinary readings are "+us.map(fmt).join(", ")+", and the steps are "+steps+".");
+  }
+  const all=us.concat(loop.map(r=>r.e)),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),y=q=>mx===mn?50:14+(q-mn)/(mx-mn)*72;
+  loop.forEach(r=>{
+    const col=h("div","scol",null,pic),pl=h("div","splot",null,col),a=y(r.u),b=y(r.e),up=r.g>=0;
+    const bar=h("i","bar"+(up?"":" down"),null,pl);bar.style.bottom=Math.min(a,b)+"%";bar.style.height=Math.abs(b-a)+"%";
+    h("i","base",null,pl).style.bottom=a+"%";
+    const end=h("span","lab",sgn(r.g)+" = "+fmt(r.e),pl),bl=h("span","lab bl","reads "+fmt(r.u),pl);
+    if(up){end.style.bottom="calc("+b+"% + .3rem)";bl.style.top="calc("+(100-a)+"% + .3rem)";}
+    else{end.style.top="calc("+(100-b)+"% + .3rem)";bl.style.bottom="calc("+a+"% + .3rem)";}
+    const lab=h("div","slab",null,col);h("b",null,fmt(r.x),lab);h("span",null,r.x.toString(2),lab);h("span",null,r.has.replace(", and it is even"," (even)"),lab);
+  });
+}
+SPL.forEach(([k,t])=>{const b=h("button",null,t,$("splaces"));b.type="button";b.dataset.k=k;b.addEventListener("click",()=>{SP=k;stair();});});
+$("snum").addEventListener("input",stair);
+stair();
 })();

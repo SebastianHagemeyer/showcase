@@ -240,6 +240,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   either kind from look-alikes (`tools/no10.py`). A note at the end, rediscovering Pascal's
   triangle in binary: nothing moved and the 1 at the end differ by 3 for every 0 in an odd
   number, so the gap, drawn, is a quilt whose counts are a row of Pascal's triangle.
+  Then the staircase: with the 1 at the end a loop is the ordinary reading plus that count, and
+  27, 39 and 42 all read as 36 with one, two and three 0s, so the loop is up 3, up 6, down 9.
+  Among equal steps of 1 to 60 only the 3 has such a loop (`tools/staircase.py`).
 - **The 1 at the End** (`oneend/`): line a number up with places 2, 4, 8 ... and the 1's place
   last (13 is 0 1 1 1 instead of 1 0 1 1), then read that string in the 369 families. 67 reads
   as 42, 33 reads as 33, and repeating the translation sends every number to 30, 33, 63 or the

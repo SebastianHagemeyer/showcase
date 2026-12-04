@@ -443,3 +443,15 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .sums10 b{font:500 1.2rem var(--mono)}
 .sums10 span{font:400 .85rem var(--body);color:var(--muted)}
 .viewwrap.pm canvas{cursor:crosshair}
+
+/* ---- this page: the staircase ---- */
+.stair{display:flex;justify-content:center;max-width:34rem;padding:.5rem 0 0}
+.scol{flex:1 1 0;min-width:0;max-width:9rem;display:grid;gap:.5rem;justify-items:center}
+.splot{position:relative;width:100%;height:13rem}
+.splot .base{position:absolute;left:0;right:0;border-top:2px dashed var(--edge)}
+.splot .bar{position:absolute;left:50%;width:2.2rem;margin-left:-1.1rem;background:var(--lg);border-radius:4px 4px 0 0}
+.splot .bar.down{background:var(--lo);border-radius:0 0 4px 4px}
+.splot .lab{position:absolute;left:0;right:0;text-align:center;font:500 .85rem/1.2 var(--mono);white-space:nowrap}
+.splot .lab.bl{color:var(--muted);font-weight:400}
+.slab{display:grid;justify-items:center;gap:.1rem;font:400 .76rem var(--mono);color:var(--muted);text-align:center}
+.slab b{font:600 1.05rem var(--mono);color:var(--fg)}

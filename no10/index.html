@@ -175,8 +175,52 @@
   </div>
 </section>
 
+<section aria-labelledby="h-stair">
+  <h2 id="h-stair">The staircase: 27, 39, 42</h2>
+  <p>The note above is about one step. With the 1 at the end, an odd number reads as its ordinary reading plus 3 for every 0 it has. An even number reads as its ordinary reading less 3 for every 1. Keep reading the answer and that holds at every step, so a loop is the ordinary reading with a count added each time round. Follow a number down and watch it happen.</p>
+  <div class="viewer">
+    <div class="ins"><label for="snum">Number<input id="snum" value="67" inputmode="numeric" autocomplete="off"></label></div>
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Places</span><div class="chips" id="splaces" role="group" aria-label="Which places"></div></div></div>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th scope="col">Number</th><th scope="col">In binary</th><th scope="col">Ordinary reading</th><th scope="col">It has</th><th scope="col">So</th><th scope="col">Lands on</th></tr></thead>
+      <tbody id="sbody"></tbody>
+    </table></div>
+    <p class="muted small">The highlighted rows are the loop the number ends on.</p>
+    <p class="sumline" id="ssay" aria-live="polite"></p>
+    <div class="stair" id="stair" role="img" aria-label="The loop drawn as a staircase"></div>
+    <p class="muted small">The loop, one column for each number in it. The dashed line is that number's ordinary reading. The bar is what the 1 at the end does to it: up one step for every 0 if the number is odd, down one step for every 1 if it is even. The end of each bar is the next number in the loop.</p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>27, 39 and 42 all read as 36</h3>
+      <p>27 is 11011, 39 is 100111 and 42 is 101010. With nothing moved each one reads as 36. They have one, two and three 0s. So 27 goes up 3 to 39, and 39 goes up 6 to 42. 42 is even with three 1s, so it comes down 9, to 27. Up 3, up 6, down 9.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>33 stops, and so does 63</h3>
+      <p>33 is 100001. It reads as 21 and has four 0s, and 21 + 12 is 33 again. 63 is 111111. It has no 0 to count, so both line-ups read it as 63. That is why 63 is an ending however the number is lined up.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Only the 3 has a loop like this</h3>
+      <p>Every loop was found for places in equal steps of 1 up to 60. Steps of 3 give the only loop of two or more numbers that all read the same. Steps of 7 come closest: 119, 175 and 182 all read as 168 and have one, two and three 0s, but the loop then drops to 133, which reads as 84, and climbs back. Pick 7 14 21 above to see it.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>The count of 0s barely says where a number ends</h3>
+      <p>Take the 16,384 odd numbers 16 bits long. Guess the loop every time and you are right for 36.0 of 63 (57.2%). Guess from the count of 0s and you are right for 36.1 of 63 (57.3%). There is a lean all the same. With three 0s the loop and 33 are about level, at 28.7 of 63 (45.6%) and 29.8 of 63 (47.3%). With ten 0s the loop wins, 43.2 of 63 (68.6%) to 19.7 of 63 (31.3%).</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>The primes fill the Pascal row in proportion</h3>
+      <p>Count the primes of one bit length by how many 0s they have and the counts follow the Pascal row, with a zigzag at even lengths. At 26 bits, numbers with 11 zeros are prime 7.25 of 63 (11.5%) of the time and numbers with 12 zeros 6.90 of 63 (11.0%). That is the multiples of 3: they make up 19.8 of 63 (31.5%) of the first group and 22.2 of 63 (35.2%) of the second. Set against look-alikes with no factor up to 47, and allowing for size, the gaps are the size of luck at 22, 24 and 26 bits and a little rougher at 27. That primes fill the row in proportion was proved by Drmota, Mauduit and Rivat in 2009.</p>
+    </div>
+  </div>
+</section>
+
 <footer>
-  <p class="muted small">Everything on this page is worked out in your browser. The counts under "What turned up" come from <code>tools/no10.py</code>. The plain translation, slowly, is on <a href="../into369/">From Ten to the 369</a>. Reading every 0 as a 1 is a different rule, on <a href="../deathzero/">The Death of Zero</a>. The pictures of where numbers end are on <a href="../primemap/">Where the Primes Fall</a>. None of this has been reviewed by a mathematician.</p>
+  <p class="muted small">Everything on this page is worked out in your browser. The counts under "What turned up" come from <code>tools/no10.py</code>, and the staircase counts from <code>tools/staircase.py</code>. The plain translation, slowly, is on <a href="../into369/">From Ten to the 369</a>. Reading every 0 as a 1 is a different rule, on <a href="../deathzero/">The Death of Zero</a>. The pictures of where numbers end are on <a href="../primemap/">Where the Primes Fall</a>. None of this has been reviewed by a mathematician.</p>
 </footer>
 </div>
 <script src="script.js"></script>
