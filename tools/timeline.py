@@ -363,6 +363,12 @@ E = [
     ("bff42c2", "found", "Rediscovering Pascal's triangle, in binary",
      "Read an odd number in the plain 369 with nothing moved and again with the 1 at the end. The two differ by 3 for every 0 in the number. Draw the gap and it is a quilt, and the odd numbers of one length, counted by how many 0s they have, are a row of Pascal's triangle. Long known: this is only the way in.",
      "no10", True),
+    ("5a68291", "found", "Six switches round an anchor",
+     "Places -7 -5 -1 on the left take away and 1 3 9 on the right add. They make every number from -13 to 13, and 13 a side is the only way to balance 1, 1, 3, 5, 7 and 9. Keeping the zeros in front of a bigger number gives a loop, 1, 9, 8, -1, -9, -8, and 11 and 109 read as themselves.",
+     "anchor", False),
+    ("5a68291", "found", "The zeros of the anchor come in two kinds",
+     "With k sets of six switches exactly (3 x 6^k + 2) / 5 strings make 0. 4^k of them cancel inside each set: always the same backwards, always multiples of 3, never prime. The rest are carry zeros, where one set pays off the next, and they exist only while sets are under 14 times apart.",
+     "anchorzero", False),
 ]
 
 KINDS = [
