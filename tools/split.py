@@ -87,6 +87,10 @@ dc = Counter(door(n) for n in range(1 << 21, 1 << 22)); N = 1 << 21
 for d, v in sorted(dc.items(), key=lambda kv: -kv[1]):
     print(f"   {d:>2} = {d:b}: {of63(v, N):6.2f} of 63 ({v / N * 100:5.2f}%)  -> ends at {end(d)}")
 print("   through 7 or 13:", round(of63(dc[7] + dc[13], N), 2), "of 63")
+whole = [round(of63(dc[d], N)) for d in (13, 7, 1, 3, 9)]
+print("   without decimals (13, 7, 1, 3, 9):", whole, "sum", sum(whole), "| doors to 7:", whole[0] + whole[1], format(whole[0] + whole[1], "06b"),
+      "| doors to 1:", sum(whole[2:]), format(sum(whole[2:]), "06b"))
+print(f"   door 1 / door 3 = {dc[1] / dc[3]:.3f}, door 3 / door 9 = {dc[3] / dc[9]:.2f}")
 r = {d: sum(1 for x in range(-10, 11) for y in range(-10, 11) if x * x - x * y + y * y == d) for d in odd16}
 print("   grid points at each door's distance:", r, "-> counting points alone would give 7",
       round(of63(r[7] + r[13], sum(r.values())), 2), "of 63")

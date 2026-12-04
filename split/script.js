@@ -60,7 +60,8 @@ function doors(){
     s("text",{x:0,y:y+row/2+11,class:"dmut","dominant-baseline":"middle"},g).textContent="goes to "+e;
     const w=Math.max(4,sh*sc);
     s("rect",{x:x0,y:y+8,width:w,height:row-18,rx:4,class:"dbar"},g);
-    s("text",{x:x0+w+8,y:y+row/2-1,class:"dval","dominant-baseline":"middle"},g).textContent=sh.toFixed(1)+" of 63";
+    s("text",{x:x0+w+8,y:y+row/2-1,class:"dval","dominant-baseline":"middle"},g).textContent=Math.round(sh)+" of 63";
+    s("title",{},g).textContent="door "+d+": "+sh.toFixed(2)+" of 63 ("+(sh/63*100).toFixed(1)+"%) exactly";
   });
 }
 

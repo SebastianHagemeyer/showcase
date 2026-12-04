@@ -62,8 +62,10 @@
   <div class="viewer">
     <div class="doorbars" id="doorbars"></div>
     <div class="klegend"><span class="e7"><i></i>goes to 7</span><span class="e1"><i></i>goes to 1</span></div>
-    <p class="muted small">Every 22-bit number, all 2,097,152 of them, sorted by the door its walk comes in through.</p>
+    <p class="muted small">Every 22-bit number, all 2,097,152 of them, sorted by the door its walk comes in through. Hover a bar for the exact share.</p>
   </div>
+  <p>No decimals needed. Out of 63 the five doors carry 22, 20, 16, 4 and 1, and those add to exactly 63. It has read that way at every length from 15 bits to 22. The doors to 7 make 22 + 20 = 42, which is 101010. The doors to 1 make 16 + 4 + 1 = 21, which is 010101, so each door to 1 is one of 21's three bits: door 1 is 10000, door 3 is 100, door 9 is 1. And the doors to 1 are 1, 3 and 9, the powers of 3, carrying 16, 4 and 1, the powers of 4.</p>
+  <p>One honest catch: door 1 carries almost exactly four times door 3 (4.00 times at 22 bits), but door 9's 1 is a rounded 0.71, so the last step is about 5.7 times, not 4.</p>
   <div class="facts numbered">
     <div class="fact">
       <p class="kind">exact</p>
@@ -93,8 +95,8 @@
   </table></div>
   <p>The share splits perfectly too, in its own way. Two in three written in binary is 0.101010&hellip;, the pattern going on forever. So 42 of 63 is 101010 of 111111, and the other third, 21, is 010101: the echo number, 01 over and over. The two halves fill 63 between them, every other bit each.</p>
   <div class="bin6" aria-label="42 is 101010, 21 is 010101, and together they make 63, 111111">
-    <span><i>101010</i><small>42, about what goes to 7</small></span>
-    <span><u>010101</u><small>21, about what goes to 1</small></span>
+    <span><i>101010</i><small>42 = 22 + 20, the doors to 7</small></span>
+    <span><u>010101</u><small>21 = 16 + 4 + 1, the doors to 1</small></span>
     <hr>
     <span>111111<small>63, everything</small></span>
   </div>
