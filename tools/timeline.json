@@ -1044,6 +1044,24 @@
    "page": "no10",
    "commit": "368c5a5",
    "known": false
+  },
+  {
+   "t": "2026-12-04T15:34",
+   "kind": "found",
+   "title": "Riemann's zeros, read off the primes",
+   "note": "Add one wave for every prime and the total spikes at 14.13, 21.02, 25.01 and on: Riemann's zeros, found with ordinary numbers only. Each spike grows by the same step each time the primes go ten times further. Riemann's own discovery, from 1859.",
+   "page": "riemann",
+   "commit": "880426e",
+   "known": true
+  },
+  {
+   "t": "2026-12-04T15:34",
+   "kind": "found",
+   "title": "The zeros dodge the notes of prime bases",
+   "note": "A base's note is the wave that repeats each time a number gains one digit. Of the first 600 zeros, 68 sit near a note of base 2 where chance gives 120, and bases 3, 7 and 11 are the same. Bases 6 and 10 show nothing. Landau's formula, from 1911.",
+   "page": "riemann",
+   "commit": "880426e",
+   "known": true
   }
  ]
 }

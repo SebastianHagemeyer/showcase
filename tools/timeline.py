@@ -372,6 +372,12 @@ E = [
     ("368c5a5", "found", "The staircase: 27, 39, 42",
      "With the 1 at the end a step is the ordinary reading plus 3 for every 0. 27, 39 and 42 all read as 36 and have one, two and three 0s, so the loop is up 3, up 6, down 9. Among places in equal steps of 1 to 60, only the 3 has a loop whose numbers all read the same.",
      "no10", False),
+    ("880426e", "found", "Riemann's zeros, read off the primes",
+     "Add one wave for every prime and the total spikes at 14.13, 21.02, 25.01 and on: Riemann's zeros, found with ordinary numbers only. Each spike grows by the same step each time the primes go ten times further. Riemann's own discovery, from 1859.",
+     "riemann", True),
+    ("880426e", "found", "The zeros dodge the notes of prime bases",
+     "A base's note is the wave that repeats each time a number gains one digit. Of the first 600 zeros, 68 sit near a note of base 2 where chance gives 120, and bases 3, 7 and 11 are the same. Bases 6 and 10 show nothing. Landau's formula, from 1911.",
+     "riemann", True),
 ]
 
 KINDS = [
