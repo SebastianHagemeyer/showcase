@@ -560,3 +560,10 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .places{display:flex;flex-wrap:wrap;gap:.45rem}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .act.tog[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.finds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;max-width:62rem}
+.find{display:grid;gap:.35rem;justify-items:center;align-content:start;padding:.75rem .6rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);font:inherit;text-align:center;cursor:pointer}
+.find:hover,.find:focus-visible{border-color:var(--fg);outline:none}
+.find canvas{width:112px;height:112px;image-rendering:pixelated}
+.find b{font:600 .92rem var(--body)}
+.find span{font:400 .72rem/1.35 var(--mono);color:var(--muted)}
+.find .thumb{display:grid;place-items:center;width:112px;height:112px}

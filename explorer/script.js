@@ -162,6 +162,26 @@ $("rsym").onclick=()=>{
  ["someone cheering",11956,9130,5],["the one H",5781,4444,5],["a clean pi",4731,3316,5],["woven motifs",4278,2640,3],["the gap of 34",1344,897,3],["ring one million",1000000,620000,2],["where square 3,850 becomes the primes",14822550,3850,2]]
  .forEach(([t,n,k,z])=>{const b=h("button",null,t,$("places"));b.type="button";b.className="act";b.onclick=()=>{goTo(n,k,z,[n,k]);$("status").textContent="";$("view").scrollIntoView({behavior:"smooth",block:"center"});};});
 
+/* ---- notable finds: windows between primes, drawn live ---- */
+const FINDS=[["the hipbones",263,269,139,149],["a face",9967,9973,7013,7019],["another face",3691,3697,2713,2719],["a space invader",10861,10867,7247,7253],
+ ["someone cheering",11953,11959,9127,9133],["a viewfinder",8963,8969,6911,6917],["the one H",5779,5783,4441,4447],["the one I",10847,10853,8233,8237],
+ ["the one X",7207,7211,6361,6367],["a clean pi",4729,4733,3313,3319],["a woven motif",4273,4283,2423,2437],["another woven motif",4273,4283,2633,2647],["the record gap of 18",523,541,293,307]];
+const findCanvases=[];
+function drawFind(cv,P,Q,p,q){
+  if(!C)pal();const rows=Q-P+1,cols=q-p+1,S=112,r=Math.min(window.devicePixelRatio||1,3),cs=Math.floor(S*r/Math.max(rows,cols));
+  cv.width=cols*cs;cv.height=rows*cs;const g=cv.getContext("2d");g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);
+  for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const n=P+i,k=p+j;if(k>n)continue;g.fillStyle=cell(n,k)===0?C.nw:C.in;g.fillRect(j*cs,i*cs,cs-(cs>6?1:0),cs-(cs>6?1:0));}
+  cv.style.width=(cols>=rows?112:Math.round(112*cols/rows))+"px";cv.style.height=(rows>=cols?112:Math.round(112*rows/cols))+"px";
+}
+FINDS.forEach(([t,P,Q,p,q])=>{
+  const b=h("button","find",null,$("finds"));b.type="button";const th=h("span","thumb",null,b),cv=h("canvas",null,null,th);cv.setAttribute("aria-hidden","true");
+  h("b",null,t,b);h("span",null,"rings "+fmt(P)+" to "+fmt(Q)+", squares "+fmt(p)+" to "+fmt(q),b);
+  findCanvases.push([cv,P,Q,p,q]);
+  b.onclick=()=>{const cn=Math.round((P+Q)/2),ck=Math.round((p+q)/2);goTo(cn,ck,(Q-P>14||q-p>14)?4:5,[cn,ck]);
+    $("status").textContent=t+": rings "+fmt(P)+" to "+fmt(Q)+", squares "+fmt(p)+" to "+fmt(q)+".";$("view").scrollIntoView({behavior:"smooth",block:"center"});};
+});
+const drawFinds=()=>findCanvases.forEach(([cv,P,Q,p,q])=>drawFind(cv,P,Q,p,q));
+
 /* ---- save and share ---- */
 $("save").onclick=()=>{
   const src=$("view"),r=src.width/G.Wc,out=document.createElement("canvas"),foot=Math.round(46*r);out.width=src.width;out.height=src.height+foot;
@@ -177,8 +197,8 @@ $("link").onclick=()=>{history.replaceState(null,"",hashOf());const u=location.h
 /* ---- start ---- */
 readHash();
 PRESETS.forEach(([t],i)=>{const o=h("option",null,t,$("palette"));o.value=i;});
-$("palette").value=V.c;$("palette").addEventListener("change",()=>{V.c=+$("palette").value;pal();legend();redraw();});
-syncModes();syncLines();legend();$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);draw();
+$("palette").value=V.c;$("palette").addEventListener("change",()=>{V.c=+$("palette").value;pal();legend();redraw();drawFinds();});
+syncModes();syncLines();legend();drawFinds();$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);draw();
 let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150);});
-matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{pal();legend();draw();});
+matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{pal();legend();draw();drawFinds();});
 })();
