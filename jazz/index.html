@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do You Like Jazz?</title>
+<meta name="description" content="The best-known chord run in jazz, written as numbers: 1 4 7 3 6 2 5 1. Read it backwards, add, and out comes 2 9 9 9 9 9 9 2. Why, which widths do it, the row as place values for binary, and a counting line with no tens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Do You Like Jazz?</p>
+  <h1>Do you like <em>jazz?</em></h1>
+  <p class="lede">It started on a sheet of paper beside a circle of fourths. Write the best-known chord run in jazz as numbers, 1 4 7 3 6 2 5 1. Read it backwards and add the two. Out comes 2 9 9 9 9 9 9 2. Cast out the nines and that is 2 0 0 0 0 0 0 2: a 1null1, doubled. This page is why that happens, which widths do it, what the row does as place values for binary, and the counting line with no tens that fell out along the way.</p>
+  <div class="hero369" aria-hidden="true">
+    <div><b>1 4 7 3 6 2 5 1</b><small>the row, in fourths</small></div>
+    <div><b>1 5 2 6 3 7 4 1</b><small>backwards, in fifths</small></div>
+    <div><b>2 9 9 9 9 9 9 2</b><small>added</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-row">
+  <h2 id="h-row">The row</h2>
+  <p>Number the notes of a major scale 1 to 7 and build a chord on each. Jump up a fourth every time and the chords go 1, 4, 7, 3, 6, 2, 5 and home to 1. It's the run under Autumn Leaves and Fly Me to the Moon. Up a fourth is three notes on. Past 7 the count wraps round, which is the same as coming down a fifth: four notes back.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Direction</span><div class="chips" id="dir" role="group" aria-label="Which way round"></div></div>
+      <div class="chips"><button type="button" id="play">&#9654; Play the row</button></div>
+    </div>
+    <div class="jz-two">
+      <div class="jz-circle" id="c7"></div>
+      <div class="jz-side">
+        <div class="tiles" id="rowtiles"></div>
+        <p class="sumline" id="steps"></p>
+        <p class="muted small">The chords are in C major. Green notes are the multiples of 3. The orange ring is home. Played with plain tones, so it will not sound much like a jazz band.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fold">
+  <h2 id="h-fold">Read it backwards and add</h2>
+  <p>Backwards, the row is 1 5 2 6 3 7 4 1, which is the same walk in fifths. Line the two up and add each column. Under each row is what its numbers leave when divided by 3.</p>
+  <div class="jz-fold" id="fold7"></div>
+  <div class="klegend"><span><i class="ksq jy"></i>a multiple of 3</span><span><i class="ksq jh"></i>home, the 1 at each end</span><span><i class="ksq jd"></i>not a multiple of 3</span></div>
+  <div class="jz-masks" id="masks7"></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Every inside pair makes 9</h3>
+      <p>Each note sits over its mirror partner: 4 over 5, 7 over 2, 3 over 6. A fourth and a fifth turn into each other when flipped over, and musicians know the rule: an interval and its inversion add to 9. Only home sits over itself, so the ends are 1 + 1.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why the neighbours wake up</h3>
+      <p>Stepping by 3 keeps what a number leaves by 3 until the count passes 7, and each pass knocks it down by one. So the row is three laps: 1 4 7 leave 1, then 3 6 leave 0, then 2 5 leave 2. Backwards, the laps swap sides. In the middle a 0 meets a 0. Next to it a 1 meets a 2, and 1 + 2 is 3. At the ends a 1 meets a 1 and stays dead.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>What's left dead is a 1null1</h3>
+      <p>Before the fold the multiples of 3 sit at 00011000. After it they sit at 01111110, a null1null, the 126 that marks the start of every HDLC frame. The dead ones are 10000001: a 1 at each end and nothing between, one of the <a href="../101/">1null1s</a>.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">only a label</p>
+      <h3>The 9 is 7 + 2</h3>
+      <p>Seven notes, plus 2 because both rows start counting at 1. Call home 0 and the same row folds to 0 7 7 7 7 7 7 0. A five-note scale gives 7s and all twelve notes give 14s. So the 9 isn't the special part. The shape is: home, six pairs that cancel, home.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-any">
+  <h2 id="h-any">Any number of bits</h2>
+  <p>Put x &minus; 1 notes round the circle with home at both ends, so the row is x long. The whole thing hangs on one condition: the number you divide by has to divide x + 1.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="lay"><label class="slide" for="xr">Bits <b id="xv">8</b><input id="xr" class="wide" type="range" min="4" max="40" value="8"></label></div>
+      <div class="ctlgroup"><span class="lab">Divide by</span><div class="chips" id="dv" role="group" aria-label="The divisor"></div></div>
+      <div class="ins"><label for="st">Step<input id="st" class="sm" type="number" min="1" value="3" inputmode="numeric"></label></div>
+    </div>
+    <p class="readout" id="anysay" aria-live="polite"></p>
+    <div class="jz-two">
+      <div class="jz-circle" id="cx"></div>
+      <div class="jz-side">
+        <div class="jz-masks" id="masksx"></div>
+        <p class="muted small">Green notes are multiples of the divisor. The orange ring is home. The squares are the row and the folded row, read left to right.</p>
+      </div>
+    </div>
+    <div class="jz-fold" id="foldx"></div>
+  </div>
+  <h3>Every width at once</h3>
+  <p>Each line below is one width, from 4 bits at the top to 40 at the bottom, stepping by the divisor (or by 1 where that walk would come home early). On the left, the multiples in the row. On the right, the multiples after the fold. Pick a line to load it above.</p>
+  <div class="ctlrow"><div class="ctlgroup"><span class="lab">Divide by</span><div class="chips" id="wd" role="group" aria-label="The divisor for the picture"></div></div></div>
+  <div class="jz-wall" id="wall"></div>
+  <p class="readout" id="wallsay" aria-live="polite">Move over a line to read it off.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The fold doesn't care about the step</h3>
+      <p>A note and its mirror partner always add to x + 1, whichever step you walk by. So the folded row is 2, then x + 1 all the way along, then 2. If the divisor divides x + 1 the inside is alive and the ends are dead: a null1null.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The first row is always a palindrome</h3>
+      <p>When the divisor divides x + 1, a note and its partner are alive together or dead together. So the pattern of multiples in the row reads the same backwards, for any step. Try step 1 or 2 above: scattered, but still a mirror.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Stepping by the divisor bunches them</h3>
+      <p>Step by the divisor and every lap keeps one remainder, so the multiples all fall in one lap. A palindrome with one block has to have it dead centre. For 3 that is every third width: 5, 8, 11, 14 and so on.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>It is one jump, not a spread</h3>
+      <p>The folded row is a palindrome, so folding it again only doubles it and nothing new wakes up. Every width up to 40 bits was tried with every divisor and every step. Nothing radiates unless the divisor divides x + 1.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>17 bits does it in three stages</h3>
+      <p>18 is a multiple of 9 as well as 3. Stepping by 3, only the centre is a multiple of 9, the middle five are multiples of 3, and the fold lights fifteen. 26, 35, 44 and 53 bits were tried with every step and none of them does it.</p>
+      <div class="jz-masks" id="m17"></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-place">
+  <h2 id="h-place">The row as place values</h2>
+  <p>This is the move from <a href="../into369/">From Ten to the 369</a>: keep the 1s and 0s where they are and change what the places are worth. Here the eight places are worth 1 4 7 3 6 2 5 1, and the reading is the sum of the places that hold a 1.</p>
+  <div class="viewer">
+    <div class="ins"><label for="num">Number, 0 to 255<input id="num" value="126" inputmode="numeric" autocomplete="off"></label>
+      <div class="chips" id="quick" role="group" aria-label="Try one"></div></div>
+    <div class="tiles" id="ptiles" aria-hidden="true"></div>
+    <p class="sumline" id="fw"></p>
+    <p class="sumline" id="bw"></p>
+    <p class="sumline" id="both"></p>
+    <div class="steps10">
+      <div class="stepcard"><h3>Read the answer again, places as written</h3><p class="chain" id="ch1"></p></div>
+      <div class="stepcard"><h3>Read the answer again, places from the right</h3><p class="chain" id="ch2"></p></div>
+    </div>
+  </div>
+  <h3>How many strings share each reading</h3>
+  <p>256 strings go in and only 30 readings come out, 0 to 29, so most readings are shared. The bar for the number above is the solid one.</p>
+  <div class="jz-bars" id="bars"></div>
+  <p class="readout" id="barsay" aria-live="polite">Move over a bar to see which numbers read as that value.</p>
+  <h3>All 256 at once</h3>
+  <div class="ctlrow"><div class="ctlgroup"><span class="lab">Light up</span><div class="chips" id="mapq" role="group" aria-label="What to light up"></div></div></div>
+  <div class="jz-map" id="map" aria-label="The numbers 0 to 255, sixteen to a row"></div>
+  <p class="readout" id="mapsay" aria-live="polite">0 to 255, sixteen to a row. Move over a square, or pick one to load it above.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Forwards plus backwards only sees the ends</h3>
+      <p>Read a string with the places as written, read it again with the places from the right, and add. That is the same as reading it once in 2 9 9 9 9 9 9 2. So the total is 2 for each end that is switched on, plus 9 for each 1 inside. By 9, only the two end bits are left.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A string and its bit-swap make 29</h3>
+      <p>The eight places add to 29. Swap every bit and the two readings fill each other in. So a 1null1 and its null1null always pair to 29: 10000001 reads 2 and 01111110 reads 27.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>It is nowhere near one to one</h3>
+      <p>Only 0 and 29 have a single string. The readings 13, 14, 15 and 16 have 16 strings each. The counts are a known row of numbers, the ways to make a total from 1 to 7 used at most once each, added to itself one step along because this row has a second 1.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Everything falls into 6, 7, 8</h3>
+      <p>With the places as written, 253 of the 255 numbers end in the loop 6, 7, 8, and 1 and 128 stop at 1. With the places from the right, 14 and 15 read as themselves, and the rest go round 3, 5, 8 or 7, 12, 10.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Two rows in 720</h3>
+      <p>There are 720 ways to put 2 to 7 between two 1s. 48 of them fold to 2 9 9 9 9 9 9 2. 16 of those also have the 3 and the 6 in the middle. Only 2 of those move by a steady step: the row in fourths and the row in fifths.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-tens">
+  <h2 id="h-tens">Counting without the tens</h2>
+  <p>On the same sheet the adding skipped every ten: 8, 9, 11, 12. Nine numbers to a line, with no 10, no 20 and no 30. <a href="../no10/">The 369 Without a 10</a> takes out only the 10. This takes out all of them.</p>
+  <div class="jz-grid9" id="grid9"></div>
+  <div class="klegend"><span><i class="ksq jo"></i>every third number</span><span><i class="ksq jy"></i>also a multiple of 3 the ordinary way</span><span><i class="ksq jh"></i>33</span><span><i class="ksq jx"></i>not counted</span></div>
+  <p class="readout" id="gridsay" aria-live="polite">Move over a number to see where it comes in the count.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Every third number ends in 3, 6 or 9, for ever</h3>
+      <p>3, 6, 9, 13, 16, 19, 23, 26, 29, 33 and on. There are nine numbers to a line and 9 is a multiple of 3, so every third one lands in the same three columns on every line. Checked past a million. It holds too if no number with a 0 anywhere is counted.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>33 is the first time home</h3>
+      <p>33 is the 30th number counted. Three tens are gone by then, so the name is 3 ahead of the count. Read as ordinary numbers, 3 6 9 leave 0 by 3, then 13 16 19 leave 1, then 23 26 29 leave 2, and 33 36 39 leave 0 again. Those are the three laps of the jazz row, one skipped ten for each trip past 7. It comes round every 30: 63, 93, 123.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The line is the list of fold values</h3>
+      <p>The widths that radiate by 3 fold to 6, 9, 12, 15, 18. Written with no tens, those are 6, 9, 13, 16, 19. So 8 bits fold to 9, 11 bits fold to 13, and 29 bits fold to 33.</p>
+    </div>
+  </div>
+  <h3>The reverse register</h3>
+  <p>Take the line of threes up to some number, read it backwards, and add, with the tens left out of the adding or put back in.</p>
+  <div class="ctlrow"><div class="ctlgroup"><span class="lab">Stop at</span><div class="chips" id="stop" role="group" aria-label="Where to stop"></div></div></div>
+  <div class="jz-fold" id="rev"></div>
+  <p class="readout" id="revsay" aria-live="polite"></p>
+  <h3>Three ways out of 33</h3>
+  <div class="jz-rays" id="rays"></div>
+  <p class="muted small">Counting on from 33 by ones, by twos and by threes, with no tens. All three meet again at 39. Going back by threes is the reverse register: it walks over the same stones down to 3.</p>
+  <h3>The ten-wide rows from the sheet</h3>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3 class="mono">1 4 7 11 6 9 5 8 4 1</h3>
+      <div class="jz-fold" id="ten1"></div>
+      <p>The row as drawn. Added with no tens, the inside is 16 and a second dead ring of 8s appears inside the 2s. That's because this walk isn't a closed loop: it visits 4 twice and never visits 2 or 3.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3 class="mono">1 4 7 11 3 6 9 2 5 8 1</h3>
+      <div class="jz-fold" id="ten2"></div>
+      <p>The closed walk by 3 round ten notes. It folds to 2, then 13 all the way along, then 2. The 13 is the ordinary 12 with the ten skipped: the 3 6 9 13 again.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-miss">
+  <h2 id="h-miss">A near miss with powers of ten</h2>
+  <p>The line of threes climbs 10 every 3 terms. The number of binary places a power of ten needs climbs by 3.3219 a time, because 1,024 is so close to 1,000. So for a while the two lists are the same list. Each square below is one term, thirty to a line: lit where the nth number in the line of threes is exactly one less than the number of bits in 10 to the n.</p>
+  <div class="stats" id="mstats"></div>
+  <div class="jz-strip" id="strip" aria-label="The first 120 terms, lit where the two lists agree"></div>
+  <p class="readout" id="stripsay" aria-live="polite">Move over a square to compare the two.</p>
+  <div class="tblwrap"><table class="cmp" id="rates"></table></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Skipping the ten is what makes it last</h3>
+      <p>Plain "10 every 3" goes 3, 6, 10 and is wrong at the third term, because 1,000 needs 10 bits and one less than that is 9. The line with no tens lands on 9 at exactly that spot, and then stays right for thirty terms.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>The exact list wins in the end</h3>
+      <p>The exact list is called the Beatty sequence for the logarithm of 10 to base 2. It never repeats. The line of threes repeats every three terms, which is why it has a pattern and also why it drifts: it gains about 1 every 88 terms and never comes back.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-known">
+  <h2 id="h-known">What's already known</h2>
+  <p>Each list on this page was looked up in the <a href="https://oeis.org/">OEIS</a>, the catalogue of number sequences. The building blocks are all in it. The rows and the readings are not, which doesn't make them new: a reading depends on which row you picked, and the catalogue rarely lists those.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>What</th><th>Starts</th><th>Catalogue</th></tr></thead>
+    <tbody>
+      <tr><th>Counting without the tens</th><td class="mono">1 2 ... 9 11 12</td><td><a href="https://oeis.org/A067251">A067251</a></td></tr>
+      <tr><th>Counting with no 0 anywhere</th><td class="mono">1 2 ... 9 11 ... 99 111</td><td><a href="https://oeis.org/A052382">A052382</a></td></tr>
+      <tr><th>The walk by 3 round 7, home called 0</th><td class="mono">0 3 6 2 5 1 4</td><td><a href="https://oeis.org/A111952">A111952</a></td></tr>
+      <tr><th>The 1null1s</th><td class="mono">3 5 9 17 33</td><td><a href="https://oeis.org/A000051">A000051</a></td></tr>
+      <tr><th>The null1nulls</th><td class="mono">0 2 6 14 30</td><td><a href="https://oeis.org/A000918">A000918</a></td></tr>
+      <tr><th>Widths that radiate by 3</th><td class="mono">5 8 11 14 17</td><td><a href="https://oeis.org/A016789">A016789</a></td></tr>
+      <tr><th>How many rows fold, by size</th><td class="mono">1 2 8 48 384</td><td><a href="https://oeis.org/A000165">A000165</a></td></tr>
+      <tr><th>Strings per reading, places 1 to 7</th><td class="mono">1 1 1 2 2 3 4 5</td><td><a href="https://oeis.org/A053632">A053632</a>, row 7</td></tr>
+      <tr><th>Bits in a power of ten, less one</th><td class="mono">3 6 9 13 16 19</td><td><a href="https://oeis.org/A066343">A066343</a></td></tr>
+      <tr><th>The line of threes itself</th><td class="mono">3 6 9 13 ... 99 103</td><td>not listed</td></tr>
+      <tr><th>The readings, 0 to 255</th><td class="mono">0 1 5 6 2 3 7 8</td><td>not listed</td></tr>
+    </tbody>
+  </table></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>The arithmetic is old</h3>
+      <p>The chord run, and inversions adding to 9, are standard music theory. Underneath it is clock arithmetic on 7: stepping by 3 and stepping by 4 undo each other because 3 + 4 is 7. Nothing on this page needed a new idea, only a fold nobody had asked for.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Nothing here finds primes</h3>
+      <p>The row was repeated along the bits and 14.5 million primes were set against 7.2 million look-alikes, numbers with no small factor that are not prime, matched on size. Four readings, each by 2, 3, 7, 9 and 10. The biggest gap was 3.1 spreads, in the fold by 10, where shuffling gives anything from 1.9 to 3.5. On fresh numbers up to 2 to the 30 it fell to 2.5 and the biggest of all was 2.6. A real effect would have grown.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The counted claims are checked by <code>tools/jazz.py</code>, and the primes against look-alikes by <code>tools/jazz_look.py</code>. The 1null1s have their own page, <a href="../101/">The 1null1 Families</a>. Taking out only the 10 is on <a href="../no10/">The 369 Without a 10</a>, and the plain translation is on <a href="../into369/">From Ten to the 369</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

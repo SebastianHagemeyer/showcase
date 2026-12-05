@@ -284,6 +284,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   Then the staircase: with the 1 at the end a loop is the ordinary reading plus that count, and
   27, 39 and 42 all read as 36 with one, two and three 0s, so the loop is up 3, up 6, down 9.
   Among equal steps of 1 to 60 only the 3 has such a loop (`tools/staircase.py`).
+- **Do You Like Jazz?** (`jazz/`): the chord run 1 4 7 3 6 2 5 1 (up a fourth each time), read
+  backwards and added to itself, makes 2 9 9 9 9 9 9 2, a 1null1 doubled. Why (mirror partners add
+  to 9), which widths "radiate" (the divisor has to divide the width plus 1), the row as place
+  values for 8-bit strings (30 readings, the loop 6 7 8), counting with no tens (every third number
+  ends in 3, 6 or 9, and 33 is the first time home), and a near miss with the bit lengths of powers
+  of ten. Checked by `tools/jazz.py`; primes against look-alikes in `tools/jazz_look.py` (nothing).
+
 - **The 1 at the End** (`oneend/`): line a number up with places 2, 4, 8 ... and the 1's place
   last (13 is 0 1 1 1 instead of 1 0 1 1), then read that string in the 369 families. 67 reads
   as 42, 33 reads as 33, and repeating the translation sends every number to 30, 33, 63 or the
