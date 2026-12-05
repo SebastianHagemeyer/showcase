@@ -408,6 +408,9 @@ E = [
     ("ce47067", "found", "The prime projections",
      "Draw every ring of the times table as one picture, orange where a product is new. A ring is new all the way along exactly when it is prime, and a prime square past half-way is always new, so the primes are cast across it both ways and every prime gap becomes a window: 523 to 541, the record gap of 18, makes the biggest below ring 800. The green breaks off in a fan at 1/2, 2/3, 3/4, 4/5, 5/6 and 6/7, one factoring rule per edge.",
      "projections", False),
+    ("762a3b8", "found", "The projection explorer",
+     "The prime projections picture at any ring up to ten million, worked out square by square with nothing stored: n x k is already inside exactly when it has a divisor between n x k / (n - 1) and n - 1. A search of 182,411 windows out to ring 12,000 found mirror-symmetric shapes about twice as often as shuffling allows, most of them just past half-way along the rings, where the fan rules lay their lattices.",
+     "explorer", False),
 ]
 
 KINDS = [
