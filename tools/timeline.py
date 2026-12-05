@@ -405,6 +405,9 @@ E = [
     ("f233c9c", "found", "The perfect split, and the not perfect one",
      "In Three Arms with the 1 moved to the end, every walk comes in through one of five doors below 16: 1, 3, 7, 9, 13. 7 and 13 lead to 7 and carry about two in three of the walks. Read in 3 6 9 13, the doors to 1 all end at 22 and the doors to 7 at 28, a perfect split until 25 breaks it. Counted exactly to 22 bits, the share sits 0.14 of 63 above two in three.",
      "split", False),
+    ("ce47067", "found", "The prime projections",
+     "Draw every ring of the times table as one picture, orange where a product is new. A ring is new all the way along exactly when it is prime, and a prime square past half-way is always new, so the primes are cast across it both ways and every prime gap becomes a window: 523 to 541, the record gap of 18, makes the biggest below ring 800. The green breaks off in a fan at 1/2, 2/3, 3/4, 4/5, 5/6 and 6/7, one factoring rule per edge.",
+     "projections", False),
 ]
 
 KINDS = [
