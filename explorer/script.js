@@ -31,31 +31,41 @@ window.PPX={witness};   // for the page's own checks
 const hex=v=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(v.trim())||[0,"80","80","80"];return [parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)];};
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(b[i]+(v-b[i])*t));
 let C=null;
-function pal(){const c=getComputedStyle(document.documentElement),g=k=>hex(c.getPropertyValue(k));
-  C={lo:g("--lo"),lg:g("--lg"),lv:g("--lv"),ly:g("--ly"),edge:g("--edge"),panel:g("--panel"),fg:g("--fg")};C.fn=mix(C.lo,C.panel,0.18);C.fo=mix(C.lg,C.panel,0.18);
+// colours for new and already inside; the first follows the site's own theme
+const PRESETS=[["orange and green",null,null],["black and white","#000000","#ffffff"],["white and black","#ffffff","#000000"],["black and blue","#000000","#2f6fdc"],["navy and cream","#1d2a5b","#f3ead2"]];
+function pal(){const c=getComputedStyle(document.documentElement),g=k=>hex(c.getPropertyValue(k)),P=PRESETS[V.c];
+  C={lo:g("--lo"),lg:g("--lg"),lv:g("--lv"),ly:g("--ly"),edge:g("--edge"),panel:g("--panel"),fg:g("--fg")};
+  C.nw=P[1]?hex(P[1]):C.lo;C.in=P[2]?hex(P[2]):C.lg;
+  C.fnP=mix(C.nw,C.panel,0.18);C.foP=mix(C.in,C.panel,0.18);C.fnT=mix(C.lo,C.panel,0.18);
   for(const k in C)C[k]="rgb("+C[k]+")";}
 function colour(n,k){
   const nw=cell(n,k)===0;
-  if(V.mode==="plain")return nw?C.lo:C.lg;
-  if(V.mode==="grid")return (isP(n)||(isP(k)&&2*k>n))?C.lo:(nw?C.fn:C.fo);
-  if(nw)return C.fn;const m=rule(n,k);return m===2?C.lg:m===3?C.lv:m>=4?C.ly:C.edge;
+  if(V.mode==="plain")return nw?C.nw:C.in;
+  if(V.mode==="grid")return (isP(n)||(isP(k)&&2*k>n))?C.nw:(nw?C.fnP:C.foP);
+  if(nw)return C.fnT;const m=rule(n,k);return m===2?C.lg:m===3?C.lv:m>=4?C.ly:C.edge;
 }
 
 /* ---- the view ---- */
 const ZOOM=[3,5,8,12,18,26];
-let V={n:532,k:300,z:4,mode:"plain"},G=null,SEL=null;
+let V={n:532,k:300,z:4,mode:"plain",lines:false,c:0},G=null,SEL=null;
 function readHash(){const q=new URLSearchParams(location.hash.slice(1)),n=+q.get("n"),k=+q.get("k"),z=+q.get("z"),m=q.get("m");
-  if(n>=1&&n<=MAXN)V.n=n;if(k>=1&&k<=MAXN)V.k=Math.min(k,V.n);if(z>=0&&z<ZOOM.length)V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;}
-let ht;function writeHash(){clearTimeout(ht);ht=setTimeout(()=>{history.replaceState(null,"","#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode);},250);}
+  if(n>=1&&n<=MAXN)V.n=n;if(k>=1&&k<=MAXN)V.k=Math.min(k,V.n);if(q.has("z")&&z>=0&&z<ZOOM.length)V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;V.lines=q.get("g")==="1";const c=+q.get("c");if(c>=0&&c<PRESETS.length)V.c=c;}
+const hashOf=()=>"#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode+(V.lines?"&g=1":"")+(V.c?"&c="+V.c:"");
+let ht;function writeHash(){clearTimeout(ht);ht=setTimeout(()=>{history.replaceState(null,"",hashOf());},250);}
 function draw(){
   if(!C)pal();
   const cv=$("view"),Wc=cv.parentElement.clientWidth||800,Hc=Math.max(320,Math.min(640,Math.round(window.innerHeight*0.6)));
-  const r=Math.min(window.devicePixelRatio||1,2);if(cv.width!==Wc*r||cv.height!==Hc*r){cv.width=Wc*r;cv.height=Hc*r;}cv.style.height=Hc+"px";
-  const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);g.fillStyle=C.panel;g.fillRect(0,0,Wc,Hc);
+  const r=Math.min(window.devicePixelRatio||1,3),PW=Math.round(Wc*r),PH=Math.round(Hc*r);if(cv.width!==PW||cv.height!==PH){cv.width=PW;cv.height=PH;}
+  cv.style.width=Wc+"px";cv.style.height=Hc+"px";   // exact size, so the bitmap is never stretched and every square stays sharp
+  const g=cv.getContext("2d");g.setTransform(1,0,0,1,0,0);g.fillStyle=C.panel;g.fillRect(0,0,PW,PH);
   const cs=ZOOM[V.z],lab=cs>=12?44:0,cols=Math.ceil((Wc-lab)/cs),rows=Math.ceil((Hc-lab)/cs);
-  const n0=Math.max(1,Math.min(MAXN-rows+1,Math.round(V.n-rows/2))),k0=Math.max(1,Math.round(V.k-cols/2)),gap=cs>=8?1:0;
+  const n0=Math.max(1,Math.min(MAXN-rows+1,Math.round(V.n-rows/2))),k0=Math.max(1,Math.round(V.k-cols/2)),gap=(V.lines&&cs>=8)?1:0;
   G={n0,k0,cols,rows,cs,lab,Wc,Hc};
-  for(let i=0;i<rows;i++){const n=n0+i;for(let j=0;j<cols;j++){const k=k0+j;if(k>n)break;g.fillStyle=colour(n,k);g.fillRect(lab+j*cs,lab+i*cs,cs-gap,cs-gap);}}
+  // squares are placed on whole device pixels, so with the lines off neighbours meet with no seam
+  const px=v=>Math.round(v*r);
+  for(let i=0;i<rows;i++){const n=n0+i,y0=px(lab+i*cs),y1=px(lab+(i+1)*cs-gap);
+    for(let j=0;j<cols;j++){const k=k0+j;if(k>n)break;const x0=px(lab+j*cs),x1=px(lab+(j+1)*cs-gap);g.fillStyle=colour(n,k);g.fillRect(x0,y0,x1-x0,y1-y0);}}
+  g.setTransform(r,0,0,r,0,0);
   if(lab){g.fillStyle=C.panel;g.fillRect(0,0,Wc,lab);g.fillRect(0,0,lab,Hc);
     g.font="500 10px 'IBM Plex Mono',monospace";g.fillStyle=C.fg;g.textBaseline="middle";
     for(let i=0;i<rows;i++)if(isP(n0+i)){g.textAlign="right";g.fillText(String(n0+i),lab-4,lab+i*cs+cs/2);}
@@ -100,6 +110,8 @@ cv.addEventListener("keydown",ev=>{const st=ev.shiftKey?10:1,mv={ArrowUp:[-st,0]
   if(ev.key==="+"||ev.key==="="){zoom(1);}if(ev.key==="-"){zoom(-1);}});
 function zoom(d){V.z=Math.max(0,Math.min(ZOOM.length-1,V.z+d));redraw();}
 $("zin").onclick=()=>zoom(1);$("zout").onclick=()=>zoom(-1);
+const syncLines=()=>$("lines").setAttribute("aria-pressed",String(V.lines));
+$("lines").onclick=()=>{V.lines=!V.lines;syncLines();redraw();};
 function goTo(n,k,z,sel){V.n=Math.max(1,Math.min(MAXN,n));V.k=Math.max(1,Math.min(V.n,k));if(z!=null)V.z=z;SEL=sel||null;$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);redraw();
   if(sel)$("say").textContent=tell(sel[0],sel[1]);}
 $("go").onclick=()=>{const n=Math.floor(+String($("gon").value).replace(/[^\d]/g,"")),k=Math.floor(+String($("gok").value).replace(/[^\d]/g,""));
@@ -110,8 +122,11 @@ $("go").onclick=()=>{const n=Math.floor(+String($("gon").value).replace(/[^\d]/g
 /* ---- modes ---- */
 const LEG={plain:[["e1","new"],["e7","already inside"]],grid:[["e1","a prime ring, or a prime square past half-way"]],
   fan:[["e7","even ring, to 1/2"],["ev","ring /3, even square, to 2/3"],["ey","3/4 to 6/7"],["eg","other green"]]};
-function legend(){const L=$("legend");L.textContent="";LEG[V.mode].forEach(([c,t])=>{const s=h("span",c,null,L);h("i",null,null,s);s.append(t);});
-  if(V.mode!=="plain"){const s=h("span",null,null,L);h("i","faint",null,s);s.append(V.mode==="grid"?"everything else, faded":"new");}}
+function legend(){if(!C)pal();const L=$("legend");L.textContent="";
+  const add=(bg,t,cls)=>{const s=h("span",cls||null,null,L),i=h("i",null,null,s);if(bg)i.style.background=bg;s.append(t);};
+  if(V.mode==="plain"){add(C.nw,"new");add(C.in,"already inside");return;}
+  if(V.mode==="grid"){add(C.nw,"a prime ring, or a prime square past half-way");add(C.fnP,"everything else, faded");return;}
+  LEG.fan.forEach(([c,t])=>add(null,t,c));add(C.fnT,"new");}
 [["plain","the picture"],["grid","the prime grid"],["fan","the fan"]].forEach(([m,t])=>{const b=h("button",null,t,$("modes"));b.type="button";b.dataset.m=m;
   b.addEventListener("click",()=>{V.mode=m;syncModes();legend();redraw();});});
 function syncModes(){Array.from($("modes").children).forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.m===V.mode)));}
@@ -156,11 +171,14 @@ $("save").onclick=()=>{
   out.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="projection-ring-"+Math.round(V.n)+"-square-"+Math.round(V.k)+".png";document.body.appendChild(a);a.click();
     setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);});
   $("status").textContent="Saved as a picture.";};
-$("link").onclick=()=>{history.replaceState(null,"","#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode);const u=location.href;
+$("link").onclick=()=>{history.replaceState(null,"",hashOf());const u=location.href;
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{$("status").textContent="Link copied.";},()=>{$("status").textContent="Link: "+u;});};
 
 /* ---- start ---- */
-readHash();syncModes();legend();$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);draw();
+readHash();
+PRESETS.forEach(([t],i)=>{const o=h("option",null,t,$("palette"));o.value=i;});
+$("palette").value=V.c;$("palette").addEventListener("change",()=>{V.c=+$("palette").value;pal();legend();redraw();});
+syncModes();syncLines();legend();$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);draw();
 let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150);});
-matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{pal();draw();});
+matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{pal();legend();draw();});
 })();
