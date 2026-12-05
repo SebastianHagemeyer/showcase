@@ -269,8 +269,8 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   shows the pair it finds. Drag to pan, jump to any ring, three views, a random window or a random
   mirror-symmetric shape, places to start, save the view as a picture, copy a link. Pure pixels by
   default (lines between squares can be switched on), and five colour presets for new and inside. A gallery of
-  notable finds (faces, the hipbones, a space invader, the one H, I and X, a clean pi, woven motifs),
-  each drawn live from the numbers. Agrees with
+  notable finds (faces, the hipbones, a space invader, the one H, I and X, a clean pi, woven motifs,
+  and the one perfect pinwheel found to ring 300,000), each drawn live from the numbers. Agrees with
   the ring-by-ring build to ring 600 and on 200,000 random squares to 3,000 (`tools/explorer.py`).
 - **The 369 Without a 10** (`no10/`): an experiment in taking the 10 out. Out of the places
   (3 6 9 13 16, skipped for good, against the site's one bump at 13), out of the adding (the

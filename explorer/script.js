@@ -165,7 +165,8 @@ $("rsym").onclick=()=>{
 /* ---- notable finds: windows between primes, drawn live ---- */
 const FINDS=[["the hipbones",263,269,139,149],["a face",9967,9973,7013,7019],["another face",3691,3697,2713,2719],["a space invader",10861,10867,7247,7253],
  ["someone cheering",11953,11959,9127,9133],["a viewfinder",8963,8969,6911,6917],["the one H",5779,5783,4441,4447],["the one I",10847,10853,8233,8237],
- ["the one X",7207,7211,6361,6367],["a clean pi",4729,4733,3313,3319],["a woven motif",4273,4283,2423,2437],["another woven motif",4273,4283,2633,2647],["the record gap of 18",523,541,293,307]];
+ ["the one X",7207,7211,6361,6367],["a clean pi",4729,4733,3313,3319],["a woven motif",4273,4283,2423,2437],["another woven motif",4273,4283,2633,2647],["the record gap of 18",523,541,293,307],
+ ["a perfect pinwheel",254141,254147,200017,200023,"ring 254,142, square 200,018","the ancient swastika shape, exact with a full border; the only one found in every ring to 300,000"]];
 const findCanvases=[];
 function drawFind(cv,P,Q,p,q){
   if(!C)pal();const rows=Q-P+1,cols=q-p+1,S=112,r=Math.min(window.devicePixelRatio||1,3),cs=Math.floor(S*r/Math.max(rows,cols));
@@ -173,12 +174,13 @@ function drawFind(cv,P,Q,p,q){
   for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const n=P+i,k=p+j;if(k>n)continue;g.fillStyle=cell(n,k)===0?C.nw:C.in;g.fillRect(j*cs,i*cs,cs-(cs>6?1:0),cs-(cs>6?1:0));}
   cv.style.width=(cols>=rows?112:Math.round(112*cols/rows))+"px";cv.style.height=(rows>=cols?112:Math.round(112*rows/cols))+"px";
 }
-FINDS.forEach(([t,P,Q,p,q])=>{
+FINDS.forEach(([t,P,Q,p,q,where,note])=>{
   const b=h("button","find",null,$("finds"));b.type="button";const th=h("span","thumb",null,b),cv=h("canvas",null,null,th);cv.setAttribute("aria-hidden","true");
-  h("b",null,t,b);h("span",null,"rings "+fmt(P)+" to "+fmt(Q)+", squares "+fmt(p)+" to "+fmt(q),b);
+  const loc=where||("rings "+fmt(P)+" to "+fmt(Q)+", squares "+fmt(p)+" to "+fmt(q));
+  h("b",null,t,b);h("span",null,loc,b);
   findCanvases.push([cv,P,Q,p,q]);
   b.onclick=()=>{const cn=Math.round((P+Q)/2),ck=Math.round((p+q)/2);goTo(cn,ck,(Q-P>14||q-p>14)?4:5,[cn,ck]);
-    $("status").textContent=t+": rings "+fmt(P)+" to "+fmt(Q)+", squares "+fmt(p)+" to "+fmt(q)+".";$("view").scrollIntoView({behavior:"smooth",block:"center"});};
+    $("status").textContent=t+": "+loc+(note?". "+note.charAt(0).toUpperCase()+note.slice(1):"")+".";$("view").scrollIntoView({behavior:"smooth",block:"center"});};
 });
 const drawFinds=()=>findCanvases.forEach(([cv,P,Q,p,q])=>drawFind(cv,P,Q,p,q));
 
