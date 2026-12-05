@@ -256,6 +256,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   perfectly, 22 for the doors to 1 and 28 for the doors to 7, until 25 breaks it. The share is
   counted exactly to 22 bits and sits 0.14 of 63 above two in three; no 369 ending predicts it
   (`tools/split.py`).
+- **The Prime Projections** (`projections/`): the times-table rings from The Ring Is a Seesaw drawn
+  as one picture, row n for ring n and column k for square k, orange where n x k is new. The primes
+  are cast across it both ways: a ring is new all the way along exactly when it is prime, and a
+  prime square past half-way is always new. Every prime gap becomes a window (the record gap of 18
+  from 523 to 541 makes the biggest below ring 800, the gap of 34 from 1327 to 1361 the biggest to
+  1,600), and the green breaks off in a fan at 1/2, 2/3, 3/4, 4/5, 5/6 and 6/7, one factoring rule
+  per edge. Plain, prime-grid and fan views, a labelled close-up (`tools/projections.py`).
 - **The 369 Without a 10** (`no10/`): an experiment in taking the 10 out. Out of the places
   (3 6 9 13 16, skipped for good, against the site's one bump at 13), out of the adding (the
   first time a running total crosses 10 it jumps one further, so 9 + 2 = 12 and 6 + 4 = 11), or

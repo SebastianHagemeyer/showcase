@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Prime Projections</title>
+<meta name="description" content="The times table drawn ring by ring, new numbers in orange. The primes are cast across it as solid lines both ways, every prime gap makes a window, and the green breaks off in a fan at 1/2, 2/3, 3/4 and on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Prime Projections</p>
+  <h1>The prime <em>projections</em></h1>
+  <p class="lede">The times table from <a href="../ringsaw/">The Ring Is a Seesaw</a>, drawn ring by ring. Row n is ring n and column k is its square k. Orange means n &times; k is new, a number the smaller table never made. Green means it is already inside. Look closely and the primes are cast right across it as solid lines, both ways, like a projection. This page is about what else is in the picture.</p>
+  <div class="hero369">
+    <div><b>2</b><small>directions the primes are cast in</small></div>
+    <div><b>18</b><small>the tallest window below ring 800, from 523 to 541</small></div>
+    <div><b>&frac12; &frac23; &frac34;</b><small>where the green breaks off, in a fan</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-pic">
+  <h2 id="h-pic">The picture</h2>
+  <p>Every ring at once, ring 1 at the top. Each row runs from the edge of its ring on the left to the corner on the right. Switch to the prime grid to see only the solid lines, or to the fan to see why the green stops where it does. Move over the picture to read off a square, and tap it to look closer.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Rings to</span><div class="chips" id="sizes" role="group" aria-label="How many rings"></div></div>
+      <div class="ctlgroup"><span class="lab">Show</span><div class="chips" id="modes" role="group" aria-label="What to show"></div></div>
+    </div>
+    <div class="klegend" id="legend"></div>
+    <div class="picwrap"><canvas id="pic" aria-label="Rings of the times table, one row each, with new numbers in orange and old ones in green"></canvas></div>
+    <p class="readout2" id="picsay" aria-live="polite"></p>
+  </div>
+  <h3>Up close</h3>
+  <div class="viewer">
+    <div class="lenswrap"><canvas id="lens" aria-label="A close-up of the picture with the primes labelled along the edges"></canvas></div>
+    <p class="readout2" id="lenssay" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why the lines are primes</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A prime ring is new all the way along, and only a prime ring is</h3>
+      <p>If n is prime, writing n &times; k as a product of two numbers below n would need n to divide one of them, which can't happen below n. If n is not prime, say n = c &times; d, then n &times; 1 is c &times; d, already inside, so its first square is green. Checked for every ring to 1,600.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A prime square past half-way is always new</h3>
+      <p>Take a prime p more than half of n. A product of two numbers below n that makes n &times; p must have a factor that is a multiple of p. If that factor is p itself the other one is n, too big. If it is 2p or more, it is bigger than n. So the column is solid orange from half-way to the corner.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The first column is the list of primes</h3>
+      <p>Square 1 of ring n is n &times; 1 = n, and n is new exactly when nothing smaller multiplies to it, which is what being prime means. The left edge of the picture is the primes, read downwards.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The corner is always new</h3>
+      <p>The last two squares, n &times; (n &minus; 1) and n &times; n, are bigger than (n &minus; 1) &times; (n &minus; 1), the largest number in the smaller table. That is the orange edge along the diagonal.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-win">
+  <h2 id="h-win">Windows between primes</h2>
+  <p>Two solid rows and two solid columns frame a window, and the gaps between primes set its size. A long prime gap down the side and a long one across the top make a big window. The texture inside comes from the small factors of the rings and squares that are not prime.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Rings</th><th scope="col">Squares</th><th scope="col">Cells inside</th><th scope="col">Why it stands out</th><th scope="col"></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">523 to 541</th><td>293 to 307</td><td>17 &times; 13 = 221</td><td>the longest prime gap below 800, 18 tall: the biggest window there (tied)</td><td><button type="button" data-n="532" data-k="300">Look</button></td></tr>
+      <tr><th scope="row">523 to 541</th><td>317 to 331</td><td>17 &times; 13 = 221</td><td>the same rows, the next gap of 14 across</td><td><button type="button" data-n="532" data-k="324">Look</button></td></tr>
+      <tr><th scope="row">773 to 787</th><td>523 to 541</td><td>13 &times; 17 = 221</td><td>the same gap of 18, now lying on its side</td><td><button type="button" data-n="780" data-k="532">Look</button></td></tr>
+      <tr><th scope="row">691 to 701</th><td>359 to 367</td><td>9 &times; 7 = 63</td><td>a small one, and 63 cells exactly</td><td><button type="button" data-n="696" data-k="363">Look</button></td></tr>
+      <tr><th scope="row">1327 to 1361</th><td>887 to 907</td><td>33 &times; 19 = 627</td><td>the first prime gap of 34; switch to rings to 1,600 to see it whole</td><td><button type="button" data-n="1344" data-k="897">Look</button></td></tr>
+      <tr><th scope="row">1327 to 1361</th><td>1129 to 1151</td><td>33 &times; 21 = 693</td><td>the biggest window up to ring 1,600, out where nearly every square is new</td><td><button type="button" data-n="1344" data-k="1140">Look</button></td></tr>
+    </tbody>
+  </table></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Every prime gap shows up twice</h3>
+      <p>The primes are cast both ways, so a gap makes a tall window where it runs down the rings and a wide one where it runs across the squares. The gap of 18 from 523 to 541 is a tall window at squares 293 to 307 and a wide one at rings 773 to 787.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Twin primes are double rails</h3>
+      <p>Two primes two apart give two solid lines with one row between them: rings 521 and 523, and squares 281 and 283, 311 and 313, 347 and 349. Use the close-up on any of them.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fan">
+  <h2 id="h-fan">The fan</h2>
+  <p>The green doesn't fade out smoothly along each ring. It breaks off at fixed fractions of the arm, and each break is one rule. If m divides the ring and m &minus; 1 divides the square, then n &times; k = (n &divide; m &times; (m &minus; 1)) &times; (k &divide; (m &minus; 1) &times; m), and both of those are below n until the square is (m &minus; 1)/m of the way along. For m = 2 that is every even ring, green up to half-way. For m = 3 it is a ring divisible by 3, green on its even squares up to two-thirds.</p>
+  <div class="viewer">
+    <div class="klegend"><span class="e7"><i></i>an even ring, up to 1/2</span><span class="ev"><i></i>a ring divisible by 3, even squares, up to 2/3</span><span class="ey"><i></i>the same for 3/4, 4/5, 5/6 or 6/7</span><span class="eg"><i></i>green for some other reason</span><span><i class="faint"></i>new</span></div>
+    <div class="fanwrap"><canvas id="fan" aria-label="Rings 1 to 240 with each green square coloured by the rule that makes it green, forming wedges that end at 1/2, 2/3 and so on"></canvas></div>
+    <p class="readout2" id="fansay" aria-live="polite">Rings 1 to 240. Move over the picture to see which rule makes a square green.</p>
+  </div>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Fraction of the arm</th><th scope="col">Green just before</th><th scope="col">Green just after</th><th scope="col">The drop</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1/2</th><td>41.8 of 63</td><td>30.7 of 63</td><td>11.1 of 63 (17.6 points)</td></tr>
+      <tr><th scope="row">2/3</th><td>25.0 of 63</td><td>20.7 of 63</td><td>4.3 of 63 (6.8 points)</td></tr>
+      <tr><th scope="row">3/4</th><td>17.9 of 63</td><td>15.1 of 63</td><td>2.8 of 63 (4.4 points)</td></tr>
+      <tr><th scope="row">1/3</th><td>48.5 of 63</td><td>46.2 of 63</td><td>2.3 of 63 (3.7 points)</td></tr>
+      <tr><th scope="row">4/5, 5/6, 6/7</th><td colspan="2">each about</td><td>1.3 of 63 (2.1 points)</td></tr>
+      <tr><th scope="row">2/5, for contrast</th><td>45.7 of 63</td><td>45.6 of 63</td><td>0.1 of 63, no edge</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Measured on rings 800 to 1,600, a few squares either side of each fraction.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Six rules carry three quarters of the green</h3>
+      <p>Below ring 800 the half rule alone explains 31.5 of every 63 green squares (50.0%), and the six rules together 46.9 of 63 (74.4%). The rule never calls a square green that is really new, because it is an actual way of writing the product.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>And one edge at 1/3</h3>
+      <p>A ring divisible by 3 is green on every square up to a third, since n &times; k = (n &divide; 3) &times; (3k). For even rings that is already inside the half rule, so the edge only shows on odd multiples of 3, and it is smaller.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-sum">
+  <h2 id="h-sum">What it adds up to</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The picture is the sieve, drawn twice</h3>
+      <p>Solid rows are exactly the primes. Solid columns past half-way are the primes again. Everything between is decided by small factors, which is why prime gaps become windows.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The fan has a rule for every edge</h3>
+      <p>The big edges sit at 1/2, 2/3, 3/4, 4/5, 5/6 and 6/7, one rule each, plus a smaller one at 1/3. Fractions without a rule, like 2/5, show no edge at all.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>The times table problem is old</h3>
+      <p>How many different numbers an N &times; N times table holds is Erd&#337;s's multiplication table problem from the 1950s and 60s. Kevin Ford worked out how fast that count grows in 2008. The windows and the fan are this site's way of looking at it, and haven't been checked against what is written.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The checks come from <code>tools/projections.py</code>. The rings themselves, and why each one balances, are on <a href="../ringsaw/">The Ring Is a Seesaw</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
