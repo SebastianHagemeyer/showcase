@@ -4,10 +4,10 @@
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("en-US");
 function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
-const MAXN=10000000;
+const MAXN=90000000;   // n x k stays below 2^53, where whole numbers are still exact
 
 /* ---- arithmetic ---- */
-const SP=[];(function(){const L=3200,s=new Uint8Array(L+1);for(let i=2;i<=L;i++)if(!s[i]){SP.push(i);for(let j=i*i;j<=L;j+=i)s[j]=1;}})();
+const SP=[];(function(){const L=9500,s=new Uint8Array(L+1);for(let i=2;i<=L;i++)if(!s[i]){SP.push(i);for(let j=i*i;j<=L;j+=i)s[j]=1;}})();
 const FC=new Map();
 function factor(x){let f=FC.get(x);if(f)return f;f=[];let m=x;for(const p of SP){if(p*p>m)break;if(m%p===0){let e=0;while(m%p===0){m/=p;e++;}f.push([p,e]);}}if(m>1)f.push([m,1]);if(FC.size>300000)FC.clear();FC.set(x,f);return f;}
 const isP=n=>{if(n<2)return false;const f=factor(n);return f.length===1&&f[0][1]===1;};
@@ -15,14 +15,14 @@ const isP=n=>{if(n<2)return false;const f=factor(n);return f.length===1&&f[0][1]
 function witness(n,k){
   if(n<2||k>=n-1)return 0;
   if(n%2===0&&2*k<n)return 2*k;
-  const N=n*k,lo=Math.ceil(N/(n-1)),hi=n-1;if(lo>hi)return 0;
+  const N=n*k,hi=n-1;let lo=Math.ceil(N/(n-1));if(lo*(n-1)<N)lo++;else if((lo-1)*(n-1)>=N)lo--;if(lo>hi)return 0;   // exact, even where the division rounds
   const ex=new Map();for(const [p,e] of factor(n))ex.set(p,(ex.get(p)||0)+e);for(const [p,e] of factor(k))ex.set(p,(ex.get(p)||0)+e);
   const divs=[1];
   for(const [p,e] of ex){const cur=divs.length;let pw=1;for(let i=0;i<e;i++){pw*=p;for(let j=0;j<cur;j++){const d=divs[j]*pw;if(d>hi)continue;if(d>=lo)return d;divs.push(d);}}}
   return 0;
 }
 const CC=new Map();
-function cell(n,k){const key=n*1e7+k;let v=CC.get(key);if(v===undefined){v=witness(n,k);if(CC.size>500000)CC.clear();CC.set(key,v);}return v;}
+function cell(n,k){const key=n*1e8+k;let v=CC.get(key);if(v===undefined){v=witness(n,k);if(CC.size>500000)CC.clear();CC.set(key,v);}return v;}
 function rule(n,k){for(let m=2;m<=7;m++)if(n%m===0&&k%(m-1)===0&&k*m<(m-1)*n)return m;return 0;}
 const RULE={2:"the half rule: an even ring stays green to 1/2",3:"the 2/3 rule: a ring divisible by 3, on an even square",4:"the 3/4 rule",5:"the 4/5 rule",6:"the 5/6 rule",7:"the 6/7 rule"};
 window.PPX={witness};   // for the page's own checks
@@ -115,7 +115,7 @@ $("lines").onclick=()=>{V.lines=!V.lines;syncLines();redraw();};
 function goTo(n,k,z,sel){V.n=Math.max(1,Math.min(MAXN,n));V.k=Math.max(1,Math.min(V.n,k));if(z!=null)V.z=z;SEL=sel||null;$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);redraw();
   if(sel)$("say").textContent=tell(sel[0],sel[1]);}
 $("go").onclick=()=>{const n=Math.floor(+String($("gon").value).replace(/[^\d]/g,"")),k=Math.floor(+String($("gok").value).replace(/[^\d]/g,""));
-  if(!(n>=1&&n<=MAXN)){$("status").textContent="Pick a ring from 1 to 10,000,000.";return;}
+  if(!(n>=1&&n<=MAXN)){$("status").textContent="Pick a ring from 1 to 90,000,000.";return;}
   $("status").textContent="";goTo(n,k>=1?Math.min(k,n):Math.ceil(n*0.6),null,[n,k>=1?Math.min(k,n):Math.ceil(n*0.6)]);};
 ["gon","gok"].forEach(id=>$(id).addEventListener("keydown",ev=>{if(ev.key==="Enter")$("go").click();}));
 
@@ -159,7 +159,7 @@ $("rsym").onclick=()=>{
 
 /* ---- places ---- */
 [["the record gap of 18",532,300,4],["the hipbones",266,144,5],["a face",9970,7016,5],["a space invader",10864,7250,5],
- ["someone cheering",11956,9130,5],["the one H",5781,4444,5],["a clean pi",4731,3316,5],["woven motifs",4278,2640,3],["the gap of 34",1344,897,3],["ring one million",1000000,620000,2]]
+ ["someone cheering",11956,9130,5],["the one H",5781,4444,5],["a clean pi",4731,3316,5],["woven motifs",4278,2640,3],["the gap of 34",1344,897,3],["ring one million",1000000,620000,2],["where square 3,850 becomes the primes",14822550,3850,2]]
  .forEach(([t,n,k,z])=>{const b=h("button",null,t,$("places"));b.type="button";b.className="act";b.onclick=()=>{goTo(n,k,z,[n,k]);$("status").textContent="";$("view").scrollIntoView({behavior:"smooth",block:"center"});};});
 
 /* ---- save and share ---- */

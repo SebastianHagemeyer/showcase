@@ -264,7 +264,7 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   1,600), and the green breaks off in a fan at 1/2, 2/3, 3/4, 4/5, 5/6 and 6/7, one factoring rule
   per edge. Plain, prime-grid and fan views, a labelled close-up (`tools/projections.py`).
 - **The Projection Explorer** (`explorer/`): the Prime Projections picture at any ring up to
-  10,000,000, with nothing stored. Ring n, square k is already inside exactly when n x k has a
+  90,000,000, with nothing stored. Ring n, square k is already inside exactly when n x k has a
   divisor d with n x k / (n - 1) <= d <= n - 1; the page factors n and k and looks for one, and
   shows the pair it finds. Drag to pan, jump to any ring, three views, a random window or a random
   mirror-symmetric shape, places to start, save the view as a picture, copy a link. Pure pixels by
