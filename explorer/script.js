@@ -32,7 +32,7 @@ const hex=v=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(v.trim(
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(b[i]+(v-b[i])*t));
 let C=null;
 // colours for new and already inside; the first follows the site's own theme
-const PRESETS=[["orange and green",null,null],["black and white","#000000","#ffffff"],["white and black","#ffffff","#000000"],["black and blue","#000000","#2f6fdc"],["navy and cream","#1d2a5b","#f3ead2"]];
+const PRESETS=[["orange and green",null,null],["black and white","#000000","#ffffff"],["white and black","#ffffff","#000000"],["black and blue","#000000","#2f6fdc"],["navy and cream","#1d2a5b","#f3ead2"],["red and black","#ff1e1e","#000000"]];
 function pal(){const c=getComputedStyle(document.documentElement),g=k=>hex(c.getPropertyValue(k)),P=PRESETS[V.c];
   C={lo:g("--lo"),lg:g("--lg"),lv:g("--lv"),ly:g("--ly"),edge:g("--edge"),panel:g("--panel"),fg:g("--fg")};
   C.nw=P[1]?hex(P[1]):C.lo;C.in=P[2]?hex(P[2]):C.lg;
