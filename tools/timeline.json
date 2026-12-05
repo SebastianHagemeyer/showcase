@@ -1170,6 +1170,15 @@
    "page": "jazz",
    "commit": "20737fd",
    "known": false
+  },
+  {
+   "t": "2026-12-05T21:39",
+   "kind": "found",
+   "title": "The wobble",
+   "note": "Grow the jazz row for ever (places 1 4 7 10 13) and read a number again and again: forwards it ends at 20, 21 or the loop 23 25 24, backwards at 1, 21, the loop 11 18 or 47. Followed exactly to 8,192 bits, the share at each ending never settles. Three causes were picked apart: a slow echo of much shorter numbers, the leading bits of the average reading, and the remainder on 3, which carries the backwards beat, once per doubling.",
+   "page": "wobble",
+   "commit": "a05bbc0",
+   "known": false
   }
  ]
 }
