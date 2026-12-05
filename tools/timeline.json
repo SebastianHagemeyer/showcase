@@ -1161,6 +1161,15 @@
    "page": "explorer",
    "commit": "762a3b8",
    "known": false
+  },
+  {
+   "t": "2026-12-05T16:33",
+   "kind": "found",
+   "title": "Do you like jazz?",
+   "note": "The chord run 1 4 7 3 6 2 5 1, read backwards and added to itself, makes 2 9 9 9 9 9 9 2: the multiples of 3 go from the middle two to everything but the ends, a 1null1 left dead. It works for x bits exactly when the divisor divides x + 1. Counted with no tens, every third number ends in 3, 6 or 9 and 33 is the first time home. Set against look-alikes, the row finds no primes.",
+   "page": "jazz",
+   "commit": "20737fd",
+   "known": false
   }
  ]
 }

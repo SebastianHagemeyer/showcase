@@ -411,6 +411,9 @@ E = [
     ("762a3b8", "found", "The projection explorer",
      "The prime projections picture at any ring up to ten million, worked out square by square with nothing stored: n x k is already inside exactly when it has a divisor between n x k / (n - 1) and n - 1. A search of 182,411 windows out to ring 12,000 found mirror-symmetric shapes about twice as often as shuffling allows, most of them just past half-way along the rings, where the fan rules lay their lattices.",
      "explorer", False),
+    ("20737fd", "found", "Do you like jazz?",
+     "The chord run 1 4 7 3 6 2 5 1, read backwards and added to itself, makes 2 9 9 9 9 9 9 2: the multiples of 3 go from the middle two to everything but the ends, a 1null1 left dead. It works for x bits exactly when the divisor divides x + 1. Counted with no tens, every third number ends in 3, 6 or 9 and 33 is the first time home. Set against look-alikes, the row finds no primes.",
+     "jazz", False),
 ]
 
 KINDS = [
