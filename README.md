@@ -293,6 +293,14 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   ends in 3, 6 or 9, and 33 is the first time home), and a near miss with the bit lengths of powers
   of ten. Checked by `tools/jazz.py`; primes against look-alikes in `tools/jazz_look.py` (nothing).
 
+- **The Wobble** (`wobble/`): the jazz row grown for ever (places 1 4 7 10 13), read again and
+  again. Forwards every number ends at 20, 21 or the loop 23 25 24; backwards at 1, 21, the loop
+  11 18 or 47. The share at each ending never settles: a play button sweeps the length from 16 to
+  8,192 bits while the bell of second readings slides over the list of endings. Three causes: a
+  slow echo of much shorter numbers, the leading bits of the average reading (the forwards
+  shiver), and the remainder on 3 (the backwards beat, once per doubling). Exact shares from
+  `tools/wobble.py`; the fitted and growing rows compared in `tools/jazz_grow.py`.
+
 - **The 1 at the End** (`oneend/`): line a number up with places 2, 4, 8 ... and the 1's place
   last (13 is 0 1 1 1 instead of 1 0 1 1), then read that string in the 369 families. 67 reads
   as 42, 33 reads as 33, and repeating the translation sends every number to 30, 33, 63 or the

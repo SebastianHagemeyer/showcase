@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wobble</title>
+<meta name="description" content="Let the jazz row grow for ever: places 1 4 7 10 13. Read a number, read the answer, and see where it stops. The share of numbers at each ending never settles. Press play and watch it wobble, forwards and backwards, with its three causes picked apart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Wobble</p>
+  <h1>The <em>wobble</em></h1>
+  <p class="lede">On <a href="../jazz/">Do You Like Jazz?</a> the row 1 4 7 3 6 2 5 1 went round a circle. Let it grow for ever instead and the places are 1 4 7 10 13 16. Read a number in them, read the answer, and keep going until it stops. How many numbers stop at each ending never settles down. It wobbles, as far as it has been followed, and the wobble has three causes that can each be picked out. Press play and watch it.</p>
+  <div class="hero369" aria-hidden="true">
+    <div><b>20<i>&middot;</i>21<i>&middot;</i>23 25 24</b><small>where numbers end, read forwards</small></div>
+    <div><b>1<i>&middot;</i>21<i>&middot;</i>11 18<i>&middot;</i>47</b><small>where they end, read backwards</small></div>
+    <div><b>8,192 bits</b><small>how far the shares were followed, exactly</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-read">
+  <h2 id="h-read">Reading a number, then reading the answer</h2>
+  <p>Write the number in binary and give every bit a place: 1, 4, 7, 10, 13 and on, three more each time. Add up the places that hold a 1. Forwards, the first place sits on the last bit. Backwards, it sits on the leading bit. Then do the same to the answer, and again, until a number comes back.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ins"><label for="nb">Bits, 8 to 2,000<input id="nb" class="sm" type="number" min="8" max="2000" value="64" inputmode="numeric"></label></div>
+      <div class="chips"><button type="button" id="again">Another number</button></div>
+      <div class="ctlgroup"><span class="lab">Read</span><div class="chips" id="way1" role="group" aria-label="Which way to read"></div></div>
+    </div>
+    <p class="wb-num" id="thenum"></p>
+    <p class="chain" id="chain"></p>
+    <p class="muted small" id="chainsay"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The first reading is tiny beside the number</h3>
+      <p>A number L bits long has a reading near three quarters of L &times; L. A 1,000-bit number reads as about 750,000, which is only 20 bits long. Its reading is a few hundred, and from there it is a short walk to the ending.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>So the ending is decided by the second reading</h3>
+      <p>Everything after the first step happens among small numbers, and where each small number ends is a fixed list. The question "how many L-bit numbers end at 20" is really "where does the second reading land on that list".</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-play">
+  <h2 id="h-play">Watch it play out</h2>
+  <p>Every odd number of one length, and the share of them that reaches each ending. The length runs from 16 bits on the left to 8,192 on the right, doubling at each mark. Press play, or drag across the picture.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="chips"><button type="button" id="play">&#9654; Play</button></div>
+      <div class="ctlgroup"><span class="lab">Read</span><div class="chips" id="way" role="group" aria-label="Which way to read"></div></div>
+      <div class="ctlgroup"><span class="lab">Show</span><div class="chips" id="opts" role="group" aria-label="What to show"></div></div>
+    </div>
+    <label class="wb-slide" for="pos"><span class="lab">Bits <b id="lv">16</b></span><input id="pos" type="range" min="0" max="1000" value="0" step="1"></label>
+    <div class="klegend" id="leg"></div>
+    <div class="wb-canvas"><canvas id="chart" role="img" aria-label="The share of numbers reaching each ending, against the length of the number"></canvas></div>
+    <p class="readout" id="say" aria-live="polite"></p>
+    <h3>Where the second reading sits</h3>
+    <div class="wb-canvas"><canvas id="cchart" role="img" aria-label="The centre of the second reading against the length of the number, forwards and backwards"></canvas></div>
+    <p class="muted small">The centre of the second reading at each length. Forwards it shivers, because the leading bits of the first reading carry the biggest places. Backwards it climbs smoothly. The faint upright lines mark the lengths where the average first reading passes a power of 2.</p>
+    <h3>The bell underneath</h3>
+    <div class="wb-canvas"><canvas id="bell" role="img" aria-label="How the second readings are spread at this length, coloured by where each one ends"></canvas></div>
+    <p class="readout" id="bellsay" aria-live="polite"></p>
+    <p class="muted small">Each bar is one value of the second reading. Its height is how many numbers land on it and its colour is where that value ends. The strip below is the fixed list of endings. As the length grows the list slides past under the bell, and the share of each colour in the bell is the share of each ending. The bell is worked out here, live, up to 1,024 bits.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Three causes</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact, then checked</p>
+      <h3>The slow drift is an echo</h3>
+      <p>Long numbers end the way much shorter ones do. An 8,192-bit number has a second reading near 538, which is the average first reading of numbers about 27 bits long. So the right-hand end of the picture is a blurred copy of what happens near 27 bits. From 256 bits up, the share that ends at 21 stays within 0.8 of 63 of the share at the short length it echoes, and within 0.2 on average. The small triangle under the picture marks that short length.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The forwards shiver is the leading bits</h3>
+      <p>Forwards, a number's leading bits carry its biggest places. Each time a leading bit of the average first reading flips, the second reading jumps by about 60 and the shares move with it. That is the shiver past 1,000 bits. In it, 20 and the loop trade places while 21 hardly moves.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>The backwards beat is the remainder on 3</h3>
+      <p>Backwards, "ends at 1" peaks at 27, 39, 57, 82, 118, 166 and 236 bits, each about 1.41 times the last: one beat every time the average first reading doubles. Every place leaves 1 when divided by 3, so a reading's remainder on 3 is its count of 1s. Backwards the bell comes out jagged by that remainder, and where a number ends depends on it. Smear the remainder out and the swing between 32 and 300 bits falls from 7.4 of 63 to 2.1. Switch on "remainder smeared" above to see the beat go flat.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>The beat fades, the drift doesn't</h3>
+      <p>As the numbers get longer the bell smooths out and the remainder stops mattering. The backwards swing in "ends at 1" is 7.4 of 63 below 300 bits, 4.8 from 300 to 700, and under 3 from 1,024 to 8,192. What is left is the slow echo.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-both">
+  <h2 id="h-both">Both ways round</h2>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th></th><th>Forwards</th><th>Backwards</th></tr></thead>
+    <tbody>
+      <tr><th>The first place sits on</th><td>the last bit</td><td>the leading bit</td></tr>
+      <tr><th>Numbers end at</th><td class="mono">20, 21, loop 23 25 24</td><td class="mono">1, 21, loop 11 18, 47</td></tr>
+      <tr><th>The biggest ending, 64 to 8,192 bits</th><td>20: from 25.9 to 32.2 of 63 (41.2% to 51.1%)</td><td>1: from 30.5 to 37.9 of 63 (48.4% to 60.2%)</td></tr>
+      <tr><th>Ends at 21, 64 to 8,192 bits</th><td>16.6 to 22.3 of 63 (26.3% to 35.4%)</td><td>3.0 to 6.7 of 63 (4.8% to 10.7%)</td></tr>
+      <tr><th>What it looks like</th><td>a slow drift, then a shiver past 1,000 bits</td><td>a big clean beat to about 500 bits, then calm</td></tr>
+      <tr><th>Mostly caused by</th><td>where the second reading sits</td><td>its remainder on 3</td></tr>
+    </tbody>
+  </table></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>21 is the only ending they share</h3>
+      <p>21 is 10101, the same from either end, and it reads as 1 + 7 + 13 both ways. Forwards, 20 is 10100 and reads as 7 + 13. Backwards, 47 is 101111 and reads as 1 + 7 + 10 + 13 + 16. Below a million, forwards only 1, 20 and 21 read as themselves.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The first reading is spread the same either way</h3>
+      <p>The same places are handed out, only in the other order. So among all the numbers of one length, the first readings come out the same forwards and backwards. The two ways part company at the second reading, and that is the whole difference between the two pictures.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Forwards plus backwards is flat</h3>
+      <p>Add the two readings of any number and you get (3 &times; its bits &minus; 1) &times; its count of 1s. On the jazz page the closed row folded to a 1null1, alive in the middle and dead at the ends. A row that grows for ever has no far end, so there is nothing to stay dead and the fold only counts the 1s.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-third">
+  <h2 id="h-third">Is it settling on a third?</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>For a long stretch it looks like it</h3>
+      <p>Forwards, the share that ends at 21 stays between 20.5 and 22.3 of 63 all the way from 1,024 to 8,192 bits, and one third is exactly 21 of 63. It crosses a third near 1,024 bits and is still creeping up at 8,192.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">a reading, not proved</p>
+      <h3>But that stretch is an echo too</h3>
+      <p>Those lengths echo numbers about 20 to 27 bits long, where the share that ends at 21 is also about 21 of 63. At 128 bits it was 16.6 of 63 (26.4%). If the echo keeps working, the share leaves a third again, but only for numbers far too long to work out.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not known</p>
+      <h3>Nobody has shown it never settles</h3>
+      <p>The shares were followed exactly to 8,192 bits and nothing there points to a limit. The echo is a reason to expect the wobble to go on, replayed more and more slowly. It is not a proof. Why the backwards beat falls once per doubling is also a reading of the peaks, not something tested on its own.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>A row that fits gives the same endings</h3>
+      <p>Size a closed jazz row to the numbers and, from 15 bits up, it sends them to the same three places: 20, 21 and the loop 23, 25, 24. Reading again only ever uses the low places, and for any big circle those are 1 4 7 10 13. The pictures are on <a href="../kaleidoscope/">Kaleidoscopes</a>: type 1 4 7 3 6 2 5 into "your own places".</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The curves come from <code>tools/wobble.py</code>, which works out every length up to 8,192 bits exactly, without listing the numbers, and prints the checks quoted on this page. The bell, the smeared curves and the single numbers are worked out in your browser. The row that goes round a circle is on <a href="../jazz/">Do You Like Jazz?</a>, and the growing and fitted rows were compared with <code>tools/jazz_grow.py</code>. Shares are given out of 63 with per cent beside them. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
