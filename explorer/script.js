@@ -1,0 +1,166 @@
+// The Projection Explorer: the times-table picture at any ring, worked out square by square.
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
+const MAXN=10000000;
+
+/* ---- arithmetic ---- */
+const SP=[];(function(){const L=3200,s=new Uint8Array(L+1);for(let i=2;i<=L;i++)if(!s[i]){SP.push(i);for(let j=i*i;j<=L;j+=i)s[j]=1;}})();
+const FC=new Map();
+function factor(x){let f=FC.get(x);if(f)return f;f=[];let m=x;for(const p of SP){if(p*p>m)break;if(m%p===0){let e=0;while(m%p===0){m/=p;e++;}f.push([p,e]);}}if(m>1)f.push([m,1]);if(FC.size>300000)FC.clear();FC.set(x,f);return f;}
+const isP=n=>{if(n<2)return false;const f=factor(n);return f.length===1&&f[0][1]===1;};
+// a divisor d of n*k with n*k/(n-1) <= d <= n-1, or 0 when there is none: then n*k is new
+function witness(n,k){
+  if(n<2||k>=n-1)return 0;
+  if(n%2===0&&2*k<n)return 2*k;
+  const N=n*k,lo=Math.ceil(N/(n-1)),hi=n-1;if(lo>hi)return 0;
+  const ex=new Map();for(const [p,e] of factor(n))ex.set(p,(ex.get(p)||0)+e);for(const [p,e] of factor(k))ex.set(p,(ex.get(p)||0)+e);
+  const divs=[1];
+  for(const [p,e] of ex){const cur=divs.length;let pw=1;for(let i=0;i<e;i++){pw*=p;for(let j=0;j<cur;j++){const d=divs[j]*pw;if(d>hi)continue;if(d>=lo)return d;divs.push(d);}}}
+  return 0;
+}
+const CC=new Map();
+function cell(n,k){const key=n*1e7+k;let v=CC.get(key);if(v===undefined){v=witness(n,k);if(CC.size>500000)CC.clear();CC.set(key,v);}return v;}
+function rule(n,k){for(let m=2;m<=7;m++)if(n%m===0&&k%(m-1)===0&&k*m<(m-1)*n)return m;return 0;}
+const RULE={2:"the half rule: an even ring stays green to 1/2",3:"the 2/3 rule: a ring divisible by 3, on an even square",4:"the 3/4 rule",5:"the 4/5 rule",6:"the 5/6 rule",7:"the 6/7 rule"};
+window.PPX={witness};   // for the page's own checks
+
+/* ---- colours ---- */
+const hex=v=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(v.trim())||[0,"80","80","80"];return [parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)];};
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(b[i]+(v-b[i])*t));
+let C=null;
+function pal(){const c=getComputedStyle(document.documentElement),g=k=>hex(c.getPropertyValue(k));
+  C={lo:g("--lo"),lg:g("--lg"),lv:g("--lv"),ly:g("--ly"),edge:g("--edge"),panel:g("--panel"),fg:g("--fg")};C.fn=mix(C.lo,C.panel,0.18);C.fo=mix(C.lg,C.panel,0.18);
+  for(const k in C)C[k]="rgb("+C[k]+")";}
+function colour(n,k){
+  const nw=cell(n,k)===0;
+  if(V.mode==="plain")return nw?C.lo:C.lg;
+  if(V.mode==="grid")return (isP(n)||(isP(k)&&2*k>n))?C.lo:(nw?C.fn:C.fo);
+  if(nw)return C.fn;const m=rule(n,k);return m===2?C.lg:m===3?C.lv:m>=4?C.ly:C.edge;
+}
+
+/* ---- the view ---- */
+const ZOOM=[3,5,8,12,18,26];
+let V={n:532,k:300,z:4,mode:"plain"},G=null,SEL=null;
+function readHash(){const q=new URLSearchParams(location.hash.slice(1)),n=+q.get("n"),k=+q.get("k"),z=+q.get("z"),m=q.get("m");
+  if(n>=1&&n<=MAXN)V.n=n;if(k>=1&&k<=MAXN)V.k=Math.min(k,V.n);if(z>=0&&z<ZOOM.length)V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;}
+let ht;function writeHash(){clearTimeout(ht);ht=setTimeout(()=>{history.replaceState(null,"","#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode);},250);}
+function draw(){
+  if(!C)pal();
+  const cv=$("view"),Wc=cv.parentElement.clientWidth||800,Hc=Math.max(320,Math.min(640,Math.round(window.innerHeight*0.6)));
+  const r=Math.min(window.devicePixelRatio||1,2);if(cv.width!==Wc*r||cv.height!==Hc*r){cv.width=Wc*r;cv.height=Hc*r;}cv.style.height=Hc+"px";
+  const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);g.fillStyle=C.panel;g.fillRect(0,0,Wc,Hc);
+  const cs=ZOOM[V.z],lab=cs>=12?44:0,cols=Math.ceil((Wc-lab)/cs),rows=Math.ceil((Hc-lab)/cs);
+  const n0=Math.max(1,Math.min(MAXN-rows+1,Math.round(V.n-rows/2))),k0=Math.max(1,Math.round(V.k-cols/2)),gap=cs>=8?1:0;
+  G={n0,k0,cols,rows,cs,lab,Wc,Hc};
+  for(let i=0;i<rows;i++){const n=n0+i;for(let j=0;j<cols;j++){const k=k0+j;if(k>n)break;g.fillStyle=colour(n,k);g.fillRect(lab+j*cs,lab+i*cs,cs-gap,cs-gap);}}
+  if(lab){g.fillStyle=C.panel;g.fillRect(0,0,Wc,lab);g.fillRect(0,0,lab,Hc);
+    g.font="500 10px 'IBM Plex Mono',monospace";g.fillStyle=C.fg;g.textBaseline="middle";
+    for(let i=0;i<rows;i++)if(isP(n0+i)){g.textAlign="right";g.fillText(String(n0+i),lab-4,lab+i*cs+cs/2);}
+    for(let j=0;j<cols;j++)if(isP(k0+j)){g.save();g.translate(lab+j*cs+cs/2,lab-4);g.rotate(-Math.PI/2);g.textAlign="left";g.fillText(String(k0+j),0,0);g.restore();}}
+  if(SEL){const i=SEL[0]-n0,j=SEL[1]-k0;if(i>=0&&i<rows&&j>=0&&j<cols){g.strokeStyle=C.fg;g.lineWidth=2;g.strokeRect(lab+j*cs-1,lab+i*cs-1,cs+1,cs+1);}}
+  $("where").textContent="Rings "+fmt(n0)+" to "+fmt(Math.min(MAXN,n0+rows-1))+", squares "+fmt(k0)+" to "+fmt(k0+cols-1)+"."+(lab?" The numbers on the edges are primes.":" Zoom in to see the primes labelled.");
+  writeHash();
+}
+let raf=0;const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();});};
+function at(ev){const r=$("view").getBoundingClientRect(),x=(ev.clientX-r.left)*(G.Wc/r.width),y=(ev.clientY-r.top)*(G.Hc/r.height);
+  return [G.n0+Math.floor((y-G.lab)/G.cs),G.k0+Math.floor((x-G.lab)/G.cs)];}
+
+/* ---- reading a square ---- */
+function primeBelow(x){while(x>=2&&!isP(x))x--;return x;}
+function primeAbove(x){while(!isP(x))x++;return x;}
+function tell(n,k){
+  if(n<1||k<1)return "";
+  if(k>n)return "Ring "+fmt(n)+" has only "+fmt(n)+" squares.";
+  const x=n*k,w=cell(n,k),head="Ring "+fmt(n)+(isP(n)?" (prime)":"")+", square "+fmt(k)+(isP(k)?" (prime)":"")+": "+fmt(n)+" × "+fmt(k)+" = "+fmt(x)+" ";
+  let s;
+  if(!w){let why="";if(isP(n))why=" A prime ring is new everywhere.";else if(isP(k)&&2*k>n)why=" A prime square past half-way is always new.";else if(k>=n-1)why=" The corner is always new.";s=head+"is new."+why;}
+  else{const m=rule(n,k),a=m?n/m*(m-1):w,b=x/a;s=head+"is already inside: it is "+fmt(a)+" × "+fmt(b)+"."+(m?" That is "+RULE[m]+".":"");}
+  if(!isP(n)&&n>3){const P=primeBelow(n),Q=primeAbove(n);if(!(isP(k)&&2*k>n)){const p=primeBelow(k),q=primeAbove(k);
+    if(p>=Q/2&&q<=P)s+=" It sits in the window between rings "+fmt(P)+" and "+fmt(Q)+" and squares "+fmt(p)+" and "+fmt(q)+".";}}
+  return s;
+}
+
+/* ---- moving around ---- */
+let drag=null;
+const cv=$("view");
+cv.addEventListener("pointerdown",ev=>{if(!G)return;cv.setPointerCapture(ev.pointerId);drag={x:ev.clientX,y:ev.clientY,n:V.n,k:V.k,moved:false};cv.classList.add("drag");});
+cv.addEventListener("pointermove",ev=>{
+  if(drag){const r=cv.getBoundingClientRect(),sx=G.Wc/r.width,dx=(ev.clientX-drag.x)*sx,dy=(ev.clientY-drag.y)*sx;
+    if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;
+    if(drag.moved){V.n=Math.max(1,Math.min(MAXN,drag.n-dy/G.cs));V.k=Math.max(1,Math.min(MAXN,drag.k-dx/G.cs));redraw();}return;}
+  if(ev.pointerType==="mouse"&&G){const [n,k]=at(ev);$("say").textContent=tell(n,k);}
+});
+const end=ev=>{if(!drag)return;cv.classList.remove("drag");if(!drag.moved&&G){const [n,k]=at(ev);if(n>=1&&k>=1&&k<=n){SEL=[n,k];$("say").textContent=tell(n,k);redraw();}}drag=null;};
+cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",()=>{drag=null;cv.classList.remove("drag");});
+cv.addEventListener("keydown",ev=>{const st=ev.shiftKey?10:1,mv={ArrowUp:[-st,0],ArrowDown:[st,0],ArrowLeft:[0,-st],ArrowRight:[0,st]}[ev.key];
+  if(mv){ev.preventDefault();V.n=Math.max(1,Math.min(MAXN,V.n+mv[0]));V.k=Math.max(1,V.k+mv[1]);redraw();}
+  if(ev.key==="+"||ev.key==="="){zoom(1);}if(ev.key==="-"){zoom(-1);}});
+function zoom(d){V.z=Math.max(0,Math.min(ZOOM.length-1,V.z+d));redraw();}
+$("zin").onclick=()=>zoom(1);$("zout").onclick=()=>zoom(-1);
+function goTo(n,k,z,sel){V.n=Math.max(1,Math.min(MAXN,n));V.k=Math.max(1,Math.min(V.n,k));if(z!=null)V.z=z;SEL=sel||null;$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);redraw();
+  if(sel)$("say").textContent=tell(sel[0],sel[1]);}
+$("go").onclick=()=>{const n=Math.floor(+String($("gon").value).replace(/[^\d]/g,"")),k=Math.floor(+String($("gok").value).replace(/[^\d]/g,""));
+  if(!(n>=1&&n<=MAXN)){$("status").textContent="Pick a ring from 1 to 10,000,000.";return;}
+  $("status").textContent="";goTo(n,k>=1?Math.min(k,n):Math.ceil(n*0.6),null,[n,k>=1?Math.min(k,n):Math.ceil(n*0.6)]);};
+["gon","gok"].forEach(id=>$(id).addEventListener("keydown",ev=>{if(ev.key==="Enter")$("go").click();}));
+
+/* ---- modes ---- */
+const LEG={plain:[["e1","new"],["e7","already inside"]],grid:[["e1","a prime ring, or a prime square past half-way"]],
+  fan:[["e7","even ring, to 1/2"],["ev","ring /3, even square, to 2/3"],["ey","3/4 to 6/7"],["eg","other green"]]};
+function legend(){const L=$("legend");L.textContent="";LEG[V.mode].forEach(([c,t])=>{const s=h("span",c,null,L);h("i",null,null,s);s.append(t);});
+  if(V.mode!=="plain"){const s=h("span",null,null,L);h("i","faint",null,s);s.append(V.mode==="grid"?"everything else, faded":"new");}}
+[["plain","the picture"],["grid","the prime grid"],["fan","the fan"]].forEach(([m,t])=>{const b=h("button",null,t,$("modes"));b.type="button";b.dataset.m=m;
+  b.addEventListener("click",()=>{V.mode=m;syncModes();legend();redraw();});});
+function syncModes(){Array.from($("modes").children).forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.m===V.mode)));}
+
+/* ---- finding windows ---- */
+function randomWindow(rand){
+  for(let t=0;t<50;t++){
+    const n=Math.floor(Math.pow(10,2.6+rand()*3.4)),P=primeBelow(n),Q=primeAbove(n+1);
+    if(Q-P-1<3)continue;
+    const c=Math.floor(Q/2+rand()*(0.85*P-Q/2)),p=primeBelow(c),q=primeAbove(c+1);
+    if(p<Q/2||q>P||q-p-1<3)continue;
+    return {P,Q,p,q};
+  }
+  return null;
+}
+function inside(w){const M=[];for(let n=w.P+1;n<w.Q;n++){const row=[];for(let k=w.p+1;k<w.q;k++)row.push(cell(n,k)?1:0);M.push(row);}return M;}
+function showWindow(w,what){const cn=(w.P+w.Q)/2,ck=(w.p+w.q)/2,h2=w.Q-w.P,w2=w.q-w.p,z=h2>20||w2>20?3:4;
+  goTo(cn,ck,z,[Math.round(cn),Math.round(ck)]);
+  $("status").textContent=what+": rings "+fmt(w.P)+" to "+fmt(w.Q)+", squares "+fmt(w.p)+" to "+fmt(w.q)+". Copy a link to keep it.";}
+$("rwin").onclick=()=>{const w=randomWindow(Math.random);if(w)showWindow(w,"A window");};
+$("rsym").onclick=()=>{
+  const b=$("rsym");b.disabled=true;$("status").textContent="Looking for a mirror-symmetric shape...";let tries=0;
+  const step=()=>{
+    for(let i=0;i<150;i++){tries++;const w=randomWindow(Math.random);if(!w)continue;
+      if(w.Q-w.P-1<4||w.q-w.p-1<4)continue;const M=inside(w);const tot=M.length*M[0].length;let g=0;M.forEach(r=>r.forEach(v=>g+=v));
+      if(g<0.15*tot||g>0.6*tot)continue;
+      if(M.every(r=>r.every((v,j)=>v===r[r.length-1-j]))){b.disabled=false;showWindow(w,"A symmetric shape, found after "+fmt(tries)+" windows");return;}}
+    if(tries<12000)setTimeout(step,0);else{b.disabled=false;$("status").textContent="Nothing symmetric in "+fmt(tries)+" windows this time. Try again.";}
+  };step();};
+
+/* ---- places ---- */
+[["the record gap of 18",532,300,4],["the hipbones",266,144,5],["a face",9970,7016,5],["a space invader",10864,7250,5],
+ ["someone cheering",11956,9130,5],["the one H",5781,4444,5],["a clean pi",4731,3316,5],["woven motifs",4278,2640,3],["the gap of 34",1344,897,3],["ring one million",1000000,620000,2]]
+ .forEach(([t,n,k,z])=>{const b=h("button",null,t,$("places"));b.type="button";b.className="act";b.onclick=()=>{goTo(n,k,z,[n,k]);$("status").textContent="";$("view").scrollIntoView({behavior:"smooth",block:"center"});};});
+
+/* ---- save and share ---- */
+$("save").onclick=()=>{
+  const src=$("view"),r=src.width/G.Wc,out=document.createElement("canvas"),foot=Math.round(46*r);out.width=src.width;out.height=src.height+foot;
+  const g=out.getContext("2d");g.fillStyle=C.panel;g.fillRect(0,0,out.width,out.height);g.drawImage(src,0,0);
+  g.fillStyle=C.fg;g.font=Math.round(13*r)+"px 'IBM Plex Mono',monospace";g.textBaseline="middle";
+  g.fillText("The Prime Projections · rings "+fmt(G.n0)+" to "+fmt(G.n0+G.rows-1)+", squares "+fmt(G.k0)+" to "+fmt(G.k0+G.cols-1),Math.round(14*r),src.height+foot/2);
+  out.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="projection-ring-"+Math.round(V.n)+"-square-"+Math.round(V.k)+".png";document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);});
+  $("status").textContent="Saved as a picture.";};
+$("link").onclick=()=>{history.replaceState(null,"","#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode);const u=location.href;
+  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{$("status").textContent="Link copied.";},()=>{$("status").textContent="Link: "+u;});};
+
+/* ---- start ---- */
+readHash();syncModes();legend();$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);draw();
+let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150);});
+matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{pal();draw();});
+})();

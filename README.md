@@ -263,6 +263,12 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   from 523 to 541 makes the biggest below ring 800, the gap of 34 from 1327 to 1361 the biggest to
   1,600), and the green breaks off in a fan at 1/2, 2/3, 3/4, 4/5, 5/6 and 6/7, one factoring rule
   per edge. Plain, prime-grid and fan views, a labelled close-up (`tools/projections.py`).
+- **The Projection Explorer** (`explorer/`): the Prime Projections picture at any ring up to
+  10,000,000, with nothing stored. Ring n, square k is already inside exactly when n x k has a
+  divisor d with n x k / (n - 1) <= d <= n - 1; the page factors n and k and looks for one, and
+  shows the pair it finds. Drag to pan, jump to any ring, three views, a random window or a random
+  mirror-symmetric shape, places to start, save the view as a picture, copy a link. Agrees with
+  the ring-by-ring build to ring 600 and on 200,000 random squares to 3,000 (`tools/explorer.py`).
 - **The 369 Without a 10** (`no10/`): an experiment in taking the 10 out. Out of the places
   (3 6 9 13 16, skipped for good, against the site's one bump at 13), out of the adding (the
   first time a running total crosses 10 it jumps one further, so 9 + 2 = 12 and 6 + 4 = 11), or
