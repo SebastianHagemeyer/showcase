@@ -276,6 +276,12 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   past half-way, both colour ways: all 26 letters have a perfect copy. Bars are easy (T, L, I in the thousands),
   curves and diagonals hard (Q, O, R, K, S, G four or fewer); M and W far prefer orange on green. Each copy is
   drawn live from the divisor test, with an explorer link and the proven wall for each letter (`tools/letters.py`).
+- **The Pinwheel and the Vertebra** (`vertebra/`): the vertebra (the explorer's "hipbones", first at ring 263) is a
+  9 x 5 shape with a clean border. Every ring band holding a perfect copy to ring 2,000,000 (13 of them, 33 copies) is
+  framed by primes p and p + 6, and the rings inside are divisible by 12, 5, 7 (23 of 33), 3 and 4, which paint its rows
+  (the 3 row by the 2/3 rule, the 4 row by the 3/4 rule); the first one is framed by four primes (263, 269, 139, 149).
+  It appears only steeper than the 2/3 line (56.5 to 63.4 degrees), the mirror of the pinwheel. Live anatomy, both
+  shapes on the pyramid, the prime frames with factors (`tools/vertebra.py`).
 - **The Projection Explorer** (`explorer/`): the Prime Projections picture at any ring up to
   90,000,000, with nothing stored. Ring n, square k is already inside exactly when n x k has a
   divisor d with n x k / (n - 1) <= d <= n - 1; the page factors n and k and looks for one, and

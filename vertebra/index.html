@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pinwheel and the Vertebra</title>
+<meta name="description" content="Two shapes in the prime projections that live on opposite sides of the 2/3 line. The vertebra is a window framed by four primes and painted by 12, 5, 7, 3 and 4; the pinwheel can never cross into its side.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Pinwheel and the Vertebra</p>
+  <h1>The pinwheel and the <em>vertebra</em></h1>
+  <p class="lede">Two small shapes in <a href="../projections/">The Prime Projections</a>, where a square is green when its product is already in a smaller times table and orange when it is new. The vertebra is a 9 by 5 shape with a clean border, first spotted at ring 263 (the explorer calls it the hipbones). It turns out to be a window cut out by four primes, painted inside by the next five numbers. The pinwheel, from <a href="../pinwheel/">The Pinwheel and the Walls</a>, is its mirror: one lives only steeper than the 2/3 line, the other only below it.</p>
+  <div class="hero369">
+    <div><b>4 primes</b><small>frame the first vertebra: rings 263 and 269, squares 139 and 149</small></div>
+    <div><b id="h-bands">&hellip;</b><small>ring bands with a perfect vertebra, every one between primes p and p + 6</small></div>
+    <div><b>56.31&deg;</b><small>the 2/3 line: vertebrae above it, pinwheels below</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-anat">
+  <h2 id="h-anat">The vertebra, row by row</h2>
+  <p>The first vertebra, worked out square by square in your browser. A prime ring is new all the way along, and so is a prime square past half-way, so when the frame is four primes the border draws itself. Inside, if the top ring is the prime p, each ring below paints one row with the rule its smallest factors allow.</p>
+  <div class="anat"><canvas id="anat" aria-label="The first vertebra with each row labelled by the factor that paints it"></canvas></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>p + 4 is divisible by 3: every other square</h3>
+      <p>If 3 divides the ring and 2 divides the square, and the square is less than 2/3 of the way along, the product is (n &divide; 3 &times; 2) &times; (k &divide; 2 &times; 3), two numbers below n: green. So this row is green on every even square: the comb across the vertebra's back.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>p + 5 is divisible by 4: every third square</h3>
+      <p>The same way, 4 dividing the ring and 3 dividing the square makes a square green up to 3/4 of the way along. This row is green on every multiple of 3: the three feet.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">found</p>
+      <h3>p + 1, p + 2, p + 3: divisible by 12, 5 and 7</h3>
+      <p>p + 1 is a multiple of 12, rich enough to fill a solid bar. p + 2 is a multiple of 5 (all of them) and paints the hips through the pairs 5 &amp; 3 and 5 &amp; 4. p + 3 is a multiple of 7 in <span id="r3"></span> and paints the middle through 7 &amp; 4 and 7 &amp; 5. Their other factors are usually one big prime, so nothing else gets in the way.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-map">
+  <h2 id="h-map">Either side of 2/3</h2>
+  <p>Both shapes on the pyramid: the times table folded so the apex is ring 0 and every copy sits at its real ring and square, mirrored both sides. The slope of any line from the apex is its angle. Rings 1 to <span class="upto"></span>.</p>
+  <div class="viewer">
+    <div class="klegend"><span><i class="gd"></i>vertebra, exact</span><span><i class="od"></i>vertebra, one square off</span><span><i class="pd"></i>pinwheel, perfect</span></div>
+    <div class="pyrwrap"><canvas id="pyr" aria-label="Vertebrae and pinwheels on the pyramid either side of the 2/3 line"></canvas></div>
+    <p class="readout2" id="pyrsay"></p>
+  </div>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col"></th><th scope="col">The vertebra</th><th scope="col">The pinwheel</th></tr></thead>
+    <tbody id="cmptab"></tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="h-frame">
+  <h2 id="h-frame">The prime frames</h2>
+  <p>Every ring band that holds a perfect vertebra, with the factors of the five rings inside. The top and bottom rings are primes six apart in every one.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">p and p + 6</th><th scope="col">p + 1</th><th scope="col">p + 2</th><th scope="col">p + 3</th><th scope="col">p + 4</th><th scope="col">p + 5</th><th scope="col">Copies</th></tr></thead>
+    <tbody id="frametab"></tbody>
+  </table></div>
+  <p id="framenote"></p>
+</section>
+
+<p class="muted small" id="foot"></p>
+
+</div>
+<script src="data.js?v=1"></script>
+<script src="script.js?v=1"></script>
+</body>
+</html>
