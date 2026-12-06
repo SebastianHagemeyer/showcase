@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sixty and Seven</title>
+<meta name="description" content="Why a turn is 360 degrees (the Babylonians counted in 60s), why 7 is the one number from 1 to 10 that will not divide it, why 1/7 never ends in base 10 or base 60, and when a chain of squares turned by the same angle closes. With the pinwheel's 51.8 degrees and the 60s and 420s in the prime projections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Sixty and Seven</p>
+  <h1>Sixty and <em>seven</em></h1>
+  <p class="lede">A full turn is 360 degrees because of the Babylonians, who counted in 60s. 360 splits evenly into halves, thirds, quarters, fifths, sixths, eighths, ninths, tenths and twelfths. The one number from 1 to 10 it will not take is 7. This page is about that gap: why it is there, what a seventh looks like in base 10 and base 60, and what happens to a chain of squares turned by an angle that is close to a seventh but not quite.</p>
+  <div class="hero369">
+    <div><b>360 = 2&sup3; &times; 3&sup2; &times; 5</b><small>24 divisors, and no 7 among its factors</small></div>
+    <div><b>51.4286&deg;</b><small>a seventh of a turn, which never ends as a decimal</small></div>
+    <div><b>2,520</b><small>the smallest turn that every number from 1 to 10 divides</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why 360</h2>
+  <p>The Babylonians wrote numbers in base 60, and we still use it for minutes and seconds. Their astronomers split the sky into 360 parts, and Greek astronomers took that over, which is how the degree reached us. A common explanation for 360 is that it is 6 &times; 60 and close to the number of days in a year, so the sun moves about one degree a day. Whatever the reason, 360 is very easy to share out. The table shows which numbers from 1 to 12 divide a turn of each size, and how many units each share gets.</p>
+  <div class="tblwrap"><table class="cmp dtab" id="divtab"></table></div>
+  <p class="muted small">A dot means that share is not a whole number of units. The 7 column is marked.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>7 is the first number 360 will not take</h3>
+      <p>360 = 2 &times; 2 &times; 2 &times; 3 &times; 3 &times; 5. Every number from 1 to 10 is built from 2s, 3s and 5s except 7, which is a prime of its own. So 360 &divide; 7 = 51.428571&hellip; with the 428571 repeating for ever.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Changing how we write numbers does not help</h3>
+      <p>Whether a turn splits into 7 equal whole parts depends on how many units the turn has, not on how the numbers are written. Counting with no 10, or in any other base, still leaves 360 units, and 7 still does not go into 360. Put a 7 into the count instead: a turn of 420 units makes a seventh exactly 60, and a turn of 2,520 units makes every share from 1 to 10 whole.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>5,040 was Plato's pick</h3>
+      <p>5,040 = 7 &times; 6 &times; 5 &times; 4 &times; 3 &times; 2 &times; 1. In his <i>Laws</i> Plato chose it as the number of households for a city because it divides by every number from 1 to 10, and by 12. It has 60 divisors.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-rec">
+  <h2 id="h-rec">A seventh never ends, in base 10 or base 60</h2>
+  <p>A fraction 1/n ends in a base only when n is built from the primes of that base. Base 10 has the primes 2 and 5. Base 60 has 2, 3 and 5, so it handles thirds, sixths, ninths and twelfths that base 10 cannot. Neither has a 7.</p>
+  <div class="tblwrap"><table class="cmp rtab" id="rectab"></table></div>
+  <p class="muted small">Green: the fraction ends. Orange: the digits in brackets repeat for ever. Base 60 digits are written as numbers from 0 to 59, separated by commas.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>The Babylonians left 7 out</h3>
+      <p>Babylonian scribes divided by multiplying with a reciprocal, read from a table. Their standard reciprocal tables list only numbers built from 2, 3 and 5 (2, 3, 4, 5, 6, 8, 9, 10, 12, 15 and on) and skip 7, 11 and 13, whose reciprocals never end in base 60. In their numbers, a seventh is 0;8,34,17 repeating.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-chain">
+  <h2 id="h-chain">The chain of squares</h2>
+  <p>Lay down a square, then another that touches it corner to corner, turned by a fixed angle, and keep going. If the angle is a fraction p/q of a full turn, the chain comes back to where it started after q squares, having gone round p times. If it is not a fraction of a turn, it never comes back. It only keeps filling in a ring.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Turn</span><div class="chips" id="angs" role="group" aria-label="Turning angle"></div></div>
+    </div>
+    <div class="ins">
+      <label for="ang">Angle <input id="ang" type="range" min="300" max="900" step="1" value="518"></label><span class="mono" id="angv"></span>
+      <label for="cnt">Squares <input id="cnt" type="range" min="1" max="1800" step="1" value="315"></label><span class="mono" id="cntv"></span>
+      <button type="button" class="act" id="grow">Grow it</button>
+    </div>
+    <div class="chainwrap"><canvas id="chain" aria-label="A chain of squares, each turned by the chosen angle"></canvas></div>
+    <p class="readout2" id="chainsay" aria-live="polite"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A seventh of a turn closes in 7</h3>
+      <p>At 360/7 = 51.4286&deg; the chain is back at the start after 7 squares: a perfect seven-sided ring. At 51.8&deg;, 7 squares overshoot by 2.6&deg;, so each lap slides round a little.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>51.8&deg; does close, eventually</h3>
+      <p>51.8&deg; is exactly 259/1,800 of a turn, so the chain closes after 1,800 squares and 259 laps. Any angle written with finitely many decimals is a fraction of a turn and closes sooner or later.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The Kepler angle never closes</h3>
+      <p>The Kepler angle is the one whose cosine is 1/&phi; = 0.618, about 51.8273&deg;. If it were a fraction of a turn, twice its cosine, &radic;5 &minus; 1, would be a sum of a root of unity and its inverse, and so would its partner &minus;&radic;5 &minus; 1. Those sums always lie between &minus;2 and 2, and &minus;3.236 does not. So that chain never returns, though it comes within 0.0002 of a square's width of the start inside 20,000 squares.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pin">
+  <h2 id="h-pin">51.8&deg; and the prime pictures</h2>
+  <p>51.8&deg; first came up as a bunch of pinwheels in <a href="../projections/">The Prime Projections</a>, and it is a famous angle: almost exactly the Kepler angle, and the slope of the Great Pyramid, arctan(4/&pi;) = 51.85&deg;. Here is what the picture itself says, from the shape search out to ring 5,800,000. The shapes themselves are on <a href="../pinwheel/">The Pinwheel and the Walls</a> and <a href="../vertebra/">The Pinwheel and the Vertebra</a>.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Rings</th><th scope="col">Perfect pinwheels</th><th scope="col">Share between 51.5&deg; and 52.1&deg;</th><th scope="col">If spread evenly</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">to 1,000,000</th><td>17</td><td>7.4 of 63</td><td>4.1 of 63</td></tr>
+      <tr><th scope="row">1,000,000 to 3,000,000</th><td>126</td><td>3.0 of 63</td><td>4.1 of 63</td></tr>
+      <tr><th scope="row">3,000,000 to 5,800,000</th><td>374</td><td>4.9 of 63</td><td>4.1 of 63</td></tr>
+    </tbody>
+  </table></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>The 51.8&deg; bunch faded</h3>
+      <p>The early pinwheels crowded near 51.8&deg;, but with more rings that slice holds about its fair share. All 517 perfect pinwheels sit between 47.02&deg; and 56.27&deg;: none past the 2/3 line at 56.31&deg;, and none past 14/15 at 46.97&deg;.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Wheels do not line up at 51.8&deg;</h3>
+      <p>Of the lines joining every pair of perfect pinwheels, 3,145 point within half a degree of 51.8&deg;, against 3,236 when the wheels' angles are shuffled. The only lines with three wheels on them run straight along a ring or straight down a square.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The angles that matter are fractions</h3>
+      <p>The picture's edges sit on the fan lines, where the square is (m &minus; 1)/m of the way along the ring: 2/3 at 56.31&deg;, 3/4 at 53.13&deg;, 4/5 at 51.34&deg;. The 4/5 line is only 0.09&deg; from a seventh of a turn, but that is a coincidence of angles, not a rule.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Where 60 and 7 do turn up: 60s and 420s</h3>
+      <p>Where a shape can sit is set by remainders. Wrapped on a 60 &times; 60 torus (60 being the smallest number divisible by the fan rules' 3, 4, 5 and 6), each 5 by 5 glyph crowds into a few cells. And every band holding a perfect vertebra, to ring 10,000,000, starts on a prime 23 more than a multiple of 60, leaving 83 or 263 after dividing by 420 = 12 &times; 5 &times; 7. So the bands are always a multiple of 60 apart.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The checks come from <code>tools/sixty.py</code>; the pinwheel and vertebra figures come from the shape searches behind <a href="../explorer/">The Projection Explorer</a>. The history is standard and not new. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

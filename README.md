@@ -302,6 +302,15 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   p is a Sophie Germain prime. Honest about prediction: the tall columns are the primes, so finding
   them is finding primes. Every column to 799, every ring to 1,600 and every square to ring 600
   checked (`tools/lines.py`).
+- **Sixty and Seven** (`sixty/`): why a turn is 360 degrees (Babylonian base 60, through Greek
+  astronomy), why 7 is the one number from 1 to 10 that 360 will not take (360 = 2^3 x 3^2 x 5), and
+  turns that fix it (420, 2,520, Plato's 5,040). 1/n in base 10 and base 60 side by side: a seventh
+  never ends in either (0;8,34,17 repeating), and the Babylonian reciprocal tables leave 7 out. A
+  chain of squares, each turned by the same angle, closes after q squares when the angle is p/q of a
+  turn: 360/7 in 7, 51.8 degrees after 1,800, and the Kepler angle (cos = 1/phi) never, proved. The
+  pinwheel's 51.8 degree bunch faded with more rings, wheels do not line up at 51.8 degrees, and
+  where 60 and 7 really turn up in the prime pictures (the 60 x 60 torus, vertebra bands on 420).
+  Checks in `tools/sixty.py`.
 - **The 369 Without a 10** (`no10/`): an experiment in taking the 10 out. Out of the places
   (3 6 9 13 16, skipped for good, against the site's one bump at 13), out of the adding (the
   first time a running total crosses 10 it jumps one further, so 9 + 2 = 12 and 6 + 4 = 11), or
