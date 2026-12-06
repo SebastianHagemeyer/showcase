@@ -97,6 +97,19 @@
   <div class="ctlrow"><div class="ctlgroup"><span class="lab">Divide by</span><div class="chips" id="wd" role="group" aria-label="The divisor for the picture"></div></div></div>
   <div class="jz-wall" id="wall"></div>
   <p class="readout" id="wallsay" aria-live="polite">Move over a line to read it off.</p>
+  <h3>Why the left side looks like noise</h3>
+  <p>Stepping by the divisor goes round the circle in laps, as many laps as the divisor. Inside one lap every note leaves the same amount when divided by the divisor, so the multiples always sit together in a single lap, as one block. The only question is which lap, and there is an exact rule for it: <b>the block sits in the lap whose number, times the count of notes, leaves 1 by the divisor.</b> The lap that starts at home never has it.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Divide by</span><div class="chips" id="ld" role="group" aria-label="The divisor for the laps"></div></div>
+      <div class="lay"><label class="slide" for="lx">Bits <b id="lxv">19</b><input id="lx" class="wide" type="range" min="4" max="40" value="19"></label></div>
+    </div>
+    <div class="jz-fold tight jz-laps" id="laps"></div>
+    <p class="readout" id="lapsay" aria-live="polite"></p>
+    <h3>Which lap, width by width</h3>
+    <div class="jz-hop" id="hop"></div>
+    <p class="muted small">Each column is one width, 4 bits on the left to 40 on the right. Each line is one lap, the home lap at the top. The green square is the lap that holds the block. Faint columns are the widths where stepping by the divisor would come home early, so the walk steps by 1 and has no laps. The outlined line is the centre lap: a block there is dead centre, and that is exactly the widths that radiate. Pick a column to load it above.</p>
+  </div>
   <div class="facts numbered">
     <div class="fact">
       <p class="kind">exact</p>
@@ -123,6 +136,46 @@
       <h3>17 bits does it in three stages</h3>
       <p>18 is a multiple of 9 as well as 3. Stepping by 3, only the centre is a multiple of 9, the middle five are multiples of 3, and the fold lights fifteen. 26, 35, 44 and 53 bits were tried with every step and none of them does it.</p>
       <div class="jz-masks" id="m17"></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fib">
+  <h2 id="h-fib">Fibonacci on the circle</h2>
+  <p>The jazz row steps by 3 round 7 notes. Swap in Fibonacci numbers, 1 1 2 3 5 8 13 21 34, and put a Fibonacci number of notes on the circle, stepping by the one before it: 8 notes by 5, 13 by 8, 21 by 13. The walk always closes, because two Fibonacci neighbours never share a factor. The circle is always less than twice the step, so the step's own note is the only multiple of the step on it. It is the green one. The question is which lap of the walk it lands in.</p>
+  <div class="viewer">
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Circle</span><div class="chips" id="fc" role="group" aria-label="Which Fibonacci circle"></div></div></div>
+    <div class="jz-two">
+      <div class="jz-circle" id="fcirc"></div>
+      <div class="jz-side">
+        <div class="jz-fold tight jz-wrap" id="frow"></div>
+        <p class="readout" id="fsay" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <h3>Which lap the green note lands in</h3>
+  <div class="tblwrap"><table class="cmp" id="ftab"></table></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The Fibonacci jazz row</h3>
+      <p>Stepping by 5 round 8 notes gives 1 6 3 8 5 2 7 4 1. Read it backwards and it is 1 4 7 2 5 8 3 6 1, the 8-note jazz walk by 3. So 3, 5 and 8, three Fibonacci numbers, are all in one row. It radiates by 5: the only multiple of 5 is dead centre, and the fold is 2, then 10 all the way along, then 2.</p>
+      <div class="jz-fold" id="ffold"></div>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>Every other Fibonacci number, twice</h3>
+      <p>The lap the green note lands in is always a Fibonacci number: 2, 2, 5, 5, 13, 13, 34, 34, 89, 89. The reason is Cassini's identity: a Fibonacci number squared is always one more or one less than its two neighbours multiplied, so it leaves 1 or the step less 1. Put that into the lap rule and out comes the lap. The identity is from 1680.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Only 8 notes is dead centre</h3>
+      <p>For the green note to be dead centre, its lap has to be exactly half of one less than the step. The lap is always the Fibonacci number two or three back, and that can only be half way when the Fibonacci number four back is 1. That happens at 8 notes and nowhere else, for any size.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Fibonacci has its own signal</h3>
+      <p>Fibonacci numbers go odd, odd, even for ever, so as a signal they are 110110110. Every third Fibonacci number is even. It is the 3 again, the same three laps the jazz row walks in.</p>
     </div>
   </div>
 </section>
@@ -183,13 +236,20 @@
   <h2 id="h-tens">Counting without the tens</h2>
   <p>On the same sheet the adding skipped every ten: 8, 9, 11, 12. Nine numbers to a line, with no 10, no 20 and no 30. <a href="../no10/">The 369 Without a 10</a> takes out only the 10. This takes out all of them.</p>
   <div class="jz-grid9" id="grid9"></div>
-  <div class="klegend"><span><i class="ksq jo"></i>every third number</span><span><i class="ksq jy"></i>also a multiple of 3 the ordinary way</span><span><i class="ksq jh"></i>33</span><span><i class="ksq jx"></i>not counted</span></div>
+  <div class="ctlrow"><div class="ctlgroup"><span class="lab">Every</span><div class="chips" id="gd" role="group" aria-label="Light up every third, fifth, seventh or ninth number counted"></div></div></div>
+  <div class="klegend"><span><i class="ksq jo"></i><span id="glo">every third number counted</span></span><span><i class="ksq jy"></i><span id="gly">also a multiple of 3 the ordinary way</span></span><span id="glh"><i class="ksq jh"></i>33</span><span><i class="ksq jx"></i>not counted</span></div>
+  <p class="readout" id="gdsay"></p>
   <p class="readout" id="gridsay" aria-live="polite">Move over a number to see where it comes in the count.</p>
   <div class="facts numbered">
     <div class="fact">
       <p class="kind">exact</p>
       <h3>Every third number ends in 3, 6 or 9, for ever</h3>
       <p>3, 6, 9, 13, 16, 19, 23, 26, 29, 33 and on. There are nine numbers to a line and 9 is a multiple of 3, so every third one lands in the same three columns on every line. Checked past a million. It holds too if no number with a 0 anywhere is counted.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>By 9 it is one column, by 5 and 7 it is every column</h3>
+      <p>Every ninth number counted ends in 9: 9, 19, 29, 39, for ever. Every fifth goes 5, 11, 16, 22, 27, 33, 38, 44, 49, 55, so it visits all nine endings and starts over every 45 numbers. Every seventh does the same every 63. With nine numbers to a line, only 3 and 9 divide the line evenly. Ordinary counting is what keeps 5 tidy, ending in 0 or 5, and taking the tens out takes that away.</p>
     </div>
     <div class="fact">
       <p class="kind">exact</p>
@@ -210,6 +270,21 @@
   <h3>Three ways out of 33</h3>
   <div class="jz-rays" id="rays"></div>
   <p class="muted small">Counting on from 33 by ones, by twos and by threes, with no tens. All three meet again at 39. Going back by threes is the reverse register: it walks over the same stones down to 3.</p>
+  <h3>From seven notes to ten</h3>
+  <p>Start from the jazz row and add notes to the circle one at a time, still stepping by 3 and still counting with no tens, so the tenth note is called 11. Each new note comes in just before home.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Notes</span><div class="chips" id="gn" role="group" aria-label="How many notes round the circle"></div></div>
+      <div class="chips"><button type="button" id="gplay">&#9654; Grow it</button></div>
+    </div>
+    <div class="jz-two">
+      <div class="jz-circle" id="gc"></div>
+      <div class="jz-side">
+        <div class="jz-fold tight" id="gfold"></div>
+        <p class="readout" id="gsay" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
   <h3>The ten-wide rows from the sheet</h3>
   <div class="facts">
     <div class="fact">

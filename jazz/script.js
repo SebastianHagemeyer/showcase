@@ -170,6 +170,77 @@ chipset("wd",()=>[3,5,7,9].map(d=>[d,"by "+d]),()=>A.wd,k=>{A.wd=k;drawWall();})
   masks($("m17"),[["multiples of 9 in the row",maskOf(r,9)],["multiples of 3 in the row",maskOf(r,3)],["after the fold",maskOf(f,9)]]);})();
 drawAny();drawWall();
 
+/* the laps: stepping by d round m notes goes round d times; the block of multiples is in lap q where q*m leaves 1 by d */
+const L={d:5,x:19};
+const lapName=j=>j===0?"home lap":"lap "+j;
+function lapsOf(m,d){const row=walk(m,d),out=[];for(let j=0;j<d;j++)out.push([]);row.forEach((v,k)=>{out[Math.min(d-1,Math.floor(d*k/m))].push(v);});return out;}
+const inv=(m,d)=>{for(let q=1;q<d;q++)if(q*m%d===1)return q;return -1;};
+function drawLaps(){
+  const d=L.d,x=L.x,m=x-1;$("lxv").textContent=x;$("lx").value=x;
+  if(gcd(d,m)!==1){
+    const row=walk(m,1);
+    rows($("laps"),[{label:"step 1",vals:row,alive:v=>v%d===0,home:(v,i)=>i===0||i===row.length-1}],true);
+    $("lapsay").textContent=x+" bits is "+m+" notes, and "+d+" divides "+m+", so stepping by "+d+" would come home early. The walk steps by 1 instead, there are no laps, and the multiples are spread out every "+d+". These are the evenly spaced lines on the left triangle.";
+  }else{
+    const ls=lapsOf(m,d),q=inv(m%d,d),r=m%d;
+    rows($("laps"),ls.map((vals,j)=>({label:lapName(j)+(j===q?"  ←":""),vals,alive:v=>v%d===0,home:(v,i)=>v===1&&(j===0&&i===0||j===d-1&&i===vals.length-1)})),true);
+    let t=x+" bits is "+m+" notes, stepping by "+d+", so the walk goes round "+d+" times. "+m+" leaves "+r+" by "+d+". ";
+    t+=(q===1?"1 × "+r+" is "+r:q+" × "+r+" is "+q*r)+", which leaves 1, so the block is in lap "+q+".";
+    if(2*q===d-1)t+=" That is the centre lap, so the block is dead centre: "+d+" divides "+(x+1)+" and it radiates.";
+    $("lapsay").textContent=t;
+  }
+  drawHop();
+}
+function drawHop(){
+  const d=L.d,box=$("hop");box.textContent="";
+  const X0=4,X1=40,cs=11,lab=52,top=4,VW=lab+(X1-X0+1)*cs+4,VH=top+d*cs+16;
+  const svg=s("svg",{viewBox:"0 0 "+VW+" "+VH,role:"group","aria-label":"Which lap holds the multiples of "+d+", for every width from 4 to 40 bits"},box);
+  for(let j=0;j<d;j++)s("text",{x:lab-5,y:top+j*cs+cs-2.5,"text-anchor":"end"},svg,j===0?"home":"lap "+j);
+  if(d%2)s("rect",{class:"mid",x:lab-1.5,y:top+(d-1)/2*cs-1,width:(X1-X0+1)*cs+1,height:cs+1,rx:2},svg);
+  for(let x=X0;x<=X1;x++){
+    const m=x-1,cx=lab+(x-X0)*cs,ok=gcd(d,m)===1,q=ok?inv(m%d,d):-1;
+    for(let j=0;j<d;j++)s("rect",{class:"c"+(ok?(j===q?" y":""):" f"),x:cx,y:top+j*cs,width:cs-1.5,height:cs-1.5,rx:1.5},svg);
+    if(x%4===0)s("text",{x:cx+(cs-1.5)/2,y:top+d*cs+10,"text-anchor":"middle"},svg,x);
+    if(x===L.x)s("rect",{class:"cur",x:cx-1,y:top-1,width:cs+.5,height:d*cs+.5,rx:2},svg);
+    const say=x+" bits: "+(ok?"the block is in "+lapName(q)+".":"steps by 1, no laps.");
+    const hit=s("rect",{class:"hit",x:cx-.5,y:0,width:cs,height:VH,tabindex:0,role:"button","aria-label":say},svg);
+    const pick=()=>{L.x=x;drawLaps();};
+    hit.addEventListener("click",pick);hit.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
+  }
+}
+chipset("ld",()=>[3,5,7,9].map(d=>[d,"by "+d]),()=>L.d,k=>{L.d=k;drawLaps();});
+$("lx").addEventListener("input",e=>{L.x=+e.target.value;drawLaps();});
+drawLaps();
+
+/* ---------- 3b. Fibonacci on the circle ---------- */
+(function(){
+  const FB=[0,1];for(let i=2;i<30;i++)FB.push(FB[i-1]+FB[i-2]);
+  const Fz={k:6};
+  function draw(){
+    const k=Fz.k,m=FB[k],st=FB[k-1],row=walk(m,st),q=inv(m%st,st),ls=lapsOf(m,st);
+    circle($("fcirc"),m,row,st,-1,m+" notes on a circle, joined by stepping "+st+" at a time");
+    rows($("frow"),[{label:"the row",vals:row,alive:v=>v%st===0,home:(v,i)=>i===0||i===row.length-1}],true);
+    let t=m+" notes, stepping by "+st+": the walk goes round "+st+" times. The note "+st+" is the only multiple of "+st+" here, and it comes in lap "+q+", which is a Fibonacci number.";
+    if(2*q===st-1)t+=" That is the centre lap, so it radiates.";
+    $("fsay").textContent=t;
+    drawTab();
+  }
+  function drawTab(){
+    const tb=$("ftab");tb.textContent="";
+    const hd=h("tr",null,null,h("thead",null,null,tb));["Notes","Step and laps","Green note in lap","Which one"].forEach(x=>h("th",null,x,hd));
+    const body=h("tbody",null,null,tb);
+    for(let k=5;k<=20;k++){
+      const m=FB[k],st=FB[k-1],q=inv(m%st,st),tr=h("tr",k===Fz.k?"cur":null,null,body);
+      h("th",null,fmt(m),tr);h("td","mono",fmt(st),tr);h("td","mono",fmt(q),tr);
+      h("td",null,(q===FB[k-2]?"two back":"three back")+(2*q===st-1?", dead centre":""),tr);
+    }
+  }
+  chipset("fc",()=>[5,6,7,8,9].map(k=>[k,FB[k]+" by "+FB[k-1]]),()=>Fz.k,k=>{Fz.k=k;draw();});
+  draw();
+  const r=walk(8,5),b=back(r),f=r.map((v,i)=>v+b[i]),al=v=>v%5===0,hm=(v,i)=>i===0||i===8;
+  rows($("ffold"),[{label:"by 5",vals:r,alive:al,home:hm},{label:"backwards",vals:b,alive:al,home:hm},{label:"added",vals:f,alive:al,home:hm,cls:"total"}]);
+})();
+
 /* ---------- 4. the row as place values ---------- */
 const H8=[1,4,7,3,6,2,5,1],HR=back(H8);
 const bits8=n=>{const b=[];for(let k=7;k>=0;k--)b.push(n>>k&1);return b;};
@@ -233,17 +304,26 @@ drawNum();
 const label=v=>v+Math.floor((v-1)/9),tru=L=>L-Math.floor(L/10),nadd=(a,b)=>label(tru(a)+tru(b));
 const third=L=>L%10===3||L%10===6||L%10===9;
 (function(){
-  const box=$("grid9");
-  for(let r=0;r<7;r++){
-    for(let c=1;c<=9;c++){const L=10*r+c;h("div","g9"+(third(L)?" p":"")+(third(L)&&L%3===0?" z":"")+(L===33?" home":""),L,box).dataset.l=L;}
-    const g=h("div","g9 x",10*(r+1),box);g.dataset.l=10*(r+1);
+  const box=$("grid9"),NM={3:"third",5:"fifth",7:"seventh",9:"ninth"},Gd={d:3};
+  const pick=L=>L%10!==0&&tru(L)%Gd.d===0;
+  function draw(){
+    const d=Gd.d;box.textContent="";
+    for(let r=0;r<7;r++){
+      for(let c=1;c<=9;c++){const L=10*r+c;h("div","g9"+(pick(L)?" p":"")+(pick(L)&&L%d===0?" z":"")+(d===3&&L===33?" home":""),L,box).dataset.l=L;}
+      const g=h("div","g9 x",10*(r+1),box);g.dataset.l=10*(r+1);
+    }
+    $("glo").textContent="every "+NM[d]+" number counted";$("gly").textContent="also a multiple of "+d+" the ordinary way";$("glh").hidden=d!==3;
+    const ends=[];for(let k=1;k<=9;k++){const e=label(d*k)%10;if(!ends.includes(e))ends.push(e);}
+    $("gdsay").textContent=d===3?"Every third number ends in 3, 6 or 9.":d===9?"Every ninth number ends in 9: one column, for ever.":"Every "+NM[d]+" number visits the endings "+ends.join(", ")+" and starts over every "+9*d+" numbers. No columns.";
   }
+  chipset("gd",()=>[3,5,7,9].map(d=>[d,NM[d]]),()=>Gd.d,k=>{Gd.d=k;draw();});
+  draw();
   box.addEventListener("mouseover",e=>{
-    const L=+(e.target.dataset&&e.target.dataset.l);if(!L)return;let t;
+    const L=+(e.target.dataset&&e.target.dataset.l);if(!L)return;let t;const d=Gd.d;
     if(L%10===0)t=L+" is not counted.";
     else{t=L+" is the "+ord(tru(L))+" number counted.";
-      if(third(L))t+=" That makes it a third one."+(L%3===0?" It is a multiple of 3 the ordinary way too.":" As an ordinary number it leaves "+(L%3)+" by 3.");
-      if(L===33)t+=" Three tens have been skipped by here, so the name is back in step: home.";}
+      if(pick(L))t+=" That makes it a "+NM[d]+" one."+(L%d===0?" It is a multiple of "+d+" the ordinary way too.":" As an ordinary number it leaves "+(L%d)+" by "+d+".");
+      if(d===3&&L===33)t+=" Three tens have been skipped by here, so the name is back in step: home.";}
     $("gridsay").textContent=t;
   });
 })();
@@ -275,6 +355,53 @@ drawRev();
   s("text",{class:"cap l",x:6,y:cy-28},svg,"back by threes");
   s("text",{class:"cap l",x:6,y:cy+30},svg,"← down to 3");
   node(cx,cy,33);
+})();
+/* growing the circle from 7 notes to 10, labels with no tens */
+(function(){
+  const G={n:7,shown:7,raf:0,timer:0};
+  const loops=n=>{const out=[],seen=new Set();for(let s0=1;s0<=n;s0++){if(seen.has(s0))continue;const r=[s0];seen.add(s0);let v=s0;for(;;){v=(v-1+3)%n+1;r.push(v);if(v===s0)break;seen.add(v);}out.push(r);}return out;};
+  const SAY={
+    7:"Seven notes: the jazz row, 1 4 7 3 6 2 5 1, home to home. Every inside pair makes 9, a third one, so the inside lights up.",
+    8:"An eighth note comes in. Stepping by 3 still reaches every note: 1 4 7 2 5 8 3 6 1. The pairs now make 10, written 11 with no tens. 3 does not divide 10, so nothing lights.",
+    9:"A ninth note, and 3 divides 9, so the walk is home after three steps: 1 4 7 1. The circle breaks into three loops, 1 4 7, 2 5 8 and 3 6 9. Those are the three laps of the jazz row, each closed off on its own. There is no single row to fold.",
+    10:"The tenth note, called 11 because there is no 10. It joins the three loops back into one walk: 1 4 7 11, then 3 6 9, then 2 5 8, then home. The pairs make 12, written 13, a third one, so the inside lights up again."
+  };
+  function frame(N,from,to,u){
+    const box=$("gc");box.textContent="";
+    const S=360,c=S/2,R=142,rd=17,svg=s("svg",{viewBox:"0 0 "+S+" "+S,role:"img","aria-label":to+" notes on a circle, joined by stepping 3 at a time"},box);
+    const pt=v=>{const a=-Math.PI/2+2*Math.PI*(v-1)/N;return [c+R*Math.cos(a),c+R*Math.sin(a)];};
+    const paths=(n,op)=>{if(op<=0.01)return;loops(n).forEach(r=>s("polyline",{class:"path",opacity:op.toFixed(2),points:r.map(v=>pt(v).map(q=>q.toFixed(1)).join(",")).join(" ")},svg));};
+    if(from!==to)paths(from,1-u);paths(to,from===to?1:u);
+    const top=Math.max(from,to);
+    for(let v=1;v<=top;v++){
+      const k=Math.max(0,Math.min(1,N-(v-1)));if(k<=0.01)continue;
+      const [x,y]=pt(v),L=label(v),al=v%3===0;
+      s("circle",{class:"dot"+(al?" y":"")+(v===1?" h":"")+(v===to&&from<to&&u<1?" new":""),cx:x.toFixed(1),cy:y.toFixed(1),r:(rd*k).toFixed(1)},svg);
+      if(k>0.6)s("text",{class:al?"on":"",x:x.toFixed(1),y:y.toFixed(1)},svg,L);
+    }
+  }
+  function table(n){
+    const box=$("gfold"),third3=v=>third(v),hm=len=>(v,i)=>i===0||i===len-1;
+    if(n===9){rows(box,loops(9).map((r,i)=>({label:"loop "+(i+1),vals:r.map(label),alive:third3,home:v=>v===1})),true);return;}
+    const r=walk(n,3).map(label),b=back(r),f=r.map((v,i)=>nadd(v,b[i]));
+    rows(box,[{label:"forwards",vals:r,alive:third3,home:hm(r.length)},{label:"backwards",vals:b,alive:third3,home:hm(r.length)},{label:"added",vals:f,alive:third3,home:hm(r.length),cls:"total"}],true);
+  }
+  const calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function go(to){
+    cancelAnimationFrame(G.raf);
+    const from=G.shown;G.n=to;drawChips();table(to);$("gsay").textContent=SAY[to];
+    if(calm||from===to){G.shown=to;frame(to,to,to,1);return;}
+    const t0=performance.now(),dur=700*Math.abs(to-from);
+    const step=now=>{let u=Math.min(1,(now-t0)/dur);const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;frame(from+(to-from)*e,from,to,e);if(u<1)G.raf=requestAnimationFrame(step);else G.shown=to;};
+    G.raf=requestAnimationFrame(step);
+  }
+  const drawChips=chipset("gn",()=>[[7,"7"],[8,"8"],[9,"9"],[10,"10 (called 11)"]],()=>G.n,k=>{clearTimeout(G.timer);go(k);});
+  $("gplay").addEventListener("click",()=>{
+    clearTimeout(G.timer);go(7);let n=7;
+    const next=()=>{n++;if(n>10)return;G.timer=setTimeout(()=>{go(n);next();},n===8?2200:3200);};
+    next();
+  });
+  go(7);
 })();
 (function(){
   const hm=n=>(v,i)=>i===0||i===n-1;
