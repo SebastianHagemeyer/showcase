@@ -417,6 +417,9 @@ E = [
     ("a05bbc0", "found", "The wobble",
      "Grow the jazz row for ever (places 1 4 7 10 13) and read a number again and again: forwards it ends at 20, 21 or the loop 23 25 24, backwards at 1, 21, the loop 11 18 or 47. Followed exactly to 8,192 bits, the share at each ending never settles. Three causes were picked apart: a slow echo of much shorter numbers, the leading bits of the average reading, and the remainder on 3, which carries the backwards beat, once per doubling.",
      "wobble", False),
+    ("150bc7a", "proved", "How long the lines are",
+     "Every line in the prime projections picture has a length. Split the number as squarely as you can, d x e: a column runs new from the diagonal for d + e + 1 rings, a ring runs new from the corner for d + e - 1 squares. So a prime column is p + 2 rings tall and a prime ring never stops. Behind it is a 2 x 2 grid of factors that sits under every green square. The column ends pile up on the fan lines, and a solid column ends on a prime row exactly when 2p + 1 is prime too.",
+     "lines", False),
 ]
 
 KINDS = [

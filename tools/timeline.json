@@ -1179,6 +1179,15 @@
    "page": "wobble",
    "commit": "a05bbc0",
    "known": false
+  },
+  {
+   "t": "2026-12-06T12:50",
+   "kind": "proved",
+   "title": "How long the lines are",
+   "note": "Every line in the prime projections picture has a length. Split the number as squarely as you can, d x e: a column runs new from the diagonal for d + e + 1 rings, a ring runs new from the corner for d + e - 1 squares. So a prime column is p + 2 rings tall and a prime ring never stops. Behind it is a 2 x 2 grid of factors that sits under every green square. The column ends pile up on the fan lines, and a solid column ends on a prime row exactly when 2p + 1 is prime too.",
+   "page": "lines",
+   "commit": "150bc7a",
+   "known": false
   }
  ]
 }
