@@ -165,13 +165,21 @@ $("rsym").onclick=()=>{
 /* ---- notable finds: windows between primes, drawn live ---- */
 const FINDS=[["the hipbones",263,269,139,149],["a face",9967,9973,7013,7019],["another face",3691,3697,2713,2719],["a space invader",10861,10867,7247,7253],
  ["someone cheering",11953,11959,9127,9133],["a viewfinder",8963,8969,6911,6917],["the one H",5779,5783,4441,4447],["the one I",10847,10853,8233,8237],
- ["the one X",7207,7211,6361,6367],["a clean pi",4729,4733,3313,3319],["a woven motif",4273,4283,2423,2437],["another woven motif",4273,4283,2633,2647],["the record gap of 18",523,541,293,307],
- ["a perfect pinwheel",254141,254147,200017,200023,"ring 254,142, square 200,018","the ancient swastika shape, exact with a full border; the only one found in every ring to 300,000"]];
+ ["the one X",7207,7211,6361,6367],
+ ["a perfect pinwheel",254141,254147,200017,200023,"ring 254,142, square 200,018","the ancient swastika shape, exact with a full border; the first one past half-way"],
+ ["a perfect chessboard",49375,49379,30325,30329,"ring 49,375, square 30,325","5 by 5 squares, alternating one by one: the first past half-way. No 1 by 1 chessboard bigger than 5 by 5 has turned up to ring 4,900,000"],
+ ["glyph 93, perfect",2032046,2032054,1717405,1717413,"ring 2,032,047, square 1,717,406","the first painted glyph found perfect anywhere: its exact 7 by 7 shape with a full orange border. Nothing was perfect before ring 2,000,000"],
+ ["glyph 89, perfect",2137719,2137727,1493831,1493839,"ring 2,137,720, square 1,493,832","the first perfect copy of glyph 89: its exact 7 by 7 shape with a full orange border"],
+ ["glyph 88, perfect",2268389,2268397,1379813,1379821,"ring 2,268,390, square 1,379,814","the first perfect copy of glyph 88: its exact 7 by 7 shape with a full orange border"],
+ ["glyph 30, perfect",3837545,3837553,3072473,3072481,"ring 3,837,546, square 3,072,474","the first perfect copy of glyph 30: its exact 7 by 7 shape with a full orange border"],
+ ["glyph 92, perfect",4331996,4332004,4084721,4084729,"ring 4,331,997, square 4,084,722","the first perfect copy of glyph 92: its exact 7 by 7 shape with a full orange border"],
+ ["glyph 98, perfect",4439509,4439517,3021506,3021514,"ring 4,439,510, square 3,021,507","the first perfect copy of glyph 98: its exact 7 by 7 shape with a full orange border"],
+ ["glyph 37, perfect",4797599,4797607,4012863,4012871,"ring 4,797,600, square 4,012,864","the first perfect copy of glyph 37: its exact 7 by 7 shape with a full orange border"]];
 const findCanvases=[];
 function drawFind(cv,P,Q,p,q){
   if(!C)pal();const rows=Q-P+1,cols=q-p+1,S=112,r=Math.min(window.devicePixelRatio||1,3),cs=Math.floor(S*r/Math.max(rows,cols));
   cv.width=cols*cs;cv.height=rows*cs;const g=cv.getContext("2d");g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);
-  for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const n=P+i,k=p+j;if(k>n)continue;g.fillStyle=cell(n,k)===0?C.nw:C.in;g.fillRect(j*cs,i*cs,cs-(cs>6?1:0),cs-(cs>6?1:0));}
+  for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const n=P+i,k=p+j;if(k>n)continue;g.fillStyle=cell(n,k)===0?C.nw:C.in;g.fillRect(j*cs,i*cs,cs,cs);}
   cv.style.width=(cols>=rows?112:Math.round(112*cols/rows))+"px";cv.style.height=(rows>=cols?112:Math.round(112*rows/cols))+"px";
 }
 FINDS.forEach(([t,P,Q,p,q,where,note])=>{

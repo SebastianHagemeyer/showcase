@@ -567,3 +567,9 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .find b{font:600 .92rem var(--body)}
 .find span{font:400 .72rem/1.35 var(--mono);color:var(--muted)}
 .find .thumb{display:grid;place-items:center;width:112px;height:112px}
+
+/* a clear link to the companion page */
+.golink{display:grid;gap:.3rem;max-width:44rem;padding:.9rem 1.1rem;border:1px solid var(--lo);border-radius:14px;background:color-mix(in srgb,var(--lo) 10%,var(--panel));color:var(--fg);text-decoration:none}
+.golink b{font:600 1.02rem var(--body);color:var(--lo)}
+.golink span{font:400 .9rem/1.45 var(--body);color:var(--muted)}
+.golink:hover,.golink:focus-visible{border-color:var(--fg);outline:none}

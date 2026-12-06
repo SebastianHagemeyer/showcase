@@ -541,3 +541,9 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .cmp td button{font:500 .78rem var(--mono);padding:.25rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);cursor:pointer}
 .cmp td button:hover,.cmp td button:focus-visible{border-color:var(--fg);outline:none}
 .klegend i.faint{background:color-mix(in srgb,var(--lo) 18%,var(--panel))}
+
+/* a clear link to the companion page */
+.golink{display:grid;gap:.3rem;max-width:44rem;padding:.9rem 1.1rem;border:1px solid var(--lo);border-radius:14px;background:color-mix(in srgb,var(--lo) 10%,var(--panel));color:var(--fg);text-decoration:none}
+.golink b{font:600 1.02rem var(--body);color:var(--lo)}
+.golink span{font:400 .9rem/1.45 var(--body);color:var(--muted)}
+.golink:hover,.golink:focus-visible{border-color:var(--fg);outline:none}
