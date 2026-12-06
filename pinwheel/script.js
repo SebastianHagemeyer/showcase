@@ -113,7 +113,40 @@ function sevens(){const C=col(),box=$("sevens");box.textContent="";
 
 function foot(){$("foot").textContent=`The copies come from a search of every ring from 1 to ${fmt(PW.upto)} (still running), on the graphics card, of the squares from half-way along each ring to the corner. It was checked against slower processor searches on overlapping rings, and every new find was rebuilt square by square with the divisor test from The Projection Explorer. The any-border count covers rings to ${fmt(PW.anyborder_upto)}. The proof of the 2/3 wall uses only the 2/3 rule from The Prime Projections; the other walls use every rule with a divisor up to 10. Data: tools/pinwheel.py. None of this has been reviewed by a mathematician.`;}
 
-function all(){hands();pyr();wall();walls();sevens();foot();}
+
+/* ---- look up a glyph: its perfect copies and its wall ---- */
+function shapeName(w){return (w.kind==="pinwheel"?`pinwheel, ${w.glyph}`:`glyph ${w.glyph}, ${w.kind==="7x7"?"7 by 7":"5 by 5"}`)+(w.ink?"":", orange on green");}
+function shapesInit(){if(typeof SH==="undefined")return;const sel=$("shapesel");sel.textContent="";
+  const ord={"7x7":0,pinwheel:1,"5x5":2};
+  const L=SH.shapes.slice().sort((a,b)=>ord[a.kind]-ord[b.kind]||b.n-a.n);
+  L.forEach((w,i)=>{const o=h("option",null,`${shapeName(w)}  (${fmt(w.n)} perfect)`,sel);o.value=SH.shapes.indexOf(w);});
+  sel.addEventListener("change",shapeDraw);}
+function shapeDraw(){if(typeof SH==="undefined")return;const w=SH.shapes[+$("shapesel").value];const C=col(),box=$("shapebox");box.textContent="";
+  // the glyph itself
+  const S=w.rows.length,f1=h("figure",null,null,box),[cv1,g1]=canvas(f1,300,300,"The glyph with its border");
+  const s=280/(S+2);for(let i=0;i<S+2;i++)for(let j=0;j<S+2;j++){let v=(i>=1&&i<=S&&j>=1&&j<=S)?+w.rows[i-1][j-1]:0;if(!w.ink)v=1-v;g1.fillStyle=v?C.lg:C.lo;g1.fillRect(10+j*s,10+i*s,s-2,s-2);}
+  const c1=h("figcaption",null,null,f1);h("b",null,shapeName(w),c1);c1.append(` · ${fmt(w.n)} perfect copies, rings 1 to ${fmt(SH.upto)}`);
+  // the minimap: right half of the pyramid, apex top-left
+  const f2=h("figure",null,null,box),[cv2,g]=canvas(f2,300,300,"Where the perfect copies are, and the wedge past the wall");
+  const top=14,left=14,Hh=250,sc=Hh/SH.upto,X=k=>left+k*sc,Y=n=>top+n*sc;
+  g.fillStyle=C.panel;g.fillRect(0,0,300,300);
+  if(w.wall){const fw=(w.wall-1)/w.wall;g.beginPath();g.moveTo(left,top);g.lineTo(X(0.5*SH.upto),Y(SH.upto));g.lineTo(X(fw*SH.upto),Y(SH.upto));g.closePath();
+    g.fillStyle=fade(C.lo,0.25);g.fill();}
+  for(const [f,lab] of [[1/2,"1/2"],[2/3,"2/3"],[3/4,"3/4"],[4/5,"4/5"],[5/6,"5/6"],[1,"side"]]){g.beginPath();g.moveTo(left,top);g.lineTo(X(f*SH.upto),Y(SH.upto));
+    const isW=w.wall&&Math.abs(f-(w.wall-1)/w.wall)<1e-9;g.strokeStyle=isW?C.fg:C.line;g.lineWidth=isW?2:1;g.stroke();
+    if(lab==="1/2"||isW||lab==="side"){g.fillStyle=isW?C.fg:C.muted;g.font="11px IBM Plex Mono, monospace";g.textAlign="center";g.fillText(lab,X(f*SH.upto),Y(SH.upto)+13);}}
+  for(const [t,c] of w.pts){g.beginPath();g.arc(X(c),Y(t),2.6,0,7);g.fillStyle=C.gold;g.fill();}
+  const c2=h("figcaption",null,null,f2);
+  if(w.wall){const a=Math.atan(w.wall/(w.wall-1))*180/Math.PI;h("b",null,`wall at ${w.wall-1}/${w.wall} (${deg(a)})`,c2);
+    c2.append(` · shaded: proved empty. Copies found from ${w.lo.toFixed(2)}\u00b0 to ${w.hi.toFixed(2)}\u00b0`+(a-w.hi<0.01?", right up against the wall.":"."));}
+  else{h("b",null,"no wall proved",c2);c2.append(` · copies found from ${w.lo.toFixed(2)}\u00b0 to ${w.hi.toFixed(2)}\u00b0.`);}
+  // first copies, with explorer links
+  const say=$("shapesay");say.textContent="The first perfect copies: ";const ul=h("ul","copies",null,say);
+  for(const [t,c] of w.first){const li=h("li",null,`ring ${fmt(t)}, square ${fmt(c)}, ${(Math.atan((t+w.off)/(c+w.off))*180/Math.PI).toFixed(3)}\u00b0 · `,ul);
+    const a=h("a",null,"open in the explorer",li);a.href=`../explorer/#n=${t+w.off}&k=${c+w.off}&z=5`;}}
+
+let shapesReady=false;
+function all(){hands();pyr();wall();walls();sevens();foot();if(!shapesReady){shapesInit();shapesReady=true;}shapeDraw();}
 all();
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",all);
 })();

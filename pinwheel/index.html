@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div class="wrap">
@@ -79,6 +79,13 @@
     <tbody id="walltab"></tbody>
   </table></div>
   <p id="wallsum"></p>
+  <h3>Look up a glyph</h3>
+  <p>Pick any glyph colouring that has a perfect copy. The map is the right half of the pyramid: the shaded wedge is past its proven wall, where no perfect copy can ever be, and the gold dots are where its perfect copies really are (up to 120 shown).</p>
+  <div class="viewer">
+    <div class="ctlrow"><label class="lab" for="shapesel">Glyph</label> <select id="shapesel" class="sel"></select></div>
+    <div class="duo" id="shapebox"></div>
+    <p class="readout2" id="shapesay" aria-live="polite"></p>
+  </div>
 </section>
 
 <section aria-labelledby="h-seven">
@@ -120,6 +127,7 @@
 
 </div>
 <script src="data.js"></script>
-<script src="script.js?v=4"></script>
+<script src="shapes.js?v=1"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

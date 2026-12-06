@@ -564,3 +564,7 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .cmp tr.atwall td,.cmp tr.atwall th{color:var(--gold)}
 .proof{border-left:3px solid var(--gold);padding:.2rem 0 .2rem 1rem;display:grid;gap:.6rem;max-width:46rem}
 .proof ol{margin:0;padding-left:1.3rem;display:grid;gap:.45rem}
+.sel{font:500 .95rem var(--mono);padding:.45rem .7rem;border:1px solid var(--edge);border-radius:10px;background:var(--panel);color:var(--fg);max-width:100%}
+.sel:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.copies{margin:0;padding-left:1.1rem;font:400 .85rem/1.6 var(--mono)}
+.copies a{color:var(--fg)}

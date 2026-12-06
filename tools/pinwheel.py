@@ -94,3 +94,35 @@ data = dict(
 open(OUT, "w").write("// Made by tools/pinwheel.py from the GPU and CPU pinwheel searches. Do not edit.\nconst PW=" +
                      json.dumps(data, separators=(",", ":")) + ";\n")
 print("wrote", OUT, os.path.getsize(OUT), "bytes;", len(data["perfect"]), "perfect,", len(walls), "walls")
+
+# ---- shapes.js: every glyph colouring with perfect copies, for the dropdown + wall minimap ----
+G7J = json.load(open(os.path.join(SRC, "scripts", "paint_glyphs_final.json")))
+G5J = json.load(open(os.path.join(SRC, "scripts", "glyphs5.json")))
+PATS = {"one way": ["10111", "10100", "11111", "00101", "11101"], "mirrored": ["11101", "00101", "11111", "10100", "10111"]}
+shapes = []
+if os.path.exists(wf):
+    G7 = np.load(os.path.join(R, "gpu_0-10M", "g7.npy"))
+    rng2 = np.random.default_rng(2)
+    for w in json.load(open(wf)):
+        kind, g, ink = w["kind"], w["glyph"], w["ink"]
+        if kind == "7x7":
+            idx = [i for i, m in enumerate(M["meta7"]) if m[0] == g and m[1].startswith("green") == (ink == 1)]
+            X = G7[np.isin(G7[:, 0], idx) & (G7[:, 3] == 0) & (G7[:, 4] == 32)]; rows = G7J[str(g)]; off = 3
+        else:
+            if kind == "pinwheel":
+                idx = [i for i, m in enumerate(M["meta5"]) if m[0] == "pinwheel" and m[1] == g and m[2].startswith("green") == (ink == 1)]; rows = PATS[g]
+            else:
+                idx = [i for i, m in enumerate(M["meta5"]) if m[0] == "glyph" and m[1] == g and m[2].startswith("green") == (ink == 1)]; rows = G5J[str(g)]["rows"]
+            X = S[np.isin(S[:, 0], idx) & (S[:, 3] == 0) & (S[:, 4] == 24)]; off = 2
+        if not len(X): continue
+        X = X[np.argsort(X[:, 1])]
+        first = [[int(t), int(c)] for t, c in X[:6, 1:3]]
+        pts = X if len(X) <= 120 else X[np.sort(rng2.choice(len(X), 120, replace=False))]
+        a = np.degrees(np.arctan((X[:, 1] + off) / (X[:, 2] + off)))
+        shapes.append(dict(kind=kind, glyph=g, ink=ink, rows=rows, wall=w["perfect_wall"], n=int(len(X)),
+                           hi=round(float(a.max()), 3), lo=round(float(a.min()), 3), off=off, first=first,
+                           pts=[[int(t), int(c)] for t, c in pts[:, 1:3]]))
+open(os.path.join(os.path.dirname(OUT), "shapes.js"), "w").write(
+    "// Made by tools/pinwheel.py: perfect copies of every glyph colouring, for the dropdown. Do not edit.\nconst SH=" +
+    json.dumps(dict(upto=int(M["upto"]), shapes=shapes), separators=(",", ":")) + ";\n")
+print("shapes.js:", len(shapes), "shapes")
