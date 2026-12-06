@@ -263,6 +263,14 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   from 523 to 541 makes the biggest below ring 800, the gap of 34 from 1327 to 1361 the biggest to
   1,600), and the green breaks off in a fan at 1/2, 2/3, 3/4, 4/5, 5/6 and 6/7, one factoring rule
   per edge. Plain, prime-grid and fan views, a labelled close-up (`tools/projections.py`).
+- **The Pinwheel and the Walls** (`pinwheel/`): the 5 x 5 pinwheel in the prime projections, in both hands,
+  from the GPU search of every ring past half-way. Hundreds of perfect copies (shape plus a clean 24-square border),
+  none past the 2/3 line. Proof: past 2/3 every ring divisible by 3 is green on every even square, which leaves
+  only two line-ups that keep the shape, each forcing at least 6 border squares green, so an exact pinwheel there has
+  at most 18 of 24 border squares right (the any-border count to ring 600,000 hits that limit exactly). A prover
+  runs the same argument with every rule up to divisor 10 for all 100 painted glyphs at 5 x 5 and 7 x 7; every proven
+  wall is checked against the copies found. Also: the hand follows where the multiples of 7 cross the shape, and the
+  early bunching at 51.8 degrees faded (`tools/pinwheel.py`, search scripts in the separate glyph search folder).
 - **The Projection Explorer** (`explorer/`): the Prime Projections picture at any ring up to
   90,000,000, with nothing stored. Ring n, square k is already inside exactly when n x k has a
   divisor d with n x k / (n - 1) <= d <= n - 1; the page factors n and k and looks for one, and

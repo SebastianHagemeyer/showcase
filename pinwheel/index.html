@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pinwheel and the Walls</title>
+<meta name="description" content="A 5 by 5 pinwheel turns up hundreds of times in the prime projections picture, in two mirror-image hands, and never past the 2/3 line. Why it can't cross, proved, and the same wall for dozens of other shapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Pinwheel and the Walls</p>
+  <h1>The pinwheel and the <em>walls</em></h1>
+  <p class="lede">In <a href="../projections/">The Prime Projections</a> a square is green when its product is already in a smaller times table and orange when it is new. One small shape keeps turning up in it: a 5 by 5 green pinwheel with a clean orange border all round. It comes in two mirror-image hands, it appears hundreds of times, and it never once crosses the line two-thirds of the way along the ring. This page shows where it lives, proves why it can't cross, and shows that dozens of other shapes hit walls the same way.</p>
+  <div class="hero369">
+    <div><b id="h-perf">&hellip;</b><small>perfect pinwheels, shape and border exact</small></div>
+    <div><b>56.31&deg;</b><small>the 2/3 line: none of them crosses it</small></div>
+    <div><b>18 of 24</b><small>the best border any exact pinwheel can have past that line, proved</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-hands">
+  <h2 id="h-hands">Two hands</h2>
+  <p>The pinwheel turns into itself after a quarter turn, so flipping it left to right gives a genuinely different shape: the arms sweep the other way. Call them <b>one way</b> and <b>mirrored</b>. Below, each pattern with its border, and a real perfect copy of each, worked out square by square in your browser.</p>
+  <div class="duo" id="hands"></div>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Copies found</th><th scope="col">One way</th><th scope="col">Mirrored</th></tr></thead>
+    <tbody id="handtab"></tbody>
+  </table></div>
+  <p class="muted small" id="handnote"></p>
+</section>
+
+<section aria-labelledby="h-pyr">
+  <h2 id="h-pyr">On the pyramid</h2>
+  <p>Fold the times table into a pyramid: the apex is ring 0, and each copy is drawn at its real ring and square, mirrored on both sides. Then the slope of any line from the apex is its angle, and the fan lines (m &minus; 1)/m of the way along the ring become rays at arctan(m/(m &minus; 1)) from the horizontal: 1/2 at 63.43&deg;, 2/3 at 56.31&deg;, 3/4 at 53.13&deg;, and on down towards the 45&deg; sides. Gold dots are perfect pinwheels. Orange dots are copies with one shape square wrong and a perfect border.</p>
+  <div class="viewer">
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Show</span><div class="chips" id="pyrmode" role="group" aria-label="Which copies to show"></div></div></div>
+    <div class="klegend"><span><i class="gd"></i>perfect</span><span><i class="od"></i>shape 1 square off, border perfect</span></div>
+    <div class="pyrwrap"><canvas id="pyr" aria-label="The pinwheel copies drawn on a pyramid, with the fan lines as rays from the apex"></canvas></div>
+    <p class="readout2" id="pyrsay" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-wall">
+  <h2 id="h-wall">The wall at 2/3</h2>
+  <p>Past the 2/3 line the orange copies carry on happily, right out to the half-way edge at 63.4&deg;. The gold ones stop. Is that the shape, or the border? A second search on the processor counted every copy with the exact pinwheel shape and <em>any</em> border, rings 1 to <span id="ab-upto">&hellip;</span>:</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Border squares right</th><th scope="col">Exact-shape copies</th><th scope="col">Past the 2/3 line</th><th scope="col">Furthest angle</th></tr></thead>
+    <tbody id="bordertab"></tbody>
+  </table></div>
+  <p>With 19 or more of the 24 border squares right, not one copy is past the line. With 18 or fewer, thousands are. The cut is exact, and it is forced.</p>
+  <div class="proof">
+    <p class="kind">proof</p>
+    <h3>No pinwheel with 19 or more border squares right can lie past the 2/3 line</h3>
+    <ol>
+      <li>If 3 divides the ring and 2 divides the square, and the square is less than 2/3 of the way along, the square is green: n &times; k = (n &divide; 3 &times; 2) &times; (k &divide; 2 &times; 3), two numbers below n. So past the 2/3 line every ring divisible by 3 is green on every even square.</li>
+      <li>The pinwheel and its border fill 7 rings and 7 squares. Seven rings in a row hold 2 or 3 multiples of 3; seven squares hold 3 or 4 even ones.</li>
+      <li>There are 3 &times; 2 = 6 ways for those to line up. In four of them a multiple-of-3 ring crosses a gap in the pinwheel on an even square and forces it green, so the shape itself breaks.</li>
+      <li>The two that fit both put the multiples of 3 on the top border, the full middle row and the bottom border. Each then forces even border squares green: at least 6 of them, or 10 in the other line-up.</li>
+      <li>So past the line an exact pinwheel has at most 24 &minus; 6 = 18 border squares right. A perfect one, or one with up to 5 border squares wrong, has to sit below 56.31&deg;.</li>
+    </ol>
+  </div>
+  <div class="viewer">
+    <div class="duo" id="force"></div>
+  </div>
+  <p class="muted small" id="wallnote"></p>
+</section>
+
+<section aria-labelledby="h-walls">
+  <h2 id="h-walls">Walls everywhere</h2>
+  <p>The proof uses nothing special about the pinwheel, so a program can run it for any shape. Past the fan line (m &minus; 1)/m, every pair a, c with c/a at least (m &minus; 1)/m is a sure rule: a ring divisible by a is green on every square divisible by c. The program tries every way the multiples of each a and c up to 10 can fall across the shape and its border, and asks whether any way leaves the shape intact with a clean border. If none does, no perfect copy can lie past that line. It did this for all 100 painted glyphs at 5 by 5 and 7 by 7, in both colour ways, and for the pinwheel. Then every proven wall was checked against the copies the search actually found.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Shape</th><th scope="col">Proven wall: no perfect copy past</th><th scope="col">Perfect copies found</th><th scope="col">Furthest found</th></tr></thead>
+    <tbody id="walltab"></tbody>
+  </table></div>
+  <p id="wallsum"></p>
+</section>
+
+<section aria-labelledby="h-seven">
+  <h2 id="h-seven">A pattern inside the pattern: the 7s</h2>
+  <p>The hands come in about equal numbers and sit at the same angles. Nothing about the order they come in, or their nearest neighbours, tells them apart. One thing does lean: where a ring and a square divisible by 7 cross the pinwheel. Each map counts the exact-shape copies (perfect or one border square off) by which row the 7-ring takes and which column the 7-square takes.</p>
+  <div class="duo" id="sevens"></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">counting</p>
+      <h3>Why the 7s cross inside at all</h3>
+      <p>Shape plus border is 7 rings tall and 7 squares wide, so exactly one ring and one square in it are divisible by 7. Those lines are green-rich at these angles, so they almost never fit on a clean orange border: <span id="b7"></span> Kept off the border, the 7s have to cross inside. This one is a strong tendency, not a proof.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">open</p>
+      <h3>Why the hand follows the 7s</h3>
+      <p>When the 7-ring takes a sparse row, the 7-square tends to take an outer column that crosses that row at an orange gap, and which column that is flips with the hand. Squares divisible by 7 both ways are greener than average, so a crossing at a gap is the opposite of what you would guess. Take the ring minus twice the square and divide by 7; the remainder shifts the odds of a mirrored copy:</p>
+      <div class="tblwrap"><table class="cmp"><thead><tr><th scope="col">Remainder</th><th scope="col">Exact shape: mirrored</th><th scope="col">Shape 1 off: mirrored</th></tr></thead><tbody id="h7tab"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What turned out not to be true</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">not true</p>
+      <h3>A peak at 51.8&deg;</h3>
+      <p>The first perfect pinwheel sits at 51.80&deg;, and by ring 1,000,000, 7 of the 17 perfect ones were within 0.7&deg; of it. With more copies the bunching faded: the perfect ones spread fairly evenly from 48&deg; to 56&deg;, like the exact-shape copies with one border square off. The early cluster was a small sample.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not true</p>
+      <h3>Lines through the copies</h3>
+      <p>Perfect copies are no more likely than chance to sit near a ray from the apex at a simple fraction. Their structure is a repeating lattice, fixed remainders of ring and square, and the one-sided walls.</p>
+    </div>
+  </div>
+</section>
+
+<p class="muted small" id="foot"></p>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>
