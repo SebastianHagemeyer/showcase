@@ -74,7 +74,31 @@ $("cnt").addEventListener("input",e=>{C.n=+e.target.value;render();});
 let anim=null;
 $("grow").addEventListener("click",()=>{if(anim)cancelAnimationFrame(anim);const target=+$("cnt").value,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduce){render();return;}let n=1;const step=()=>{C.n=n;draw(n);say();n+=Math.max(1,Math.ceil(target/240));if(n<=target)anim=requestAnimationFrame(step);else{C.n=target;render();}};step();});
+/* ---- the slide beside the 4/5 line ---- */
+const DN0=3000,DH=600,DW=40,DMAX=DN0+DH+DW+5,DIV=[];
+for(let i=0;i<=DMAX;i++)DIV.push([]);
+for(let d=1;d<=DMAX;d++)for(let m=d;m<=DMAX;m+=d)DIV[m].push(d);
+function green(n,k){const A=DIV[n];for(let x=1;x<A.length-1;x++){const a=A[x];for(const c of DIV[k]){if(c>=a)break;if(c*n>a*k)return true;}}return false;}
+const RAYS=[["exactly 4/5",0.8],["4/5 + 0.005",0.805],["the 51.8° ray",1/Math.tan(51.8*Math.PI/180)],["4/5 + 0.02",0.82]];
+let RAY=2;
+function drift(){
+  const cv=$("drift"),W=Math.max(260,Math.min(540,cv.parentElement.clientWidth-16)),Hc=Math.round(W*1.1),r=Math.min(window.devicePixelRatio||1,2);
+  cv.width=W*r;cv.height=Hc*r;cv.style.maxWidth=W+"px";const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);
+  const col=colours(),cw=W/(2*DW+1),ch=Hc/DH,a=RAYS[RAY][1];g.fillStyle=col.panel;g.fillRect(0,0,W,Hc);
+  for(let i=0;i<DH;i++){const n=DN0+i,k0=Math.round(a*n);
+    for(let j=-DW;j<=DW;j++){const k=k0+j;if(k<1||k>n)continue;let c=null;
+      if(n%5===0&&k%4===0&&5*k<4*n)c="#e8a33a";else if(green(n,k))c=col.lg;
+      if(c){g.fillStyle=c;g.globalAlpha=c==="#e8a33a"?1:0.55;g.fillRect((j+DW)*cw,i*ch,Math.max(cw,1),Math.max(ch,1));}}}
+  g.globalAlpha=0.7;g.strokeStyle=col.lo;g.lineWidth=1;g.beginPath();g.moveTo(W/2,0);g.lineTo(W/2,Hc);g.stroke();g.globalAlpha=1;
+  const off=(0.8-a)*DN0,off2=(0.8-a)*(DN0+DH);let t="Rings 3,000 (top) to 3,600 (bottom), 40 squares either side of the ray (the thin line). ";
+  if(a===0.8)t+="This is the 4/5 ray itself: the gold lattice stops exactly on it, a straight wall.";
+  else if(a>0.8)t+="This ray is outside 4/5 by "+(a-0.8).toFixed(3)+", so the wall sits "+Math.abs(off).toFixed(0)+" squares to its left at ring 3,000 and "+Math.abs(off2).toFixed(0)+" at ring 3,600: it leans by "+Math.abs(off2-off).toFixed(0)+" squares."+(Math.abs(off)>DW?" That is past the edge of the strip, so no gold shows.":"");
+  else t+="This ray is inside 4/5 by "+(0.8-a).toFixed(3)+", so the wall is "+off.toFixed(0)+" to "+off2.toFixed(0)+" squares to its right, off the strip. Inside, the gold columns creep and jump a square about every 75 rings.";
+  $("driftsay").textContent=t;
+}
+function rayChips(){const B=$("rays");B.textContent="";RAYS.forEach(([t],i)=>{const b=h("button",null,t,B);b.type="button";b.setAttribute("aria-pressed",String(i===RAY));b.addEventListener("click",()=>{RAY=i;rayChips();drift();});});}
+rayChips();drift();
 chips();render();
-let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150);});
-matchMedia("(prefers-color-scheme: light)").addEventListener("change",render);
+let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{render();drift();},150);});
+matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{render();drift();});
 })();
