@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -16,10 +16,10 @@
 <header class="top">
   <p class="eyebrow"><a href="../">&larr; All projects</a> / The Pinwheel and the Vertebra</p>
   <h1>The pinwheel and the <em>vertebra</em></h1>
-  <p class="lede">Two small shapes in <a href="../projections/">The Prime Projections</a>, where a square is green when its product is already in a smaller times table and orange when it is new. The vertebra is a 9 by 5 shape with a clean border, first spotted at ring 263 (the explorer calls it the hipbones). It turns out to be a window cut out by four primes, painted inside by the next five numbers. The pinwheel, from <a href="../pinwheel/">The Pinwheel and the Walls</a>, is its mirror: one lives only steeper than the 2/3 line, the other only below it.</p>
+  <p class="lede">Two small shapes in <a href="../projections/">The Prime Projections</a>, where a square is green when its product is already in a smaller times table and orange when it is new. The vertebra is a 9 by 5 shape with a clean border, first spotted at ring 263 (the explorer calls it the hipbones). The first one turns out to be a window cut out by four primes, painted inside by the next five numbers, and the rest follow the same recipe. The pinwheel, from <a href="../pinwheel/">The Pinwheel and the Walls</a>, is its mirror: one lives only steeper than the 2/3 line, the other only below it.</p>
   <div class="hero369">
     <div><b>4 primes</b><small>frame the first vertebra: rings 263 and 269, squares 139 and 149</small></div>
-    <div><b id="h-bands">&hellip;</b><small>ring bands with a perfect vertebra, every one between primes p and p + 6</small></div>
+    <div><b id="h-bands">&hellip;</b><small>ring bands with a perfect vertebra framed by primes p and p + 6, to ring 10,000,000</small></div>
     <div><b>56.31&deg;</b><small>the 2/3 line: vertebrae above it, pinwheels below</small></div>
   </div>
 </header>
@@ -49,7 +49,7 @@
 
 <section aria-labelledby="h-map">
   <h2 id="h-map">Either side of 2/3</h2>
-  <p>Both shapes on the pyramid: the times table folded so the apex is ring 0 and every copy sits at its real ring and square, mirrored both sides. The slope of any line from the apex is its angle. Rings 1 to <span class="upto"></span>.</p>
+  <p>Both shapes on the pyramid: the times table folded so the apex is ring 0 and every copy sits at its real ring and square, mirrored both sides. The slope of any line from the apex is its angle. Rings 1 to <span class="pupto"></span>, the range searched for both.</p>
   <div class="viewer">
     <div class="klegend"><span><i class="gd"></i>vertebra, exact</span><span><i class="od"></i>vertebra, one square off</span><span><i class="pd"></i>pinwheel, perfect</span></div>
     <div class="pyrwrap"><canvas id="pyr" aria-label="Vertebrae and pinwheels on the pyramid either side of the 2/3 line"></canvas></div>
@@ -61,10 +61,27 @@
   </table></div>
 </section>
 
+<section aria-labelledby="h-forced">
+  <h2 id="h-forced">What is forced, and what isn't</h2>
+  <p>Steeper than the 2/3 line, every pair a &amp; c with c/a at least 2/3 is a sure rule: a ring divisible by a is green on every square divisible by c. A program tried every remainder of p and of the left square after dividing by 27,720 (every number up to 12 divides it), with frame rings that have no factor up to 12, and asked where those sure rules force green.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">proof</p>
+      <h3>The 7 sits on p + 1 or p + 3</h3>
+      <p>Seven rings in a row hold exactly one multiple of 7, and the frame rings have none, so it lands on p + 1 to p + 5. On p + 2, p + 4 or p + 5 every alignment forces a green square where the vertebra needs orange. So it is p + 1 or p + 3, and those are the two recipes: <span id="sev"></span></p>
+    </div>
+    <div class="fact">
+      <p class="kind">open</p>
+      <h3>The 5 on p + 2 is not forced</h3>
+      <p>The same check allows three classes of p: leaving 23, 11 or 47 after dividing by 60. Only 23 puts a 5 on p + 2 to paint the hips; the other two would need other factors to do it. <span id="m60"></span> A perfect vertebra of the other two kinds is allowed but has not been seen.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-frame">
   <h2 id="h-frame">The prime frames</h2>
-  <p>Every ring band that holds a perfect vertebra, with the factors of the five rings inside. The top and bottom rings are primes six apart in every one.</p>
-  <div class="tblwrap"><table class="cmp">
+  <p>Every ring band that holds a perfect vertebra to ring <span class="upto"></span>, with the factors of the five rings inside. The top and bottom rings only need to be orange across the window: no small factors. Usually that means primes six apart; a few bands use a product of two large primes instead.</p>
+  <div class="tblwrap tall"><table class="cmp">
     <thead><tr><th scope="col">p and p + 6</th><th scope="col">p + 1</th><th scope="col">p + 2</th><th scope="col">p + 3</th><th scope="col">p + 4</th><th scope="col">p + 5</th><th scope="col">Copies</th></tr></thead>
     <tbody id="frametab"></tbody>
   </table></div>
@@ -74,7 +91,7 @@
 <p class="muted small" id="foot"></p>
 
 </div>
-<script src="data.js?v=1"></script>
-<script src="script.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

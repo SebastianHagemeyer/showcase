@@ -277,11 +277,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   curves and diagonals hard (Q, O, R, K, S, G four or fewer); M and W far prefer orange on green. Each copy is
   drawn live from the divisor test, with an explorer link and the proven wall for each letter (`tools/letters.py`).
 - **The Pinwheel and the Vertebra** (`vertebra/`): the vertebra (the explorer's "hipbones", first at ring 263) is a
-  9 x 5 shape with a clean border. Every ring band holding a perfect copy to ring 2,000,000 (13 of them, 33 copies) is
-  framed by primes p and p + 6, and the rings inside are divisible by 12, 5, 7 (23 of 33), 3 and 4, which paint its rows
-  (the 3 row by the 2/3 rule, the 4 row by the 3/4 rule); the first one is framed by four primes (263, 269, 139, 149).
-  It appears only steeper than the 2/3 line (56.5 to 63.4 degrees), the mirror of the pinwheel. Live anatomy, both
-  shapes on the pyramid, the prime frames with factors (`tools/vertebra.py`).
+  9 x 5 shape with a clean border. Searched on the GPU to ring 10,000,000: 348 perfect copies on 89 ring bands, 80 of
+  them framed by primes p and p + 6 (the other 9 by products of two primes, none below 167). The rings inside are
+  divisible by 12, 5, 7, 3 and 4 and paint its rows (the 3 row by the 2/3 rule, the 4 row by the 3/4 rule); the first
+  one is framed by four primes (263, 269, 139, 149). Proved by exhaustive check: the 7 sits on p + 1 or p + 3; p may
+  leave 23, 11 or 47 after dividing by 60, but every copy found leaves 23. Every perfect copy is steeper than the 2/3
+  line (56.4 to 63.4 degrees), the mirror of the pinwheel. Live anatomy, both shapes on the pyramid, the prime frames
+  with factors (`tools/vertebra.py`).
 - **The Projection Explorer** (`explorer/`): the Prime Projections picture at any ring up to
   90,000,000, with nothing stored. Ring n, square k is already inside exactly when n x k has a
   divisor d with n x k / (n - 1) <= d <= n - 1; the page factors n and k and looks for one, and

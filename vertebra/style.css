@@ -576,3 +576,5 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .anat canvas{display:block;width:100%;height:auto}
 .klegend i.pd{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;background:var(--prime)}
 .cmp td.mono small{color:var(--muted)}
+.tblwrap.tall{max-height:34rem;overflow:auto}
+.cmp td.np{color:var(--muted)}
