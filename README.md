@@ -313,6 +313,16 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   pinwheel's 51.8 degree bunch faded with more rings, wheels do not line up at 51.8 degrees, and
   where 60 and 7 really turn up in the prime pictures (the 60 x 60 torus, vertebra bands on 420).
   Checks in `tools/sixty.py`.
+- **27,720 and the Echoes** (`key27720/`): 27,720 = 2^3 x 3^2 x 5 x 7 x 11, the smallest number 1 to
+  12 all divide, as a key: from 13 to 168 the primes are exactly the numbers sharing no factor with
+  it (2,310 is the same key, the sieve of Eratosthenes; breaks at 169). Read through the echo
+  families: every echo from 2 to 16 divides 60, so 27,720 divides 8 x (2^60 - 1) and its fractions
+  are 60-bit families; the shortest block holding every 1/k runs 12 (to 10), 60 (to 16), 360 (to 22),
+  27,720 (to 46). Of its 1,732 families, 26 have no echo, all 4 or 12 bits with 5, 105 or 315
+  underneath; none has an 11 underneath (proved: 10 bits forces 20, and 2^20 - 1 has 25). 27,720's own
+  family is a 3-place stopper (depth 1 + 1 + 1). The smallest number with no echo in bases 6, 10, 14,
+  22 and 26 at once is a 60-bit number. Fermat's test (echo divides n - 1) is exact to 340, first miss
+  341. Checks in `tools/key27720.py`.
 - **The 369 Without a 10** (`no10/`): an experiment in taking the 10 out. Out of the places
   (3 6 9 13 16, skipped for good, against the site's one bump at 13), out of the adding (the
   first time a running total crosses 10 it jumps one further, so 9 + 2 = 12 and 6 + 4 = 11), or

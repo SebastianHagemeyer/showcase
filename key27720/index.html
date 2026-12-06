@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>27,720 and the Echoes</title>
+<meta name="description" content="27,720 is the smallest number every number from 1 to 12 divides, and from 13 to 168 the primes are exactly the numbers that share no factor with it. Read through the echo families: every factor of 27,720 repeats inside 60 bits, its fractions are families, the no-echo ones build the 2,520 half, the 11 is the piece they cannot hold, and its own family is one of the 3-place stoppers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / 27,720 and the Echoes</p>
+  <h1>27,720 and the <em>echoes</em></h1>
+  <p class="lede">27,720 is the smallest number that every number from 1 to 12 divides. It is also a key to the 12 &times; 12 table: from 13 to 144 the primes are exactly the numbers that share no factor with it. This page takes it apart with the echo families from <a href="../echo/">The Ones That Don't Echo</a>, to see whether the families can say why.</p>
+  <div class="hero369">
+    <div><b>2&sup3; &times; 3&sup2; &times; 5 &times; 7 &times; 11</b><small>27,720: every number from 1 to 12 divides it</small></div>
+    <div><b>60 bits</b><small>the echo of 27,720: how long 1/27,720 takes to repeat in binary</small></div>
+    <div><b>3 places</b><small>its own family is lopsided for 3 digits, then level for ever</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-key">
+  <h2 id="h-key">The key</h2>
+  <p>Take any number and ask one question: does it share a factor with the key? Gold numbers share none and are prime. Purple ones are the primes the key is made of. Red ones share no factor but are not prime: those are where the key stops working. Pick a number to see its factors.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Key</span><div class="chips" id="keys" role="group" aria-label="Which key"></div></div>
+      <div class="ctlgroup"><span class="lab">Up to</span><div class="chips" id="tops" role="group" aria-label="How far"></div></div>
+    </div>
+    <div class="klegend"><span style="--c:#e8a33a"><i></i>shares nothing, prime</span><span style="--c:#8f7bd8"><i></i>a prime inside the key</span><span style="--c:#e0546b"><i></i>shares nothing, not prime</span><span><i class="faint"></i>shares a factor</span></div>
+    <div class="kgrid" id="kgrid"></div>
+    <p class="readout2" id="ksay" aria-live="polite"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>It works because 12 &times; 12 is 144</h3>
+      <p>A number up to 144 that is not prime has a prime factor of 12 or less, and 27,720 holds every prime up to 12. So sharing no factor with it means having no small factor, which means being prime. It keeps working to 168 and breaks at 169 = 13 &times; 13.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The extra 2s and 3 do no work</h3>
+      <p>2 &times; 3 &times; 5 &times; 7 &times; 11 = 2,310 gives the same answer for every number. That is the sieve of Eratosthenes (about 240 BC) written as one number. To go further the key has to grow: 360,360 = 27,720 &times; 13 works to 288.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-echo">
+  <h2 id="h-echo">Every factor has an echo</h2>
+  <p>On the echo pages, a prime's echo is how many doublings it takes to bring 2 back round to 1 when you divide by that prime. It is also how many bits 1/n takes to repeat in binary. 1/7 is 0.001001001&hellip;, repeating every 3 bits, so the echo of 7 is 3. The 2s in a number only add a few bits at the front before the repeat starts.</p>
+  <div class="tblwrap"><table class="cmp" id="echotab"></table></div>
+  <p class="muted small">The repeating bits are in gold. A tick means the echo divides 60.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Everything up to 16 repeats inside 60 bits</h3>
+      <p>The echoes from 2 to 16 are 1, 2, 3, 4, 6, 10 and 12, and every one of them divides 60. So a run of 60 ones, 2<sup>60</sup> &minus; 1, divides by every odd number up to 15. It factors as 3&sup2; &times; 5&sup2; &times; 7 &times; 11 &times; 13 &times; 31 &times; 41 &times; 61 &times; 151 &times; 331 &times; 1,321. 17 is the first number left out: its echo is 8.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>So 27,720 is a 60-bit family</h3>
+      <p>A family's rows are powers of two times its block divided by a run of ones as long as the block. 27,720 is 8 &times; 3,465, and 3,465 divides 2<sup>60</sup> &minus; 1. So every fraction with 27,720 underneath, written in binary, is 3 bits and then a block of 60 bits (or a divisor of 60) on repeat for ever: the fraction of a family.</p>
+    </div>
+  </div>
+  <h3 class="sub">How long a block has to be</h3>
+  <p>The shortest block in which 1/k repeats, for every k up to some number at once. The Babylonian numbers turn up, and so does 27,720 itself.</p>
+  <div class="tblwrap"><table class="cmp" id="ladtab"></table></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>12, 60, 360 and then 27,720</h3>
+      <p>A 12-bit block holds every fraction from 1/2 to 1/10, the base 10 range. A 60-bit block holds every one to 1/16, a 360-bit block every one to 1/22, and a 27,720-bit block every one to 1/46. So 27,720 is both the smallest number 1 to 12 all divide and the block length that 1 to 46 all fit in.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not a law</p>
+      <h3>Why round numbers keep coming up</h3>
+      <p>The echo of a prime p always divides p &minus; 1 (Fermat, 1640). So the block lengths are built from p &minus; 1 for small primes: 2, 4, 6, 10, 12, 16, 18, 22, 28 and so on, which are themselves made of small factors. That 60, 360 and 27,720 appear exactly is a coincidence of small numbers, not a rule that continues. The next lengths are 637,560 and 8,288,280.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-noecho">
+  <h2 id="h-noecho">Which of its families have no echo</h2>
+  <p>27,720 = 2,520 &times; 11. Every fraction with 27,720 underneath reduces to some divisor of 3,465 = 9 &times; 5 &times; 7 &times; 11, after its first 3 bits. Here is each of those 1,732 families, tested in ordinary digits, 6 places deep, by running its rows round a whole loop.</p>
+  <div class="tblwrap"><table class="cmp" id="fractab"></table></div>
+  <p class="muted small">Only fractions from 1/2 up are counted, because a family's block starts with a 1. Rows with a no-echo family are marked.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>26 of the 1,732 have no echo anywhere</h3>
+      <p>That is 0.95 of 63 (1.5%). Every one has a block of 4 or 12 bits, a 5 underneath, and half its bits ones: 3/5 and 4/5 (the families of 9 and 12), then 12 each with 105 and 315 underneath. 131 more are level after the last digit.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>No no-echo family has an 11 underneath</h3>
+      <p>The no-echo rule wants a block whose length is a multiple of 4 and whose value is not a multiple of 5. An 11 underneath forces the length to a multiple of 10, so a multiple of 20. But 2<sup>20</sup> &minus; 1 divides by 25, so the value can only dodge the 5 if 25 is underneath too, and 27,720 has a single 5. The 11 and the no-echo rule cannot meet inside 27,720.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The no-echo families build the 2,520 half</h3>
+      <p>2,520's odd part is 9 &times; 5 &times; 7 = 315, and a run of 12 ones is 4,095 = 315 &times; 13. 12 is a multiple of 4, the length the no-echo rule needs, and 4,095 has a single 5, so 12-bit blocks can be level everywhere. Everything with 2,520 underneath lives in 12 bits. The 11 needs 10 bits, and only 60 bits hold both.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-own">
+  <h2 id="h-own">27,720's own family</h2>
+  <p>27,720 is also a number with a family of its own: its bits, 110110001001000, sent on repeat. Type any number to see its family place by place, in ordinary digits or in the other bases the echo rule works in. Each bar is how lopsided that place is: the most common digit's share minus the least common's. A gold border means the place is exactly level.</p>
+  <div class="viewer">
+    <div class="ins">
+      <label for="fnum">Number <input id="fnum" class="sm" inputmode="numeric" value="27720"></label>
+      <div class="ctlgroup"><span class="lab">Base</span><div class="chips" id="fbases" role="group" aria-label="Which base"></div></div>
+    </div>
+    <div class="gapbars" id="fbars"></div>
+    <p class="readout2" id="fsay" aria-live="polite"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Lopsided for exactly 3 places, then level</h3>
+      <p>In 27,720's family the last digit is never 9 and the last three places lean by 20, 8.3 and 10 points. From the fourth place on every digit gets exactly 10%, for ever. That makes it one of the 3-place stoppers from <a href="../echo-fade/">Every Echo Is Two Numbers</a>. Like every one found so far it is a multiple of 5.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Why 3: one for each 5</h3>
+      <p>The depth rule counts the 5s. 27,720 holds one 5. Its block is 15 bits, which is not a multiple of 4 (one more), and 15 holds a 5 (one more). Depth 3. Past that depth its rows split exactly half and half, so every place after the third is level.</p>
+    </div>
+  </div>
+  <div class="tblwrap"><table class="cmp" id="famtab"></table></div>
+  <p class="muted small">The highly divisible numbers as families of their own, in the five bases where the echo rule has been tested. 2,520, the smallest number 1 to 10 all divide, has no echo at all in base 26.</p>
+</section>
+
+<section aria-labelledby="h-bases">
+  <h2 id="h-bases">The key's primes are the echo bases</h2>
+  <p>The echo rule is not special to base 10. It works in any base that is twice an odd prime, with that prime doing the job of 5: base 6 for 3, base 10 for 5, base 14 for 7, base 22 for 11 and base 26 for 13. Multiply the first four bases' primes and double it, and you get the key from the top of the page, 2 &times; 3 &times; 5 &times; 7 &times; 11 = 2,310. So when can one family be quiet in several of these bases at once?</p>
+  <div class="tblwrap"><table class="cmp" id="multitab"></table></div>
+  <p class="muted small">Found with the rule (block length a multiple of each base's echo, half the bits ones, value not a multiple of the base's prime), then checked by running the rows: 6 places in bases 6 and 10, 4 in base 14, 3 in bases 22 and 26.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The 2,520 bases share 12 bits</h3>
+      <p>Bases 6, 10 and 14 need blocks of a multiple of 2, 4 and 3 bits, so 12 bits serve all three, and 26 comes along free because 13 also divides 4,095. The smallest number quiet in all four is 2,141.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Base 22 forces 60 bits</h3>
+      <p>11's echo is 10, so adding base 22 pushes the block to 60 bits, the same 60 as 27,720's echo. The smallest number with no echo in bases 6, 10, 14, 22 and 26 at once is 576,460,753,372,971,007, a 60-bit number.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-test">
+  <h2 id="h-test">Can echoes find the primes?</h2>
+  <p>There is one place where echoes really do pick out primes. A prime's echo always divides one less than itself. Test that on every odd number: gold numbers pass and are prime, red ones pass and are not, faint ones fail. Pick a number to see its echo.</p>
+  <div class="viewer">
+    <div class="klegend"><span style="--c:#e8a33a"><i></i>echo divides n &minus; 1, prime</span><span style="--c:#e0546b"><i></i>echo divides n &minus; 1, not prime</span><span><i class="faint"></i>fails, or even</span></div>
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Show</span><div class="chips" id="etops" role="group" aria-label="How far"></div></div></div>
+    <div class="kgrid" id="egrid"></div>
+    <p class="readout2" id="esay" aria-live="polite"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">checked</p>
+      <h3>Perfect up to 340</h3>
+      <p>Every odd number from 3 to 340 passes exactly when it is prime. The first that passes without being prime is 341 = 11 &times; 31: 11's echo is 10 and 31's is 5, so its echo is 10, which divides 340. Below 100,000 there are <span id="emiss">78</span> like it, against 9,591 odd primes.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>This is Fermat's test</h3>
+      <p>It is Fermat's little theorem from 1640, and the numbers that slip through are called base-2 pseudoprimes. There are infinitely many. It is a different kind of key from 27,720: it checks one number at a time without knowing any smaller primes, but it still has to check each number. It does not say where the next prime is.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-sum">
+  <h2 id="h-sum">What the echoes say about 27,720</h2>
+  <div class="facts numbered">
+    <div class="fact"><p class="kind">the build</p><h3>2,520 in 12 bits, 11 in 10, together 60</h3><p>The 2,520 half lives in 12-bit blocks, where the no-echo families are. The 11 needs 10 bits, and no no-echo family can carry it inside 27,720. Together they make 60, the Babylonian number.</p></div>
+    <div class="fact"><p class="kind">the key</p><h3>Why it finds primes, and where it stops</h3><p>It finds the primes to 168 because it holds every prime up to 12, not because of its echoes. The echoes explain its shape, not the primes beyond it, and no fixed number reaches them all.</p></div>
+    <div class="fact"><p class="kind">the surprise</p><h3>Its own family stops at 3</h3><p>27,720's family is lopsided for 3 places and then perfectly level, one of the 3-place stoppers that were pinned for a closer look.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The grids and the family bars are worked out in your browser. The family counts, the multi-base search and the echo test to 100,000 come from <code>tools/key27720.py</code>. The echo rule and its depth are from <a href="../echo/">The Ones That Don't Echo</a>. Echoes as repeat lengths, Fermat's test and the sieve are standard and not new. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
