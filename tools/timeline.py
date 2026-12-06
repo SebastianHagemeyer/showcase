@@ -420,6 +420,9 @@ E = [
     ("150bc7a", "proved", "How long the lines are",
      "Every line in the prime projections picture has a length. Split the number as squarely as you can, d x e: a column runs new from the diagonal for d + e + 1 rings, a ring runs new from the corner for d + e - 1 squares. So a prime column is p + 2 rings tall and a prime ring never stops. Behind it is a 2 x 2 grid of factors that sits under every green square. The column ends pile up on the fan lines, and a solid column ends on a prime row exactly when 2p + 1 is prime too.",
      "lines", False),
+    ("bd17cfa", "found", "Sixty and seven",
+     "A turn is 360 degrees because the Babylonians counted in 60s, and 7 is the one number from 1 to 10 that 360 will not take, so a seventh of a turn, 51.4286 degrees, never ends as a decimal, in base 10 or base 60. A chain of squares turned by the same angle closes after q squares when the angle is p/q of a turn: 360/7 in 7, 51.8 degrees after 1,800, the Kepler angle never. The pinwheels' bunch at 51.8 degrees faded with more rings.",
+     "sixty", False),
 ]
 
 KINDS = [

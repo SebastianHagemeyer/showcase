@@ -1188,6 +1188,15 @@
    "page": "lines",
    "commit": "150bc7a",
    "known": false
+  },
+  {
+   "t": "2026-12-06T16:04",
+   "kind": "found",
+   "title": "Sixty and seven",
+   "note": "A turn is 360 degrees because the Babylonians counted in 60s, and 7 is the one number from 1 to 10 that 360 will not take, so a seventh of a turn, 51.4286 degrees, never ends as a decimal, in base 10 or base 60. A chain of squares turned by the same angle closes after q squares when the angle is p/q of a turn: 360/7 in 7, 51.8 degrees after 1,800, the Kepler angle never. The pinwheels' bunch at 51.8 degrees faded with more rings.",
+   "page": "sixty",
+   "commit": "bd17cfa",
+   "known": false
   }
  ]
 }
