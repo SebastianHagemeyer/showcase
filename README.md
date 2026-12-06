@@ -272,6 +272,16 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   notable finds (faces, the hipbones, a space invader, the one H, I and X, a clean pi, woven motifs,
   and the one perfect pinwheel found to ring 300,000), each drawn live from the numbers. Agrees with
   the ring-by-ring build to ring 600 and on 200,000 random squares to 3,000 (`tools/explorer.py`).
+- **How Long the Lines Are** (`lines/`): every column and ring of the Prime Projections picture
+  measured. Split the number as squarely as possible, d x e: a column runs new from the diagonal
+  for d + e + 1 rings and stops at ring (d + 1)(e + 1); a ring runs new from the corner for
+  d + e - 1 squares. A prime column is p + 2 rings tall, ring p to 2p + 1, and a prime ring never
+  stops. Behind it, a square is green exactly when n = g x h, k = i x j with i < h and j < g (a
+  2 x 2 grid of factors). The ends of the columns pile up on the fan lines 1/2, 2/3, 3/4, the tail
+  of a prime column thins out like the sieve, and a solid column ends on a prime row exactly when
+  p is a Sophie Germain prime. Honest about prediction: the tall columns are the primes, so finding
+  them is finding primes. Every column to 799, every ring to 1,600 and every square to ring 600
+  checked (`tools/lines.py`).
 - **The 369 Without a 10** (`no10/`): an experiment in taking the 10 out. Out of the places
   (3 6 9 13 16, skipped for good, against the site's one bump at 13), out of the adding (the
   first time a running total crosses 10 it jumps one further, so 9 + 2 = 12 and 6 + 4 = 11), or

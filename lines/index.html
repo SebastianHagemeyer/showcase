@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Long the Lines Are</title>
+<meta name="description" content="In the prime projections picture every column and every ring runs new for a while and then stops. One rule says how long: split the number as squarely as you can, d times e, and the column runs d + e + 1 rings, the ring d + e - 1 squares. Behind it is a 2 by 2 grid of factors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / How Long the Lines Are</p>
+  <h1>How long the <em>lines</em> are</h1>
+  <p class="lede">In <a href="../projections/">The Prime Projections</a> the primes are solid orange lines. The rows run all the way across, but the columns stop. This page measures every line: how far each column runs new from the diagonal down, and how far each ring runs new from the corner in. One rule gives every length. Split the number as squarely as you can, d &times; e, and the line is d + e plus or minus 1 long.</p>
+  <div class="hero369">
+    <div><b>p + 2</b><small>rings: how tall a prime column is, from ring p to ring 2p + 1</small></div>
+    <div><b>d + e + 1</b><small>rings: how tall any column is, from its squarest split d &times; e</small></div>
+    <div><b>2 &times; 2</b><small>the grid of four factors behind every green square</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-pic">
+  <h2 id="h-pic">Every line, measured</h2>
+  <p>The same picture as on The Prime Projections: ring n is row n, square k is column k, orange is new and green is already inside. Switch to the columns to see only the part of each column that runs new without a break from the diagonal, or to the rings to see each ring's unbroken run in from the corner. The dashed lines are 1/2, 2/3, 3/4 and 4/5 of the way along. Move over the picture to read off a square, and tap it to measure that line below.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Rings to</span><div class="chips" id="sizes" role="group" aria-label="How many rings"></div></div>
+      <div class="ctlgroup"><span class="lab">Show</span><div class="chips" id="modes" role="group" aria-label="What to show"></div></div>
+    </div>
+    <div class="klegend" id="legend"></div>
+    <div class="picwrap"><canvas id="pic" aria-label="Rings of the times table with the unbroken run of each column or ring picked out in orange"></canvas></div>
+    <p class="readout2" id="picsay" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-one">
+  <h2 id="h-one">One line at a time</h2>
+  <p>A single column, turned on its side so ring k is on the left and the rings below run to the right. Or a single ring, square 1 on the left and the corner on the right. The bracket is the unbroken run, and the outlined square is where it stops. Under it is the grid of factors that makes that square green.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Measure</span><div class="chips" id="kind" role="group" aria-label="A column or a ring"></div></div>
+      <div class="ins"><label for="onev"><span id="onelab">Column</span> <input id="onev" class="sm" type="number" min="2" max="400" value="12"></label></div>
+      <div class="ctlgroup"><span class="lab">Try</span><div class="chips" id="ex" role="group" aria-label="Examples"></div></div>
+    </div>
+    <div class="stripwrap"><canvas id="strip" aria-label="One column or ring as a strip of squares, with its unbroken run bracketed"></canvas></div>
+    <p class="readout2" id="onesay" aria-live="polite"></p>
+    <div id="onegrid"></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-grid">
+  <h2 id="h-grid">The grid behind every green square</h2>
+  <p>A square is green when n &times; k can be written as a &times; b with a and b both below n. Whenever that happens, the four numbers fit in a little grid. Split the ring as n = g &times; h and the square as k = i &times; j, with g and h on top and i and j underneath. Multiply across and you get the ring and the square. Multiply down and you get a and b. They are both below the ring exactly when i is smaller than h and j is smaller than g.</p>
+  <div class="viewer">
+    <div class="ins">
+      <label for="gn">Ring <input id="gn" class="sm" type="number" min="1" max="1600" value="20"></label>
+      <label for="gk">Square <input id="gk" class="sm" type="number" min="1" max="1600" value="12"></label>
+    </div>
+    <div id="gbox"></div>
+    <p class="gridsay" id="gsay" aria-live="polite"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Green exactly when a grid fits</h3>
+      <p>If n &times; k = a &times; b, let g be the largest number that divides both n and a, so n = g &times; h and a = g &times; i with nothing shared between h and i. Then h divides i &times; b, so h divides b: b = h &times; j. Putting it back, k = i &times; j. So every way of making n &times; k from smaller numbers is a grid, and a grid with i &lt; h and j &lt; g is a way of making it. Checked on all 180,300 squares to ring 600, with no misses.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>The grid is an old trick</h3>
+      <p>Splitting a &times; b = c &times; d into four pieces like this is a standard step in number theory, sometimes called the four number theorem. What this page adds is reading the picture's line lengths off it.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A shadow of four numbers</h3>
+      <p>Every green square is four numbers g, h, i, j flattened down to two, the ring g &times; h and the square i &times; j. The picture is that shadow. A solid line is where nothing casts one, because one side has no split that fits, and for a whole row or a column past half-way that means it is prime.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why each line stops where it does</h2>
+  <p>Going down column k = i &times; j, a grid needs a ring g &times; h with g bigger than j and h bigger than i. The first ring where that can happen is (i + 1) &times; (j + 1), which is k + i + j + 1. The squarest split makes i + j smallest, so that split decides the length. Going in along ring n = g &times; h, the biggest square that fits is (g &minus; 1) &times; (h &minus; 1), which is n &minus; g &minus; h + 1, and again the squarest split wins.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Column</th><th scope="col">Squarest split</th><th scope="col">Runs new for</th><th scope="col">Stops at ring</th><th scope="col">Because</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">12</th><td>3 &times; 4</td><td>8 rings, 12 to 19</td><td>4 &times; 5 = 20</td><td class="mono">20 &times; 12 = 15 &times; 16</td></tr>
+      <tr><th scope="row">36</th><td>6 &times; 6</td><td>13 rings, 36 to 48</td><td>7 &times; 7 = 49</td><td class="mono">49 &times; 36 = 42 &times; 42</td></tr>
+      <tr><th scope="row">98</th><td>7 &times; 14</td><td>22 rings, 98 to 119</td><td>8 &times; 15 = 120</td><td class="mono">120 &times; 98 = 105 &times; 112</td></tr>
+      <tr><th scope="row">100</th><td>10 &times; 10</td><td>21 rings, 100 to 120</td><td>11 &times; 11 = 121</td><td class="mono">121 &times; 100 = 110 &times; 110</td></tr>
+      <tr><th scope="row">97, prime</th><td>1 &times; 97</td><td>99 rings, 97 to 195</td><td>2 &times; 98 = 196</td><td class="mono">196 &times; 97 = 194 &times; 98</td></tr>
+    </tbody>
+  </table></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A column runs new for d + e + 1 rings</h3>
+      <p>Write the column as d &times; e as squarely as you can. It is new from ring k down to ring k + d + e, then green at ring (d + 1) &times; (e + 1). Checked on every column to 799.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A prime column is p + 2 rings tall</h3>
+      <p>A prime only splits as 1 &times; p, the least square split there is, so it gets the tallest line: rings p to 2p + 1. It always stops at ring 2p + 2, because (2p + 2) &times; p = (p + 1) &times; 2p. Column 101 runs from ring 101 to 203 and stops at 204.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A ring runs new from the corner for d + e &minus; 1 squares</h3>
+      <p>The same rule turned round. Ring 36 = 6 &times; 6 is new for its last 11 squares and green at square 5 &times; 5 = 25, because 36 &times; 25 = 30 &times; 30. Checked on every ring to 1,600.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>So a prime ring never stops</h3>
+      <p>For a prime ring, 1 + p &minus; 1 is p: the whole ring. That is why the rows go all the way across and the columns don't. A column is d + e + 1 rings tall out of a picture that keeps going down for ever, but a ring only has n squares to run.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fan">
+  <h2 id="h-fan">The tall columns line up with the fan</h2>
+  <p>A column that is a small number m times a prime q stops at ring (m + 1) &times; (q + 1). As q grows, that stop sits closer and closer to m/(m + 1) of the way along the ring. So the ends of the columns pile up on the same lines as the fan on The Prime Projections. Rings do it too: ring m &times; q stops at square (m &minus; 1) &times; (q &minus; 1), close to (m &minus; 1)/m of the way along.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Columns</th><th scope="col">How many below 800</th><th scope="col">Where the run ends, as a share of the ring</th><th scope="col">Heading for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">a prime</th><td>139</td><td>0.333 to 0.499</td><td>1/2</td></tr>
+      <tr><th scope="row">2 &times; a prime</th><td>77</td><td>0.500 to 0.665</td><td>2/3</td></tr>
+      <tr><th scope="row">3 &times; a prime</th><td>54</td><td>0.625 to 0.747</td><td>3/4</td></tr>
+      <tr><th scope="row">4 &times; a prime</th><td>44</td><td>0.667 to 0.796</td><td>4/5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">The low ends come from the smallest primes: column 2 stops at ring 6, a third of the way along.</p>
+</section>
+
+<section aria-labelledby="h-tail">
+  <h2 id="h-tail">Below the solid part</h2>
+  <p>A prime column doesn't stop dead at ring 2p + 2. It turns dotted, and the dots thin out in steps. Ring n stays new in column p exactly when n's largest factor other than itself is p or less. Between 2p and 3p that is every odd ring. Between 3p and 5p it is the rings with no 2 or 3 in them, and so on through the primes. Measure column 97 above and watch the steps at 2 &times; 97, 3 &times; 97 and 5 &times; 97.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Rings</th><th scope="col">New in the column</th><th scope="col">The sieve says</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2p to 3p</th><td>31.4 of 63 (49.8%)</td><td>1/2, 31.5 of 63</td></tr>
+      <tr><th scope="row">3p to 5p</th><td>21.0 of 63 (33.4%)</td><td>1/3, 21.0 of 63</td></tr>
+      <tr><th scope="row">5p to 7p</th><td>16.8 of 63 (26.7%)</td><td>8/30, 16.8 of 63</td></tr>
+      <tr><th scope="row">7p to 11p</th><td>14.4 of 63 (22.8%)</td><td>48/210, 14.4 of 63</td></tr>
+      <tr><th scope="row">11p to 13p</th><td>13.1 of 63 (20.8%)</td><td>480/2,310, 13.1 of 63</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Every prime column from 61 up, to ring 1,600. The share is what's left after crossing out the multiples of 2, then of 3, then of 5 and 7 and 11.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The tail is the sieve</h3>
+      <p>For column p, the only grid is g &times; h over 1 &times; p, which needs g bigger than p and h at least 2. So ring n is green exactly when it has a factor bigger than p with something left over, and new when its largest factor is p or less. Checked for every prime column to ring 1,600, with no misses. Read across the picture, the steps sit at 1/2, 1/3, 1/5 and 1/7 of the way along.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-cross">
+  <h2 id="h-cross">Where the solid lines cross</h2>
+  <p>A prime column is solid from ring p to ring 2p + 1, and every prime ring in that stretch crosses it. Each crossing square holds p &times; q, two primes less than a factor of 2 apart.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>Every solid column is crossed</h3>
+      <p>There is always a prime between p and 2p. That is Bertrand's postulate, proved by Chebyshev in 1852, so every solid column is crossed by at least one solid row past the diagonal. Below 800 every one of the 139 prime columns is crossed at least twice.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A line ends on a crossing when 2p + 1 is prime</h3>
+      <p>Each solid column starts on a crossing, at the diagonal. Its last square is ring 2p + 1, so it ends on a crossing exactly when 2p + 1 is prime too. Those are the Sophie Germain primes, 34 of them below 800, a family studied since the 1820s.</p>
+      <div class="pairs" id="sg"></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-predict">
+  <h2 id="h-predict">Can this tell you where the columns are?</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>It tells you every length, once you know the factors</h3>
+      <p>Give it a number's squarest split and it says exactly where that column stops, where that ring stops, and how the column's tail thins out. Nothing is left to chance in the picture.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>It doesn't find the tall ones for you</h3>
+      <p>The tallest columns are the ones with no split at all, and a number with no split is a prime. So spotting a p + 2 tall column means already knowing p is prime. The picture can't point to the next tall column any faster than testing the number itself. It is the sieve, drawn in two directions, not a shortcut past it.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The checks come from <code>tools/lines.py</code>. The picture itself, the prime gaps as windows and the fan are on <a href="../projections/">The Prime Projections</a>, and the picture far out, to ring ninety million, is on <a href="../explorer/">The Projection Explorer</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
