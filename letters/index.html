@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Write in the Prime Projections</title>
+<meta name="description" content="Type a word and see each letter found in the prime projections picture: a 5 by 5 alphabet, every letter with a perfect copy somewhere in the first two million rings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Write in the Prime Projections</p>
+  <h1>Write in the prime <em>projections</em></h1>
+  <p class="lede">In <a href="../projections/">The Prime Projections</a> a square is green when its product is already in a smaller times table and orange when it is new. Draw each letter of the alphabet as a 5 by 5 shape and give it a clean border all round, and every one of the 26 turns up somewhere in the first two million rings, in green on orange or orange on green. Type a word and each letter below is a real place in the picture, worked out square by square in your browser.</p>
+  <div class="hero369">
+    <div><b>26 of 26</b><small>letters with a perfect copy, shape and border exact</small></div>
+    <div><b id="h-easy">T</b><small>the commonest letter</small></div>
+    <div><b id="h-hard">Q</b><small>the rarest</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-write">
+  <h2 id="h-write">Write a word</h2>
+  <div class="viewer">
+    <div class="wordin"><label for="w" class="lab">Word</label><input id="w" type="text" value="EVIL" maxlength="16" autocomplete="off" spellcheck="false" aria-describedby="wsay"></div>
+    <div class="ctlrow"><div class="ctlgroup"><span class="lab">Colours</span><div class="chips" id="inks" role="group" aria-label="Which colours"></div></div></div>
+    <div class="word" id="word" aria-live="polite"></div>
+    <p class="readout2" id="wsay"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-alpha">
+  <h2 id="h-alpha">The alphabet</h2>
+  <p>Each letter with its border, and how many perfect copies were found in rings 1 to <span class="upto"></span>, searching from half-way along each ring to the corner. "Wall" is the steepest fan line a perfect copy is proved never to pass, the same proof as on <a href="../pinwheel/">The Pinwheel and the Walls</a>.</p>
+  <div class="alpha" id="alpha"></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">pattern</p>
+      <h3>Straight bars are easy, curves and diagonals are hard</h3>
+      <p>T, L and I have thousands of perfect copies; Q, O, R, K, S and G have four or fewer even in their better colour. The picture is built from rows and columns: a ring with the right factors lights a run of squares across, a square with the right factors lights a run down. Bars line up with that. A round O or a crossing X needs many rings and squares to agree at once.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">pattern</p>
+      <h3>Some letters prefer the other colour</h3>
+      <p>M and W are found orange on green 65 to 75 times as often as green on orange, and Z, N and C also do better inverted. An inverted letter has a green border, and the rules that force squares green can never spoil a green border, so wide open letters survive better that way round.</p>
+    </div>
+  </div>
+</section>
+
+<p class="muted small" id="foot"></p>
+
+</div>
+<script src="data.js?v=1"></script>
+<script src="script.js?v=1"></script>
+</body>
+</html>
