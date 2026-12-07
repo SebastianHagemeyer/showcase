@@ -280,6 +280,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   10,000,000: SISI perfect once (5 tall, spotted beside the best ISIS), ISIS twice (4 tall), RA and Ra 217 times, all green on orange, all between 46.9 and 53.1
   degrees (never steeper than 3/4), often framed by prime rings; with the 5 x 5 alphabet only 215 side-by-side
   pairs, never three, mostly MM and WW (`tools/letterwords.py` -> `letters/words.js`).
+- **The Alphabet on the Pyramid** (`alphabet/`): every perfect copy of the 5 x 5 alphabet from `letters/` (34,331 to
+  ring 2,000,000) at its real ring and square on the pyramid, with a reveal from the top down, per letter. Green
+  letters on orange all sit at 56.31 degrees or less (never past 2/3; the proven walls from `letters/`), orange letters
+  on green between 50.50 and 63.43 (never past 1/2: proved, every even ring is green there and every letter has ink in
+  all five rows). M and W are found orange on green 65 and 74 times as often: in about 90% of them 3/2 paints three
+  rows three apart and 4/3 one more, and both strokes start on squares that leave 1 after dividing by 6. A fraction map
+  shows what paints each square (`tools/alphabet.py`).
 - **The Pinwheel and the Vertebra** (`vertebra/`): the vertebra (the explorer's "hipbones", first at ring 263) is a
   9 x 5 shape with a clean border. Searched on the GPU to ring 10,000,000: 348 perfect copies on 89 ring bands, 80 of
   them framed by primes p and p + 6 (the other 9 by products of two primes, none below 167). The rings inside are

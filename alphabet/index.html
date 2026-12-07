@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Alphabet on the Pyramid</title>
+<meta name="description" content="Every perfect copy of the 5 by 5 alphabet in the prime projections, at its real ring and square. Green letters never pass the 2/3 line, orange letters never pass 1/2, and M and W are found orange on green 65 to 74 times as often, because two small rules paint almost all of them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Alphabet on the Pyramid</p>
+  <h1>The alphabet on the <em>pyramid</em></h1>
+  <p class="lede">The 5 by 5 letters from <a href="../letters/">Write in the Prime Projections</a>, every perfect copy, placed at its real ring and square. In <a href="../projections/">The Prime Projections</a> a square is green when its product is already in a smaller times table and orange when it is new, and a letter can be found either way round: green letters on orange, or orange letters on green. The two kinds live on different slopes, and two letters, M and W, are far more common one way round than the other.</p>
+  <div class="hero369">
+    <div><b id="h-tot">&hellip;</b><small>perfect letter copies to ring 2,000,000, about half each way round</small></div>
+    <div><b>2/3 &middot; 1/2</b><small>no green letter is steeper than the 2/3 line, no orange letter steeper than 1/2</small></div>
+    <div><b id="h-mw">&hellip;</b><small>times as many orange M and W as green ones</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-pyr">
+  <h2 id="h-pyr">Every letter on the pyramid</h2>
+  <p>The times table folded so the apex is ring 0 and every copy sits at its real ring and square, mirrored both sides; the slope of a line from the apex is its angle. It opens near the top. Slide "Rings to" or press "Reveal downwards" to go down to ring 2,000,000, and pick a letter to see only that one.</p>
+  <div class="viewer">
+    <div class="chips letterchips" id="lchips" role="group" aria-label="Which letter"></div>
+    <div class="ctlrow">
+      <div class="seg" id="inks" role="group" aria-label="Which way round">
+        <button type="button" data-k="both" aria-pressed="true">both</button>
+        <button type="button" data-k="g" aria-pressed="false">green on orange</button>
+        <button type="button" data-k="o" aria-pressed="false">orange on green</button>
+      </div>
+    </div>
+    <div class="ctlrow depthrow">
+      <label class="lab" for="pdepth">Rings to</label>
+      <input id="pdepth" type="range" min="0" max="1000" step="1" value="700">
+      <span class="dval" id="pdepthv"></span>
+      <div class="chips"><button type="button" id="preveal" aria-pressed="false">Reveal downwards</button></div>
+    </div>
+    <div class="klegend"><span><i class="gl"></i>green letter on orange</span><span><i class="ol"></i>orange letter on green</span></div>
+    <div class="pyrwrap"><canvas id="pyr" aria-label="Every perfect letter copy on the pyramid: green letters below the 2/3 line, orange letters between about 50 degrees and the 1/2 line"></canvas></div>
+    <p class="readout2" id="pyrsay" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-strip">
+  <h2 id="h-strip">Where each letter falls</h2>
+  <p>One row per letter. Each tick is one perfect copy at its angle from the apex, 45&deg; along the side up to 63.43&deg; on the 1/2 line. Tap a row to show that letter on the pyramid above.</p>
+  <div class="viewer">
+    <div class="pyrwrap"><canvas id="strip" aria-label="For each letter, the angles of all its perfect copies, green letters to the left of the 2/3 line and orange letters to the right"></canvas></div>
+    <p class="readout2" id="stripsay"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">measured, with walls proved</p>
+      <h3>Green letters never pass the 2/3 line</h3>
+      <p id="f-green"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Orange letters never pass the 1/2 line</h3>
+      <p>Steeper than 1/2, every even ring is green all the way along: the half rule. Every letter has ink in all five of its rows, and five rings in a row always include two even ones, so an orange letter would need orange squares on an even ring where there are none. <span id="f-orange"></span></p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>They overlap in the middle</h3>
+      <p id="f-mid"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-mw">
+  <h2 id="h-mw2">The M and W strangeness</h2>
+  <p>For each letter, how many more copies there are one way round than the other. Most letters are easier as green on orange; a few prefer orange on green, and M and W are off the scale.</p>
+  <div class="viewer">
+    <div class="pyrwrap"><canvas id="ratio" aria-label="For each letter, orange copies divided by green copies, M and W highest at about 65 and 74"></canvas></div>
+  </div>
+  <h3 class="sub">What paints an orange M</h3>
+  <p>Each square of the letter and its border, coloured as it must be, and labelled with the fraction that makes it green in most copies: a fraction a/b, with a dividing the ring and b dividing the square, between 1 and ring &divide; square. Orange squares have none. The percentage is how many of the sampled copies use that fraction there.</p>
+  <div class="maps" id="maps"></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">found</p>
+      <h3>3/2 paints three whole rows</h3>
+      <p>If the ring is a multiple of 3 and the square is even, the product is a smaller ring times a smaller square: green, as long as the square is under 2/3 of the way along. In an orange M the top border, the middle row and the bottom border are rings three apart, all multiples of 3, and 3/2 paints every even square in them. In the middle row those are exactly the green ones, between the three strokes.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">found</p>
+      <h3>4/3 paints the gap in the shoulders</h3>
+      <p>The letter's second ring is a multiple of 4, and the squares one before, in the middle and one after the letter are multiples of 3: 4/3 paints those three green, the gap between M's shoulders and both borders. W has the same row upside down. <span id="f-stamp"></span></p>
+    </div>
+    <div class="fact">
+      <p class="kind">found</p>
+      <h3>The strokes sit where 2 and 3 can't reach</h3>
+      <p><span id="f-c6"></span> The two tall strokes land on the squares with no factor 2 or 3, where neither small rule can paint anything, so they stay orange. Only a few scattered squares (5/3, 5/4, 6/5) are left to luck.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">found</p>
+      <h3>Why H and green M can't do the same</h3>
+      <p>H has a bar across its middle, so its middle ring can't be a multiple of 3 (3/2 would paint the bar's even squares green): the stamp fails, so H needs rarer rings and has <span id="f-h"></span>. A green M on orange needs every border square orange, a frame of four lines with no small factors, the way the vertebra needs four primes; no small rule helps, so there are only <span id="f-mg"></span>.</p>
+    </div>
+  </div>
+</section>
+
+<p class="muted small" id="foot"></p>
+
+</div>
+<script src="data.js?v=1"></script>
+<script src="script.js?v=1"></script>
+</body>
+</html>
