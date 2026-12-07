@@ -266,3 +266,9 @@ figcaption{font-size:.9rem;color:var(--muted);max-width:60ch}
 .lucky .why{max-width:60ch}
 .lucky .tagw{font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
 .sources{display:grid;gap:.5rem}
+/* the eating chart */
+.pic .blab{font:500 20px var(--body);text-anchor:end;fill:var(--fg)}
+.pic .bval{font:500 19px var(--mono);fill:var(--muted)}
+.pic .b-odd{fill:var(--none)} .pic .b-sev{fill:var(--best)} .pic .b-pr{fill:var(--good)}
+.pic .fair{stroke:var(--edge);stroke-width:2;stroke-dasharray:5 5}
+section h3{font:500 1.35rem/1.2 var(--display);margin-top:.75rem}
