@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Erdős's Times Table Problem</title>
+<meta name="description" content="The prime projections picture is an old problem in disguise: how many different numbers an N by N times table holds. Every green square is a fraction, the fractions overlap, and the share of new numbers falls toward zero, very slowly. What Erdős and Ford proved, and what this site adds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Erd&#337;s's Times Table Problem</p>
+  <h1>Erd&#337;s's <em>times table</em> problem</h1>
+  <p class="lede">The picture on <a href="../projections/">The Prime Projections</a> is an old problem in disguise. Every orange square is a number turning up in the times table for the first time, so counting them answers a question Paul Erd&#337;s asked in the 1950s: how many different numbers does an N &times; N times table hold? This page shows how the picture and the problem line up, why every pattern in it is a fraction, and what mathematicians have proved. None of it is new mathematics. It's known ground, seen from this site's angle.</p>
+  <div class="hero369">
+    <div><b>1955</b><small>Erd&#337;s shows the table holds far fewer different numbers than places</small></div>
+    <div><b>0.086</b><small>the power of log N in the answer, from Erd&#337;s in 1960</small></div>
+    <div><b>11.7<i>of</i>63</b><small>places hold a different number in a 33 million by 33 million table (18.6%)</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-pic">
+  <h2 id="h-pic">The picture is the times table</h2>
+  <p>Ring n is row n of the times table, square k is column k, and only the squares up to the diagonal are drawn, since the other half is a mirror. A square is orange when n &times; k is nowhere in the smaller table of rings 1 to n &minus; 1, and green when it is. So the orange squares on ring n are exactly the numbers that join the table when it grows from (n &minus; 1) &times; (n &minus; 1) to n &times; n. Add them up to ring N and you have the count of different numbers in the N &times; N table.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Rings to</span><div class="chips" id="sizes" role="group" aria-label="How many rings"></div></div>
+      <div class="ctlgroup"><span class="lab">Show</span><div class="chips" id="modes" role="group" aria-label="What to show"></div></div>
+    </div>
+    <div class="ctlrow" id="fracrow" hidden>
+      <div class="ctlgroup"><span class="lab">Fraction</span><div class="chips" id="fracs" role="group" aria-label="Pick a fraction"></div></div>
+      <div class="ins"><label for="fa">a <input id="fa" class="sm" type="number" min="1" max="399" value="2"></label><label for="fb">b <input id="fb" class="sm" type="number" min="2" max="400" value="5"></label></div>
+    </div>
+    <div class="klegend" id="legend"></div>
+    <div class="picwrap"><canvas id="pic" aria-label="The times table drawn ring by ring, new numbers in orange and repeats in green"></canvas></div>
+    <p class="readout2" id="count" aria-live="polite"></p>
+    <p class="readout2" id="picsay" aria-live="polite"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The orange squares count the table</h3>
+      <p>Rings 1 to 20 hold 1, 3, 6, 9, 14, 18, 25, 30, 36, 42, 53, 59, 72, 80, 89, 97, 114, 123, 142 and 152 orange squares in total. That is the sequence A027424 in the OEIS, the number of different products in the n &times; n times table, term for term.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>A number first shows up at its squarest split</h3>
+      <p>A number x first appears on the ring that is its smallest divisor at or above &radic;x. That's why a perfect square m &times; m is always new on ring m, and a prime ring is new all the way across: n &times; k for a prime n needs n itself as a factor.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-frac">
+  <h2 id="h-frac">Every green square is a fraction</h2>
+  <p>A square is green when n &times; k = d &times; e with d and e both between k and n. Take the fraction d/n and write it in lowest terms as a/b. Because a and b share nothing, b has to divide the ring and a has to divide the square. Running it backwards, any fraction a/b with b dividing n, a dividing k and k below a/b of the way along gives the pair (n &times; a/b) &times; (k &times; b/a). So:</p>
+  <div class="rulebox">A square is green exactly when some fraction a/b fits it: <b>b divides the ring</b>, <b>a divides the square</b>, and the square is <b>less than a/b of the way along</b>.</div>
+  <p>Each fraction paints its own dotted pattern. It shows on every b-th ring, puts a dot on every a-th square, and stops on the fan line a/b. Pick <em>fan colours</em> above to see the first few, or <em>one fraction</em> to paint any a/b on its own.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Fraction</th><th scope="col">On rings</th><th scope="col">Dots</th><th scope="col">Stops at</th><th scope="col">In the fan colours</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1/2</th><td>every 2nd</td><td>every square, so solid</td><td>1/2</td><td><span class="sw e7"></span>teal bands</td></tr>
+      <tr><th scope="row">2/3</th><td>every 3rd</td><td>every 2nd square</td><td>2/3</td><td><span class="sw ev"></span>purple dots</td></tr>
+      <tr><th scope="row">3/4</th><td>every 4th</td><td>every 3rd square</td><td>3/4</td><td><span class="sw ey"></span>gold dots</td></tr>
+      <tr><th scope="row">4/5, 5/6, 6/7</th><td>every 5th, 6th, 7th</td><td>every 4th, 5th, 6th</td><td>4/5, 5/6, 6/7</td><td><span class="sw ey"></span>gold dots</td></tr>
+      <tr><th scope="row">1/3, 2/5, 3/5, &hellip;</th><td>every b-th</td><td>every a-th</td><td>a/b</td><td><span class="sw eg"></span>grey</td></tr>
+    </tbody>
+  </table></div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Nothing else paints a square</h3>
+      <p>Every green square has a fraction and every fitting fraction makes a green square. A split d &times; e gives two of them, d/n and e/n, so ring 12 square 6 = 8 &times; 9 is painted by both 2/3 and 3/4. Checked on all 80,200 squares to ring 400, with no misses. It is the 2 &times; 2 grid of factors from <a href="../lines/">How Long the Lines Are</a>, read as a fraction.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why the patterns are spaced as they are</h3>
+      <p>The teal bands are 2 rings apart because 1/2 has 2 underneath. Purple rows come every 3 rings with a dot on every 2nd square because 2/3 has 3 underneath and 2 on top. The further right a fraction stops, the bigger its numbers and the sparser its dots: a/b lands on about one place in a &times; b.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Each composite ring starts solid</h3>
+      <p>The fraction 1/p, with p the ring's smallest prime factor, has 1 on top, so it paints every square up to 1/p of the way. Even rings are solid to 1/2, odd multiples of 3 to 1/3 (grey and purple in the fan colours), rings like 25 and 35 to 1/5. A prime ring has no fraction at all.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-over">
+  <h2 id="h-over">Why counting is hard: the fractions overlap</h2>
+  <p>If every green square had one fraction, counting them would just be adding up dotted patterns. But each split d &times; e paints its square twice, once as d/n and once as e/n, and plenty of squares have more than one split. Ring 24 square 10 holds 240 = 12 &times; 20 = 15 &times; 16, so four fractions fit it: 1/2, 5/6, 5/8 and 2/3. A count has to see each square once however many fractions land on it. Below is how much sharing there is in the picture above.</p>
+  <div class="hero369 ovl" id="overlap"></div>
+  <p>Taming that sharing is the hard part, and it's what took from 1955 to 2004. The proofs don't count the picture square by square. They count numbers by how many prime factors they have, which is where the 0.086 below comes from.</p>
+</section>
+
+<section aria-labelledby="h-share">
+  <h2 id="h-share">How fast the new numbers run out</h2>
+  <p>The share of places in the N &times; N table that hold a different number, out of every 63, for tables up to 33 million wide. The counts past a few thousand are Richard Brent's, from OEIS A027417 (tables 2<sup>n</sup> &minus; 1 wide). Move along the line to read each one.</p>
+  <div class="bandchart" id="chart"></div>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Table width N</th><th scope="col">Different numbers</th><th scope="col">Share of the N &times; N places</th><th scope="col">Ford's yardstick</th></tr></thead>
+    <tbody id="sharetb"></tbody>
+  </table></div>
+  <p class="muted small">Ford's yardstick is the share times (log N)<sup>0.086</sup> times (log log N)<sup>1.5</sup>, natural logs. His theorem says it stays between two fixed numbers for ever.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Still falling at 33 million</h3>
+      <p>The share drops by less every time the table doubles: from 24.9 of 63 at 15 wide to 15.6 at about a thousand, 12.5 at about a million, 11.7 at 33 million. It heads for zero, but at a crawl. A power as small as 0.086 hardly moves: going from 33 million wide to a billion times wider changes (log N)<sup>0.086</sup> by only 7%. Most of the fall comes from the (log log N)<sup>1.5</sup>, and that grows slowly too.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The yardstick hasn't settled</h3>
+      <p>Ford's yardstick climbs from 0.43 at 15 wide to 1.15 at 33 million, by a little less on each doubling. His theorem promises it stays boxed in, not that it has stopped moving by 33 million. Even these huge tables are early days for this problem.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-proved">
+  <h2 id="h-proved">What was proved</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>1955: far fewer than N &times; N</h3>
+      <p>Paul Erd&#337;s, <i>Some remarks on number theory</i>, Riveon Lematematika 9 (1955), in Hebrew. He showed that the share of different numbers in the N &times; N table falls toward zero, by at least a small power of log N.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>1960: the power is 0.086</h3>
+      <p>Erd&#337;s found the power exactly. The count is N<sup>2</sup> divided by (log N) to the power 1 &minus; (1 + log log 2)/log 2 = 0.08607&hellip;, up to a factor that grows slower than any power of log N.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>1988 and 2004: the exact size</h3>
+      <p>Richard Hall and G&eacute;rald Tenenbaum sharpened it in their book <i>Divisors</i> (1988). Kevin Ford finished the job in 2004, published in the Annals of Mathematics in 2008: the count is always between two fixed multiples of N<sup>2</sup> / ((log N)<sup>0.086</sup> (log log N)<sup>1.5</sup>).</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>Why products are rare</h3>
+      <p>A typical number below N has about log log N prime factors. A product of two of them has about twice as many, but a typical number below N<sup>2</sup> still has only about log log N. So products are unusual numbers, crowded into a thin slice of everything below N<sup>2</sup>, and the 0.086 measures how thin.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>The easy floor is the solid columns</h3>
+      <p>A prime p past half-way times any square below it is always new, so the table holds at least about N<sup>2</sup> / (2 log N) different numbers. That is an easy bound noted in the OEIS, and in the picture it is the solid prime columns past half-way: the primes cast down the picture are the part of the count that's easy to prove.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-adds">
+  <h2 id="h-adds">What this site adds, honestly</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Pictures of a solved problem</h3>
+      <p>The fan, the windows between primes, the <a href="../lines/">line lengths</a>, the <a href="../pinwheel/">glyphs</a> and the <a href="../explorer/">explorer</a> are all ways of looking at Erd&#337;s's table. They explain where every square's colour comes from. They don't count the squares any better than Ford did, and the fractions page above is a few lines of proof that would not surprise a number theorist.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Where something new would have to come from</h3>
+      <p>A pattern in the orange squares that no fraction predicts, or a way of counting them that gets to Ford's answer by a different road. Neither has turned up here. Like the <a href="../projections/">prime gaps as windows</a>, the picture shows the sieve, it doesn't get past it.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser, apart from the counts past 4,095 wide, which are Richard Brent's (OEIS A027417). The checks come from <code>tools/erdos.py</code>. Sources: OEIS <a href="https://oeis.org/A027424">A027424</a> and <a href="https://oeis.org/A027417">A027417</a>, and Kevin Ford, <a href="https://arxiv.org/abs/math/0401223">The distribution of integers with a divisor in a given interval</a>, Annals of Mathematics 168 (2008). None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

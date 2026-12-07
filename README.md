@@ -320,6 +320,16 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   p is a Sophie Germain prime. Honest about prediction: the tall columns are the primes, so finding
   them is finding primes. Every column to 799, every ring to 1,600 and every square to ring 600
   checked (`tools/lines.py`).
+- **Erdős's Times Table Problem** (`erdos/`): the Prime Projections picture is the Erdős multiplication
+  table problem. The orange squares to ring N count the different numbers in the N x N table (OEIS
+  A027424, matched for N = 1..20). A square is green exactly when a fraction a/b in lowest terms has
+  b | ring, a | square and square < (a/b) ring (the 2 x 2 grid read as a fraction), so each pattern
+  repeats every b rings, dots every a squares and stops on the fan line a/b. Each split d x e is two
+  fractions; to ring 400 the 38,328 green squares carry 96,643 splits and only 17,049 have one, which
+  is why counting is hard. The share of different numbers, from Brent's counts (OEIS A027417), falls
+  from 24.9 of 63 at 15 wide to 11.7 of 63 at 33,554,431, and Ford's yardstick is still climbing there.
+  History: Erdős 1955 and 1960 (power 0.08607), Hall and Tenenbaum 1988, Ford 2004 (Annals 2008).
+  Labelled as known ground, not new mathematics (`tools/erdos.py`).
 - **Sixty and Seven** (`sixty/`): why a turn is 360 degrees (Babylonian base 60, through Greek
   astronomy), why 7 is the one number from 1 to 10 that 360 will not take (360 = 2^3 x 3^2 x 5), and
   turns that fix it (420, 2,520, Plato's 5,040). 1/n in base 10 and base 60 side by side: a seventh
