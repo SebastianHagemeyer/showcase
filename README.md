@@ -7,6 +7,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **The 1010 Families** (`1010/`): two families of binary numbers
   (0101... and 1010...), the decimal digits each one favours, and why 4 2 1,
   3 6 9 and 8 behave so differently.
+- **Giving Numbers a Character** (`numerology/`): numerology in plain words.
+  Why 6 is afraid of 7, why lifts skip floors 4 and 13, how Hebrew letters add
+  up to 18 and 666, and which digit personalities the maths backs up.
 - **The 101010 Signal** (`signal/`): 42, 21 and 67 drawn as square waves. Why
   101010 is the busiest signal a wire can carry, where 3 and 6 hide in it, and
   why 67 is lopsided.
