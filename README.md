@@ -232,6 +232,16 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   1 2 read with the 1 at the end: a number whose moved form is a multiple of 3 ends at 3, for
   every number below 2^58 - 1 and not for that one (`proofs/` #p10, `tools/onetwo_rule.py`).
   Drawn in the browser.
+- **Avoiding the 10 and the 5** (`avoid10/`): count up in threes but step 2 whenever 3 would land on a
+  multiple of 10 (1 3 6 9 12 ... 27 29 32, and 1 4 7 9 12 from 1), used as binary places. From 9 on
+  it gains 20 every 7 places and never ends in 0, 3 or 6. Avoiding every multiple of 5 instead goes
+  2, 3, 2, 3 from 12 (14 17 19 22 ...), shares the same endings, and swaps which of 30 and 31 collects
+  the leftovers; its picture has 22 column amounts and an empty centre ringed by a wider diamond. Its nothing-moved kaleidoscope is very
+  clean because the five column places are 3, 6, 9, 12, 15 (only 16 column amounts), and its endings
+  sit in the plain-threes places, so it is nearly the plain 1 3 6 9 12 picture. Primes against
+  look-alikes (`tools/avoid10_lookalike.py`, 15 readings, 1,162 comparisons to 2^28): biggest gap 2.9
+  spreads; 20 runs with primes shuffled inside each size slice give 2.7 to 3.9 (middle 3.2) and the real
+  run is quieter than 18 of 20 on the count over 2 (`tools/avoid10_calibration.txt`), so nothing past the sieve. Viewer with the primes on top.
 - **The Seesaw** (`seesaw/`): fold a binary number at its middle and sit it on a seesaw with places
   3, 9, 27 growing outward. A 1 on the right adds its place, a 1 on the left takes it away; the total
   is the tilt, which goes back on the seesaw. A string that reads the same both ways balances (33

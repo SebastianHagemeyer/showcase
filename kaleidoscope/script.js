@@ -5,12 +5,24 @@ const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString("en-US");
 function h(tag,cls,txt,p){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
 const M1=[1,3,6,9];for(let d=10;M1.length<80;d+=10)M1.push(d+3,d+5,d+8);
+// 1 3 6 9 13 16 19 23 26: count with every multiple of 10 taken out (9, 11, ... 19, 21, ... 99, 101), then the 1 and every third number counted
+const M3=[1];for(let n=1,c=0;M3.length<80;n++)if(n%10&&++c%3===0)M3.push(n);
+// avoiding the 10: go up 3, but up 2 instead whenever 3 would land on a multiple of 10 (7 to 9, 27 to 29); passing one is fine
+// avoiding the 5: the same with every multiple of 5 (12 to 14, 17 to 19)
+const avoid=(lead,start,m)=>{const a=lead.slice();for(let x=start;a.length<80;x+=(x+3)%m?3:2)a.push(x);return a;};
+const AV1=avoid([],1,10),AV3=avoid([1],3,10);   // 1 4 7 9 12 15 ... 27 29 32, and 1 3 6 9 12 ... 27 29 32
+const AF1=avoid([],1,5),AF3=avoid([1],3,5);     // 1 4 7 9 12 14 17 19, and 1 3 6 9 12 14 17 19
 const FIB=[1,2];while(FIB.length<80)FIB.push(FIB[FIB.length-1]+FIB[FIB.length-2]);
 const rep=b=>({name:b.join(" "),block:b,place:k=>b[k%b.length]});
 const GROW=[
   {name:"3 6 9 12",place:k=>3*(k+1)},
   {name:"3 6 9 13",place:k=>3*(k+1)+(k===3?1:0)},
   {name:"1 3 6 9 13",place:k=>M1[k]},
+  {name:"1 3 6 9 13 16",place:k=>M3[k]},
+  {name:"1 4 7 9 12",place:k=>AV1[k]},
+  {name:"1 3 ... 27 29",place:k=>AV3[k]},
+  {name:"1 3 6 9 12 14",place:k=>AF3[k]},
+  {name:"1 4 7 9 12 14",place:k=>AF1[k]},
   {name:"7 14 21",place:k=>7*(k+1)},
   {name:"1 2 3 4",place:k=>k+1},
   {name:"1 2 3 5 8",place:k=>FIB[k]},

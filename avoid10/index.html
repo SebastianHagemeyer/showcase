@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avoiding the 10 and the 5</title>
+<meta name="description" content="Count up in threes, but step 2 instead whenever 3 would land on a multiple of 10, or of 5. The registers it makes, the clean kaleidoscope it draws, and whether that picture knows where the primes are.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Avoiding the 10</p>
+  <h1>Avoiding the 10: <em>a register that steps around every ten (and every five)</em></h1>
+  <p class="lede">Count up in threes. Whenever the next 3 would land exactly on a multiple of 10, step 2 instead: 7 goes to 9, not 10, and 27 goes to 29, not 30. Passing a ten is fine, so 9 still goes to 12. Use the numbers you land on as the places of a binary register, the way 1 2 4 8 are binary's own, and one of the pictures it draws is the cleanest on the site. This page asks whether that picture knows where the primes are.</p>
+</header>
+
+<section aria-labelledby="h-reg">
+  <h2 id="h-reg">The register</h2>
+  <p>Started from 3, with a 1 in front like the site's 1 3 6 9 13. The steps of 2 are marked.</p>
+  <p class="strip mono" id="strip"></p>
+  <p>Started from 1, it passes through 7, so it dodges straight away.</p>
+  <p class="strip mono" id="strip1"></p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Only a landing changes anything</h3>
+      <p>Stepping past a ten is an ordinary +3: from 9, three numbers on with the 10 gone is 11, 12, and that is 12 anyway. Only a step that would end on the ten itself is cut to 2. Going up in threes, that happens exactly when you stand on a number ending in 7.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Once it reaches 9 it gains 20 every 7 places</h3>
+      <p>From 9 the last digits run 9, 2, 5, 8, 1, 4, 7 and the dodge brings it back to 9. So the place after 9 that is 7q + r steps along is 9 + 20q + 3r, for ever. Both starting points reach 9 at the fourth place and agree from there on, so the two registers differ only in their second and third places: 3 and 6, or 4 and 7.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>It never ends in 0, 3 or 6</h3>
+      <p>From 9 on, every place ends in one of 9, 2, 5, 8, 1, 4, 7. Compare the register with every multiple of 10 taken out, 1 3 6 9 13 16 19 23 26: there, going up 3, 3, 4 for ever, every place after the 1 ends in 3, 6 or 9. Both are on the <a href="../kaleidoscope/">Kaleidoscopes</a> page too.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-five">
+  <h2 id="h-five">Avoiding the 5</h2>
+  <p>The same rule with every multiple of 5 instead of every multiple of 10: go up 3, but up 2 whenever 3 would land on 5, 10, 15, 20 and so on. From 3, with the 1 in front:</p>
+  <p class="strip mono" id="strip5"></p>
+  <p>From 1:</p>
+  <p class="strip mono" id="strip51"></p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>From 12 it goes 2, 3, 2, 3 for ever</h3>
+      <p>After 12 every other step is cut to 2, so it gains 5 every 2 places: 14, 17, 19, 22, 24, 27, 29 ... The last digits run 4, 7, 9, 2 and repeat, so it never ends in 0, 1, 3, 5, 6 or 8. The place 2q + r steps after 12 is 12 + 5q + 2r. Avoiding the 10 grows by 20 every 7 places, about 2.9 a place. Avoiding the 5 grows by 2.5 a place, so its places stay smaller.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The same endings as avoiding the 10</h3>
+      <p>Both registers share their first five places, 1 3 6 9 12 (or 1 4 7 9 12), and every ending is under 32, so the endings are the same: the loop 12, 15, 19, 16 and the self-readers 31, 30 and 1. Only the shares move. The two registers part at the sixth place, 14 against 15.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>30 and 31 swap places</h3>
+      <p>For the first 1,048,576 odd numbers, read with nothing moved, avoiding the 5 sends 55.0 of 63 (87.3%) to the loop, 7.2 of 63 (11.4%) to 30 and 0.8 of 63 (1.3%) to 31. Avoiding the 10 sends 56.6 of 63 (89.8%) to the loop, 0.3 of 63 (0.5%) to 30 and 6.1 of 63 (9.7%) to 31. One avoided step decides which of the two self-readers collects the leftovers.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Its picture opens up in the middle</h3>
+      <p>At 32 to a row the column places are 3, 6, 9, 12 and 14. The 14 is not a multiple of 3, so the columns add 22 different amounts instead of 16 and the dark marks scatter more. It is still almost all one colour, but the small diamond in the middle is gone: the centre is empty, ringed by a wider diamond. From 1, read with the first place at the end, every number still ends at 5 or 1, but now 39.2 of 63 (62.2%) end at 5, against 34.7 of 63 (55.1%) when avoiding the 10.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-side">
+  <h2 id="h-side">Side by side</h2>
+  <p>Avoiding the 10 on the left, avoiding the 5 on the right, both from 3, with the same reading and width. They share the first five places, so any difference comes from the sixth place on: 15 18 21 24 27 29 against 14 17 19 22 24 27.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Read</span><div class="chips" id="slu" role="group" aria-label="How the bits are lined up with the places, both pictures"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Show</span><div class="chips" id="sshow" role="group" aria-label="What the colour shows, both pictures"></div></div>
+      <div class="ctlgroup"><span class="lab">Row width</span><div class="chips" id="swidth" role="group" aria-label="Odd numbers in a row, both pictures"></div></div>
+    </div>
+    <div class="pair">
+      <figure><div class="viewwrap pm"><canvas id="sideA" aria-label="Avoiding the 10, sorted and tiled"></canvas></div><figcaption class="readout" id="capA"></figcaption></figure>
+      <figure><div class="viewwrap pm"><canvas id="sideB" aria-label="Avoiding the 5, sorted and tiled"></canvas></div><figcaption class="readout" id="capB"></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-view">
+  <h2 id="h-view">The picture</h2>
+  <p>Each square is one odd number. Its reading is the sum of the places under its 1 bits. Sorting the columns and rows by what they add turns the picture into slanted stripes, and four copies with every other one flipped close them into a diamond. The details are on <a href="../kaleidoscope/">Kaleidoscopes</a>. Put the primes on top to see where they fall.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Places</span><div class="chips" id="fam" role="group" aria-label="Which register"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Read</span><div class="chips" id="lu" role="group" aria-label="How the bits are lined up with the places"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Show</span><div class="chips" id="show" role="group" aria-label="What the colour shows"></div></div>
+      <div class="ctlgroup"><span class="lab">Row width</span><div class="chips" id="width" role="group" aria-label="Odd numbers in a row"></div></div>
+    </div>
+    <p class="readout" id="what" aria-live="polite"></p>
+    <div class="viewwrap pm"><canvas id="view" aria-label="The chosen register's sorted picture, tiled"></canvas></div>
+    <p class="muted small">Green: darker is a later ending. Orange: a prime. Move over the picture to read off a number.</p>
+    <p class="readout" id="spot" aria-live="polite"></p>
+    <div class="tblwrap"><table class="cmp" id="ptab" aria-label="Primes on each ending in this picture"></table></div>
+    <p class="muted small">Shares are given out of 63, with per cent beside them. 63 is 111111 in binary, it reads as itself in the 369, and it splits evenly into thirds, sevenths and ninths.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-key">
+  <h2 id="h-key">Why the 1 3 ... 27 29 picture is so clean</h2>
+  <p>Places 1 3 ... 27 29, nothing moved, 32 to a row. Almost every square is one flat colour, and the few dark ones draw a diamond in the middle and broken arcs around it.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The columns add only 16 amounts</h3>
+      <p>At 32 to a row the odd numbers go up to 2,047, eleven bits. The last bit is always on and adds 1. The next five pick the column and sit on 3, 6, 9, 12 and 15, all multiples of 3, so a column adds one of 0, 3, 6 ... 45: sixteen amounts for 32 columns. Columns that add the same amount sit side by side once sorted, which is why the dark marks come as short flat dashes.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The endings live in the first five places</h3>
+      <p>Every number ends in the loop 12, 15, 19, 16, or at 31, 30 or 1, which read as themselves (31 is 1 + 3 + 6 + 9 + 12). All of these are under 32, so they only use the first five places, and those are plain threes. Avoiding the 10 can't change where numbers end. It only changes which numbers get there.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>So it is very close to the plain 1 3 6 9 12</h3>
+      <p>The only place in this picture that differs from plain threes is the top bit, 29 instead of 30. For the first 1,048,576 odd numbers the loop takes 56.6 of 63 (89.8%) and 31 takes 6.1 of 63 (9.7%). Plain 1 3 6 9 12 gives 55.0 of 63 (87.3%) and 7.9 of 63 (12.5%). Same shape, a little more of the loop.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>1 4 7 9 12 splits almost in half</h3>
+      <p>Read with the first place at the end, every number ends at 5 or at 1. Among the primes between 2<sup>21</sup> and 2<sup>28</sup>, 33.7 of 63 (53.5%) end at 5 and 29.3 of 63 (46.5%) at 1. Choose it above to see the two-colour carpet.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">Does it know where the primes are?</h2>
+  <p>Any reading tells primes apart from multiples of 3 or 7, because small factors leave marks on the bits. That is a sieve, and the site has plenty of those. The question worth asking is whether a reading can tell a prime from a look-alike: an odd number with no factor up to 1,000 that is still not prime. If it can't, it only sees the sieve.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">nothing there</p>
+      <h3>Primes against look-alikes</h3>
+      <p>All five registers on this page (avoiding the 10 from 3 and from 1, avoiding the 5 from 3 and from 1, and tens taken out), each read all three ways: 15 readings. About 14.5 million primes and 7.2 million look-alikes between 2<sup>21</sup> and 2<sup>28</sup>, compared slice by slice at the same size. Tested: the ending, the reading by 2, 9 and 10, the picture's column, and whether the very next candidate after a prime is prime, by the prime's ending. 1,162 comparisons. The biggest gap is 2.9 spreads, 24 are over 2 spreads and none are over 3.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>Every ending gets its fair share of primes</h3>
+      <p>For the first 524,176 odd numbers, read the clean way: 9.8 of 63 (15.6%) of the loop squares are prime, 10.3 of 63 (16.3%) of the 31 squares and 12.6 of 63 (20.0%) of the rare 30 squares. The small differences follow the small factors. The 30 squares hold fewer multiples of 3, 17.4 of 63 (27.6%) against 21.2 of 63 (33.7%) for the loop, and fewer multiples of 7. For 1 4 7 9 12's two halves it is 9.8 and 9.9 of 63.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">counted</p>
+      <h3>What chance looks like for this test</h3>
+      <p>The comparisons overlap, since the same few readings feed many of them, so the textbook chance figures don't fit. Instead, shuffle which candidates are prime at random inside each size slice and run the whole test again. Over 20 shuffles the biggest gap ran from 2.7 to 3.9 spreads (middle 3.2), and the count over 2 spreads from 23 to 82 (middle 45.5). The real primes, with 24 over 2, are quieter than 18 of the 20 shuffles: on the quiet side, about 1 run in 10, which is not unusual. Nothing stands out in either direction.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why there are no prime lines in this picture</h3>
+      <p>With a row width that is a power of 2, every square in a column shares its last bits: at 32 to a row a column is one remainder by 64. Every odd remainder by 64 gets an equal share of the primes, so no column can be empty of primes or rich in them. A row is a band of sizes. Sorting moves whole columns and whole rows, so the primes on top come out as even speckle. The streaks on <a href="../overlay/">Overlays</a> come from places that repeat, which put the multiples of 3, 7 or 15 on one ending. These places grow, so there is nothing to make a streak.</p>
+    </div>
+  </div>
+  <p>So the picture is real and the cleanness has a plain cause: the low places are all multiples of 3. It just isn't a picture of the primes. That matches every reading tested so far; the others are on <a href="../timeline/">the timeline</a>.</p>
+</section>
+
+<footer>
+  <p class="muted small">The pictures and the table under them are worked out in your browser. The primes against look-alikes test is <code>tools/avoid10_lookalike.py</code> (about 2 minutes up to 2<sup>28</sup>; its output is <code>tools/avoid10_lookalike_28.txt</code>, and the 20 shuffled runs are summed up in <code>tools/avoid10_calibration.txt</code>). "Spreads" are standard deviations. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
