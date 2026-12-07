@@ -287,6 +287,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   all five rows). M and W are found orange on green 65 and 74 times as often: in about 90% of them 3/2 paints three
   rows three apart and 4/3 one more, and both strokes start on squares that leave 1 after dividing by 6. A fraction map
   shows what paints each square (`tools/alphabet.py`).
+- **The Band Explorer** (`band-explorer/`): a copy of the Projection Explorer with overlays on the real squares: the
+  no-echo numbers in gold, the band edges ring x square = 2^E (E = 3 or 0 mod 4) in pink, and the fan lines a/(a + 1)
+  to 20/21 (red where a 5 sits above or below). Zooms out past one square per pixel to the whole picture by sampling
+  one real square per pixel; "flip the bands" shows the number at square n + 1 - k, so the bands start from the corner
+  side. Starts at the first vertebra; places for two more.
 - **The Pinwheel and the Vertebra** (`vertebra/`): the vertebra (the explorer's "hipbones", first at ring 263) is a
   9 x 5 shape with a clean border. Searched on the GPU to ring 10,000,000: 348 perfect copies on 89 ring bands, 80 of
   them framed by primes p and p + 6 (the other 9 by products of two primes, none below 167). The rings inside are

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Band Explorer</title>
+<meta name="description" content="The Prime Projections picture with the no-echo numbers, their band edges and the fan lines drawn on top, from close up around the vertebrae out to the whole picture. Flip the bands so they start from the other side of each ring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Band Explorer</p>
+  <h1>The band <em>explorer</em></h1>
+  <p class="lede">The picture from <a href="../explorer/">The Projection Explorer</a> with three things drawn over the real squares: the numbers with no echo from <a href="../echo/">The Ones That Don't Echo</a> in gold, the edges of their bands (ring &times; square = a power of 2) in pink, and the fan lines a/(a + 1) in blue. Go close up around the vertebrae or zoom all the way out, and flip the bands so they start from the other side of each ring.</p>
+  <a class="golink" href="../echo/"><b>What makes a number have no echo &rarr;</b><span>Its bit length is a multiple of 4, exactly half its bits are ones, and it is not a multiple of 5. That is why the gold lives in bands.</span></a>
+</header>
+
+<section aria-labelledby="h-go">
+  <h2 id="h-go" class="visually-hidden">Explore</h2>
+  <div class="viewer">
+    <div class="bar2">
+      <div class="ins"><label for="gon">Ring<input id="gon" class="num" inputmode="numeric" autocomplete="off"></label>
+        <label for="gok">Square<input id="gok" class="num" inputmode="numeric" autocomplete="off"></label>
+        <button type="button" class="act main" id="go">Go</button></div>
+    </div>
+    <div class="bar2">
+      <div class="grp"><span class="lab">Zoom</span><button type="button" class="act" id="zout" aria-label="Zoom out">&minus;</button><button type="button" class="act" id="zin" aria-label="Zoom in">+</button><button type="button" class="act tog" id="lines" aria-pressed="false">lines between squares</button></div>
+      <div class="grp"><span class="lab">Overlay</span><button type="button" class="act tog" id="ov-ne" aria-pressed="false">no echo</button><button type="button" class="act tog" id="ov-edge" aria-pressed="false">band edges</button><button type="button" class="act tog" id="ov-fan" aria-pressed="false">fan lines</button><button type="button" class="act tog" id="ov-flip" aria-pressed="false">flip the bands</button></div>
+      <div class="grp"><span class="lab">Show</span><div class="chips" id="modes" role="group" aria-label="What to show"></div></div>
+      <div class="grp ins"><label for="palette">Colours<select id="palette"></select></label></div>
+      <div class="grp"><span class="lab">Find</span><button type="button" class="act" id="rwin">a random window</button><button type="button" class="act" id="rsym">a symmetric shape</button></div>
+    </div>
+    <div class="klegend" id="legend"></div>
+    <div class="viewbox"><canvas id="view" tabindex="0" aria-label="The times-table picture around the chosen ring and square. Drag to move, use the arrow keys, tap a square to read it."></canvas></div>
+    <p class="where" id="where"></p>
+    <p class="readout2" id="say" aria-live="polite">Tap or hover over a square to read it.</p>
+    <div class="bar2">
+      <div class="grp"><button type="button" class="act" id="save">Save this view as a picture</button><button type="button" class="act" id="link">Copy a link to this spot</button></div>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-places">
+  <h2 id="h-places">Places to start</h2>
+  <p>Shapes other people have spotted. Each button jumps there and zooms in.</p>
+  <div class="places" id="places"></div>
+</section>
+
+<section aria-labelledby="h-finds">
+  <h2 id="h-finds">Notable finds</h2>
+  <p>Boxes between primes that look like something, a perfect pinwheel, a perfect chessboard, and the first perfect copy of each painted glyph found so far (searched past half-way to ring 4,900,000). Every picture here is worked out live from the numbers, and follows the colours you pick above. Tap one to jump there.</p>
+  <div class="finds" id="finds"></div>
+</section>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">How it works</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Each square is worked out on the spot</h3>
+      <p>n &times; k is already in the smaller table exactly when it has a divisor d between n &times; k &divide; (n &minus; 1) and n &minus; 1, because then n &times; k = d &times; (n &times; k &divide; d) with both factors below n. The page factors n and k, lists the divisors of n &times; k, and looks for one in that range. Tap a green square and it shows you the pair it found.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The same picture, checked</h3>
+      <p>This test agrees with building the table ring by ring on every square up to ring 600 and on 200,000 random squares up to ring 3,000, checked by <code>tools/explorer.py</code>. Out past that the slow way is too big to build, and the divisor test is the only way in.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">what to look for</p>
+      <h3>Windows between primes</h3>
+      <p>Solid orange rows are prime rings and solid orange columns past half-way are prime squares, so every window sits in a gap between primes. Tap inside one and the readout names its primes. The shapes are most common just past half-way along each ring, where the fan rules lay their lattices of green.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. Why the lines are primes, the windows and the fan are explained on <a href="../projections/">The Prime Projections</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js?v=1"></script>
+</body>
+</html>
