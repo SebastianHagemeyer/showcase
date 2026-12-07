@@ -581,3 +581,15 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .acard canvas{display:block;width:84px;height:84px}
 .acard b{font:600 1.1rem var(--mono)}
 .acard small{font:400 .72rem/1.4 var(--mono);color:var(--muted);text-align:center}
+/* letters page: whole words */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.8rem}
+.wcard{display:grid;gap:.35rem;justify-items:start;align-content:start;padding:.8rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+.whead{display:flex;align-items:baseline;gap:.6rem;width:100%}
+.whead b{font:600 1.35rem var(--mono);letter-spacing:.08em}
+.whead span{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+.wcard canvas{display:block;margin:.25rem 0;max-width:100%}
+.wcard small{font:400 .74rem/1.4 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.wcard .wframe{color:var(--fg);opacity:.8}
+.wlinks{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.wlinks a{font:500 .74rem var(--mono);color:var(--fg)}
+.wlinks button{font:500 .72rem var(--mono);padding:.2rem .55rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--fg);cursor:pointer}

@@ -276,6 +276,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   past half-way, both colour ways: all 26 letters have a perfect copy. Bars are easy (T, L, I in the thousands),
   curves and diagonals hard (Q, O, R, K, S, G four or fewer); M and W far prefer orange on green. Each copy is
   drawn live from the divisor test, with an explorer link and the proven wall for each letter (`tools/letters.py`).
+  Whole words: small letters one blank column apart with one clean border round the word, searched to ring
+  10,000,000: SISI perfect once (5 tall, spotted beside the best ISIS), ISIS twice (4 tall), RA and Ra 217 times, all green on orange, all between 46.9 and 53.1
+  degrees (never steeper than 3/4), often framed by prime rings; with the 5 x 5 alphabet only 215 side-by-side
+  pairs, never three, mostly MM and WW (`tools/letterwords.py` -> `letters/words.js`).
 - **The Pinwheel and the Vertebra** (`vertebra/`): the vertebra (the explorer's "hipbones", first at ring 263) is a
   9 x 5 shape with a clean border. Searched on the GPU to ring 10,000,000: 348 perfect copies on 89 ring bands, 80 of
   them framed by primes p and p + 6 (the other 9 by products of two primes, none below 167). The rings inside are
@@ -654,6 +658,9 @@ Open `index.html` in a browser. That's all.
 1. Make a folder with its own `index.html`, `style.css` and `script.js`.
 2. Copy the `<a class="card">` block in the top-level `index.html` and point it
    at the new folder.
+   Put it in the right `<section class="cat">`. Each group heading opens and closes
+   (only "Start here" starts open), searching opens every group with a match, and the
+   page counts on the headings and the category chips are counted by the script.
 
 Keep links relative (`holy1010/`, `../`), so the site works from a subfolder
 on GitHub Pages as well as from the file system.

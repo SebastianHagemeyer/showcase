@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -16,7 +16,7 @@
 <header class="top">
   <p class="eyebrow"><a href="../">&larr; All projects</a> / Write in the Prime Projections</p>
   <h1>Write in the prime <em>projections</em></h1>
-  <p class="lede">In <a href="../projections/">The Prime Projections</a> a square is green when its product is already in a smaller times table and orange when it is new. Draw each letter of the alphabet as a 5 by 5 shape and give it a clean border all round, and every one of the 26 turns up somewhere in the first two million rings, in green on orange or orange on green. Type a word and each letter below is a real place in the picture, worked out square by square in your browser.</p>
+  <p class="lede">In <a href="../projections/">The Prime Projections</a> a square is green when its product is already in a smaller times table and orange when it is new. Draw each letter of the alphabet as a 5 by 5 shape and give it a clean border all round, and every one of the 26 turns up somewhere in the first two million rings, in green on orange or orange on green. Type a word and each letter below is a real place in the picture, worked out square by square in your browser. Further down: whole words found perfect, SISI, ISIS and RA, in ten million rings.</p>
   <div class="hero369">
     <div><b>26 of 26</b><small>letters with a perfect copy, shape and border exact</small></div>
     <div><b id="h-easy">T</b><small>the commonest letter</small></div>
@@ -52,10 +52,19 @@
   </div>
 </section>
 
+<section aria-labelledby="h-words">
+  <h2 id="h-words">Whole words, border and all</h2>
+  <p>Small letters set one blank column apart, all in the same colours, with one clean border round the whole word. Every ring from 1 to <span id="wupto"></span> was searched on the graphics card for ISIS and RA in several small fonts (SISI was spotted by eye beside the best ISIS), both colour ways. These are every copy that came out perfect: each letter square right and every border square clean. Each picture is drawn here from the divisor test, with one faded square of context round it.</p>
+  <div class="hero369" id="wsum"></div>
+  <div class="words" id="words"></div>
+  <div class="facts numbered" id="wfacts"></div>
+</section>
+
 <p class="muted small" id="foot"></p>
 
 </div>
 <script src="data.js?v=1"></script>
-<script src="script.js?v=1"></script>
+<script src="words.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

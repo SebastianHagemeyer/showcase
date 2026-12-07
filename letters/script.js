@@ -61,7 +61,43 @@ function alpha(){const box=$("alpha");box.textContent="";
   document.querySelectorAll(".upto").forEach(e=>e.textContent=fmt(LT.upto));
   $("foot").textContent=`The letters were searched on the graphics card in every ring from 1 to ${fmt(LT.upto)}, from half-way along each ring to the corner, and each copy is drawn here from the divisor test itself, not from stored pictures. A perfect copy means the 25 letter squares and all 24 border squares are exactly right. Up to 40 copies are kept for each letter. Data: tools/letters.py. None of this has been reviewed by a mathematician.`;}
 
-function all(){word();alpha();}
+
+/* ---- whole words: every perfect copy from the word search ---- */
+const wpick={};
+function drawWord(g,rows,top,c,s){const h=rows.length,w=rows[0].length,G=css("--lg"),O=css("--lo");
+  for(let i=0;i<h+4;i++)for(let j=0;j<w+4;j++){const v=green(top-2+i,c-2+j),inw=i>=1&&i<h+3&&j>=1&&j<w+3;
+    g.fillStyle=inw?(v?G:O):fade(v?G:O,0.35);g.fillRect(j*s,i*s,s-0.6,s-0.6);}}
+function wcanvas(parent,cols,rws,s,label){const cv=h("canvas",null,null,parent);const r=Math.min(window.devicePixelRatio||1,2);
+  cv.width=cols*s*r;cv.height=rws*s*r;cv.style.width=cols*s+"px";cv.style.height=rws*s+"px";cv.setAttribute("aria-label",label);
+  const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);return g;}
+function words(){if(typeof LW==="undefined")return;const box=$("words");box.textContent="";
+  $("wupto").textContent=fmt(LW.upto);
+  const S=LW.stats;$("wsum").innerHTML="";
+  [[S.sisi,"perfect five-tall SISI"],[S.isis,"perfect four-tall ISIS"],[S.ra,"perfect RA and Ra"],[`${S.amin.toFixed(1)}° to ${S.amax.toFixed(1)}°`,"every one of them, all past the 3/4 line"]].forEach(([b,t])=>{const d=h("div",null,null,$("wsum"));h("b",null,typeof b==="number"?fmt(b):b,d);h("small",null,t,d);});
+  LW.versions.forEach((v,vi)=>{const card=h("div","wcard",null,box),hd=h("div","whead",null,card);
+    h("b",null,v.word,hd);h("span",null,`${fmt(v.copies.length)} perfect`,hd);h("small",null,v.label+" · "+(v.ink?"green on orange":"orange on green"),card);if(v.note)h("small","wframe",v.note,card);
+    const i=(wpick[vi]||0)%v.copies.length,[t,c,a,pa,pb,sa,sb]=v.copies[i],rows=v.rows,hh=rows.length,w=rows[0].length;
+    const s=Math.max(8,Math.min(13,Math.floor(196/(w+4))));
+    drawWord(wcanvas(card,w+4,hh+4,s,`${v.word} found in the picture at ring ${fmt(t)}, square ${fmt(c)}`),rows,t,c,s);
+    const fr=(p,n,sm)=>p?`${fmt(n)} is prime`:`${fmt(n)} (smallest factor ${fmt(sm)})`;
+    h("small",null,`ring ${fmt(t)}, square ${fmt(c)} · ${a.toFixed(2)}°`,card);
+    h("small","wframe",`ring above: ${fr(pa,t-1,sa)} · ring below: ${fr(pb,t+hh,sb)}`,card);
+    const row=h("div","wlinks",null,card),ln=h("a",null,"open in the explorer",row);ln.href=`../explorer/#n=${t+Math.floor((hh-1)/2)}&k=${c+Math.floor((w-1)/2)}&z=5`;
+    if(v.copies.length>1){const b=h("button",null,`another (${i+1} of ${v.copies.length})`,row);b.type="button";b.addEventListener("click",()=>{wpick[vi]=(wpick[vi]||0)+1;words();});}});
+  const f=$("wfacts");f.textContent="";
+  const fact=(kind,title,body)=>{const d=h("div","fact",null,f);h("p","kind",kind,d);h("h3",null,title,d);h("p",null,body,d);};
+  fact("pattern","Always green on orange, and never steeper than 3/4",
+    `All ${fmt(S.total)} perfect words are green letters on orange, and all of them sit between ${S.amin.toFixed(2)}° and ${S.amax.toFixed(2)}° from the corner, between the 3/4 line (53.13°) and the diagonal. Not one is steeper than the 3/4 line, the same kind of wall that stops the pinwheel at 2/3.`);
+  fact("pattern","Framed by primes",
+    `A prime ring is orange all the way along, so it makes a perfect top or bottom border for free. ${S.five_both} of the ${S.five} five-tall words have a prime ring directly above and directly below, two primes 6 apart. A four-tall word can't have both, because its two border rings are 5 apart and one of them is even, but ${S.four_one} of the ${S.four} have a prime on one side, both ISIS among them.`);
+  const N=LW.near5,ns=N.Is3Is3,nd=N.is3is3;
+  fact("turned round","SISI, the five-tall word",
+    `S and I look the same turned half a turn, so ISIS and SISI are one shape rotated. The five-tall ISIS has its exact letter shapes ${fmt(ns.exact)} times with a straight I and ${fmt(nd.exact)} times with a dotted i, but its best border is ${ns.best_border} of ${ns.border}: one more I stands just past its right edge. Read from one column over, that spot is a perfect SISI, the first card above. With the full 5-wide S the word never comes out exact at all: the closest is ${N.IsIs.best_off} square off.`);
+  const P5=LW.pairs5,top=P5.slice(0,6).map(x=>`${x[0]} ${x[2]}`).join(", "),on=P5.find(x=>x[0]==="ON");
+  fact("big letters","With the 5 by 5 alphabet, only pairs",
+    `Searching the full alphabet above to ring ${fmt(LW.letters_upto)}, perfect letters sit side by side only ${fmt(LW.pairs5_total)} times and never three in a row: ${top}, and a few others once each. Most are a letter beside itself, because a stretch of the picture that draws one letter tends to draw it again 6 squares on. The one real word is ON${on?`, once, at ring ${fmt(on[3][0])}`:""}. No ISIS and no RA at that size.`);}
+
+function all(){word();alpha();words();}
 all();
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",all);
 })();

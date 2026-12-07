@@ -65,6 +65,16 @@ main{display:grid;gap:3.5rem}
 .cat-head{display:grid;gap:.35rem;padding-bottom:.75rem;border-bottom:1px solid var(--line)}
 .cat-head h2{font:500 clamp(1.7rem,4vw,2.3rem)/1.1 var(--display)}
 .cat-head p{color:var(--muted);max-width:60ch}
+/* group headings open and close */
+.cat-toggle{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;width:100%;cursor:pointer;font:inherit;color:inherit}
+.cat-toggle:focus-visible{outline:2px solid var(--fg);outline-offset:6px;border-radius:6px}
+.cat-n{font:400 .85rem var(--mono);color:var(--muted);letter-spacing:.02em}
+.cat-arrow{margin-left:auto;align-self:center;width:.7rem;height:.7rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-25%) rotate(45deg);transition:transform .2s}
+.cat.shut .cat-arrow{transform:rotate(-45deg)}
+.cat-toggle:hover .cat-arrow{border-color:var(--fg)}
+.cat.shut{gap:0}
+.cat.shut .cat-head{padding-bottom:1rem}
+@media (prefers-reduced-motion: reduce){.cat-arrow{transition:none}}
 .none{color:var(--muted)}
 
 /* who made it */
