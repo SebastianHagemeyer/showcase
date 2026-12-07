@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Carryless Projections</title>
+<meta name="description" content="The Prime Projections picture with the carries dropped from the times table, in binary, base 3 and base 10. The solid rings are the carryless primes, the half rule survives exactly, the 2/3 edge is gone, and an orange staircase hangs from every power of the base.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Carryless Projections</p>
+  <h1>The carryless <em>projections</em></h1>
+  <p class="lede">The picture from <a href="../projections/">The Prime Projections</a>, with one change: the times table is done without carrying. Multiply digit by digit and add each column, keeping only the last digit, as in <a href="../carries/">Where the Carries Go</a>. In binary that makes 3 &otimes; 3 = 101 = 5 and 13 &otimes; 6 = 101110 = 46. Row n is still ring n, column k is still square k, orange is a number the smaller table never made and green is one it already has. The carryless primes are the numbers that no two smaller ones multiply to this way, and they turn out to be cast across the picture just as the ordinary primes are.</p>
+  <div class="hero369">
+    <div><b>226</b><small>solid orange rings to ring 2,048 in binary, exactly the 226 carryless primes</small></div>
+    <div><b>&frac12;</b><small>the half rule survives with no exceptions; the 2/3 edge is gone</small></div>
+    <div><b>2<sup>d</sup></b><small>an orange staircase hangs from every power of the base</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-pic">
+  <h2 id="h-pic">The picture</h2>
+  <p>Every ring at once, ring 1 at the top, as in the ordinary picture. Pick a times table: binary, base 3 or base 10 without carries, or the ordinary one to compare. "The prime grid" keeps only the solid lines, "the rules" colours each green square by the rule that makes it green, and "powers" marks every power of the base both ways. Move over the picture to read off a square, and tap it to look closer.</p>
+  <div class="viewer">
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Times table</span><div class="chips" id="worlds" role="group" aria-label="Which times table"></div></div>
+    </div>
+    <div class="ctlrow">
+      <div class="ctlgroup"><span class="lab">Rings to</span><div class="chips" id="sizes" role="group" aria-label="How many rings"></div></div>
+      <div class="ctlgroup"><span class="lab">Show</span><div class="chips" id="modes" role="group" aria-label="What to show"></div></div>
+      <div class="ctlgroup"><span class="lab">Powers</span><div class="chips" id="lines" role="group" aria-label="Mark the powers of the base"></div></div>
+    </div>
+    <div class="klegend" id="legend"></div>
+    <div class="picwrap"><canvas id="pic" aria-label="Rings of the carryless times table, one row each, with new numbers in orange and old ones in green"></canvas></div>
+    <p class="statline" id="stat"></p>
+    <p class="readout2" id="picsay" aria-live="polite"></p>
+  </div>
+  <h3>Up close</h3>
+  <div class="viewer">
+    <div class="lenswrap"><canvas id="lens" aria-label="A close-up of the picture with the solid rings labelled along the edges"></canvas></div>
+    <p class="readout2" id="lenssay" aria-live="polite"></p>
+  </div>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th scope="col">Where</th><th scope="col">Times table</th><th scope="col">What to see</th><th scope="col"></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ring 256, square 128</th><td>binary</td><td>the top of a stair: green to half-way, then orange to the corner</td><td><button type="button" data-w="bin" data-n="262" data-k="134">Look</button></td></tr>
+      <tr><th scope="row">ring 512, square 256</th><td>binary</td><td>the next stair down, twice the size</td><td><button type="button" data-w="bin" data-n="518" data-k="262">Look</button></td></tr>
+      <tr><th scope="row">ring 243, square 81</th><td>base 3</td><td>a stair in base 3: green to a third, then orange</td><td><button type="button" data-w="b3" data-n="250" data-k="88">Look</button></td></tr>
+      <tr><th scope="row">ring 200, square 180</th><td>base 3</td><td>rings starting with a 2: green right up to the corner</td><td><button type="button" data-w="b3" data-n="200" data-k="180">Look</button></td></tr>
+      <tr><th scope="row">ring 100, square 50</th><td>base 10</td><td>a stair in base 10: orange from a tenth of the way along</td><td><button type="button" data-w="b10" data-n="104" data-k="40">Look</button></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">The solid rings are the carryless primes</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Binary: a ring is new all the way exactly when it is a carryless prime</h3>
+      <p>The same two-line proof as for the ordinary primes. If n = c &otimes; d with both smaller, then square 1 of ring n is n &otimes; 1 = c &otimes; d, already inside. If n is a carryless prime, carryless numbers still factor in only one way (they are polynomials with coefficients 0 and 1), so a smaller pair making n &otimes; k would need n to go into one of them, and nothing below n is a carryless multiple of n. Checked on every ring to 2,048: 226 solid rings, 226 carryless primes, the same list (2, 3, 7, 11, 13, 19, 25, 31, 37, 41, 47, 55 ...).</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>"Past half-way" becomes "as many digits as the ring"</h3>
+      <p>In the ordinary picture a prime square past half-way is always new. In binary a carryless prime square is always new once it has as many binary digits as the ring: a smaller pair would need a carryless multiple of it with no more digits than n, and the only one is the square itself, which leaves the ring as the other half. No exceptions to ring 2,048. One digit shorter it fails often: only 44,791 of 79,091 such squares are new (35.7 of 63, 56.6%).</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Base 3: only the carryless primes that start with 1</h3>
+      <p>In base 3 the digit 2 is like &minus;1: 2 &otimes; 2 = 1. So every carryless prime that starts with 2 is 2 times one that starts with 1, and that smaller one makes its first square green. To ring 729 there are 160 carryless primes, 80 start with 1, and those 80 are exactly the solid rings (3, 4, 5, 10, 14, 17, 34 ...). In ordinary numbers &minus;1 never shows up, because the rings only count up.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Base 10: the factoring breaks</h3>
+      <p>10 is 2 &times; 5, so without carries 5 &otimes; 2 = 0 and numbers stop factoring in one way (see <a href="../carryless10/">Carryless Ten</a>). Almost everything turns green: only 4.9 of 63 squares to ring 1,000 are new (7.7%), against 31.2 of 63 (49.6%) in the ordinary table to ring 1,024. Just six rings are new all the way along: 2, 3, 5, 10, 11 and 111.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-stair">
+  <h2 id="h-stair">The staircase</h2>
+  <p>In the ordinary picture the orange runs down the diagonal in a smooth band that gets wider. Without carries it comes down in stairs, one at each power of the base. Turn "powers" on and look at the top of each stair.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Ring 2<sup>d</sup> is green to half-way and orange from there to the corner</h3>
+      <p>Below half-way it is the half rule. From half-way on, ring 2<sup>d</sup> times square k is k with d zeros added, so it has at least 2d binary digits. Two numbers below 2<sup>d</sup> have at most d digits each, and their carryless product at most 2d &minus; 1. So nothing smaller can make it. Checked on rings 4, 8, 16 and on up to 2,048. In base 3 ring 3<sup>d</sup> does the same from a third of the way along, and in base 10 ring 10<sup>d</sup> from a tenth.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why the stair narrows going down</h3>
+      <p>Without carries, a product's length is fixed: the two lengths added, minus one. So a square one digit shorter than its ring can only be made again by a pair that is also one ring-length number and one shorter one, and the ring-length one has to be below n. At the top of a stair there are hardly any of those yet. In rings 1,024 to 2,047, on the squares from 512 to 1,023, 52.8 of 63 are new in the top eighth of the stair, then 36.0, 25.7, 20.3, 14.0, 12.4, 11.6 and 9.6 of 63 in the bottom eighth.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">reading</p>
+      <h3>Carries are what make the ordinary edge smooth</h3>
+      <p>With carries, a product's length can come out either of two ways, so pairs from all over the table can land on the same number and the edge blurs into a curve. Take the carries away and length becomes exact. Each stair is one length.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fan">
+  <h2 id="h-fan">The fan, without carries</h2>
+  <p>The ordinary fan has an edge at 1/2, 2/3, 3/4 and on, one rule each. Without carries only the first one survives. Doubling is still a plain shift (add a 0 on the end), so an even ring is green on every square below half, with no exceptions to ring 2,048. But 3 is now x + 1, and carryless times 3 isn't tripling: 3 &otimes; 5 = 101 &oplus; 1010 = 1111 = 15, while 3 &otimes; 7 = 111 &oplus; 1110 = 1001 = 9. The 2/3 rule still paints, on rings with an even number of 1s (exactly the ones 3 goes into carrylessly), but with no line to stop at.</p>
+  <div class="duo">
+    <figure>
+      <figcaption>Ordinary, rings 1 to 256</figcaption>
+      <div class="fanwrap"><canvas id="fanO" aria-label="The ordinary fan: wedges that end at 1/2, 2/3, 3/4 and on"></canvas></div>
+      <p class="readout2" id="fanOsay">Green: the half rule, violet: the 2/3 rule, gold: 3/4 to 6/7, grey: other green.</p>
+    </figure>
+    <figure>
+      <figcaption>Binary carryless, rings 1 to 256, powers of 2 marked</figcaption>
+      <div class="fanwrap"><canvas id="fanB" aria-label="The binary carryless picture by rule: the half rule wedge, and the x plus 1 rule spread to the corner in steps"></canvas></div>
+      <p class="readout2" id="fanBsay">Green: the half rule, violet: the x + 1 rule, grey: other green.</p>
+    </figure>
+  </div>
+  <div class="tblwrap"><table class="cmp twelfths">
+    <thead><tr><th scope="col">Along the ring (twelfths)</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ordinary: 2/3 rule on rings divisible by 3</th><td class="hi">63</td><td class="hi">63</td><td class="hi">63</td><td class="hi">63</td><td class="hi">63</td><td class="hi">63</td><td class="hi">63</td><td class="hi">63</td><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td></tr>
+      <tr><th scope="row">Binary: x + 1 rule on rings with an even number of 1s</th><td>37</td><td>37</td><td>37</td><td>37</td><td>37</td><td>37</td><td>37</td><td>37</td><td>14</td><td>15</td><td>22</td><td>32</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Out of 63, how many even squares the rule paints in each twelfth of the ring. Ordinary: rings 258 to 1,024. Binary: rings 256 to 2,048. The ordinary rule stops dead at 2/3; the binary one paints a steady 37 of 63 (58.7%) before 2/3 and keeps going after it, rising again toward the corner.</p>
+  <h3>How much each rule paints</h3>
+  <div class="tblwrap"><table class="cmp" id="rules"></table></div>
+  <p class="muted small">Counted in your browser. In base 3 and base 10 the first rule is the shift: a ring ending in 0 is green below 1/3 (base 3) or 1/10 (base 10) of the way along, for the same reason as the half rule. The unit swap multiplies every digit of the ring by a digit that has an inverse (2 in base 3; 3, 7 or 9 in base 10) and every digit of the square by the inverse, and it is what paints the rings in base 3 that start with 2 almost all the way to the corner.</p>
+</section>
+
+<section aria-labelledby="h-sum">
+  <h2 id="h-sum">What it adds up to</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The projection is about factoring, not about carries</h3>
+      <p>The solid rows and columns come back exactly in binary and base 3, because those carryless numbers factor in only one way. In base 10 they don't, and the picture loses its lines.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">reading</p>
+      <h3>The fan is about carries</h3>
+      <p>The only rule that survives is multiplying by the base itself, which is a shift with or without carries. Every other edge in the ordinary fan comes from a fraction like 2/3 being an exact size, and without carries sizes only come in whole lengths: hence the stairs.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>Carryless primes are old</h3>
+      <p>Binary carryless numbers are the polynomials over the two-element field, and the carryless primes are the irreducible polynomials, known since Gauss. The picture of them as a times table is this site's own, and hasn't been checked against anything written.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser, to ring 1,024. The checks to ring 2,048 come from <code>tools/clproj.py</code>. The ordinary picture is in <a href="../projections/">The Prime Projections</a>, and how the carries change a single product is in <a href="../carries/">Where the Carries Go</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+</div>
+<script src="script.js?v=1"></script>
+</body>
+</html>

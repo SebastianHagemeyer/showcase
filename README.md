@@ -292,6 +292,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   to 20/21 (red where a 5 sits above or below). Zooms out past one square per pixel to the whole picture by sampling
   one real square per pixel; "flip the bands" shows the number at square n + 1 - k, so the bands start from the corner
   side. Starts at the first vertebra; places for two more.
+- **The Carryless Projections** (`carryless-projections/`): the Prime Projections picture with carryless multiplication
+  in binary, base 3 and base 10 (ordinary beside). Binary: a ring is new all the way exactly when it is a carryless prime
+  (226 to ring 2,048), and a carryless prime square with as many digits as the ring is always new (the "past half-way"
+  of the ordinary picture). Base 3: only the carryless primes starting with 1 (2 acts like -1). Base 10 breaks (only 2,
+  3, 5, 10, 11, 111 to ring 1,000). The half rule survives exactly; the 2/3 rule paints rings with an even number of
+  1s but has no edge. Ring b^d is green to 1/b and orange from there to the corner, so the orange edge comes down in
+  stairs at every power of the base (`tools/clproj.py`).
 - **The Pinwheel and the Vertebra** (`vertebra/`): the vertebra (the explorer's "hipbones", first at ring 263) is a
   9 x 5 shape with a clean border. Searched on the GPU to ring 10,000,000: 348 perfect copies on 89 ring bands, 80 of
   them framed by primes p and p + 6 (the other 9 by products of two primes, none below 167). The rings inside are
