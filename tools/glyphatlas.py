@@ -150,12 +150,20 @@ for key, rows, nm in (("A", A9, "big heart, 9 by 9"), ("B", A9[:4] + A9[5:], "bi
 CH = np.load(os.path.join(SRC, "results", "gpu_0-10M", "chess.npy"))
 def board(side, block, phase):
     return ["".join("1" if ((i // block + j // block + phase) % 2 == 0) else "0" for j in range(side)) for i in range(side)]
-for block, types, label in ((1, [0], "single squares"), (2, [1, 2, 3, 4], "2 by 2 blocks")):
-    for side in (5, 6, 7):
-        R = CH[np.isin(CH[:, 0], types) & (CH[:, 4] >= side)]
-        add("Chessboards", f"chessboard of {label}, {side} across", board(side, block, 0), 2, 5800000,
-            srt(R[:, 2:4]), check=False, key=f"C:{block}:{side}",
-            note="A chessboard needs no border: this counts every place a perfect board at least this size starts.")
+for side in (5, 6, 7):                      # single squares: any start makes a real board
+    R = CH[(CH[:, 0] == 0) & (CH[:, 4] >= side)]
+    add("Chessboards", f"chessboard of single squares, {side} across", board(side, 1, 0), 2, 5800000,
+        srt(R[:, 2:4]), check=False, key=f"C:1:{side}",
+        note="A chessboard needs no border: this counts every place a perfect board at least this size starts.")
+# 2 by 2 blocks: only whole blocks make a real board, so the board must start on a block corner and be an even
+# number of squares across (the search measured boards in single squares, from any start, up to 16 across)
+oi, oj = (CH[:, 0] - 1) >> 1, (CH[:, 0] - 1) & 1
+corner = (CH[:, 0] > 0) & ((CH[:, 2] + oi) % 2 == 0) & ((CH[:, 3] + oj) % 2 == 0)
+for blocks in (3, 4):
+    R = CH[corner & (CH[:, 4] >= 2 * blocks)]
+    add("Chessboards", f"chessboard of 2 by 2 blocks, {blocks} blocks across", board(2 * blocks, 2, 0), 2, 5800000,
+        srt(R[:, 2:4]), check=False, key=f"C:2:{2 * blocks}",
+        note=f"Whole 2 by 2 blocks only, {2 * blocks} squares across, starting on a block corner. A chessboard needs no border.")
 
 E.sort(key=lambda e: (e["g"], e["name"], -e["ink"]))
 groups = ["Letters", "Words", "Painted glyphs", "Big glyphs", "Pinwheel", "Vertebra", "Hearts", "Chessboards"]
