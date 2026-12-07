@@ -58,7 +58,60 @@ function tables(){const T=$("cmptab");T.textContent="";
   $("framenote").textContent=`Below ${fmt(VB.upto)} there are ${fmt(VB.pairs)} prime pairs p, p + 6 with p + 1 a multiple of 12, the start every vertebra found shares. ${pr} of them hold a perfect one, and ${tot-pr} more bands are framed by numbers with no small factor instead: the rings in between must have the right small factors, and the squares across must line up too. Several bands hold more than one copy, because once the rings are right, every square position with the right remainders qualifies.`;
   $("foot").textContent=`The vertebra was searched on the graphics card in every ring from 1 to ${fmt(VB.upto)}, from half-way along each ring to the corner, for the exact 11 by 7 window (shape and border) and every window up to two squares off; the search was checked against a square-by-square count on the first 3,000 rings. The pinwheels come from the search on The Pinwheel and the Walls, which is paused at ring ${fmt(VB.pupto)}. The 2/3 and 3/4 rules are from The Prime Projections; that no perfect vertebra appears below 2/3 is what every copy shows, with the reason above, not a proof. The 7 proof and the three allowed classes come from an exhaustive check with every sure rule up to 12. Data: tools/vertebra.py. None of this has been reviewed by a mathematician.`;}
 
-function all(){anat();pyr();tables();}
+
+/* ---- when they turn up ---- */
+const TL={log:false,pick:null};
+function tlPts(){let cum=0;return VB.bands.map((b,i,B)=>{cum+=b.squares.length;return {b,c:b.squares.length,cum,i,gap:i?b.p-B[i-1].p:null};});}
+function timeline(){const C=col(),cv=$("tl"),W=900,H=440,g=setup(cv,W,H);g.fillStyle=C.panel;g.fillRect(0,0,W,H);
+  const P=tlPts(),N=VB.nexact,U=VB.upto,L=58,R=W-24,cT=40,cB=240,sB=388,sH=104,cmax=Math.max(...P.map(p=>p.c));
+  const lg0=2,lg1=Math.log10(U),X=TL.log?(n=>L+(Math.log10(Math.max(n,100))-lg0)/(lg1-lg0)*(R-L)):(n=>L+n/U*(R-L));
+  const Yc=c=>cB-c/N*(cB-cT),stalk=c=>Math.sqrt(c/cmax)*sH;
+  const mono="12px IBM Plex Mono, monospace";g.font=mono;
+  const tag=(t,x,y,c)=>{const w=g.measureText(t).width,x0=g.textAlign==="center"?x-w/2:g.textAlign==="right"?x-w:x;g.fillStyle=C.panel;g.globalAlpha=.85;g.fillRect(x0-3,y-12,w+6,16);g.globalAlpha=1;g.fillStyle=c;g.fillText(t,x,y);};
+  // the longest gap
+  const big=P.reduce((m,p)=>p.gap&&(!m||p.gap>m.gap)?p:m,null);
+  const gx0=X(big.b.p-big.gap),gx1=X(big.b.p);
+  g.fillStyle=C.lo;g.globalAlpha=.14;g.fillRect(gx0,cT-14,gx1-gx0,sB-cT+14);g.globalAlpha=1;
+  g.fillStyle=C.lo;g.textAlign=TL.log?"center":"left";g.fillText(`${fmt(big.gap)} rings, none`,TL.log?(gx0+gx1)/2:gx0+4,cT+14);
+  // grid and axes
+  g.strokeStyle=C.line;g.lineWidth=1;g.fillStyle=C.muted;g.textAlign="right";
+  for(const c of [0,100,200,300]){const y=Yc(c);g.beginPath();g.moveTo(L,y);g.lineTo(R,y);g.stroke();g.fillText(String(c),L-8,y+4);}
+  g.textAlign="left";g.fillText("copies so far",L,cT-12);
+  g.beginPath();g.moveTo(L,sB+.5);g.lineTo(R,sB+.5);g.stroke();
+  const ticks=TL.log?[[100,"100"],[1e3,"1,000"],[1e4,"10,000"],[1e5,"100,000"],[1e6,"1 million"],[1e7,"10 million"]]:[0,2,4,6,8,10].map(m=>[m*1e6,m?m+" million":"0"]);
+  g.textAlign="center";for(const [n,t] of ticks){const x=X(n);g.beginPath();g.moveTo(x,sB);g.lineTo(x,sB+5);g.stroke();g.fillText(t,Math.min(R-30,Math.max(L+10,x)),sB+20);}
+  g.textAlign="left";g.fillText("ring",L,sB+38);
+  // the climbing count
+  g.strokeStyle=C.fg;g.lineWidth=1.6;g.beginPath();g.moveTo(X(TL.log?100:0),Yc(0));
+  for(const p of P){const x=X(p.b.p);g.lineTo(x,Yc(p.cum-p.c));g.lineTo(x,Yc(p.cum));}
+  g.lineTo(R,Yc(N));g.stroke();
+  // stalks: one per band, height by copies (square-root scale so single copies still show)
+  for(const p of P){const x=X(p.b.p),h=stalk(p.c),sel=TL.pick===p.i;
+    g.strokeStyle=C.gold;g.globalAlpha=sel?1:.75;g.lineWidth=sel?2.5:1.5;g.beginPath();g.moveTo(x,sB);g.lineTo(x,sB-h);g.stroke();g.globalAlpha=1;
+    g.beginPath();g.arc(x,sB-h,sel?4.5:3,0,7);g.fillStyle=C.gold;g.fill();
+    if(p.c>=40){g.fillStyle=C.muted;g.textAlign="center";g.fillText(String(p.c),x,sB-h-9);}}
+  // the first three, and the 33rd copy
+  if(TL.log){g.fillStyle=C.fg;g.textAlign="center";for(const p of P.slice(0,3))g.fillText(fmt(p.b.p),X(p.b.p),sB-stalk(p.c)-10);}
+  else{g.textAlign="left";tag("first three",X(0)+2,sB-stalk(1)-10,C.fg);}
+  const t33=P.find(p=>p.cum===33);
+  if(t33){const x=X(t33.b.p),y=Yc(33);g.setLineDash([4,4]);g.strokeStyle=C.prime;g.lineWidth=1.2;g.beginPath();g.moveTo(L,y);g.lineTo(x,y);g.moveTo(x,y);g.lineTo(x,sB);g.stroke();g.setLineDash([]);
+    g.beginPath();g.arc(x,y,5,0,7);g.fillStyle=C.prime;g.fill();
+    g.fillStyle=C.prime;g.font="500 13px IBM Plex Mono, monospace";g.textAlign="left";
+    const lab=`33 copies by ring ${fmt(t33.b.p)} (band ${t33.i+1})`;const tx=Math.min(x+10,R-g.measureText(lab).width);tag(lab,tx,y-14,C.prime);g.font=mono;}
+  if(TL.pick!=null){const p=P[TL.pick],x=X(p.b.p);g.strokeStyle=C.fg;g.lineWidth=1;g.globalAlpha=.5;g.beginPath();g.moveTo(x,cT);g.lineTo(x,sB);g.stroke();g.globalAlpha=1;}
+  TL.X=X;TL.P=P;}
+function tlSay(){const P=TL.P||tlPts(),el=$("tlsay");
+  if(TL.pick==null){el.textContent=`${VB.bands.length} ring bands and ${VB.nexact} perfect vertebrae to ring ${fmt(VB.upto)}. The first three stand alone, the shaded stretch is the longest gap, and the count passes 33 at ring 1,990,223.`;return;}
+  const p=P[TL.pick],nx=P[TL.pick+1];
+  el.textContent=`Band ${p.i+1}: rings ${fmt(p.b.p)} to ${fmt(p.b.p6)} hold ${p.c} ${p.c===1?"copy":"copies"}, ${p.cum} so far.`+(p.gap?` ${fmt(p.gap)} rings after the band before.`:" The first one.")+(nx?` The next band is ${fmt(nx.b.p-p.b.p)} rings on.`:" The last one found.");}
+function tlPick(ev){const cv=$("tl"),r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*(900/r.width);if(!TL.P)return;
+  let best=null,bd=1e9;for(const p of TL.P){const d=Math.abs(TL.X(p.b.p)-x);if(d<bd){bd=d;best=p.i;}}
+  if(bd<14&&best!==TL.pick){TL.pick=best;timeline();tlSay();}}
+$("tl").addEventListener("pointermove",tlPick);$("tl").addEventListener("pointerdown",tlPick);
+document.querySelectorAll("#tlscale button").forEach(b=>b.addEventListener("click",()=>{TL.log=b.dataset.log==="1";
+  document.querySelectorAll("#tlscale button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));timeline();}));
+
+function all(){anat();pyr();timeline();tlSay();tables();$("tlall").textContent=`${VB.nexact} copies in ${VB.bands.length} bands by ring ${fmt(VB.upto)}`;}
 all();
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",all);
 })();

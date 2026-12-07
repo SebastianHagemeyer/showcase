@@ -61,6 +61,38 @@
   </table></div>
 </section>
 
+<section aria-labelledby="h-when">
+  <h2 id="h-when">One, two, three, then a gap</h2>
+  <p>Every perfect vertebra to ring <span class="upto"></span>, in the order they turn up. Each stalk is a ring band, as tall as the number of copies it holds. The line climbs by one for every copy. Move over the chart or tap it to read a band.</p>
+  <div class="viewer">
+    <div class="chips" id="tlscale" role="group" aria-label="How the rings are spaced"><button type="button" data-log="0" aria-pressed="true">rings evenly spaced</button><button type="button" data-log="1" aria-pressed="false">rings by size</button></div>
+    <div class="pyrwrap"><canvas id="tl" aria-label="Timeline of the perfect vertebrae: the first three alone, the longest gap, then the count reaching 33 at ring 1,990,223"></canvas></div>
+    <p class="readout2" id="tlsay"></p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">found</p>
+      <h3>Three, then the longest gap</h3>
+      <p>Rings 263, 125,423 and 287,783 each hold one. Then nothing for 640,080 rings, the longest stretch with none in the whole search, until 927,863. Measured by size the first gap is lonelier still: from 263 to 125,423 the rings grow about 477 times.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">found</p>
+      <h3>33 by ring 1,990,223</h3>
+      <p>Counting every copy, the 13th band, at ring 1,990,223, holds 10 and takes the total to exactly 33. The next copy waits 173,280 rings, at 2,163,503.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">found</p>
+      <h3>More of them further out, in clumps</h3>
+      <p>101 copies in the first 5 million rings and 247 in the next 5 million. They clump: the band at ring 6,602,663 alone holds 74, because once the rings are right every square position with the right remainders qualifies.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">a count, not a rule</p>
+      <h3>Why 33 is not special</h3>
+      <p>33 is where the count lands by copies. Counting bands instead, the same moment is 13. Nothing in the recipe stops there, and the count keeps going to <span id="tlall"></span>.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-forced">
   <h2 id="h-forced">What is forced, and what isn't</h2>
   <p>Steeper than the 2/3 line, every pair a &amp; c with c/a at least 2/3 is a sure rule: a ring divisible by a is green on every square divisible by c. A program tried every remainder of p and of the left square after dividing by 27,720 (every number up to 12 divides it), with frame rings that have no factor up to 12, and asked where those sure rules force green.</p>
