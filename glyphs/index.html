@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Glyph Atlas</title>
+<meta name="description" content="Every shape ever searched for in the prime projections, from letters and words like ISIS and RA to hearts, pinwheels and chessboards: how rare each one is, where its perfect copies sit on the pyramid, and a link to every spot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Glyph Atlas</p>
+  <h1>The glyph <em>atlas</em></h1>
+  <p class="lede">Every shape that has been searched for in <a href="../projections/">The Prime Projections</a>, in one place. A copy counts as perfect when every square of the shape is right and a one-square border all round it is clean. Pick any shape to see how rare it is, where its perfect copies sit on the pyramid, and open any of them in <a href="../explorer/">The Projection Explorer</a>.</p>
+  <div class="hero369 gh">
+    <div><b id="h-shapes">&hellip;</b><small>shapes searched (each colour way counts once)</small></div>
+    <div><b id="h-found">&hellip;</b><small>found perfect at least once</small></div>
+    <div><b id="h-one">&hellip;</b><small>found perfect exactly once</small></div>
+    <div><b id="h-never">&hellip;</b><small>never found perfect</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-shape" id="detail">
+  <h2 id="h-shape">&hellip;</h2>
+  <div class="gdetail">
+    <figure class="gbig"><div id="bigshape"></div><figcaption id="bigcap"></figcaption></figure>
+    <div class="gstats" id="stats"></div>
+  </div>
+  <p id="gnote" class="muted"></p>
+  <div class="viewer">
+    <div class="klegend"><span><i class="gd"></i>a perfect copy, drawn on both sides of the pyramid</span><span><i class="dl"></i>how far down this shape was searched</span></div>
+    <div class="pyrwrap"><canvas id="pyr" aria-label="The pyramid with the chosen shape's perfect copies marked"></canvas></div>
+    <p class="readout2" id="pyrsay" aria-live="polite"></p>
+  </div>
+  <h3 id="h-locs">Where the copies are</h3>
+  <p class="muted small" id="locsay"></p>
+  <div class="tblwrap locwrap"><table class="cmp"><thead><tr><th scope="col">#</th><th scope="col">Ring</th><th scope="col">Square</th><th scope="col">Angle</th><th scope="col">See it</th></tr></thead><tbody id="locs"></tbody></table></div>
+</section>
+
+<section aria-labelledby="h-browse" id="browse">
+  <h2 id="h-browse">Browse everything searched for</h2>
+  <p>Each card is one shape in one colour way. The number is its perfect copies, and the label says how rare that is for the rings it was searched over. Tap a card to see it above.</p>
+  <div class="viewer">
+    <div class="ctlrow"><label class="lab" for="q">Find</label><input id="q" class="gq" type="search" placeholder="ISIS, RA, heart, A..." autocomplete="off" spellcheck="false"></div>
+    <div class="chips" id="gchips" role="group" aria-label="Which kind of shape"></div>
+    <div class="ctlrow">
+      <div class="seg" id="inks" role="group" aria-label="Which colour way">
+        <button type="button" data-k="all" aria-pressed="true">both ways</button>
+        <button type="button" data-k="1" aria-pressed="false">green on orange</button>
+        <button type="button" data-k="0" aria-pressed="false">orange on green</button>
+      </div>
+      <label class="lab" for="sort">Sort</label>
+      <select id="sort" class="gsel"><option value="rare">rarest first</option><option value="common">commonest first</option><option value="name">by kind and name</option></select>
+      <div class="chips"><button type="button" id="never" aria-pressed="true">show never found</button></div>
+    </div>
+    <p class="muted small" id="shown" aria-live="polite"></p>
+    <div class="gcards" id="cards"></div>
+    <div class="chips"><button type="button" id="more" hidden>Show more</button></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-rare">
+  <h2 id="h-rare">How rarity is counted</h2>
+  <div class="facts numbered">
+    <div class="fact"><p class="kind">counting</p><h3>Copies per million rings</h3><p>The searches went to different depths: the letters and words to ring 10,000,000, the painted glyphs, pinwheels and chessboards to 5,800,000, the small hearts to 1,000,000. So rarity is perfect copies per million rings searched. One of a kind means exactly one copy. Very rare is under 1 per million, rare under 10, uncommon under 100, and common is 100 or more.</p></div>
+    <div class="fact"><p class="kind">counting</p><h3>Letters right is not enough</h3><p>Where a search kept every place the shape itself came out exact, the shape's page shows that count too. The gap between the two is the border. A five-tall ISIS with a narrow S came out letter-perfect 119 times in ten million rings and never once with a clean border.</p></div>
+    <div class="fact"><p class="kind">what to look for</p><h3>They all sit in the same band</h3><p>Almost every copy lands between 45&deg; (the side of the pyramid) and 63.43&deg; (the 1/2 line), and green shapes almost never go steeper than the 2/3 line. That's the fan of rules from <a href="../lines/">the lines page</a> at work: past those lines too many squares are forced green for a clean shape to fit.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The counts come from the graphics-card searches behind <a href="../letters/">Write in the Prime Projections</a>, <a href="../alphabet/">The Alphabet on the Pyramid</a>, <a href="../pinwheel/">The Pinwheel and the Walls</a> and <a href="../vertebra/">The Pinwheel and the Vertebra</a>, plus the heart and chessboard searches. Each searched every ring in its range, from half-way along each ring to the corner. Up to 100 copies of each shape are stored here, spread evenly from the first to the last. The first copy of every shape was rebuilt square by square with the divisor test before it went on this page. A chessboard needs no border, so those count every place a board at least that size starts. Data: <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/glyphatlas.py">tools/glyphatlas.py</a>. None of this has been reviewed by a mathematician.</p>
+</footer>
+
+</div>
+<script src="data.js?v=1"></script>
+<script src="script.js?v=1"></script>
+</body>
+</html>

@@ -274,6 +274,9 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   runs the same argument with every rule up to divisor 10 for all 100 painted glyphs at 5 x 5 and 7 x 7; every proven
   wall is checked against the copies found. Also: the hand follows where the multiples of 7 cross the shape, and the
   early bunching at 51.8 degrees faded (`tools/pinwheel.py`, search scripts in the separate glyph search folder).
+- **The Glyph Atlas** (`glyphs/`): every shape searched for in the prime
+  projections (406, each colour way on its own), how rare each one is, its
+  perfect copies on the pyramid, and an Explorer link for every spot.
 - **Write in the Prime Projections** (`letters/`): type a word and each letter is shown as a real place in the
   prime projections. A 5 x 5 alphabet with a clean 24-square border, searched on the GPU in every ring to 2,000,000
   past half-way, both colour ways: all 26 letters have a perfect copy. Bars are easy (T, L, I in the thousands),
