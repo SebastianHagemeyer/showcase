@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -49,9 +49,9 @@
 
 <section aria-labelledby="h-map">
   <h2 id="h-map">Either side of 2/3</h2>
-  <p>Both shapes on the pyramid: the times table folded so the apex is ring 0 and every copy sits at its real ring and square, mirrored both sides. The slope of any line from the apex is its angle. It opens at the top; slide "Rings to" or press "Reveal downwards" to go deeper, down to ring <span class="pupto"></span>, the range searched for both.</p>
+  <p>Both shapes on the pyramid: the times table folded so the apex is ring 0 and every copy sits at its real ring and square, mirrored both sides. The slope of any line from the apex is its angle. It opens at the top; slide "Rings to" or press "Reveal downwards" to go deeper, and tap a key to hide or show it, down to ring <span class="pupto"></span>, the range searched for both.</p>
   <div class="viewer">
-    <div class="klegend"><span><i class="gd"></i>vertebra, exact</span><span><i class="od"></i>vertebra, one square off</span><span><i class="pd"></i>pinwheel, perfect</span></div>
+    <div class="klegend ktogs" role="group" aria-label="What to show on the pyramid"><button type="button" class="ktog" data-layer="e" aria-pressed="true"><i class="gd"></i>vertebra, exact</button><button type="button" class="ktog" data-layer="o" aria-pressed="true"><i class="od"></i>vertebra, one square off</button><button type="button" class="ktog" data-layer="p" aria-pressed="true"><i class="pd"></i>pinwheel, perfect</button></div>
     <div class="ctlrow depthrow">
       <label class="lab" for="pdepth">Rings to</label>
       <input id="pdepth" type="range" min="0" max="1000" step="1" value="660" aria-describedby="pdepthv">
@@ -130,6 +130,6 @@
 
 </div>
 <script src="data.js?v=2"></script>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

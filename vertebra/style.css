@@ -581,3 +581,8 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 
 .depthrow input[type=range]{flex:1 1 220px;accent-color:var(--gold)}
 .dval{font:500 .95rem var(--mono);font-variant-numeric:tabular-nums;min-width:9ch}
+/* pyramid legend: each key hides or shows its dots */
+.ktog{display:inline-flex;align-items:center;gap:.45rem;font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;cursor:pointer}
+.ktog:hover,.ktog:focus-visible{border-color:var(--fg);outline:none}
+.ktog[aria-pressed="false"]{color:var(--muted);text-decoration:line-through}
+.ktog[aria-pressed="false"] i{opacity:.25}

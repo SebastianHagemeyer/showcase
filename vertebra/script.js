@@ -35,9 +35,9 @@ function pyr(){const C=col(),cv=$("pyr"),W=900,H=520,g=setup(cv,W,H);g.fillStyle
     for(const [f,lab] of [[1/2,"1/2  63.43°"],[2/3,"2/3  56.31°"],[3/4,""],[4/5,""],[1,"side  45.00°"]]){
       g.beginPath();g.moveTo(cx,top);g.lineTo(X(f*U,s),bY);g.strokeStyle=f===2/3?C.fg:C.line;g.lineWidth=f===2/3?2:1;g.stroke();
       if(lab){g.fillStyle=f===2/3?C.fg:C.muted;g.font=(f===2/3?"500 ":"")+"12px IBM Plex Mono, monospace";g.textAlign="center";g.fillText(lab,X(f*U,s),bY+(f===1/2?36:18));}}
-    g.globalAlpha=0.8;g.fillStyle=C.lo;for(const [t,x] of VB.oneoff)if(t+3<=U)g.fillRect(X(x+5,s)-1.5,Y(t+3)-1.5,3,3);g.globalAlpha=1;
-    for(const [t,c] of VB.pin){if(t+2>U)continue;g.beginPath();g.arc(X(c+2,s),Y(t+2),3,0,7);g.fillStyle=C.prime;g.fill();}
-    for(const [t,x] of VB.exact){if(t+3>U)continue;g.beginPath();g.arc(X(x+5,s),Y(t+3),3.6,0,7);g.fillStyle=C.gold;g.fill();}}
+    g.globalAlpha=0.8;g.fillStyle=C.lo;if(PY.show.o)for(const [t,x] of VB.oneoff)if(t+3<=U)g.fillRect(X(x+5,s)-1.5,Y(t+3)-1.5,3,3);g.globalAlpha=1;
+    if(PY.show.p)for(const [t,c] of VB.pin){if(t+2>U)continue;g.beginPath();g.arc(X(c+2,s),Y(t+2),3,0,7);g.fillStyle=C.prime;g.fill();}
+    if(PY.show.e)for(const [t,x] of VB.exact){if(t+3>U)continue;g.beginPath();g.arc(X(x+5,s),Y(t+3),3.6,0,7);g.fillStyle=C.gold;g.fill();}}
   g.fillStyle=C.muted;g.textAlign="center";g.font="12px IBM Plex Mono, monospace";g.fillText("ring 0",cx,top-8);
   $("pdepthv").textContent=fmt(U);
   { // running count, top left: perfect vertebrae revealed so far
@@ -51,6 +51,8 @@ function pyr(){const C=col(),cv=$("pyr"),W=900,H=520,g=setup(cv,W,H);g.fillStyle
   $("pyrsay").textContent=`Shown to ring ${fmt(U)}: ${nE} exact ${nE===1?"vertebra":"vertebrae"}, ${fmt(nO)} one square off, and ${nP} perfect ${nP===1?"pinwheel":"pinwheels"}. All ${VB.nexact} perfect vertebrae to ring ${fmt(VB.upto)} sit between ${deg(VB.vmin)} and ${deg(VB.vmax)}; all perfect pinwheels between ${deg(VB.pmin)} and ${deg(VB.pmax)}. Not one perfect copy of either is on the other side of the 2/3 line (${VB.oneoff_below} of the ${fmt(VB.noneoff)} vertebrae one square off are, down to ${deg(VB.oneoff_min)}).`;}
 
 const pd=$("pdepth"),pb=$("preveal");
+PY.show={e:1,o:1,p:1};
+document.querySelectorAll(".ktog").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.layer;PY.show[k]=PY.show[k]?0:1;b.setAttribute("aria-pressed",String(!!PY.show[k]));pyr();}));
 pd.addEventListener("input",()=>{PY.v=+pd.value;stopReveal();pyr();});
 function stopReveal(){if(PY.play){cancelAnimationFrame(PY.play);PY.play=0;}pb.setAttribute("aria-pressed","false");pb.textContent="Reveal downwards";}
 pb.addEventListener("click",()=>{
