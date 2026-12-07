@@ -26,18 +26,34 @@ function anat(){const C=col(),cv=$("anat"),W=900,H=370,g=setup(cv,W,H);g.fillSty
   g.fillStyle=C.prime;g.font="12px IBM Plex Mono, monospace";g.fillText(`prime square ${left}`,x0,y0-12);g.textAlign="right";g.fillText(`prime square ${left+10}`,x0+11*s-3,y0-12);
   g.textAlign="left";g.fillStyle=C.muted;g.fillText(`checked live: 263, 269, 139 and 149 are ${[263,269,139,149].every(isPrime)?"all prime":"not all prime"}`,x0,y0+7*s+22);}
 
-/* ---- the pyramid: both shapes ---- */
+/* ---- the pyramid: both shapes, revealed from the top down ---- */
+const PY={v:660,play:0};
+const depthOf=v=>{const d=1000*Math.pow(VB.pupto/1000,v/1000);if(v>=1000)return VB.pupto;const m=Math.pow(10,Math.floor(Math.log10(d))-1);return Math.round(d/m)*m;};
 function pyr(){const C=col(),cv=$("pyr"),W=900,H=520,g=setup(cv,W,H);g.fillStyle=C.panel;g.fillRect(0,0,W,H);
-  const U=VB.pupto,top=24,cx=W/2,sc=Math.min(H-80,W/2-50)/U,X=(k,s)=>cx+s*k*sc,Y=n=>top+n*sc,bY=top+U*sc;
+  const U=depthOf(PY.v),top=24,cx=W/2,sc=Math.min(H-80,W/2-50)/U,X=(k,s)=>cx+s*k*sc,Y=n=>top+n*sc,bY=top+U*sc;
   for(const s of [1,-1]){
     for(const [f,lab] of [[1/2,"1/2  63.43°"],[2/3,"2/3  56.31°"],[3/4,""],[4/5,""],[1,"side  45.00°"]]){
       g.beginPath();g.moveTo(cx,top);g.lineTo(X(f*U,s),bY);g.strokeStyle=f===2/3?C.fg:C.line;g.lineWidth=f===2/3?2:1;g.stroke();
       if(lab){g.fillStyle=f===2/3?C.fg:C.muted;g.font=(f===2/3?"500 ":"")+"12px IBM Plex Mono, monospace";g.textAlign="center";g.fillText(lab,X(f*U,s),bY+(f===1/2?36:18));}}
-    g.globalAlpha=0.8;g.fillStyle=C.lo;for(const [t,x] of VB.oneoff)g.fillRect(X(x+5,s)-1.5,Y(t+3)-1.5,3,3);g.globalAlpha=1;
-    for(const [t,c] of VB.pin){g.beginPath();g.arc(X(c+2,s),Y(t+2),3,0,7);g.fillStyle=C.prime;g.fill();}
-    for(const [t,x] of VB.exact){g.beginPath();g.arc(X(x+5,s),Y(t+3),3.6,0,7);g.fillStyle=C.gold;g.fill();}}
+    g.globalAlpha=0.8;g.fillStyle=C.lo;for(const [t,x] of VB.oneoff)if(t+3<=U)g.fillRect(X(x+5,s)-1.5,Y(t+3)-1.5,3,3);g.globalAlpha=1;
+    for(const [t,c] of VB.pin){if(t+2>U)continue;g.beginPath();g.arc(X(c+2,s),Y(t+2),3,0,7);g.fillStyle=C.prime;g.fill();}
+    for(const [t,x] of VB.exact){if(t+3>U)continue;g.beginPath();g.arc(X(x+5,s),Y(t+3),3.6,0,7);g.fillStyle=C.gold;g.fill();}}
   g.fillStyle=C.muted;g.textAlign="center";g.font="12px IBM Plex Mono, monospace";g.fillText("ring 0",cx,top-8);
-  $("pyrsay").textContent=`Shown to ring ${fmt(VB.pupto)}: ${VB.exact.length} exact vertebrae, ${fmt(VB.oneoff.length)} one square off, and ${VB.pin.length} perfect pinwheels. All ${VB.nexact} perfect vertebrae to ring ${fmt(VB.upto)} sit between ${deg(VB.vmin)} and ${deg(VB.vmax)}; all perfect pinwheels between ${deg(VB.pmin)} and ${deg(VB.pmax)}. Not one perfect copy of either is on the other side of the 2/3 line (${VB.oneoff_below} of the ${fmt(VB.noneoff)} vertebrae one square off are, down to ${deg(VB.oneoff_min)}).`;}
+  $("pdepthv").textContent=fmt(U);
+  const nE=VB.exact.filter(e=>e[0]+3<=U).length,nO=VB.oneoff.filter(e=>e[0]+3<=U).length,nP=VB.pin.filter(e=>e[0]+2<=U).length;
+  $("pyrsay").textContent=`Shown to ring ${fmt(U)}: ${nE} exact ${nE===1?"vertebra":"vertebrae"}, ${fmt(nO)} one square off, and ${nP} perfect ${nP===1?"pinwheel":"pinwheels"}. All ${VB.nexact} perfect vertebrae to ring ${fmt(VB.upto)} sit between ${deg(VB.vmin)} and ${deg(VB.vmax)}; all perfect pinwheels between ${deg(VB.pmin)} and ${deg(VB.pmax)}. Not one perfect copy of either is on the other side of the 2/3 line (${VB.oneoff_below} of the ${fmt(VB.noneoff)} vertebrae one square off are, down to ${deg(VB.oneoff_min)}).`;}
+
+const pd=$("pdepth"),pb=$("preveal");
+pd.addEventListener("input",()=>{PY.v=+pd.value;stopReveal();pyr();});
+function stopReveal(){if(PY.play){cancelAnimationFrame(PY.play);PY.play=0;}pb.setAttribute("aria-pressed","false");pb.textContent="Reveal downwards";}
+pb.addEventListener("click",()=>{
+  if(PY.play){stopReveal();return;}
+  if(PY.v>=1000)PY.v=0;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){PY.v=1000;pd.value=1000;pyr();return;}
+  pb.setAttribute("aria-pressed","true");pb.textContent="Pause";let last=performance.now();
+  const step=t=>{PY.v=Math.min(1000,PY.v+(t-last)*0.09);last=t;pd.value=Math.round(PY.v);pyr();
+    if(PY.v<1000)PY.play=requestAnimationFrame(step);else{PY.play=0;stopReveal();}};
+  PY.play=requestAnimationFrame(step);});
 
 /* ---- side by side, and the prime frames ---- */
 function tables(){const T=$("cmptab");T.textContent="";

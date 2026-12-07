@@ -578,3 +578,6 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .cmp td.mono small{color:var(--muted)}
 .tblwrap.tall{max-height:34rem;overflow:auto}
 .cmp td.np{color:var(--muted)}
+
+.depthrow input[type=range]{flex:1 1 220px;accent-color:var(--gold)}
+.dval{font:500 .95rem var(--mono);font-variant-numeric:tabular-nums;min-width:9ch}

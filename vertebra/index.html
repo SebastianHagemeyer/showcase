@@ -49,9 +49,15 @@
 
 <section aria-labelledby="h-map">
   <h2 id="h-map">Either side of 2/3</h2>
-  <p>Both shapes on the pyramid: the times table folded so the apex is ring 0 and every copy sits at its real ring and square, mirrored both sides. The slope of any line from the apex is its angle. Rings 1 to <span class="pupto"></span>, the range searched for both.</p>
+  <p>Both shapes on the pyramid: the times table folded so the apex is ring 0 and every copy sits at its real ring and square, mirrored both sides. The slope of any line from the apex is its angle. It opens at the top; slide "Rings to" or press "Reveal downwards" to go deeper, down to ring <span class="pupto"></span>, the range searched for both.</p>
   <div class="viewer">
     <div class="klegend"><span><i class="gd"></i>vertebra, exact</span><span><i class="od"></i>vertebra, one square off</span><span><i class="pd"></i>pinwheel, perfect</span></div>
+    <div class="ctlrow depthrow">
+      <label class="lab" for="pdepth">Rings to</label>
+      <input id="pdepth" type="range" min="0" max="1000" step="1" value="660" aria-describedby="pdepthv">
+      <span class="dval" id="pdepthv"></span>
+      <div class="chips"><button type="button" id="preveal" aria-pressed="false">Reveal downwards</button></div>
+    </div>
     <div class="pyrwrap"><canvas id="pyr" aria-label="Vertebrae and pinwheels on the pyramid either side of the 2/3 line"></canvas></div>
     <p class="readout2" id="pyrsay"></p>
   </div>
