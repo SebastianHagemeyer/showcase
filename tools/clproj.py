@@ -89,7 +89,11 @@ def rule3(n, k):   # n = 3 (x) m, k = 2j: n (x) k = (2m) (x) (3 (x) j)
     if x: return False
     return 2 * q < n and clmul2(3, k // 2) < n
 r3 = sum(1 for n in ev for k in range(1, n + 1) if rule3(n, k)); r3new = sum(1 for n in ev for k in range(1, n + 1) if rule3(n, k) and N2[n][k - 1])
-print("  binary: carryless multiple of 3 = even count of 1 bits:", ok(all((bin(n).count("1") % 2 == 0) == (clmul2(3, n // 3) == n or True) for n in [1])))
+def div3ok(n):   # does 3 = x + 1 go into n carrylessly?
+    x = n
+    while x.bit_length() >= 2: x ^= 3 << (x.bit_length() - 2)
+    return x == 0
+print("  binary: carryless multiple of 3 = even count of 1 bits:", ok(all(div3ok(n) == (bin(n).count("1") % 2 == 0) for n in range(1, R2 + 1))))
 print("  binary x+1 rule squares:", r3, "all green:", ok(r3new == 0))
 # where the x+1 rule stops: by k/n
 import math
