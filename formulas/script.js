@@ -21,8 +21,8 @@ const bits666=i=>Number("1010011010"[(i-1)%10]),bits357=i=>Number("0101100101"[(
 // name, link, the formula as HTML, what the letter stands for, the first value of that letter,
 // the formula itself (f), and the pattern built the slow way (g).
 const FAMILIES=[
-  {name:"0101",href:"../holy1010/",fx:"(4<sup>k</sup> − 1) ÷ 3",of:"k = 1, 2, 3...",from:1,f:k=>(p2(2*k)-1n)/3n,g:k=>chain(0,4,1,k)},
-  {name:"1010",href:"../holy1010/",fx:"2 × (4<sup>k</sup> − 1) ÷ 3",of:"k = 1, 2, 3...",from:1,f:k=>2n*(p2(2*k)-1n)/3n,g:k=>chain(0,4,2,k)},
+  {name:"0101",href:"../1010/",fx:"(4<sup>k</sup> − 1) ÷ 3",of:"k = 1, 2, 3...",from:1,f:k=>(p2(2*k)-1n)/3n,g:k=>chain(0,4,1,k)},
+  {name:"1010",href:"../1010/",fx:"2 × (4<sup>k</sup> − 1) ÷ 3",of:"k = 1, 2, 3...",from:1,f:k=>2n*(p2(2*k)-1n)/3n,g:k=>chain(0,4,2,k)},
   {name:"97s",href:"../67/",fx:"3 × 2<sup>n−2</sup> + 1",of:"row n, from 3",from:3,f:n=>3n*p2(n-2)+1n,g:n=>chain(7,2,-1,n-3)},
   {name:"67s",href:"../67/",fx:"2<sup>n−1</sup> + 3",of:"row n, from 3",from:3,f:n=>p2(n-1)+3n,g:n=>chain(7,2,-3,n-3)},
   {name:"1null1s",href:"../101/",fx:"2<sup>n−1</sup> + 1",of:"row n, from 2",from:2,f:n=>p2(n-1)+1n,g:n=>chain(3,2,-1,n-2)},

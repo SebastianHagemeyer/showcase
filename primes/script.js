@@ -28,8 +28,8 @@ function happy(n){
 // Every family on the site. pre: numbers given outright. seeds: the start of each thread.
 // Then each thread follows "times mul, plus add".
 const FAMS=[
-  {name:"0101",href:"../holy1010/",pre:[],seeds:[1],mul:4,add:1},
-  {name:"1010",href:"../holy1010/",pre:[],seeds:[2],mul:4,add:2},
+  {name:"0101",href:"../1010/",pre:[],seeds:[1],mul:4,add:1},
+  {name:"1010",href:"../1010/",pre:[],seeds:[2],mul:4,add:2},
   {name:"97s",href:"../67/",pre:[1,3],seeds:[7],mul:2,add:-1},
   {name:"67s",href:"../67/",pre:[1,3],seeds:[7],mul:2,add:-3},
   {name:"1null1s",href:"../101/",pre:[1],seeds:[3],mul:2,add:-1},

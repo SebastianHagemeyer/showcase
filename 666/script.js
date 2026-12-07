@@ -8,7 +8,7 @@ const CAT={0:"evil n0",1:"god n1",2:"evil n2",4:"evil n4",3:"good n3",6:"good n6
 // Colour modes. Each digit chip and bar carries a class for its digit (n0 to n9, set in CAT above
 // and added to the chips already in the page below). The stylesheet repaints them from <html data-hue>.
 const HUEKEY={
-  groups:[["c-god","god 1"],["c-evil","evil 0 4 2"],["c-good","good 3 6 9"],["c-best","best 7"],["c-neutral","neutral 5"],["c-gate","the gate 8"]],
+  groups:[["c-god","the one 1"],["c-evil","the tail 0 4 2"],["c-good","the threes 3 6 9"],["c-best","seven 7"],["c-neutral","five 5"],["c-gate","the gate 8"]],
   parity:[["n1","odd"],["n0","even"]],
   balance:[["n1","divides 10: 1, 2, 5 and 0"],["n3","the rest"]],
   doubling:[["n1","the doubling loop 1 2 4 8 7 5"],["n3","3 and 6 swap"],["n9","9 and 0 stay put"]]

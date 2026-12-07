@@ -11,7 +11,7 @@ const CAT={0:"evil n0",1:"god n1",2:"evil n2",4:"evil n4",3:"good n3",6:"good n6
 // Colour modes. Each digit chip and bar carries a class for its digit (n0 to n9, set in CAT above
 // and added to the chips already in the page below). The stylesheet repaints them from <html data-hue>.
 const HUEKEY={
-  groups:[["c-god","god 1"],["c-evil","evil 0 4 2"],["c-good","good 3 6 9"],["c-best","best 7"],["c-neutral","neutral 5"],["c-gate","the gate 8"]],
+  groups:[["c-god","the one 1"],["c-evil","the tail 0 4 2"],["c-good","the threes 3 6 9"],["c-best","seven 7"],["c-neutral","five 5"],["c-gate","the gate 8"]],
   parity:[["n1","odd"],["n0","even"]],
   balance:[["n1","divides 10: 1, 2, 5 and 0"],["n3","the rest"]],
   doubling:[["n1","the doubling loop 1 2 4 8 7 5"],["n3","3 and 6 swap"],["n9","9 and 0 stay put"]]
@@ -197,7 +197,7 @@ const RULES={
   x2:{f:n=>n*2n,pre:6,text:"<b>Doubling.</b> 1 goes to 2, then 4, 8, 7, 5 and back to 1. 3 and 6 swap places. 9 never moves. Nothing ever crosses from one group to another."},
   x5:{f:n=>n*5n,pre:6,text:"<b>Times 5 runs the doubling loop backwards.</b> That's because 2 &times; 5 = 10, and 10 adds up to 1. So 5 is the undo button for 2, and the three groups stay just as separate."},
   x3:{f:n=>n*3n,pre:2,text:"<b>Tripling pulls every digit into 3, 6 or 9</b> in one step, and into 9 in two. Nothing comes back out. Click a few digits to see them fall in."},
-  holy:{f:n=>n*4n+1n,pre:9,text:"<b>The Holy 0101 rule</b> builds 1, 5, 21, 85, 341... Its digital roots go 1, 5, 3, 4, 8, 6, 7, 2, 9 and repeat. It's the only rule here that visits all nine digits and mixes the families."}
+  holy:{f:n=>n*4n+1n,pre:9,text:"<b>The 0101 rule</b> builds 1, 5, 21, 85, 341... Its digital roots go 1, 5, 3, 4, 8, 6, 7, 2, 9 and repeat. It's the only rule here that visits all nine digits and mixes the families."}
 };
 const MAX_STEPS=30;
 let rule="x2",hist=[],lit=new Set(),dial=null,token=null,timer=null,animId=0;
@@ -316,9 +316,9 @@ function runCz(){
   else{
     s=fmt(start)+" reaches 1 in "+steps+" step"+(steps===1?"":"s")+(peak>start?" and climbs as high as "+fmt(peak)+" on the way. ":". ");
     if(isPow2(start))s+=(start===8n?"It's the door itself.":"It's a pure power of two, so it just halves all the way down, through 8.");
-    else if(isHoly(start))s+="It's a Holy 0101 number: 3 × "+fmt(start)+" + 1 = "+fmt(3n*start+1n)+", a power of two, so it drops straight in.";
-    else if(start%2n===0n&&isHoly(start/2n))s+="It's a Holy 1010 number. Halve it once and you're on "+fmt(start/2n)+", its 0101 twin, which drops straight in.";
-    else s+="The last odd number on the way is "+fmt(lastOdd)+", a Holy 0101 number.";
+    else if(isHoly(start))s+="It's a 0101 number: 3 × "+fmt(start)+" + 1 = "+fmt(3n*start+1n)+", a power of two, so it drops straight in.";
+    else if(start%2n===0n&&isHoly(start/2n))s+="It's a 1010 number. Halve it once and you're on "+fmt(start/2n)+", its 0101 twin, which drops straight in.";
+    else s+="The last odd number on the way is "+fmt(lastOdd)+", a 0101 number.";
   }
   msg.textContent=s;
   drawCz();listCz();
@@ -386,7 +386,7 @@ runCz();
   const ctx=cv.getContext("2d"),read=$("#stepsRead"),sum=$("#stepsSum");
   const pow2=n=>(n&(n-1))===0,holy=n=>n>1&&n%2===1&&pow2(3*n+1),twin=n=>n%2===0&&holy(n/2);
   const kind=n=>pow2(n)?3:holy(n)?1:twin(n)?2:0;
-  const NAME=["","a Holy 0101 number","a Holy 1010 number","a power of two"];
+  const NAME=["","a 0101 number","a 1010 number","a power of two"];
   let LIM=10000,S=null,maxS=0,special=[],geo=null,hov=0,defText="";
   // Steps for 1..lim. Each number only walks until it drops below itself, then reuses that answer.
   function compute(lim){
@@ -399,7 +399,7 @@ runCz();
     for(let n=1;n<=lim;n++){tot+=S[n];if(S[n]>maxS){maxS=S[n];worst=n;}if(kind(n))special.push(n);}
     const hs=special.filter(n=>kind(n)===1);
     defText="Slowest up to "+fmt(lim)+": "+fmt(worst)+", with "+maxS+" steps. Move over a dot to read it.";
-    sum.textContent="Up to "+fmt(lim)+", the average number takes "+Math.round(tot/lim)+" steps. The Holy 0101 numbers in that range ("+hs.map(fmt).join(", ")+") take "+hs.map(n=>S[n]).join(", ")+".";
+    sum.textContent="Up to "+fmt(lim)+", the average number takes "+Math.round(tot/lim)+" steps. The 0101 numbers in that range ("+hs.map(fmt).join(", ")+") take "+hs.map(n=>S[n]).join(", ")+".";
     hov=0;read.textContent=defText;draw();
   }
   function draw(){

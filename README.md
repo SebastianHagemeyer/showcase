@@ -4,7 +4,7 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 
 ## Projects
 
-- **Holy 1010 Digit Families** (`holy1010/`): two families of binary numbers
+- **The 1010 Families** (`1010/`): two families of binary numbers
   (0101... and 1010...), the decimal digits each one favours, and why 4 2 1,
   3 6 9 and 8 behave so differently.
 - **The 101010 Signal** (`signal/`): 42, 21 and 67 drawn as square waves. Why
@@ -691,5 +691,5 @@ Open `index.html` in a browser. That's all.
    (only "Start here" starts open), searching opens every group with a match, and the
    page counts on the headings and the category chips are counted by the script.
 
-Keep links relative (`holy1010/`, `../`), so the site works from a subfolder
+Keep links relative (`1010/`, `../`), so the site works from a subfolder
 on GitHub Pages as well as from the file system.

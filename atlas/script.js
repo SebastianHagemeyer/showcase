@@ -8,7 +8,7 @@ const CAT={0:"evil n0",1:"god n1",2:"evil n2",4:"evil n4",3:"good n3",6:"good n6
 // Colour modes. Each digit chip and bar carries a class for its digit (n0 to n9, set in CAT above
 // and added to the chips already in the page below). The stylesheet repaints them from <html data-hue>.
 const HUEKEY={
-  groups:[["c-god","god 1"],["c-evil","evil 0 4 2"],["c-good","good 3 6 9"],["c-best","best 7"],["c-neutral","neutral 5"],["c-gate","the gate 8"]],
+  groups:[["c-god","the one 1"],["c-evil","the tail 0 4 2"],["c-good","the threes 3 6 9"],["c-best","seven 7"],["c-neutral","five 5"],["c-gate","the gate 8"]],
   parity:[["n1","odd"],["n0","even"]],
   balance:[["n1","divides 10: 1, 2, 5 and 0"],["n3","the rest"]],
   doubling:[["n1","the doubling loop 1 2 4 8 7 5"],["n3","3 and 6 swap"],["n9","9 and 0 stay put"]]
@@ -32,8 +32,8 @@ document.querySelectorAll("button[data-hue]").forEach(b=>b.addEventListener("cli
 const FIB13=new Set();for(let x=1,y=2;x<=5000;[x,y]=[y,x+y])FIB13.add(x);
 const PRIME13=new Set();(function(){const c=new Uint8Array(5001);for(let i=2;i<=5000;i++){if(c[i])continue;PRIME13.add(i);for(let j=i*i;j<=5000;j+=i)c[j]=1;}})();
 const FAMS=[
-  {name:"0101",href:"../holy1010/",shape:"10101...01",starts:"1, 5, 21, 85",rule:"times 4, plus 1",step:"2 bits, on the left",pre:[],seeds:[1],mul:4,add:1},
-  {name:"1010",href:"../holy1010/",shape:"10101...10",starts:"2, 10, 42, 170",rule:"times 4, plus 2",step:"2 bits, on the left",pre:[],seeds:[2],mul:4,add:2},
+  {name:"0101",href:"../1010/",shape:"10101...01",starts:"1, 5, 21, 85",rule:"times 4, plus 1",step:"2 bits, on the left",pre:[],seeds:[1],mul:4,add:1},
+  {name:"1010",href:"../1010/",shape:"10101...10",starts:"2, 10, 42, 170",rule:"times 4, plus 2",step:"2 bits, on the left",pre:[],seeds:[2],mul:4,add:2},
   {name:"97s",href:"../67/",shape:"11000...01",starts:"13, 25, 49, 97",rule:"times 2, take away 1",step:"1 bit, on the left",pre:[1,3],seeds:[7],mul:2,add:-1},
   {name:"67s",href:"../67/",shape:"10000...11",starts:"11, 19, 35, 67",rule:"times 2, take away 3",step:"1 bit, on the left",pre:[1,3],seeds:[7],mul:2,add:-3},
   {name:"1null1s",href:"../101/",shape:"10000...01",starts:"5, 9, 17, 33",rule:"times 2, take away 1",step:"1 bit, on the left",pre:[1],seeds:[3],mul:2,add:-1},

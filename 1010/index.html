@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 1010 Families</title>
+<meta name="description" content="Digit counts of the 0101 and 1010 number families, why the digits split into 4 2 1, 3 6 9 and the rest, and where 8 belongs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The 1010 Families</p>
+  <h1>Nine digits, <em>three families</em></h1>
+  <p class="lede">It started with a count. Two families of binary numbers, 0101 and 1010, and the question of which decimal digits each one favours. Then I sorted the digits into groups: the one (1), the tail (0 4 2), the threes (3 6 9), and 7 and 5 on their own. Here's the count, the structure under those groups, and where 8 lands.</p>
+</header>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">The count that started it</h2>
+  <p>There are two families of alternating-bit numbers. Build each one by starting with a single bit and adding the opposite bit on the left, over and over. Start from 1 and you get <span class="mono">1, 5, 21, 85, 341</span> (binary 1, 101, 10101...). That's the 0101 family, and it always ends in 1. Start from 0 and you get <span class="mono">2, 10, 42, 170, 682</span> (binary 10, 1010, 101010...). That's the 1010 family, and it always ends in 0.</p>
+  <p>Write the numbers out and tally every digit you see. 170 adds one 1, one 7 and one 0. The chart is that tally: how often each digit from 0 to 9 has turned up so far.</p>
+  <p>You can tally both families together, one family at a time, or see the difference between the two.</p>
+  <div class="tool">
+    <div class="row">
+      <label for="terms">First <b id="termsN">50</b> <span id="termsWhat">numbers of each family, tallied together</span></label>
+      <input type="range" id="terms" min="0" max="27" step="1" value="4" aria-label="How many numbers to count">
+    </div>
+    <div class="row">
+      <span class="ctl">Show</span>
+      <div class="seg" role="group" aria-label="Which numbers to tally">
+        <button type="button" data-view="both" aria-pressed="true">both families</button>
+        <button type="button" data-view="a" aria-pressed="false">0101 only</button>
+        <button type="button" data-view="b" aria-pressed="false">1010 only</button>
+        <button type="button" data-view="diff" aria-pressed="false">difference</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="ctl">Count</span>
+      <div class="seg" role="group" aria-label="Which part of each number to count">
+        <button type="button" data-mode="all" aria-pressed="true">whole numbers</button>
+        <button type="button" data-mode="first" aria-pressed="false">first digit only</button>
+        <button type="button" data-mode="last" aria-pressed="false">last digit only</button>
+        <button type="button" data-mode="mid" aria-pressed="false">middle digits only</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="ctl">Colour</span>
+      <div class="seg" role="group" aria-label="How to colour the digits">
+        <button type="button" data-hue="groups" aria-pressed="true">my groups</button>
+        <button type="button" data-hue="parity" aria-pressed="false">odd / even</button>
+        <button type="button" data-hue="balance" aria-pressed="false">balance</button>
+        <button type="button" data-hue="doubling" aria-pressed="false">doubling</button>
+      </div>
+    </div>
+    <p class="huekey" id="hueKey"></p>
+    <label class="check" for="zoom"><input type="checkbox" id="zoom"> Zoom in on the gaps from an even 10%</label>
+    <div class="dhead" aria-hidden="true"><span>digit</span><span class="mid"><span></span><span></span></span><span class="r"></span></div>
+    <div class="diff" id="diff"></div>
+    <p id="diffSum"></p>
+    <p class="muted small">The Colour setting repaints every digit on this page, not just this chart. The number on the right is how many times that digit turned up. Sizes above 10,000 were counted ahead of time, because 100,000 numbers is three billion digits a family.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>2, 0, 5 and 1 get a built-in push</h3>
+      <p>Every 0101 number ends in 1 or 5. Every 1010 number ends in 2 or 0. So doubling takes away a 1 or a 5 and hands back a 2 or a 0, once per number. Pick <b>difference</b> and <b>last digit only</b> and it's exact at every size: plus or minus half the count. With <b>whole numbers</b> it's only a push. The other digits wobble by about as much, so 2 and 1 sometimes land on the wrong side. At 1,000 numbers, 2 is slightly negative.</p>
+    </div>
+    <div class="fact">
+      <h3>1, 2 and 5 are the numbers of balance</h3>
+      <p>Pick <b>both families</b> and <b>last digit only</b>. Four digits get a quarter each: 0, 1, 2 and 5. Those are the numbers that divide 10 evenly: 1, 2, 5 and 10 itself, which shows up as a last digit of 0. The 0101 family flips between 1 and 5. Every 1010 number is double its partner, so it flips between 2 and 0. Money uses the same trio to split tens cleanly: 10c, 20c, 50c, $1, $2, $5. It only holds for the last digit, and only in base 10.</p>
+    </div>
+    <div class="fact">
+      <h3>6 and 3 are the surprise</h3>
+      <p>In the <b>difference</b> view, at 50 numbers of each family, they're the two biggest movers, in opposite directions, and the last digit doesn't explain either. They're also the pair that swap under doubling on the dial below. Tempting. But drag the slider up. By 400 numbers 6 has flipped to a small plus and 3 is back near zero. By 1,000 it's 6 that is well up. Each digit takes a turn at the extremes, which is what a lucky streak looks like.</p>
+    </div>
+    <div class="fact">
+      <h3>The first digit holds too</h3>
+      <p>No number starts with 0, and about 30% of them start with 1. Then 17.6% with 2, 12.5% with 3, and down to 4.6% with 9. That's Benford's law. Switch to <b>first digit only</b> and it looks the same at 1,000 numbers as at 100,000.</p>
+    </div>
+    <div class="fact">
+      <h3>The middle is where nothing holds</h3>
+      <p>Take off the first and last digit and count <b>middle digits only</b>. I ran it out to 100,000 numbers. The order of the digits reshuffles at every size, and every digit ends up between 9.999% and 10.001%. It behaves like dice.</p>
+    </div>
+    <div class="fact">
+      <h3>Does it ever settle?</h3>
+      <p>The raw gaps between the two families don't: go out to 5,000 numbers and they're in the thousands. As a share of all the digits counted, it does. The biggest gap is about 5% at 50 numbers, 0.4% at 400 and 0.03% at 5,000. The counts look like they're heading for an even split. Slide up in any view and every digit closes in on 10%. Tick <b>Zoom in</b> to see the gaps that are left.</p>
+    </div>
+    <div class="fact">
+      <h3>How my groups land</h3>
+      <p>In the <b>difference</b> view at 50 numbers, the groups don't split into plus and minus. The threes hold both the biggest rise (3) and the biggest drop (6). In the tail, 2 goes up while 4 goes down, and 1 drops too. 7 and the unplaced 8 both rise a little, and 5 drops. The families further down come from a different place: what doubling does to digital roots.</p>
+    </div>
+  </div>
+  <div class="places">
+    <h3>Place by place, counting from the end</h3>
+    <p>Each row is one place in the number: the last digit, the one before it, and so on. Each cell is how often that digit lands there, as a percentage. An even split is 10 in every cell.</p>
+    <div class="plgrid" id="places"></div>
+    <p id="placesNote"></p>
+    <p class="muted small">These are exact, not estimates. The last five digits of each family run in a cycle, so tallying whole cycles gives the true long-run split.</p>
+    <h4 class="deeph">How far in does it carry?</h4>
+    <p>The gap between the most and least common digit at each place, in percentage points. 0 means that place is perfectly even.</p>
+    <div class="plwrap"><table class="pl deep" id="deep"></table></div>
+    <p>It never quite stops, but it shrinks fast. The 1010 family echoes at every second place: 50, then 4, then 0.16, then 0.0064. Each echo is 25 times weaker than the one before. The 0101 family does the same on the places in between: 20, then 0.8, then 0.032. By the 9th place the gap is under a thousandth of a percentage point.</p>
+  </div>
+</section>
+
+<section class="dialsec" aria-labelledby="h-dial">
+  <div class="dialbox">
+    <svg id="dial" class="dial" viewBox="0 0 520 520" role="group" aria-label="The digits 1 to 9 on a circle, with arrows showing where each digit goes under the chosen rule"></svg>
+    <ul class="legend">
+      <li><span class="d c-god">1</span> the one</li>
+      <li><span class="grp"><span class="d c-evil">4</span><span class="d c-evil">2</span></span> the tail</li>
+      <li><span class="grp"><span class="d c-good">3</span><span class="d c-good">6</span><span class="d c-good">9</span></span> the threes</li>
+      <li><span class="d c-best">7</span> seven</li>
+      <li><span class="d c-neutral">5</span> five</li>
+      <li><span class="d c-gate">8</span> unplaced</li>
+    </ul>
+    <div class="row huerow">
+      <span class="ctl">Colour</span>
+      <div class="seg" role="group" aria-label="How to colour the digits">
+        <button type="button" data-hue="groups" aria-pressed="true">my groups</button>
+        <button type="button" data-hue="parity" aria-pressed="false">odd / even</button>
+        <button type="button" data-hue="balance" aria-pressed="false">balance</button>
+        <button type="button" data-hue="doubling" aria-pressed="false">doubling</button>
+      </div>
+    </div>
+  </div>
+  <div class="dialside">
+    <h2 id="h-dial">Pick a rule and watch where each digit goes</h2>
+    <p>One trick runs this whole page. Add up a number's digits until a single digit is left: 85 gives 8 + 5 = 13, then 1 + 3 = 4. That last digit is the number's <b>digital root</b>.</p>
+    <div class="seg" role="group" aria-label="Rule">
+      <button type="button" data-rule="x2" aria-pressed="true">&times; 2</button>
+      <button type="button" data-rule="x5" aria-pressed="false">&times; 5</button>
+      <button type="button" data-rule="x3" aria-pressed="false">&times; 3</button>
+      <button type="button" data-rule="holy" aria-pressed="false">&times; 4 + 1</button>
+    </div>
+    <p id="ruleText" class="ruletext"></p>
+    <div class="row">
+      <button type="button" class="btn" id="step">Step</button>
+      <button type="button" class="btn" id="play">Play</button>
+      <button type="button" class="btn" id="reset">Reset</button>
+      <label class="check" for="mirror"><input type="checkbox" id="mirror"> Show mirror pairs</label>
+    </div>
+    <div class="strip" id="strip" aria-live="off"></div>
+    <p class="muted small" id="hint">Top row is the real number, the circle under it is its digital root. Click any digit on the dial to start from it.</p>
+  </div>
+</section>
+
+<section class="basesec" aria-labelledby="h-369">
+  <div class="txt">
+    <h2 id="h-369">Why 3, 6 and 9 stand apart</h2>
+    <p>Adding up digits is a shortcut for one thing: the remainder after dividing by 9, with 9 standing in for 0. It works because 10 is one more than 9.</p>
+    <p>9 is 3 &times; 3. The digits 3, 6 and 9 share that factor of 3. The other six share nothing with 9. Doubling can't add a factor of 3 and can't take one away, so a digit never changes sides.</p>
+    <p>That makes 3 6 9 a fact about counting in tens. Count in a different base and the cut-off group changes with it.</p>
+    <div class="seg" role="group" aria-label="Number base" id="baseSeg">
+      <button type="button" data-base="4" aria-pressed="false">base 4</button>
+      <button type="button" data-base="8" aria-pressed="false">base 8</button>
+      <button type="button" data-base="10" aria-pressed="true">base 10</button>
+      <button type="button" data-base="12" aria-pressed="false">base 12</button>
+      <button type="button" data-base="16" aria-pressed="false">base 16</button>
+    </div>
+    <p id="baseNote"></p>
+    <ul class="loops" id="baseLoops" aria-label="Doubling loops in this base"></ul>
+    <p class="muted small">Filled circles are the cut-off group: digits that share a factor with (base &minus; 1). Arrows show doubling.</p>
+  </div>
+  <svg id="bdial" class="dial bdial" viewBox="0 0 360 360" role="img" aria-label="Doubling loops of digital roots in the chosen base"></svg>
+</section>
+
+<section aria-labelledby="h-mirror">
+  <h2 id="h-mirror">8 is 1 in the mirror</h2>
+  <p>Pair each digit with the one that tops it up to 9.</p>
+  <div class="pairs">
+    <span class="pair"><span class="d c-god">1</span><span class="sym">+</span><span class="d c-gate">8</span></span>
+    <span class="pair"><span class="d c-evil">2</span><span class="sym">+</span><span class="d c-best">7</span></span>
+    <span class="pair"><span class="d c-evil">4</span><span class="sym">+</span><span class="d c-neutral">5</span></span>
+    <span class="pair"><span class="d c-good">3</span><span class="sym">+</span><span class="d c-good">6</span></span>
+  </div>
+  <p>My groups line up with this. The mirror images of the tail digits 4 and 2 are 5 and 7, the two that stand alone. The mirror of 1 is 8, the one I hadn't placed. The threes pair with each other.</p>
+  <p>Now write the doubling loop in two rows of three.</p>
+  <div class="cols" role="img" aria-label="The doubling loop 1, 2, 4, 8, 7, 5 written in two rows. Each column adds to 9.">
+    <div class="col"><span class="d c-god">1</span><span class="sym">+</span><span class="d c-gate">8</span><span class="sym">= 9</span></div>
+    <div class="col"><span class="d c-evil">2</span><span class="sym">+</span><span class="d c-best">7</span><span class="sym">= 9</span></div>
+    <div class="col"><span class="d c-evil">4</span><span class="sym">+</span><span class="d c-neutral">5</span><span class="sym">= 9</span></div>
+  </div>
+  <p>The second half of the loop is the first half reflected. 8 is where the flip happens. It sits one short of 9, so in digital roots it behaves like &minus;1: multiply by 8 and every digit swaps with its mirror partner.</p>
+  <p>7 and 5 are also powers of two in disguise. 16 gives 1 + 6 = 7, and 32 gives 3 + 2 = 5. On the dial, tick <b>Show mirror pairs</b> and you'll see partners sit level with each other, left and right.</p>
+</section>
+
+<section aria-labelledby="h-trap">
+  <h2 id="h-trap">Why 4 2 1 is a trap</h2>
+  <p>Take any whole number. If it's even, halve it. If it's odd, triple it and add 1. Keep going.</p>
+  <p>Every number anyone has tried ends up circling 4, 2, 1 forever. Nobody has proved it has to. Computers have checked every start up to about 295 quintillion. It's called the Collatz problem.</p>
+  <div class="tool">
+    <form class="row" id="czform">
+      <label for="cz" class="small muted">Start number</label>
+      <input class="inp" id="cz" type="text" inputmode="numeric" autocomplete="off" value="27">
+      <button type="submit" class="btn">Drop it in</button>
+      <span class="row" id="czpresets" aria-label="Examples"></span>
+    </form>
+    <p id="czmsg"></p>
+    <p class="readout" id="czread"></p>
+    <svg id="czchart" class="cz" viewBox="0 0 720 230" role="img" aria-label="The value at each step"></svg>
+    <div class="path" id="czpath"></div>
+    <p class="muted small">Outlined numbers are 0101 numbers. The coloured tail is the way in: 8, then 4 2 1.</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <h3>8 is the only way in</h3>
+      <p>Work backwards. The only number that leads to 1 is 2. The only number that leads to 2 is 4. The only numbers that lead to 4 are 8 and 1. So every path from outside enters the loop through 8.</p>
+    </div>
+    <div class="fact">
+      <h3>The 0101 numbers are the express lane</h3>
+      <p>Triple any 0101 number (5, 21, 85, 341...) and add 1, and you land exactly on a power of two. From there it's halving all the way down. The 1010 numbers (10, 42, 170...) are their doubles, one halving behind.</p>
+      <pre class="bin" aria-label="85 in binary is 1010101. Times 3 is 11111111. Plus 1 is 100000000, which is 256.">    85  =    1010101
+85 &times; 3  =   11111111
+   + 1  =  100000000   (256)</pre>
+      <p>That makes them the fastest odd numbers there are. 85 reaches 1 in 9 steps. Its odd neighbours 83 and 87 take 110 and 30. No odd number with the same number of bits can beat a 0101 number.</p>
+      <p>And the last odd number on any path is always one of them. Most paths come in through 5.</p>
+    </div>
+  </div>
+  <div class="stepsbox">
+    <h3>How long each number takes</h3>
+    <p>Every dot is a number. The further right, the bigger the number. The higher up, the more steps it needs to reach 1. The 0101 numbers run along the bottom: no odd number gets there faster.</p>
+    <div class="row">
+      <div class="seg" role="group" aria-label="How many numbers to plot">
+        <button type="button" data-lim="1000" aria-pressed="false">to 1,000</button>
+        <button type="button" data-lim="10000" aria-pressed="true">to 10,000</button>
+        <button type="button" data-lim="100000" aria-pressed="false">to 100,000</button>
+      </div>
+      <ul class="legend lg2">
+        <li><i class="kdot k-holy"></i> 0101 numbers</li>
+        <li><i class="kdot k-twin"></i> 1010 numbers</li>
+        <li><i class="kdot k-pow"></i> powers of two</li>
+        <li><i class="kdot k-rest"></i> every other number</li>
+      </ul>
+    </div>
+    <p class="readout" id="stepsRead"></p>
+    <div class="cvwrap"><canvas id="stepsChart" role="img" aria-label="Scatter plot of how many steps each number takes to reach 1. Most numbers are scattered high up. The 0101 and 1010 numbers and the powers of two sit in a line along the bottom."></canvas></div>
+    <p id="stepsSum"></p>
+    <p class="muted small">Numbers are spaced by size, so each mark along the bottom is ten times bigger than the last. The dotted line is the floor: halving all the way down, which only a power of two can do.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-eight">
+  <h2 id="h-eight">So where does 8 belong?</h2>
+  <p>Six ways to sort the digits, and where 8 lands in each.</p>
+  <div id="sorts"></div>
+  <div class="verdict">
+    <span class="d c-gate big">8</span>
+    <div class="body">
+      <h3>Call it the gate</h3>
+      <p>By blood, 8 is on the 4 2 1 side. It's the next power of two after 4, it runs in the same doubling loop, and it's the one door into the trap.</p>
+      <p>By behaviour, it's the opposite of 1. They add to 9, and 8 is the exact point where the loop turns from 1 2 4 into 7 and 5.</p>
+      <p>So it doesn't sit cleanly with the tail, or with 7 and 5. It's the hinge between them, which is a category of its own.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-meaning">
+  <h2 id="h-meaning">Giving digits a character</h2>
+  <p>When this page started, the groups had grander names: god for 1, evil for 0 4 2, good for 3 6 9, best for 7 and neutral for 5. Giving numbers personalities like that is <b>numerology</b>, the old habit of reading meaning into numbers: lucky 7, unlucky 13, and 8 for wealth in Chinese because it sounds like the word for getting rich. The names are plainer now. None of the counts ever depended on them.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <h3>Gematria: letters as numbers</h3>
+      <p>In Hebrew every letter also stands for a number, so every word adds up to a total, and gematria reads meaning into words that share one. Chai, life, is <bdi lang="he">&#1495;</bdi> (8) + <bdi lang="he">&#1497;</bdi> (10) = 18, which is why gifts are often given in 18s. Greek did the same thing and called it isopsephy.</p>
+    </div>
+    <div class="fact">
+      <h3>The best-known one is 666</h3>
+      <p>The usual reading of the number of the beast is gematria: Nero Caesar spelled in Hebrew letters, <bdi lang="he">&#1504;&#1512;&#1493;&#1503; &#1511;&#1505;&#1512;</bdi>, adds up to 666. Some old copies of Revelation say 616, which is what the Latin spelling gives, without the final nun. This site's <a href="../666/">666 Families</a> have nothing to do with it: they just write out 666 in binary, 1010011010, over and over.</p>
+    </div>
+    <div class="fact">
+      <h3>What the maths keeps</h3>
+      <p>Maths doesn't rank digits. What it does back up is the trios: 3 6 9 really are cut off from the other six when you double, and 4 2 1 really is a loop that numbers don't leave. The word for seeing meaning in random patterns is apophenia, and the long counts on this site, to 100,000 numbers and beyond, are there to catch it.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">I count 0 in the tail, with 4 and 2. It isn't on the dial, because the dial is about digital roots, and there 0 and 9 are the same thing. Add either one to a number and its digital root doesn't change. So 0 and 9 behave the same most of the time. Where they part company is as a last digit: 0 is even and 9 is odd, and a prime can end in 9 but never in 0.</p>
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
