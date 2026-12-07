@@ -40,6 +40,13 @@ function pyr(){const C=col(),cv=$("pyr"),W=900,H=520,g=setup(cv,W,H);g.fillStyle
     for(const [t,x] of VB.exact){if(t+3>U)continue;g.beginPath();g.arc(X(x+5,s),Y(t+3),3.6,0,7);g.fillStyle=C.gold;g.fill();}}
   g.fillStyle=C.muted;g.textAlign="center";g.font="12px IBM Plex Mono, monospace";g.fillText("ring 0",cx,top-8);
   $("pdepthv").textContent=fmt(U);
+  { // running count, top left: perfect vertebrae revealed so far
+    const nE=VB.exact.filter(e=>e[0]+3<=U).length,nP=VB.pin.filter(e=>e[0]+2<=U).length;
+    g.textAlign="left";g.fillStyle=C.gold;g.font="500 44px Bodoni Moda, Georgia, serif";g.fillText(String(nE),18,56);
+    const w=g.measureText(String(nE)).width;g.font="500 14px Instrument Sans, sans-serif";g.fillStyle=C.fg;
+    g.fillText(nE===1?"perfect vertebra":"perfect vertebrae",26+w,40);
+    g.fillStyle=C.muted;g.font="12px IBM Plex Mono, monospace";g.fillText(`of ${VB.exact.length} to ring ${fmt(VB.pupto)}, ${VB.nexact} to ${fmt(VB.upto)}`,26+w,57);
+    g.fillStyle=C.prime;g.fillText(`${nP} perfect ${nP===1?"pinwheel":"pinwheels"}`,18,80);}
   const nE=VB.exact.filter(e=>e[0]+3<=U).length,nO=VB.oneoff.filter(e=>e[0]+3<=U).length,nP=VB.pin.filter(e=>e[0]+2<=U).length;
   $("pyrsay").textContent=`Shown to ring ${fmt(U)}: ${nE} exact ${nE===1?"vertebra":"vertebrae"}, ${fmt(nO)} one square off, and ${nP} perfect ${nP===1?"pinwheel":"pinwheels"}. All ${VB.nexact} perfect vertebrae to ring ${fmt(VB.upto)} sit between ${deg(VB.vmin)} and ${deg(VB.vmax)}; all perfect pinwheels between ${deg(VB.pmin)} and ${deg(VB.pmax)}. Not one perfect copy of either is on the other side of the 2/3 line (${VB.oneoff_below} of the ${fmt(VB.noneoff)} vertebrae one square off are, down to ${deg(VB.oneoff_min)}).`;}
 
