@@ -133,14 +133,13 @@
     var Wc = (1 << K), W = Wc * px, H = (K + 1) * px;
     cP.width = W; cP.height = H;
     var g = cP.getContext('2d'), img = g.createImageData(W, H), d = img.data, on = hexrgb(css('--lo'));
-    for (var i = 3; i < d.length; i += 4) d[i] = 255;
     for (var k = 0; k <= K; k++){
       var cnt = 1 << k, x0 = centred ? (Wc - cnt) / 2 : 0;
       for (var v = 0; v < cnt; v++){
-        if (!isP(num(k, v))) continue;
+        var c = isP(num(k, v)) ? on : [0, 0, 0];
         for (var yy = k * px; yy < (k + 1) * px; yy++){
           var o = (yy * W + Math.floor((x0 + v) * px)) * 4;
-          for (var xx = 0; xx < px; xx++, o += 4){ d[o] = on[0]; d[o + 1] = on[1]; d[o + 2] = on[2]; }
+          for (var xx = 0; xx < px; xx++, o += 4){ d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; }
         }
       }
     }
@@ -162,6 +161,39 @@
     out.textContent = 'Row ' + k + ', pixel ' + (v + 1) + ': ' + fmt(n) + ' = ' + n.toString(2) + (isP(n) ? ', prime (orange).' : ', not prime (black).');
   });
 
-  drawS(); drawA(); drawP();
-  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(){ drawS(); drawA(); drawP(); });
+  // a new row at every prime: row = prime, then the odd numbers up to the next prime
+  var cR = document.getElementById('prow'), prN = document.getElementById('prN'), prPx = document.getElementById('prPx'), PR = [];
+  for (var q = 3; q < N && PR.length < 16001; q += 2) if (isP(q)) PR.push(q);
+  function drawR(){
+    var R = +prN.value, px = +prPx.value, MAXH = 16384;
+    while (px > 1 && R * px > MAXH) px--;
+    if (R * px > MAXH) R = MAXH;
+    prPx.value = px;
+    document.getElementById('prNv').textContent = fmt(R) + ' (3 to ' + fmt(PR[R - 1]) + ')';
+    document.getElementById('prPxv').textContent = px;
+    var wmax = 1;
+    for (var i = 0; i < R; i++) wmax = Math.max(wmax, (PR[i + 1] - PR[i]) / 2);
+    var W = wmax * px, H = R * px;
+    cR.width = W; cR.height = H;
+    var g = cR.getContext('2d'), lo = css('--lo');
+    g.clearRect(0, 0, W, H);
+    for (var j = 0; j < R; j++){
+      var len = (PR[j + 1] - PR[j]) / 2;
+      g.fillStyle = '#000'; g.fillRect(px, j * px, (len - 1) * px, px);
+      g.fillStyle = lo; g.fillRect(0, j * px, px, px);
+    }
+    cR._px = px; cR._R = R;
+  }
+  prN.addEventListener('input', drawR); prPx.addEventListener('input', drawR);
+  cR.addEventListener('mousemove', function(e){
+    var r = cR.getBoundingClientRect(), px = cR._px, row = Math.floor((e.clientY - r.top) / px), col = Math.floor((e.clientX - r.left) / px);
+    if (row < 0 || row >= cR._R) return;
+    var p0 = PR[row], gap = PR[row + 1] - p0, len = gap / 2, out = document.getElementById('prowout');
+    var t = 'Row ' + fmt(row + 1) + ': the prime ' + fmt(p0) + ', next prime ' + fmt(PR[row + 1]) + ', gap ' + gap + ', so ' + len + (len === 1 ? ' pixel' : ' pixels') + '.';
+    if (col >= 0 && col < len) t += ' This pixel is ' + fmt(p0 + 2 * col) + (col ? ' = ' + factor(p0 + 2 * col) + '.' : ' (prime).');
+    out.textContent = t;
+  });
+
+  drawS(); drawA(); drawP(); drawR();
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(){ drawS(); drawA(); drawP(); drawR(); });
 })();
