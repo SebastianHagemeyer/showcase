@@ -30,7 +30,7 @@
     </div>
     <div class="bar2">
       <div class="grp"><span class="lab">Zoom</span><button type="button" class="act" id="zout" aria-label="Zoom out">&minus;</button><button type="button" class="act" id="zin" aria-label="Zoom in">+</button><button type="button" class="act tog" id="lines" aria-pressed="false">lines between squares</button></div>
-      <div class="grp"><span class="lab">Overlay</span><button type="button" class="act tog" id="ov-ne" aria-pressed="false">no echo</button><button type="button" class="act tog" id="ov-edge" aria-pressed="false">band edges</button><button type="button" class="act tog" id="ov-fan" aria-pressed="false">fan lines</button><button type="button" class="act tog" id="ov-sq" aria-pressed="false">the whole square</button></div>
+      <div class="grp"><span class="lab">Overlay</span><button type="button" class="act tog" id="ov-ne" aria-pressed="false">no echo</button><button type="button" class="act tog" id="ov-edge" aria-pressed="false">band edges</button><button type="button" class="act tog" id="ov-fan" aria-pressed="false">fan lines</button><button type="button" class="act tog" id="ov-fm" aria-pressed="false">main fans only</button><button type="button" class="act tog" id="ov-sq" aria-pressed="false">the whole square</button></div>
       <div class="grp ins"><label for="org">Bands start at<select id="org"></select></label><label for="rot">Turn the bits<select id="rot"></select></label></div>
       <div class="grp"><span class="lab">Show</span><div class="chips" id="modes" role="group" aria-label="What to show"></div></div>
       <div class="grp ins"><label for="palette">Colours<select id="palette"></select></label></div>
@@ -90,6 +90,11 @@
       <p>This test agrees with building the table ring by ring on every square up to ring 600 and on 200,000 random squares up to ring 3,000, checked by <code>tools/explorer.py</code>. Out past that the slow way is too big to build, and the divisor test is the only way in.</p>
     </div>
     <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The rows that flip on and off</h3>
+      <p>A ring that is 3 &times; a prime p flips on and off, one square at a time, from square p &minus; 1 to square 2p &minus; 1, the 1/3 line to the 2/3 line. An even square k is already inside, as 2p &times; 3k/2 with both below 3p. An odd one is new, because any way to split 3p &times; k needs a factor holding p, and with k odd that factor is either p, which leaves 3k for the other one (too big), or 3p or more (too big again). So the run is p + 1 squares, a third of the ring, and it gets longer the further down you go: ring 51,609 = 3 &times; 17,203 flips 17,204 times in a row. Checked on every such ring up to 6,000 (299 rings, all exact). Any other factor breaks the run up: ring 105 = 3 &times; 5 &times; 7 manages only 7 in a row.</p>
+    </div>
+    <div class="fact">
       <p class="kind">what to look for</p>
       <h3>Windows between primes</h3>
       <p>Solid orange rows are prime rings and solid orange columns past half-way are prime squares, so every window sits in a gap between primes. Tap inside one and the readout names its primes. The shapes are most common just past half-way along each ring, where the fan rules lay their lattices of green.</p>
@@ -101,6 +106,6 @@
   <p class="muted small">Everything on this page is worked out in your browser. Why the lines are primes, the windows and the fan are explained on <a href="../projections/">The Prime Projections</a>. None of this has been reviewed by a mathematician.</p>
 </footer>
 </div>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
