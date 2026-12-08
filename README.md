@@ -366,6 +366,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   pinwheel's 51.8 degree bunch faded with more rings, wheels do not line up at 51.8 degrees, and
   where 60 and 7 really turn up in the prime pictures (the 60 x 60 torus, vertebra bands on 420).
   Checks in `tools/sixty.py`.
+- **The Inner Bits** (`inner/`): an odd number in binary is 1, then its inner bits, then 1. Registers
+  (numbers of one length) mapped with the primes in gold, every register the same width, then lined up
+  so each column is one family 2^n + c (left) or 2^n - c (right): Fermat, the 67s, Mersenne, and
+  2^n - 7, which holds only the Ramanujan-Nagell squares 9, 25, 121, 32761 for a long way (first prime
+  2^39 - 7). Prime counts per register to 20 as shares out of 63. Checks in `tools/inner.py`.
 - **27,720 and the Echoes** (`key27720/`): 27,720 = 2^3 x 3^2 x 5 x 7 x 11, the smallest number 1 to
   12 all divide, as a key: from 13 to 168 the primes are exactly the numbers sharing no factor with
   it (2,310 is the same key, the sieve of Eratosthenes; breaks at 169). Read through the echo

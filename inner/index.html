@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Inner Bits</title>
+<meta name="description" content="Every odd number in binary starts with a 1 and ends with a 1. Chop both off and read what is left: the inner bits. Mapped register by register, with the primes in gold, and lined up so each column is one family 2^n + c or 2^n - c: the Fermat numbers, the 67s, the Mersenne numbers, and a column with no primes at all for a long way, only squares.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The Inner Bits</p>
+  <h1>The <em>inner</em> bits</h1>
+  <p class="lede">In binary every number starts with a 1, and every odd number ends with a 1. Chop both of those off and read what is left as a number of its own: the inner bits. 29 is 11101, so its inner bits are 110, which is 6. Group the numbers by length (a register) and each register's odd numbers run through every inner value exactly once. This page maps which of those inner values land on a prime.</p>
+  <div class="hero369">
+    <div><b>1 &middot; inner &middot; 1</b><small>every odd number from 5 on, written in binary</small></div>
+    <div><b>2<sup>n</sup> + (2v + 1)</b><small>the number whose inner value is v, in the register starting at 2<sup>n</sup></small></div>
+    <div><b>9, 25, 121, 32761</b><small>the column with no primes to register 20, only squares</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-first">
+  <h2 id="h-first">The first registers</h2>
+  <p>Starting from 3. Register 0 is the two-bit numbers, where 3 = 11 has no inner bits at all. Register 1 has one inner bit, register 2 has two, and so on: register k holds the odd numbers with k + 2 bits. Gold is a prime. Tap a number to read it.</p>
+  <div class="regs" id="first"></div>
+  <p class="readout" id="firstout" aria-live="polite">Tap a number.</p>
+</section>
+
+<section aria-labelledby="h-map">
+  <h2 id="h-map">The map, every register the same width</h2>
+  <p>Each row is one register, stretched across the full width, so a cell's position is how far along the register it sits. Gold is a prime. The rows get finer as the registers double, and the gold thins out slowly as the numbers grow.</p>
+  <div class="ctrls">
+    <label>Registers <input type="range" id="depth" min="6" max="16" value="12"> <output id="depthv" class="mono">0 to 12</output></label>
+  </div>
+  <div class="mapwrap"><canvas id="mapS" width="1200" height="520" aria-label="Map of inner bits by register, stretched, primes in gold"></canvas></div>
+  <p class="readout" id="mapSout" aria-live="polite">Point at the map.</p>
+</section>
+
+<section aria-labelledby="h-cols">
+  <h2 id="h-cols">Lined up: every column is a family</h2>
+  <p>Now give every cell the same width and line the registers up on one side. Lined up on the left, a column is one inner value v carried through every register, which is the family 2<sup>n</sup> + c with c = 2v + 1. Lined up on the right, a column is "all ones, minus something", the family 2<sup>n</sup> &minus; c. Point at a column to see its family and every register where it lands on a prime.</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Line up on">
+      <button type="button" id="alL" aria-pressed="true">Left: 2<sup>n</sup> + c</button>
+      <button type="button" id="alR" aria-pressed="false">Right: 2<sup>n</sup> &minus; c</button>
+    </div>
+  </div>
+  <div class="mapwrap"><canvas id="mapA" width="1200" height="460" aria-label="Inner bits lined up so each column is one family, primes in gold"></canvas></div>
+  <p class="readout" id="mapAout" aria-live="polite">Point at a column.</p>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>Inner bits all 0: the Fermat numbers</h3>
+      <p>The first column is 2<sup>n</sup> + 1. It is prime only in registers 0, 1, 3, 7 and 15: 3, 5, 17, 257, 65537. A number 2<sup>n</sup> + 1 can only be prime when n is itself a power of 2, and no prime has been found past 65537.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>Inner bits 0&hellip;01: the 67s</h3>
+      <p>The second column is 2<sup>n</sup> + 3, the <a href="../67/">67 family</a>. 67 = 1000011 sits in register 5. It is prime in registers 1, 2, 3, 5, 6, 11, 14, 15 and 17 (to register 20).</p>
+    </div>
+    <div class="fact">
+      <p class="kind">not new</p>
+      <h3>Inner bits all 1: the Mersenne numbers</h3>
+      <p>The right edge is 2<sup>n</sup> &minus; 1: 3, 7, 31, 127, 8191, 131071, 524287. These need n prime, and they are where the biggest known primes come from.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>All ones minus 3: squares instead of primes</h3>
+      <p>The fourth column from the right is 2<sup>n</sup> &minus; 7. Up to register 20 it holds no prime at all. Instead it holds perfect squares: 9, 25, 121 and 32761 = 181&sup2;. That is the Ramanujan&ndash;Nagell equation, proved in 1948 to have exactly those squares and no more. The column's first prime is 2<sup>39</sup> &minus; 7, in register 37.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Some columns skip every other register</h3>
+      <p>Powers of 2 leave 1, 2, 1, 2, &hellip; by 3. So 2<sup>n</sup> + c is a multiple of 3 in every other register unless c is itself a multiple of 3. Columns with c = 3, 9, 15, &hellip; can be prime in any register; every other column can only light up on alternate rows. That is the checkerboard you see near the edges.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-count">
+  <h2 id="h-count">How many per register</h2>
+  <p>Register k has 2<sup>k</sup> odd numbers. The share that is prime falls slowly, about 2 &divide; (k + 1.5) &divide; ln 2 of them, which is the ordinary thinning of the primes as numbers grow.</p>
+  <div class="tblwrap"><table class="cmp" id="cnt"></table></div>
+  <p class="muted small">Worked out in your browser by a sieve up to 2<sup>22</sup>. Shares are out of 63, with the per cent beside.</p>
+</section>
+
+<section aria-labelledby="h-honest">
+  <h2 id="h-honest">What this is, and what it is not</h2>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>A new way of laying out the odd numbers</h3>
+      <p>The inner value of an odd number n in the register starting at 2<sup>m</sup> is (n &minus; 2<sup>m</sup> &minus; 1) &divide; 2. So the gold cells are the ordinary primes, arranged by length and then by position. Nothing about the inner bits is special to primes.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">map, not a test</p>
+      <h3>The columns are the useful part</h3>
+      <p>Every 2<sup>n</sup> &plusmn; c family on this site is a straight column here, so this is one picture of all of them at once. This page does not test whether any column can tell primes from <a href="../avoid10/">look-alikes</a>; that would be the next step.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser. The counts, the columns and the 2<sup>n</sup> &minus; 7 squares are checked by <code>tools/inner.py</code>. The Fermat, Mersenne and Ramanujan&ndash;Nagell results are standard and not new.</p>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
