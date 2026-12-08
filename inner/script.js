@@ -119,6 +119,49 @@
   }
   document.getElementById('cnt').innerHTML = t + '</tbody>';
 
-  drawS(); drawA();
-  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(){ drawS(); drawA(); });
+
+  // one pixel per number: row k = register k, 2^k pixels, orange prime, black not
+  var cP = document.getElementById('pyr'), pyK = document.getElementById('pyK'), pyPx = document.getElementById('pyPx');
+  var pyC = document.getElementById('pyC'), pyM = document.getElementById('pyM'), centred = false, MAXW = 16384;
+  function hexrgb(h){ var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(h) || [0,'d9','77','2f']; return [parseInt(m[1],16), parseInt(m[2],16), parseInt(m[3],16)]; }
+  function drawP(){
+    var K = +pyK.value, px = +pyPx.value;
+    while (px > 1 && (1 << K) * px > MAXW) px--;
+    pyPx.value = px;
+    document.getElementById('pyKv').textContent = '0 to ' + K;
+    document.getElementById('pyPxv').textContent = px;
+    var Wc = (1 << K), W = Wc * px, H = (K + 1) * px;
+    cP.width = W; cP.height = H;
+    var g = cP.getContext('2d'), img = g.createImageData(W, H), d = img.data, on = hexrgb(css('--lo'));
+    for (var i = 3; i < d.length; i += 4) d[i] = 255;
+    for (var k = 0; k <= K; k++){
+      var cnt = 1 << k, x0 = centred ? (Wc - cnt) / 2 : 0;
+      for (var v = 0; v < cnt; v++){
+        if (!isP(num(k, v))) continue;
+        for (var yy = k * px; yy < (k + 1) * px; yy++){
+          var o = (yy * W + Math.floor((x0 + v) * px)) * 4;
+          for (var xx = 0; xx < px; xx++, o += 4){ d[o] = on[0]; d[o + 1] = on[1]; d[o + 2] = on[2]; }
+        }
+      }
+    }
+    g.putImageData(img, 0, 0);
+    cP._px = px; cP._K = K;
+  }
+  function setPy(c){ centred = c; pyC.setAttribute('aria-pressed', !c); pyM.setAttribute('aria-pressed', c); drawP(); }
+  pyC.addEventListener('click', function(){ setPy(false); });
+  pyM.addEventListener('click', function(){ setPy(true); });
+  pyK.addEventListener('input', drawP); pyPx.addEventListener('input', drawP);
+  cP.addEventListener('mousemove', function(e){
+    var r = cP.getBoundingClientRect(), px = cP._px, K = cP._K;
+    var k = Math.floor((e.clientY - r.top) / px), col = (e.clientX - r.left) / px, out = document.getElementById('pyrout');
+    if (k < 0 || k > K) return;
+    var cnt = 1 << k, v = centred ? col - ((1 << K) - cnt) / 2 : col;
+    v = Math.floor(v);
+    if (v < 0 || v >= cnt){ out.textContent = 'Row ' + k + ' has ' + fmt(cnt) + ' pixels.'; return; }
+    var n = num(k, v);
+    out.textContent = 'Row ' + k + ', pixel ' + (v + 1) + ': ' + fmt(n) + ' = ' + n.toString(2) + (isP(n) ? ', prime (orange).' : ', not prime (black).');
+  });
+
+  drawS(); drawA(); drawP();
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(){ drawS(); drawA(); drawP(); });
 })();

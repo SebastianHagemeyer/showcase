@@ -31,6 +31,21 @@
   <p class="readout" id="firstout" aria-live="polite">Tap a number.</p>
 </section>
 
+<section aria-labelledby="h-pyr">
+  <h2 id="h-pyr">One pixel per number</h2>
+  <p>The same thing drawn the way <a href="../projections/">The Prime Projections</a> is drawn: every odd number is one square pixel, orange if it is prime and black if not. Start with 3, one pixel in the corner. Below it 5 and 7, two pixels. Below that 9, 11, 13, 15: black, orange, orange, black. Every row is twice as long as the one above, so the picture is a wedge that doubles, not a triangle. Zoom in to see single pixels, or centre the rows to stack it as a pyramid.</p>
+  <div class="ctrls">
+    <label>Rows <input type="range" id="pyK" min="3" max="14" value="7"> <output id="pyKv" class="mono">0 to 7</output></label>
+    <label>Pixel size <input type="range" id="pyPx" min="1" max="32" value="6"> <output id="pyPxv" class="mono">6</output></label>
+    <div class="seg" role="group" aria-label="Rows start at">
+      <button type="button" id="pyC" aria-pressed="true">Corner</button>
+      <button type="button" id="pyM" aria-pressed="false">Centred</button>
+    </div>
+  </div>
+  <div class="pyrwrap"><canvas id="pyr" aria-label="One pixel per odd number, a row per register, primes orange and the rest black"></canvas></div>
+  <p class="readout" id="pyrout" aria-live="polite">Point at a pixel.</p>
+</section>
+
 <section aria-labelledby="h-map">
   <h2 id="h-map">The map, every register the same width</h2>
   <p>Each row is one register, stretched across the full width, so a cell's position is how far along the register it sits. Gold is a prime. The rows get finer as the registers double, and the gold thins out slowly as the numbers grow.</p>
