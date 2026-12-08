@@ -104,6 +104,40 @@ function drawZeros(){
 ["12","18","24"].forEach(l=>{const b=h("button",null,l+" places",$("zl"));b.type="button";b.dataset.l=l;b.onclick=()=>{ZL=l;drawZeros();};});
 drawZeros();
 
+// is it the zeros, or just counting? the zeros next to random numbers
+let CL="24",seed=11;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function drawControls(){
+  const L=+CL,hf=L/2,list=D.lists[CL],blocks=list.filter(isBlock).map(z=>z[0]),carry=list.filter(z=>!isBlock(z)).map(z=>z[0]);
+  const R=rng(seed),top=Math.pow(2,L),half=Math.pow(2,hf),seen=new Set(),rnd=[];
+  while(rnd.length<carry.length){const n=Math.floor(R()*top);if(!seen.has(n)){seen.add(n);rnd.push(n);}}
+  rnd.sort((a,b)=>a-b);
+  const mix=carry.map(n=>Math.floor(n/half)*half+Math.floor(R()*half)).sort((a,b)=>a-b);
+  const cw={12:16,18:6,24:2}[L],ch={12:14,18:9,24:7}[L],bg=cssv("--panel"),fg=cssv("--fg"),lo=cssv("--lo");
+  [["ct1",carry,lo,fmt(carry.length)+" carry zeros"],["ct2",rnd,lo,fmt(rnd.length)+" random numbers, same count, same places"],
+   ["ct3",mix,lo,"the carry zeros' top half, random bottom half"],["ct4",blocks,cssv("--lg"),fmt(blocks.length)+" block-built zeros"]].forEach(([id,arr,col,title])=>{
+    const cv=$(id);cv.width=arr.length*cw;cv.height=L*ch+1;cv.style.width=cv.width+"px";cv.style.height=cv.height+"px";
+    const g=cv.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);g.fillStyle=col;
+    arr.forEach((n,i)=>{for(let b=0;b<L;b++)if(Math.floor(n/Math.pow(2,b))%2){const row=L-1-b;g.fillRect(i*cw,row*ch+(row>=hf?1:0),cw-(cw>3?1:0),ch-(ch>7?1:0));}});
+    g.fillStyle=fg;g.fillRect(0,hf*ch,cv.width,1);$(id+"h").textContent=title;
+  });
+  // mirror pairs: bit b (right of the anchor, place j = hf-1-b) and bit L-1-b (left, same j)
+  const bit=(n,b)=>Math.floor(n/Math.pow(2,b))%2,agree=(arr,b)=>100*arr.filter(n=>bit(n,b)===bit(n,L-1-b)).length/arr.length;
+  const tb=$("ctties");tb.textContent="";
+  for(let j=0;j<hf;j++){const b=hf-1-j,w=Math.pow(10,Math.floor(j/3)),tr=h("tr",null,null,tb);
+    h("th",null,String(Math.floor(j/3)+1),tr);h("td","mono",fmt([-1,-5,-7][j%3]*w),tr);h("td","mono",fmt(R3[j%3]*w),tr);
+    const a=agree(carry,b);h("td","mono"+(a>99.99?" sq":""),of63(a),tr);h("td","mono",of63(agree(rnd,b)),tr);}
+  [...$("ctl").children].forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.l===CL)));
+}
+(function(){const W=[-7,-5,-1,1,3,9],pats=[];for(let m=0;m<64;m++){const b=W.map((_,i)=>m>>(5-i)&1);pats.push({b,v:b.reduce((s,x,i)=>s+x*W[i],0)});}
+  const test=S=>{const p=pats.filter(q=>S.includes(q.v));return [p.length,p.filter(q=>q.b[1]===q.b[4]).length,p.filter(q=>q.b[0]===q.b[5]).length];};
+  const inn=test([-10,0,10]),out=test([-1,0,1]);
+  $("ctwhy").textContent="The first set has nothing inside it to carry from, so it must make -10, 0 or 10. The last set has nothing outside it to pay, so it must make -1, 0 or 1. Of the 64 ways to switch a set of six, "+inn[0]+" make -10, 0 or 10, and in all "+inn[1]+
+    " of them -5 and 3 are both on or both off. "+out[0]+" make -1, 0 or 1, and in all "+out[1]+" of them -5 goes with 3 and -7 goes with 9 ("+out[2]+" of "+out[0]+"). The sets in between have more freedom, so the tie there is looser.";})();
+["12","18","24"].forEach(l=>{const b=h("button",null,l+" places",$("ctl"));b.type="button";b.dataset.l=l;b.onclick=()=>{CL=l;drawControls();};});
+$("ctlnew").onclick=()=>{seed=Math.floor(Math.random()*1e9);drawControls();};
+drawControls();
+
 // share of each kind
 rows.forEach(r=>{const row=h("div",null,null,$("shares"));h("span",null,r.places+" places",row);
   const bar=h("i",null,null,row),a=h("b",null,null,bar);a.style.width=(100*r.block/r.total).toFixed(2)+"%";h("u",null,null,bar);

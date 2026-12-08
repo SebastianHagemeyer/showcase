@@ -54,6 +54,40 @@
   <p class="readout" id="zout" aria-live="polite"></p>
 </section>
 
+<section aria-labelledby="h-count2">
+  <h2 id="h-count2">Is it the zeros, or just counting?</h2>
+  <p>Put any numbers in order, small to big, and draw their bits. The top rows always make boxes inside boxes: the first bit is off for the first half of the list and on for the second half, the next bit splits each half again, and so on. So the arches at the top of the zero pictures could just be counting. To find out, draw the zeros next to numbers that have nothing to do with the anchor.</p>
+  <div class="seg" id="ctl" role="group" aria-label="How many places"></div>
+  <div class="chips"><button type="button" id="ctlnew">New random draw</button></div>
+  <div class="strips">
+    <div><h4 id="ct1h"></h4><div class="tblwrap"><canvas id="ct1"></canvas></div></div>
+    <div><h4 id="ct2h"></h4><div class="tblwrap"><canvas id="ct2"></canvas></div></div>
+    <div><h4 id="ct3h"></h4><div class="tblwrap"><canvas id="ct3"></canvas></div></div>
+    <div><h4 id="ct4h"></h4><div class="tblwrap"><canvas id="ct4"></canvas></div></div>
+  </div>
+  <p class="muted small">Each column is one number, its furthest left place at the top, the anchor line across the middle. The random numbers are drawn fresh in your browser each time you press the button.</p>
+  <div class="facts">
+    <div class="fact">
+      <p class="kind">seen</p>
+      <h3>The top half is counting</h3>
+      <p>The random numbers get the same boxes at the top as the carry zeros, and so do carry zeros whose bottom half has been swapped for random bits. Any list in order does this. It isn't a sign of the zeros, or of primes: on <a href="../inner/">The Inner Bits</a> the primes make the same boxes, and random odd numbers of the same lengths change their top 10 bits exactly as often as the primes do (1, 3, 7, 15 and so on up to 511 times among the 17-bit numbers).</p>
+    </div>
+    <div class="fact">
+      <p class="kind">seen</p>
+      <h3>The bottom half is the zeros</h3>
+      <p>Only the real carry zeros grow a second set of boxes up from the bottom, towards the anchor. Random numbers have noise there. The bottom of a zero isn't free: some places below the line have to copy their mirror place above it, so the counting at the top is copied, folded, at the bottom.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">exact</p>
+      <h3>Why -5 and 3 go together</h3>
+      <p id="ctwhy"></p>
+    </div>
+  </div>
+  <p class="tilehead">Which mirror places agree</p>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>Set</th><th>Place above the line</th><th>Mirror place below</th><th>Carry zeros where they agree</th><th>Random numbers where they agree</th></tr></thead><tbody id="ctties"></tbody></table></div>
+  <p class="muted small">"Agree" means both on or both off. With nothing tying them, two places agree in about half the numbers, 31.5 of 63.</p>
+</section>
+
 <section aria-labelledby="h-side">
   <h2 id="h-side">Side by side</h2>
   <div class="tblwrap"><table class="cmp"><thead><tr><th></th><th class="l">Block-built zeros</th><th class="l">Carry zeros</th></tr></thead><tbody>
