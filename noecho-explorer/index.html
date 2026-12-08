@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The No-Echo Explorer</title>
+<meta name="description" content="Stack the no-echo numbers any way you like: flipped, backwards, odd or even only, shifted along by a fixed step or a growing one. See the stack, how much it repeats itself, and where.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / The No-Echo Explorer</p>
+  <h1>The no-echo <em>explorer</em></h1>
+  <p class="lede">A playground for stacking the no-echo numbers. Pick a family, choose which numbers go in and how they're turned, slide each row along by a step, and flip the whole pile together. Then see what comes out, and whether it repeats itself.</p>
+</header>
+
+<section aria-labelledby="h-play">
+  <h2 id="h-play">Stack them</h2>
+  <div class="tool">
+    <div class="ctlgrid">
+      <div class="row"><span class="ctl">Length</span><div class="seg" id="cL" role="group" aria-label="Length in bits"></div></div>
+      <div class="row"><span class="ctl">Keep</span><div class="seg" id="cK" role="group" aria-label="Which numbers with half their bits on"></div>
+        <label class="tog" id="cMw">multiples of <input class="numin" id="cM" type="number" min="2" max="99" value="3"> out</label></div>
+      <div class="row"><span class="ctl">Rows</span><div class="seg" id="cW" role="group" aria-label="All, odd or even"></div></div>
+      <div class="row"><span class="ctl">Order</span><div class="seg" id="cO" role="group" aria-label="Order"></div>
+        <div class="chips" id="cShufw" hidden><button type="button" id="cShuf">New draw</button></div></div>
+      <div class="row"><span class="ctl">Turn</span>
+        <label class="tog"><input type="checkbox" id="cF"> flip every bit</label>
+        <label class="tog"><input type="checkbox" id="cB"> read backwards</label></div>
+      <div class="row"><span class="ctl">Shift</span>
+        <label class="tog">first step <input class="numin" id="cS" type="number" min="0" max="64" value="1"></label>
+        <label class="tog">each step grows by <input class="numin" id="cG" type="number" min="0" max="8" value="0"></label>
+        <span class="note" id="cOffs"></span></div>
+    </div>
+    <div class="chips presets" id="presets" aria-label="Things to try"></div>
+    <p class="readout" id="sum" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-rows">
+  <h2 id="h-rows">The rows</h2>
+  <p>Each row is one number, slid along by its shift. Orange is a 1, black is a 0. The green line underneath is the whole stack: a column is on when it holds an odd number of 1s, counting every row, not just the ones on screen.</p>
+  <div class="tool">
+    <div class="row"><span class="ctl">Show</span><input type="range" id="rN" min="4" max="400" value="60" aria-label="Rows to show"><span class="readout" id="rNv"></span></div>
+    <div class="row"><span class="ctl">Cell</span><input type="range" id="rPx" min="1" max="16" value="8" aria-label="Cell size"><span class="readout" id="rPxv"></span></div>
+    <div class="stwrap"><canvas id="rows" aria-label="The numbers as shifted rows of bits, with the stack underneath"></canvas></div>
+    <p class="readout" id="rowsOut" aria-live="polite">Point at a row or at the stack.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-stack">
+  <h2 id="h-stack">The stack</h2>
+  <div class="stats" id="stats"></div>
+  <p class="bitsout" id="bits"></p>
+  <p class="tilehead">Where it copies itself</p>
+  <div class="gaps" id="gaps"></div>
+  <p class="note" id="gapnote"></p>
+  <p class="tilehead">Wrapped into lines</p>
+  <p class="note">The stack cut into lines of the width you pick, one line under the next. A width that matches a repeat in the stack shows up as straight stripes.</p>
+  <div class="tool">
+    <div class="row"><span class="ctl">Width</span><input type="range" id="wW" min="8" max="1024" value="256" aria-label="Line width"><input class="numin" id="wWn" type="number" min="8" max="4096" value="256" aria-label="Line width, typed"></div>
+    <div class="row"><span class="ctl">Pixel</span><input type="range" id="wPx" min="1" max="8" value="2" aria-label="Pixel size"><span class="readout" id="wPxv"></span></div>
+    <div class="stwrap"><canvas id="wrap" aria-label="The stack wrapped into lines"></canvas></div>
+    <p class="readout" id="wrapOut" aria-live="polite">Point at the picture.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-know">
+  <h2 id="h-know">What we found so far</h2>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">counted</span>
+      <h3>No shift: 1010...1 and friends</h3>
+      <p>With the step at 0 every row sits in the same place and the stack is the old one from <a href="../noecho-stack/">Stacking the No-Echos</a>: a whole family gives 0101...01, the odd ones alone give 9 on repeat, all 1s or 1null1, the even ones 12 on repeat and the rest.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Flipping is forced</h3>
+      <p>Flipping a row is the same as adding all 1s to it. A whole family has an even number of members, so the all-1s cancel and the stack doesn't change. The odd half and the even half each have an odd number, so their stacks turn over: 9s become 6s (0110), all 1s become nothing, 12s become 3s. A family and its flips together give 0.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Shifted stacks copy themselves</h3>
+      <p>Slide each row one place along and the stack looks like noise, but most of it is a copy of something earlier. With every half-ones number kept, the copies sit Pascal's-triangle numbers apart (126, 210, 462...), because numbers in order come in blocks with the same endings. The rule against multiples of 5 moves the copies to odd gaps like 802 and 3,050, but keeps them. So does taking out multiples of 3 or 7.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Shuffle or thin at random and it's noise</h3>
+      <p>Take out a random fifth instead of the multiples of 5, or shuffle the order, and every later row lands in the wrong place: the stack becomes coin flips and won't shrink at all. The copying comes from the order plus a remainder rule, not from the no-echo numbers as such.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>Step 2 repeats the most</h3>
+      <p>For the 20-bit family the stack shrinks to 34% of its size with step 1, 20% with step 2, 38% with step 3, 54% with step 5, and 92% with step 20, where the rows no longer touch and the stack is just the numbers written end to end.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">seen</span>
+      <h3>A growing step runs out of overlap</h3>
+      <p>With steps 1, 2, 3, 4... (row starts 0, 1, 3, 6, 10...), the gap between rows passes the length after a handful of rows. From then on no two rows touch, so the stack is only the numbers written out with longer and longer runs of 0 between them. Only the first few rows really mix.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What this is, and what it isn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>The numbers</h3>
+      <p>A no-echo number has a length in bits that's a multiple of 4, exactly half its bits on, and isn't a multiple of 5. Why they matter is on <a href="../echo/">The Ones That Don't Echo</a>. Here you can swap the 5 for another number, keep them all, or thin them at random, to see what the rule is doing.</p>
+    </div>
+    <div class="fact">
+      <h3>How the numbers are measured</h3>
+      <p>"Shrinks to" is the size of the stack after a standard compressor (deflate, the one inside zip files) packs it: coin flips don't shrink, anything that repeats does. "Already seen" is the share of 48-place stretches of the stack that appeared earlier in it, and the gaps are how far back the nearest copy was. Stretches that are all 0 or all 1 are left out, since a long run of 0s repeats itself without saying anything.</p>
+    </div>
+    <div class="fact">
+      <h3>It says nothing about primes</h3>
+      <p>Everything here is about how ordered lists look in binary. None of it has told primes from look-alikes.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">Everything on this page is worked out in your browser, up to 24-bit families (1,080,962 numbers). Stacks longer than 4,000,000 places use only the rows that fit; the copy count looks at the first 2,000,000 places. The measured figures in the cards came from scratch runs of the same calculation in Python.</p>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

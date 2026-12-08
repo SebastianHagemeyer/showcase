@@ -172,6 +172,14 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   every no-echo number: one family runs on, two cancel. On the inner bits map each no-echo number
   sits over two or three more, four registers down (proved). Nothing for primes. Pictures drawn in
   the browser; far-out counts in `noecho-stack/data.js` from `tools/noecho_stack.py`.
+- **The No-Echo Explorer** (`noecho-explorer/`): a playground for stacking a family of half-ones
+  numbers: no-echo (multiples of 5 out), all of them, another remainder rule or a random fifth out;
+  all, odd or even; in order, reversed or shuffled; flipped or read backwards; each row slid along by
+  a fixed or growing step. Shows the rows, the stack, how far it shrinks under deflate, and the gaps
+  to its nearest copies. Found with it: flips are forced by counting (whole family unchanged, halves
+  turned over, family plus flips = 0); shifted stacks copy themselves, at Pascal's-triangle gaps with
+  every half-ones number kept and at gaps like 802 and 3,050 with the 5 rule; a random fifth out or a
+  shuffle turns it to noise; step 2 repeats the most. All in the browser, no data file.
 - **Every Echo Is Two Numbers** (`echo-fade/`): a census of every family up to 4,095.
   All 3,262 that echo for ever fade by exactly 5 per place once they settle, so each
   echo is fixed by the place where it settles and its lean there. Only 24 starting
