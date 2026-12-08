@@ -165,7 +165,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 - **Stacking the No-Echos** (`noecho-stack/`): every no-echo number of one length, flipped
   together (XOR), gives 1010...1 = (2^L - 1)/3. The odd ones alone give 9 on repeat, all 1s or a
   1null1, the even ones the rest; all 1s exactly when L/4 ends in an odd number of 0s, and the odd
-  quarters follow a halving rule (checked to 2,000 bits, found on half of that). Copies of 1010 at
+  quarters follow a halving rule. All of it is proved: the outcome is one coefficient of
+  (1 + y + y^2 + y^3 + y^4)^n mod 2 (roots of unity in GF(16)), and in base 2p the whole family stacks
+  to 0, 0101...01 or 1010...10 by p mod 8, the quadratic character of 2 (`tools/noecho_stack_proof.py`,
+  `tools/noecho_mod8/PROOF.md`). Copies of 1010 at
   every no-echo number: one family runs on, two cancel. On the inner bits map each no-echo number
   sits over two or three more, four registers down (proved). Nothing for primes. Pictures drawn in
   the browser; far-out counts in `noecho-stack/data.js` from `tools/noecho_stack.py`.

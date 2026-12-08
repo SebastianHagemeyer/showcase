@@ -62,7 +62,7 @@ function drawRows(){
 function tables(){
   const tb=$("#flipTbl");
   D.small.forEach(s=>{tb.appendChild(row([s.bits+" bits",fmt(s.n),s.all.toString(2),s.xodd.toString(2).padStart(s.bits,"0"),s.xeven.toString(2).padStart(s.bits,"0")]));});
-  $("#fWhole").textContent="Flip a whole family together and you get the strongest signal back: 101 from 4 bits, 1010101 from 8, 10101010101 from 12. That's a run of ones as long as the family, divided by 3. The top column always holds an even count of 1s and the rest go odd, even, odd, even from the right. Counted exactly for every family up to "+fmt(D.maxbits)+" bits"+(D.wholeOk?" with no exception":" (EXCEPTIONS FOUND)")+", but not proved.";
+  $("#fWhole").textContent="Flip a whole family together and you get the strongest signal back: 101 from 4 bits, 1010101 from 8, 10101010101 from 12. That's a run of ones as long as the family, divided by 3. The top column always holds an even count of 1s and the rest go odd, even, odd, even from the right. Counted exactly for every family up to "+fmt(D.maxbits)+" bits"+(D.wholeOk?" with no exception":" (EXCEPTIONS FOUND)")+", and proved for every length (see Why it works).";
   $("#fFive").textContent="Drop the rule against multiples of 5 and it falls apart. With 12 bits, half ones and ending in 1 there are "+fmt(D.no5.without)+" numbers, an even count, so the last column would be off. Taking away the multiples of 5 leaves "+fmt(D.no5.with)+", an odd count. The same 5 that levels the digits decides how the stack comes out.";
   const O=D.outcome,ot=$("#outTbl");
   [0,1,2].forEach(o=>{
@@ -70,9 +70,9 @@ function tables(){
     const [so,se]=outStrings(o===0?12:o===1?8:28,o);
     ot.appendChild(row([OUTNAME[o],short(so)+(o===0?" ...":""),short(se)+(o===0?" ...":""),fmt(Ls.length),Ls.slice(0,6).join(", ")+", ..."]));
   });
-  $("#rAll").textContent="Odd ones only give all 1s (and even ones only give 1010 to the end) exactly when a quarter of the length, written in binary, ends in an odd number of 0s: 8 bits (a quarter is 2 = 10), 24 (6 = 110), 32 (8 = 1000), 40 (10 = 1010). A quarter ending in an even number of 0s, like 16 (4 = 100), gives 9 on repeat. True for every length to "+fmt(D.maxbits)+" bits.";
+  $("#rAll").textContent="Odd ones only give all 1s (and even ones only give 1010 to the end) exactly when a quarter of the length, written in binary, ends in an odd number of 0s: 8 bits (a quarter is 2 = 10), 24 (6 = 110), 32 (8 = 1000), 40 (10 = 1010). A quarter ending in an even number of 0s, like 16 (4 = 100), gives 9 on repeat. Proved for every length (see Why it works).";
   $("#rNull").textContent="The third outcome is a 1null1: 1000...0001, a 1 at each end and nothing between (the even ones give 11 0101...0100). It only happens when a quarter of the length is odd. For an odd quarter, look back at the length whose quarter is half of one more, and check how many 0s the quarter minus 1 ends in. An even number of 0s: same outcome as that shorter length. An odd number: swap, 9s for 1null1 and the other way round, and all 1s become 9s. 28 bits: the quarter is 7, half of 8 is 4, and 16 bits gives 9s; 7 - 1 = 110 ends in one 0, so swap: 1null1. 20 bits: the quarter is 5, look back at 12 bits (9s); 5 - 1 = 100 ends in two 0s, so keep: 9s.";
-  $("#rOpen").textContent="The rule for odd quarters was read off the lengths up to 1,000 bits"+(D.rules[4]?", where it matches every one,":"")+" and then tested on lengths it had never seen: every length from 1,004 to 2,000 bits, counted the same way, with no miss. That's 250 fresh lengths. It isn't proved. Since everything here comes down to odd and even counts of binary digits, a rule read off the digits like this is the kind of answer you would expect.";
+  $("#rOpen").textContent="The rule for odd quarters was read off the lengths up to 1,000 bits"+(D.rules[4]?", where it matches every one,":"")+" and then tested on lengths it had never seen: every length from 1,004 to 2,000 bits, with no miss. Since then it has been proved for every length, and checked against the proof out to 8 million bits. The proof is in the next section.";
   const it=$("#innerTbl");
   D.inner.forEach(r=>{it.appendChild(row(["reg "+r.reg+" ("+(r.reg+2)+" bits)",fmt(r.n),fmt(r.primes),r.withParent==null?"-":fmt(r.withParent)+" ("+(63*r.withParent/r.n).toFixed(1)+" of 63)",r.reg===2?"-":r.q1.toFixed(2)+" and "+r.q3.toFixed(2)+" of the way along"]));});
   const last=D.inner[D.inner.length-1];
@@ -84,6 +84,59 @@ function tables(){
   const r22=D.inner.find(r=>r.reg===22),kp=r22.kidPrime;
   pt.appendChild(row(["Below a prime vs below a look-alike, register 22",kp.prime[1].toFixed(2)+" of 63 prime",kp.lookalike[1].toFixed(2)+" of 63 prime","no better below a prime"]));
   $("#pTree").textContent="In register 22, the no-echo numbers below a prime are prime "+kp.prime[1].toFixed(2)+" times in 63, those below a look-alike "+kp.lookalike[1].toFixed(2)+", and those below a number with a small factor "+kp.small[1].toFixed(2)+". A number below another shares its remainder by 3 or by 5 (it is the number above, times 16, plus a few), so small factors are passed down. Past that, being prime isn't inherited. Every odd no-echo number in register 22 is prime "+r22.allPrime.toFixed(2)+" times in 63, ordinary for its size.";
+}
+
+// ---------- why it works: the triangle of (1+y+y^2+y^3+y^4)^n ----------
+const TRI_N=64,TRI=[];
+(function(){let r=[1n];for(let n=0;n<TRI_N;n++){TRI.push(r);const nx=new Array(r.length+4).fill(0n);r.forEach((v,i)=>{for(let j=0;j<5;j++)nx[i+j]+=v;});r=nx;}})();
+const triOut=n=>{const c=TRI[n][2*n+2]||0n,q=n+2;return c%2n?0:(q%2?2:1);};
+let triGeo=null,triCur=null;
+function drawTri(){
+  const cv=$("#tri"),c=C(),N=TRI_N,cols=4*(N-1)+1;
+  const W=Math.min(Math.max(cv.parentNode.clientWidth,300),760),side=70,cs=(W-side-8)/cols,rh=Math.max(cs*2.2,4),H=N*rh+8;
+  const g=fit(cv,W,H);g.clearRect(0,0,W,H);const mid=(cols-1)/2,x0=4;
+  const X=k=>x0+(mid+k)*cs;
+  const oc=[c.o0,c.o1,c.o2];
+  for(let n=0;n<N;n++){const y=4+n*rh,r=TRI[n];
+    g.fillStyle=c.muted;g.globalAlpha=0.75;
+    for(let i=0;i<r.length;i++)if(r[i]%2n)g.fillRect(X(i-2*n),y,Math.max(cs,1),rh-(rh>5?1:0));
+    g.globalAlpha=1;const o=triOut(n);g.fillStyle=oc[o];
+    const mw=Math.max(cs,3);g.fillRect(X(2)+cs/2-mw/2,y,mw,rh-(rh>5?1:0));
+    g.fillRect(W-side+8,y,side-14,rh-(rh>5?1:0));
+    if(triCur===n){g.strokeStyle=c.fg;g.lineWidth=1.5;g.strokeRect(x0-1,y-1,W-x0-4,rh+1);}
+  }
+  g.fillStyle=c.muted;g.font="10px "+MONO();g.textBaseline="top";g.textAlign="left";
+  triGeo={rh,N};
+}
+function triPick(e){
+  if(!triGeo)return;const r=$("#tri").getBoundingClientRect(),y=e.clientY-r.top,n=Math.floor((y-4)/triGeo.rh);
+  if(n<0||n>=triGeo.N||n===triCur)return;triCur=n;drawTri();
+  const c=TRI[n][2*n+2]||0n,q=n+2,L=4*q,o=triOut(n);
+  $("#triOut").textContent="Row "+n+": the coefficient two right of the middle is "+c.toLocaleString("en-US")+", "+(c%2n?"odd":"even")+". It decides the "+L+"-bit family (quarter "+q+", "+(q%2?"odd":"even")+"): the odd members flip to "+OUTNAME[o]+"."+(n+1<=D.outcome.length&&D.outcome[q-1]===o?" Matches the count.":"");
+}
+function shares(){
+  const O=D.outcome,cnt=[0,0,0],ce=[0,0,0],co=[0,0,0];
+  O.forEach((o,i)=>{const q=i+1;if(q<2)return;cnt[o]++;(q%2?co:ce)[o]++;});
+  const t=cnt[0]+cnt[1]+cnt[2],f=v=>(63*v/t).toFixed(1);
+  $("#wShares").textContent="Read the triangle with four states and the long-run shares come out exactly: 9 on repeat 29.4 of 63 (7/15), all 1s 21 of 63 (1/3), 1null1 12.6 of 63 (1/5). With an even quarter it is 9s 21 of 63 against all 1s 42; with an odd quarter, 9s 37.8 of 63 against 1null1 25.2. Counted over the lengths to "+fmt(D.maxbits)+" bits: "+f(cnt[0])+", "+f(cnt[1])+" and "+f(cnt[2])+" of 63.";
+}
+// ---------- other bases, worked out here ----------
+const BASES=[3,5,7,11,13,17,19,23,31,41,43];
+function ord2(p){let k=1,x=2%p;while(x!==1){x=x*2%p;k++;}return k;}
+function pc32(v){v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);return (((v+(v>>>4))&0x0F0F0F0F)*0x01010101)>>>24;}
+function baseTable(){
+  const tb=$("#baseTbl");tb.textContent="";
+  BASES.forEach(p=>{
+    const k=ord2(p),step=k%2?2*k:k,Ls=[];
+    for(let L=step;L<=22;L+=step)Ls.push(L);
+    const res=Ls.map(L=>{const h=L/2;let x=0;for(let n=1<<(L-1);n<(1<<L);n++)if(pc32(n)===h&&n%p)x^=n;return {L,x};});
+    const r8=p%8,sq=r8===1||r8===7;
+    const want=L=>sq?0:(r8===5?(Math.pow(2,L)-1)/3:2*(Math.pow(2,L)-1)/3);
+    const ok=res.every(o=>o.x===want(o.L));
+    const pat=sq?"nothing (0)":(r8===5?"0101...01":"1010...10");
+    const shown=res.slice(0,3).map(o=>o.x===0?"0":short(o.x.toString(2).padStart(o.L,"0"))).join(", ")+(res.length>3?", ...":"");
+    tb.appendChild(row([String(2*p),String(p),String(r8),sq?"yes":"no",Ls.join(", ")+" bits",(ok?pat:"EXCEPTION")+": "+shown]));
+  });
 }
 
 // ---------- the strip of outcomes ----------
@@ -177,12 +230,13 @@ function treePick(e){
     (k===2?"":up?"Directly above: "+fmt(up)+". ":"Nothing no-echo directly above. ")+"Directly below: "+kids.map(fmt).join(", ")+".";
 }
 
-function all(){drawRows();drawCopies();drawWrap();drawTree();}
+function all(){drawRows();drawTri();drawCopies();drawWrap();drawTree();}
 function init(){
   seg($("#rowsL"),[4,8,12],L=>L===rowsL,L=>L+" bits",L=>{rowsL=L;drawRows();});
   seg($("#rowsWhich"),["all","odd","even"],v=>v===which,v=>v==="all"?"all of them":v+" only",v=>{which=v;drawRows();});
   seg($("#wrapPick"),SIZES,L=>pick.has(L),L=>L+" bits ("+fmt(FAM[L].length)+")",L=>{pick.has(L)?pick.delete(L):pick.add(L);drawWrap();});
-  tables();strip();all();
+  tables();strip();shares();all();setTimeout(baseTable,30);
+  const tc=$("#tri");tc.addEventListener("mousemove",triPick);tc.addEventListener("click",triPick);
   const cv=$("#tree");cv.addEventListener("mousemove",treePick);cv.addEventListener("click",treePick);
   let t;window.addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(all,120);});
   const mq=window.matchMedia("(prefers-color-scheme: light)");if(mq.addEventListener)mq.addEventListener("change",all);

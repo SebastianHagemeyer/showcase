@@ -485,3 +485,4 @@ svg.scatter{width:100%;max-width:34rem;height:auto;display:block}
 .klegend i.ksw.o0{background:var(--good)} .klegend i.ksw.o1{background:var(--best)} .klegend i.ksw.o2{background:var(--lo)}
 .klegend i.ksw.tp{background:var(--best)} .klegend i.ksw.tn{background:var(--fg)}
 #rowsL,#rowsWhich{border-radius:18px}
+.klegend i.ksw.tc{background:var(--muted);opacity:.75}

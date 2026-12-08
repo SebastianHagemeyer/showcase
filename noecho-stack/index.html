@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stacking the No-Echos</title>
-<meta name="description" content="Flip every no-echo number of one length together and the strongest signal, 1010...1, comes back. Keep only the odd ones and 9 comes back; only the even ones and 12 does.">
+<meta name="description" content="Flip every no-echo number of one length together and the strongest signal, 1010...1, comes back. Keep only the odd ones and 9 comes back; only the even ones and 12 does. Why, proved, and the rule in other bases: whether 2 is a square.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -101,9 +101,74 @@
       <p id="rNull"></p>
     </div>
     <div class="fact">
-      <span class="kind">held on fresh lengths</span>
-      <h3>Found on one set of lengths, held on the next</h3>
+      <span class="kind">proved</span>
+      <h3>Found on one set of lengths, then proved</h3>
       <p id="rOpen"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">Why it works</h2>
+  <p>Every outcome above is decided by one number: a coefficient in the powers of 1 + y + y&sup2; + y&sup3; + y&#8308;. Write those powers out, keep only whether each coefficient is odd or even, and you get the triangle below. Each row is one power. The marked cell in each row, two right of the middle, decides one family.</p>
+  <div class="tool">
+    <p class="readout" id="triOut" aria-live="polite">Point at a row, or tap one.</p>
+    <div class="stwrap"><canvas id="tri" aria-label="The powers of 1 + y + y squared + y cubed + y to the fourth, odd coefficients filled in, with the cell two right of the middle of each row coloured by the outcome it decides"></canvas></div>
+  </div>
+  <p class="klegend"><span><i class="ksw tc"></i>odd coefficient</span><span><i class="ksw o0"></i>marked cell odd: 9 on repeat</span><span><i class="ksw o1"></i>even, quarter even: all 1s</span><span><i class="ksw o2"></i>even, quarter odd: 1null1</span></p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>One coefficient decides</h3>
+      <p>For a length of L bits, let the quarter be q = L/4 and look at row q - 2 of the triangle, two places right of the middle. If that coefficient is odd, the odd members flip to 9 on repeat. If it's even, they flip to all 1s when q is even and to a 1null1 when q is odd. 28 bits: q = 7, row 5 of (1 + y + y&sup2; + y&sup3; + y&#8308;) has 320 there, even, and q is odd, so 1null1.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Where the triangle comes from</h3>
+      <p>Counting odd or even with a remainder by 5 on top can be done with numbers z where z&#8309; = 1. They exist in a 16-element number system where 1 + 1 = 0, and in that system dividing by 5 is the same as dividing by 1, so the count of multiples of 5 turns into a sum over those z. The four kinds of places (16 leaves 1 by 5) carry z, z&sup2;, z&#8308; and z&#8312;, and the four brackets (1 + yz)(1 + yz&sup2;)(1 + yz&#8308;)(1 + yz&#8312;) multiply out to exactly 1 + y + y&sup2; + y&sup3; + y&#8308;. The triangle is symmetric, so everything cancels in pairs except the middle cell and the cells two and three right of it.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Halving is squaring</h3>
+      <p>When only odd and even matter, squaring a sum just squares each term: row 2n of the triangle is row n spread out with gaps, and row 2n + 1 is that times one more 1 + y + ... + y&#8308;. So each row is fixed by the row at half its number, and that's why the rule kept halving the quarter. Following the cells near the middle down the halvings takes only four states. The middle cell is always odd, which proves the whole family always flips to 1010...1. The cells two and three right of the middle are never both odd, which is why only three outcomes ever turn up.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>How often each one comes up</h3>
+      <p id="wShares"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-bases">
+  <h2 id="h-bases">Other bases: is 2 a square?</h2>
+  <p>The <a href="../echo/">echo page</a> finds no-echo numbers in every base that is twice an odd prime p, with p doing the job of 5: the length is a multiple of p's echo, half the bits are ones, and the number isn't a multiple of p. Stack those families the same way and the answer depends only on what p leaves when divided by 8. The table is worked out in your browser.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Base</th><th>p</th><th>p by 8</th><th>Is 2 a square by p?</th><th>Lengths stacked</th><th>Every family flips to</th></tr></thead>
+      <tbody id="baseTbl"><tr><td colspan="6">Working...</td></tr></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>The rule</h3>
+      <p>If p leaves 1 or 7 by 8, every family cancels to nothing. If p leaves 5, every family flips to 0101...01, a run of ones divided by 3. If p leaves 3, it flips to 1010...10, twice that. This holds for every length. 1 or 7 by 8 is exactly when 2 is a square by p (7 &times; 7 = 49 leaves 2 by 47, for example): the "second supplement" to quadratic reciprocity, which Gauss proved. Base 10 gets the strongest signal back only because 2 is not a square by 5.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Why the square decides it</h3>
+      <p>Each z with z<sup>p</sup> = 1, other than 1, belongs to a group that squaring cycles through, and there are (p - 1)/echo such groups. When the echo is even, every group adds the same thing, whatever the length: odd exactly when half the echo plus the distance between the two bits being counted is odd. By Euler's rule the number of groups is odd exactly when 2 is not a square by p. An even number of equal parts cancels; an odd number leaves the pattern. When the echo is odd the groups come in mirror pairs that cancel. <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/noecho_mod8/PROOF.md">The full proof</a>.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Not about 2 cycling through everything</h3>
+      <p>In bases 6, 10, 22 and 26, doubling cycles through every remainder, so it could have been that. Bases 86 (p = 43) and 218 (p = 109) settle it: doubling misses most remainders there, and they still follow the rule, 1010...10 and 0101...01. It's the square that matters.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Base 6 is the simplest</h3>
+      <p>In base 6 (p = 3, echo 2) the odd members of a family flip to either nothing or 0111...10. It's 0111...10 exactly when half the length is odd and one less than it ends in an odd number of 0s in binary. Same proof, with 1 + y + y&sup2; in place of 1 + y + y&sup2; + y&sup3; + y&#8308;, and it is the first step of the base 10 rule.</p>
     </div>
   </div>
 </section>
@@ -199,8 +264,8 @@
       <p>Whether a column ends up on depends only on whether a count is odd or even. Counts of ways to choose bits are odd or even by a known rule (Lucas's rule: choosing b things from a is odd exactly when b's binary 1s all sit inside a's). With the remainder by 5 on top, that turns into a rule read off the binary digits of the length, which is why the answers above come down to trailing 0s and halving.</p>
     </div>
     <div class="fact">
-      <h3>Checked, not proved</h3>
-      <p>The swap of places four apart, and the two or three below each number, are proved. The 1010...1 result and the three outcomes are counted exactly for every length up to 1,000 bits. The halving rule was read off those lengths and then held on every fresh length from 1,004 to 2,000 bits. None of these has a proof here yet. I couldn't find them written down anywhere.</p>
+      <h3>Found by counting, then proved</h3>
+      <p>The 1010...1 result, the three outcomes and the halving rule were first counted for every length up to 1,000 bits, and the halving rule held on 250 fresh lengths from 1,004 to 2,000. All of them are now proved (above), and the halving rule is checked out to 8 million bits as well. The pieces of the proof are classical; I couldn't find these results themselves written down anywhere.</p>
     </div>
     <div class="fact">
       <h3>It says nothing about primes</h3>
@@ -210,7 +275,7 @@
 </section>
 
 <footer>
-  <p class="muted small">The families up to 16 bits, the pictures and the tables are worked out in your browser. The counts to 1,000 bits, the inner-bits figures to register 22 and the prime checks come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/noecho_stack.py">tools/noecho_stack.py</a>, which writes <code>data.js</code>. The no-echo numbers themselves are listed in the echo page's <a href="../echo/b-file.txt">list of terms</a>.</p>
+  <p class="muted small">The families up to 16 bits, the pictures and the tables are worked out in your browser. The counts to 1,000 bits, the inner-bits figures to register 22 and the prime checks come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/noecho_stack.py">tools/noecho_stack.py</a>, which writes <code>data.js</code>. The proofs are checked by <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/noecho_stack_proof.py">tools/noecho_stack_proof.py</a> and the scripts beside <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/noecho_mod8/PROOF.md">tools/noecho_mod8/PROOF.md</a>. The no-echo numbers themselves are listed in the echo page's <a href="../echo/b-file.txt">list of terms</a>.</p>
 </footer>
 
 </div>
