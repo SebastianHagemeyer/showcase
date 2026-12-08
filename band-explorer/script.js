@@ -49,7 +49,7 @@ function colour(n,k){
 const ZOOM=[3,5,8,12,18,26],ZMIN=-20;
 const zpx=z=>z>=0?ZOOM[z]:Math.pow(2,z+2);   // -1 is 2 px a square, -2 is 1 px, down to -20, a whole picture of 90 million rings
 /* ---- overlays: the no-echo numbers, the band edges ring x square = 2^L, the fan lines a/(a+1) ---- */
-const OV={ne:true,edge:true,fan:true,fm:false,ff:false,org:"left",rot:0,sq:false};   // fm: only the main fan lines   // sq: the whole square, the top half mirrored
+const OV={ne:true,edge:true,fan:true,fm:false,ff:false,pr:false,org:"left",rot:0,sq:false};   // fm: only the main fan lines   // sq: the whole square, the top half mirrored
 // where the bands start. left: square k shows n x k. corner: n x (n + 1 - k). A line at fraction f of the ring:
 // n x (distance from square floor(f n), plus 1), so the bands open out both ways from that line.
 const ORG={left:[0,"the left edge"],half:[1/2,"the 1/2 line"],two3:[2/3,"the 2/3 line"],corner:[1,"the corner"]};
@@ -67,14 +67,16 @@ function ffList(lo,hi,pos){const out=[];if(!OV.ff)return out;for(let n=Math.max(
 // and the columns that flip going down: square k a prime from 3 up, from ring 2k + 1 (the 1/2 line) to ring 3k + 5 (just past the 1/3 line)
 const isPC=k=>k>=3&&isP(k);
 function pcList(lo,hi,pos){const out=[];if(!OV.ff)return out;for(let k=Math.max(3,Math.floor(lo));k<=hi;k++)if(isPC(k))out.push([k,pos(k)]);return out;}
+// the primes overlay: every prime ring and every prime square, tinted purple
+function prList(lo,hi,pos){const out=[];if(!OV.pr)return out;for(let n=Math.max(2,Math.floor(lo));n<=hi;n++)if(isP(n))out.push([n,pos(n)]);return out;}
 const MAINF=new Set(["1/3","1/2","2/3","3/4"]);   // the main fan lines
 const fanBad=f=>f[0]%5===0||f[1]%5===0;
 let V={n:266,k:150,z:3,mode:"plain",lines:false,c:0},G=null,SEL=null;
 function readHash(){const q=new URLSearchParams(location.hash.slice(1)),n=+q.get("n"),k=+q.get("k"),z=+q.get("z"),m=q.get("m");
-  if(n>=1&&n<=MAXN)V.n=n;if(q.has("z")&&z>=ZMIN&&z<ZOOM.length&&z===Math.floor(z))V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;V.lines=q.get("g")==="1";if(q.has("o")){const o=q.get("o");OV.ne=o.includes("n");OV.edge=o.includes("e");OV.fan=o.includes("f");OV.fm=o.includes("m");OV.ff=o.includes("t");OV.sq=o.includes("s");if(o.includes("x"))OV.org="corner";}
+  if(n>=1&&n<=MAXN)V.n=n;if(q.has("z")&&z>=ZMIN&&z<ZOOM.length&&z===Math.floor(z))V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;V.lines=q.get("g")==="1";if(q.has("o")){const o=q.get("o");OV.ne=o.includes("n");OV.edge=o.includes("e");OV.fan=o.includes("f");OV.fm=o.includes("m");OV.ff=o.includes("t");OV.pr=o.includes("p");OV.sq=o.includes("s");if(o.includes("x"))OV.org="corner";}
   if(k>=1&&k<=MAXN)V.k=OV.sq?k:Math.min(k,V.n);
   const b=q.get("b");if(b&&ORG[b])OV.org=b;const r=+q.get("r");if(r>=0&&r<=7&&r===Math.floor(r))OV.rot=r;const c=+q.get("c");if(c>=0&&c<PRESETS.length)V.c=c;}
-const hashOf=()=>"#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode+(V.lines?"&g=1":"")+(V.c?"&c="+V.c:"")+"&o="+(OV.ne?"n":"")+(OV.edge?"e":"")+(OV.fan?"f":"")+(OV.fm?"m":"")+(OV.ff?"t":"")+(OV.sq?"s":"")+"-"+(OV.org!=="left"?"&b="+OV.org:"")+(OV.rot?"&r="+OV.rot:"");
+const hashOf=()=>"#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode+(V.lines?"&g=1":"")+(V.c?"&c="+V.c:"")+"&o="+(OV.ne?"n":"")+(OV.edge?"e":"")+(OV.fan?"f":"")+(OV.fm?"m":"")+(OV.ff?"t":"")+(OV.pr?"p":"")+(OV.sq?"s":"")+"-"+(OV.org!=="left"?"&b="+OV.org:"")+(OV.rot?"&r="+OV.rot:"");
 let ht;function writeHash(){clearTimeout(ht);ht=setTimeout(()=>{history.replaceState(null,"",hashOf());},250);}
 function draw(){
   if(!C)pal();
@@ -96,7 +98,8 @@ function draw(){
   g.setTransform(r,0,0,r,0,0);
   overlays(g,{sx:k=>lab+(k-k0)*cs,sy:n=>lab+(n-n0+0.5)*cs,ty:n=>lab+(n-n0)*cs,nA:n0,nB:n0+rows,kA:k0,kB:k0+cols,x0:lab,y0:lab,Wc,Hc,cs,
     ffR:ffList(n0,n0+rows,n=>lab+(n-n0+0.5)*cs),ffC:OV.sq?ffList(k0,k0+cols,k=>lab+(k-k0+0.5)*cs):[],
-    pcC:pcList(k0,k0+cols,k=>lab+(k-k0+0.5)*cs),pcR:OV.sq?pcList(n0,n0+rows,n=>lab+(n-n0+0.5)*cs):[]});
+    pcC:pcList(k0,k0+cols,k=>lab+(k-k0+0.5)*cs),pcR:OV.sq?pcList(n0,n0+rows,n=>lab+(n-n0+0.5)*cs):[],
+    prR:prList(n0,n0+rows,n=>lab+(n-n0)*cs),prC:prList(k0,k0+cols,k=>lab+(k-k0)*cs),band:cs});
   if(lab){g.fillStyle=C.panel;g.fillRect(0,0,Wc,lab);g.fillRect(0,0,lab,Hc);
     g.font="500 10px 'IBM Plex Mono',monospace";g.fillStyle=C.fg;g.textBaseline="middle";
     for(let i=0;i<rows;i++)if(isP(n0+i)){g.textAlign="right";g.fillText(String(n0+i),lab-4,lab+i*cs+cs/2);}
@@ -127,11 +130,14 @@ function drawFar(cv,g,r,Wc,Hc,cs){
       if(OV.sq){ffC=ffList(kA,kB,k=>Wc/2+(k+0.5-ck)*cs);pcR=pcList(nA,nB,n=>Hc/2+(n+0.5-cn)*cs);}}
     else{for(let y=0;y<Hc;y++){const n=snap(cn+(y+0.5-Hc/2)/cs);if(n>=1&&n<=MAXN){if(isFF(n))ffR.push([n,y+0.5]);if(OV.sq&&isPC(n))pcR.push([n,y+0.5]);}}
       for(let x=0;x<Wc;x++){const k=snap(ck+(x+0.5-Wc/2)/cs);if(k>=1&&k<=MAXN){if(isPC(k))pcC.push([k,x+0.5]);if(OV.sq&&isFF(k))ffC.push([k,x+0.5]);}}}}
+  let prR=[],prC=[];if(OV.pr){if(step<=1){prR=prList(nA,nB,n=>Hc/2+(n-cn)*cs);prC=prList(kA,kB,k=>Wc/2+(k-ck)*cs);}
+    else{for(let y=0;y<Hc;y++){const n=snap(cn+(y+0.5-Hc/2)/cs);if(n>=2&&n<=MAXN&&isP(n))prR.push([n,y]);}
+      for(let x=0;x<Wc;x++){const k=snap(ck+(x+0.5-Wc/2)/cs);if(k>=2&&k<=MAXN&&isP(k))prC.push([k,x]);}}}
   const px=(x,y,st)=>{const n=snap(cn+(y+st/2-Hc/2)/cs),k=snap(ck+(x+st/2-Wc/2)/cs);
     let c=P;if(n>=1&&n<=MAXN&&k>=1&&(k<=n||(OV.sq&&k<=MAXN))){const [a,b]=k>n?[k,n]:[n,k];c=arr(colour(a,b));if(OV.ne&&noEcho(shown(a,b)))c=NE;}
     for(let yy=y;yy<Math.min(y+st,Hc);yy++)for(let xx=x;xx<Math.min(x+st,Wc);xx++){const o=(yy*Wc+xx)*4;D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255;}};
   const show=()=>{og.putImageData(img,0,0);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(off,0,0,cv.width,cv.height);g.setTransform(r,0,0,r,0,0);
-    overlays(g,{sx:k=>Wc/2+(k-ck)*cs,sy:n=>Hc/2+(n-cn)*cs,ty:n=>Hc/2+(n-cn)*cs,nA,nB,kA,kB,x0:0,y0:0,Wc,Hc,cs,ffR,ffC,pcC,pcR});
+    overlays(g,{sx:k=>Wc/2+(k-ck)*cs,sy:n=>Hc/2+(n-cn)*cs,ty:n=>Hc/2+(n-cn)*cs,nA,nB,kA,kB,x0:0,y0:0,Wc,Hc,cs,ffR,ffC,pcC,pcR,prR,prC,band:Math.max(1,cs)});
     if(SEL){g.strokeStyle=C.fg;g.lineWidth=2;g.beginPath();g.arc(Wc/2+(SEL[1]+.5-ck)*cs,Hc/2+(SEL[0]+.5-cn)*cs,7,0,7);g.stroke();}};
   for(let y=0;y<Hc;y+=6)for(let x=0;x<Wc;x+=6)px(x,y,6);show();      // a quick rough pass, then every pixel in strips
   let y=0;const strip=()=>{if(my!==FAR.gen)return;const t0=performance.now();
@@ -141,8 +147,12 @@ function drawFar(cv,g,r,Wc,Hc,cs){
   $("where").textContent="Rings "+fmt(Math.max(1,nA))+" to "+fmt(Math.min(MAXN,nB))+", squares "+fmt(Math.max(1,kA))+" to "+fmt(Math.max(1,kB))+". "+(cs>=2?"Two pixels a square.":cs>=1?"One pixel a square.":"Each pixel shows one real square, out of about "+fmt(per)+" it covers.");
   writeHash();}
 function overlays(g,M){
-  if(!(OV.edge||OV.fan||OV.ff))return;
+  if(!(OV.edge||OV.fan||OV.ff||OV.pr))return;
   g.save();g.beginPath();g.rect(M.x0,M.y0,M.Wc-M.x0,M.Hc-M.y0);g.clip();g.lineCap="round";
+  if(OV.pr){g.fillStyle=C.ff;g.globalAlpha=0.55;const b=M.band;   // prime rings across to the diagonal, prime squares down from it
+    const xs=Math.max(M.x0,M.sx(1));for(const [n,y] of M.prR){const xe=OV.sq?M.Wc:M.sx(n+1);g.fillRect(xs,y,Math.max(0,xe-xs),b);}
+    for(const [k,x] of M.prC){const ys=OV.sq?M.y0:Math.max(M.y0,M.ty(k));g.fillRect(x,ys,b,Math.max(0,M.Hc-ys));}
+    g.globalAlpha=1;}
   if(OV.ff&&(M.ffR.length||M.ffC.length||M.pcC.length||M.pcR.length)){   // a line along each flip-flop run, with a tick at each end
     const lw=M.cs<1?1:Math.max(2,Math.min(3,M.cs*0.25)),tk=Math.max(5,M.cs*0.8);g.strokeStyle=C.ff;g.lineWidth=lw;g.globalAlpha=M.cs<1?0.85:1;g.beginPath();
     for(const [n,y] of M.ffR){const p=n/3,xa=M.sx(p),xb=M.sx(2*p);g.moveTo(xa,y);g.lineTo(xb,y);if(M.cs>=1){g.moveTo(xa,y-tk/2);g.lineTo(xa,y+tk/2);g.moveTo(xb,y-tk/2);g.lineTo(xb,y+tk/2);}}
@@ -210,9 +220,9 @@ function zoom(d){V.z=Math.max(ZMIN,Math.min(ZOOM.length-1,V.z+d));redraw();}
 $("zin").onclick=()=>zoom(1);$("zout").onclick=()=>zoom(-1);
 const syncLines=()=>$("lines").setAttribute("aria-pressed",String(V.lines));
 $("lines").onclick=()=>{V.lines=!V.lines;syncLines();redraw();};
-const syncOv=()=>{$("ov-ne").setAttribute("aria-pressed",String(OV.ne));$("ov-edge").setAttribute("aria-pressed",String(OV.edge));$("ov-fan").setAttribute("aria-pressed",String(OV.fan));$("ov-sq").setAttribute("aria-pressed",String(OV.sq));$("ov-fm").setAttribute("aria-pressed",String(OV.fan&&OV.fm));$("ov-ff").setAttribute("aria-pressed",String(OV.ff));$("org").value=OV.org;$("rot").value=String(OV.rot);};
+const syncOv=()=>{$("ov-ne").setAttribute("aria-pressed",String(OV.ne));$("ov-edge").setAttribute("aria-pressed",String(OV.edge));$("ov-fan").setAttribute("aria-pressed",String(OV.fan));$("ov-sq").setAttribute("aria-pressed",String(OV.sq));$("ov-fm").setAttribute("aria-pressed",String(OV.fan&&OV.fm));$("ov-ff").setAttribute("aria-pressed",String(OV.ff));$("ov-pr").setAttribute("aria-pressed",String(OV.pr));$("org").value=OV.org;$("rot").value=String(OV.rot);};
 const ovChanged=()=>{syncOv();legend();redraw();if(SEL)$("say").textContent=tell(SEL[0],SEL[1]);};
-[["ov-ne","ne"],["ov-edge","edge"],["ov-fan","fan"],["ov-sq","sq"],["ov-ff","ff"]].forEach(([id,key])=>{$(id).onclick=()=>{OV[key]=!OV[key];ovChanged();};});
+[["ov-ne","ne"],["ov-edge","edge"],["ov-fan","fan"],["ov-sq","sq"],["ov-ff","ff"],["ov-pr","pr"]].forEach(([id,key])=>{$(id).onclick=()=>{OV[key]=!OV[key];ovChanged();};});
 $("ffnext").onclick=()=>{let n=Math.floor(V.n)+1;while(n<=MAXN&&!isFF(n))n++;if(n>MAXN)return;const p=n/3,k=Math.min(Math.max(Math.round(V.k),p),2*p-1);
   if(!OV.ff){OV.ff=true;syncOv();legend();}goTo(n,k,null,[n,k]);};
 $("ov-fm").onclick=()=>{if(OV.fan&&OV.fm)OV.fm=false;else{OV.fan=true;OV.fm=true;}ovChanged();};
@@ -233,6 +243,7 @@ function legend(){if(!C)pal();const L=$("legend");L.textContent="";
   const add=(bg,t,cls)=>{const s=h("span",cls||null,null,L),i=h("i",null,null,s);if(bg)i.style.background=bg;s.append(t);};
   if(OV.ne)add(C.ne,"no echo"+(OV.org!=="left"?", counted from "+ORG[OV.org][1]:"")+(OV.rot?", bits turned "+OV.rot:""));
   if(OV.edge)add(C.be,OV.rot?"band edges hidden while the bits are turned":OV.org==="left"?"band edge: ring × square = a power of 2":"band edge: ring × count from "+ORG[OV.org][1]+" = a power of 2");if(OV.fan){add(C.fr,OV.fm?"the main fan lines 1/3, 1/2, 2/3, 3/4":"fan line a/(a + 1)");if(!OV.fm)add(C.fb,"a fan line that can never hold a no-echo number");}
+  if(OV.pr)add(C.ff,"the primes: every prime ring and prime square, tinted purple");
   if(OV.ff){add(C.ff,"flip-flop row: ring 3 × a prime p, on and off from square p (the 1/3 line) to 2p − 1");add(C.ff,"flip-flop column: a prime square k, on and off going down from ring 2k + 1 (the 1/2 line) to 3k + 5");}
   if(V.mode==="plain"){add(C.nw,"new");add(C.in,"already inside");return;}
   if(V.mode==="grid"){add(C.nw,"a prime ring, or a prime square past half-way");add(C.fnP,"everything else, faded");return;}
