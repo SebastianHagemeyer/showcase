@@ -31,30 +31,20 @@
   <p class="readout" id="firstout" aria-live="polite">Tap a number.</p>
 </section>
 
-<section aria-labelledby="h-pyr">
-  <h2 id="h-pyr">One pixel per number</h2>
-  <p>The same thing drawn the way <a href="../projections/">The Prime Projections</a> is drawn: every odd number is one square pixel, orange if it is prime and black if not (the grey around it is just the background). Start with 3, one pixel in the corner. Below it 5 and 7, two pixels. Below that 9, 11, 13, 15: black, orange, orange, black. Every row is twice as long as the one above, so the picture is a wedge that doubles, not a triangle. Zoom in to see single pixels, or centre the rows to stack it as a pyramid.</p>
+<section aria-labelledby="h-plist">
+  <h2 id="h-plist">Every prime, one row each</h2>
+  <p>The primes one after another, a row each, with only their inner bits drawn: orange for a 1, black for a 0. 3 has no inner bits, so its row is empty. 5 = 101 is one black pixel, 7 = 111 one orange, 11 = 1011 is black then orange, 13 = 1101 orange then black, 17 = 10001 three black. Each time the primes reach a new power of 2 the rows get one pixel longer. Line the rows up on the right to keep each place in its own column, or on the left to keep the leading bits together.</p>
   <div class="ctrls">
-    <label>Rows <input type="range" id="pyK" min="3" max="14" value="7"> <output id="pyKv" class="mono">0 to 7</output></label>
-    <label>Pixel size <input type="range" id="pyPx" min="1" max="32" value="6"> <output id="pyPxv" class="mono">6</output></label>
-    <div class="seg" role="group" aria-label="Rows start at">
-      <button type="button" id="pyC" aria-pressed="true">Corner</button>
-      <button type="button" id="pyM" aria-pressed="false">Centred</button>
+    <label>Primes <input type="range" id="plN" min="20" max="30000" step="10" value="300"> <output id="plNv" class="mono">300</output></label>
+    <label>Pixel size <input type="range" id="plPx" min="1" max="24" value="8"> <output id="plPxv" class="mono">8</output></label>
+    <div class="seg" role="group" aria-label="Line rows up on">
+      <button type="button" id="plR" aria-pressed="true">Right</button>
+      <button type="button" id="plL" aria-pressed="false">Left</button>
     </div>
+    <label><input type="checkbox" id="plE"> show the end 1s</label>
   </div>
-  <div class="pyrwrap"><canvas id="pyr" aria-label="One pixel per odd number, a row per register, primes orange and the rest black"></canvas></div>
-  <p class="readout" id="pyrout" aria-live="polite">Point at a pixel.</p>
-</section>
-
-<section aria-labelledby="h-prow">
-  <h2 id="h-prow">A new row at every prime</h2>
-  <p>Same pixels, a different rule for breaking the rows: every prime starts a new row, and the odd numbers after it fill that row in black until the next prime. 3 is a row of one, 5 a row of one, then 7 and 9, then 11, then 13 and 15. So every row is one orange pixel followed by black, and a row's length is half the gap to the next prime. The long rows are the big gaps.</p>
-  <div class="ctrls">
-    <label>Primes <input type="range" id="prN" min="50" max="16000" step="50" value="400"> <output id="prNv" class="mono">400</output></label>
-    <label>Pixel size <input type="range" id="prPx" min="1" max="24" value="6"> <output id="prPxv" class="mono">6</output></label>
-  </div>
-  <div class="pyrwrap"><canvas id="prow" aria-label="One row per prime: the prime in orange, then the odd numbers before the next prime in black"></canvas></div>
-  <p class="readout" id="prowout" aria-live="polite">Point at a row.</p>
+  <div class="pyrwrap"><canvas id="plist" aria-label="Every prime as a row of its inner bits, 1 orange and 0 black"></canvas></div>
+  <p class="readout" id="plistout" aria-live="polite">Point at a row.</p>
 </section>
 
 <section aria-labelledby="h-map">

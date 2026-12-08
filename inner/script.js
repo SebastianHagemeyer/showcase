@@ -120,80 +120,43 @@
   document.getElementById('cnt').innerHTML = t + '</tbody>';
 
 
-  // one pixel per number: row k = register k, 2^k pixels, orange prime, black not
-  var cP = document.getElementById('pyr'), pyK = document.getElementById('pyK'), pyPx = document.getElementById('pyPx');
-  var pyC = document.getElementById('pyC'), pyM = document.getElementById('pyM'), centred = false, MAXW = 16384;
-  function hexrgb(h){ var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(h) || [0,'d9','77','2f']; return [parseInt(m[1],16), parseInt(m[2],16), parseInt(m[3],16)]; }
-  function drawP(){
-    var K = +pyK.value, px = +pyPx.value;
-    while (px > 1 && (1 << K) * px > MAXW) px--;
-    pyPx.value = px;
-    document.getElementById('pyKv').textContent = '0 to ' + K;
-    document.getElementById('pyPxv').textContent = px;
-    var Wc = (1 << K), W = Wc * px, H = (K + 1) * px;
-    cP.width = W; cP.height = H;
-    var g = cP.getContext('2d'), img = g.createImageData(W, H), d = img.data, on = hexrgb(css('--lo'));
-    for (var k = 0; k <= K; k++){
-      var cnt = 1 << k, x0 = centred ? (Wc - cnt) / 2 : 0;
-      for (var v = 0; v < cnt; v++){
-        var c = isP(num(k, v)) ? on : [0, 0, 0];
-        for (var yy = k * px; yy < (k + 1) * px; yy++){
-          var o = (yy * W + Math.floor((x0 + v) * px)) * 4;
-          for (var xx = 0; xx < px; xx++, o += 4){ d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; }
-        }
+  // every prime, one row each: its inner bits, 1 orange, 0 black
+  var cL = document.getElementById('plist'), plN = document.getElementById('plN'), plPx = document.getElementById('plPx');
+  var plR = document.getElementById('plR'), plL = document.getElementById('plL'), plE = document.getElementById('plE'), alignR = true, PL = [];
+  for (var q = 3; q < N && PL.length < 30000; q += 2) if (isP(q)) PL.push(q);
+  function drawL(){
+    var R = +plN.value, px = +plPx.value, MAXH = 30000;
+    while (px > 1 && R * px > MAXH) px--;
+    if (R * px > MAXH) R = Math.floor(MAXH / px);
+    plPx.value = px;
+    var ends = plE.checked, wmax = PL[R - 1].toString(2).length - (ends ? 0 : 2);
+    document.getElementById('plNv').textContent = fmt(R) + ' (3 to ' + fmt(PL[R - 1]) + ')';
+    document.getElementById('plPxv').textContent = px;
+    var W = Math.max(wmax, 1) * px, H = R * px;
+    cL.width = W; cL.height = H;
+    var g = cL.getContext('2d'), lo = css('--lo'), mu = css('--edge');
+    g.clearRect(0, 0, W, H);
+    for (var i = 0; i < R; i++){
+      var b = PL[i].toString(2), inner = b.slice(1, -1), row = ends ? b : inner, x0 = alignR ? wmax - row.length : 0;
+      for (var j = 0; j < row.length; j++){
+        var isEnd = ends && (j === 0 || j === row.length - 1);
+        g.fillStyle = isEnd ? mu : (row[j] === '1' ? lo : '#000');
+        g.fillRect((x0 + j) * px, i * px, px, px);
       }
     }
-    g.putImageData(img, 0, 0);
-    cP._px = px; cP._K = K;
+    cL._px = px; cL._R = R; cL._w = wmax;
   }
-  function setPy(c){ centred = c; pyC.setAttribute('aria-pressed', !c); pyM.setAttribute('aria-pressed', c); drawP(); }
-  pyC.addEventListener('click', function(){ setPy(false); });
-  pyM.addEventListener('click', function(){ setPy(true); });
-  pyK.addEventListener('input', drawP); pyPx.addEventListener('input', drawP);
-  cP.addEventListener('mousemove', function(e){
-    var r = cP.getBoundingClientRect(), px = cP._px, K = cP._K;
-    var k = Math.floor((e.clientY - r.top) / px), col = (e.clientX - r.left) / px, out = document.getElementById('pyrout');
-    if (k < 0 || k > K) return;
-    var cnt = 1 << k, v = centred ? col - ((1 << K) - cnt) / 2 : col;
-    v = Math.floor(v);
-    if (v < 0 || v >= cnt){ out.textContent = 'Row ' + k + ' has ' + fmt(cnt) + ' pixels.'; return; }
-    var n = num(k, v);
-    out.textContent = 'Row ' + k + ', pixel ' + (v + 1) + ': ' + fmt(n) + ' = ' + n.toString(2) + (isP(n) ? ', prime (orange).' : ', not prime (black).');
+  function setAlign(r){ alignR = r; plR.setAttribute('aria-pressed', r); plL.setAttribute('aria-pressed', !r); drawL(); }
+  plR.addEventListener('click', function(){ setAlign(true); });
+  plL.addEventListener('click', function(){ setAlign(false); });
+  plN.addEventListener('input', drawL); plPx.addEventListener('input', drawL); plE.addEventListener('change', drawL);
+  cL.addEventListener('mousemove', function(e){
+    var r = cL.getBoundingClientRect(), row = Math.floor((e.clientY - r.top) / cL._px), out = document.getElementById('plistout');
+    if (row < 0 || row >= cL._R) return;
+    var pr = PL[row], b = pr.toString(2), inner = b.slice(1, -1);
+    out.textContent = 'Prime ' + fmt(row + 1) + ' (counting from 3): ' + fmt(pr) + ' = ' + b + '. Inner bits ' + (inner || '(none)') + (inner ? ' = ' + fmt(parseInt(inner, 2)) : '') + '.';
   });
 
-  // a new row at every prime: row = prime, then the odd numbers up to the next prime
-  var cR = document.getElementById('prow'), prN = document.getElementById('prN'), prPx = document.getElementById('prPx'), PR = [];
-  for (var q = 3; q < N && PR.length < 16001; q += 2) if (isP(q)) PR.push(q);
-  function drawR(){
-    var R = +prN.value, px = +prPx.value, MAXH = 16384;
-    while (px > 1 && R * px > MAXH) px--;
-    if (R * px > MAXH) R = MAXH;
-    prPx.value = px;
-    document.getElementById('prNv').textContent = fmt(R) + ' (3 to ' + fmt(PR[R - 1]) + ')';
-    document.getElementById('prPxv').textContent = px;
-    var wmax = 1;
-    for (var i = 0; i < R; i++) wmax = Math.max(wmax, (PR[i + 1] - PR[i]) / 2);
-    var W = wmax * px, H = R * px;
-    cR.width = W; cR.height = H;
-    var g = cR.getContext('2d'), lo = css('--lo');
-    g.clearRect(0, 0, W, H);
-    for (var j = 0; j < R; j++){
-      var len = (PR[j + 1] - PR[j]) / 2;
-      g.fillStyle = '#000'; g.fillRect(px, j * px, (len - 1) * px, px);
-      g.fillStyle = lo; g.fillRect(0, j * px, px, px);
-    }
-    cR._px = px; cR._R = R;
-  }
-  prN.addEventListener('input', drawR); prPx.addEventListener('input', drawR);
-  cR.addEventListener('mousemove', function(e){
-    var r = cR.getBoundingClientRect(), px = cR._px, row = Math.floor((e.clientY - r.top) / px), col = Math.floor((e.clientX - r.left) / px);
-    if (row < 0 || row >= cR._R) return;
-    var p0 = PR[row], gap = PR[row + 1] - p0, len = gap / 2, out = document.getElementById('prowout');
-    var t = 'Row ' + fmt(row + 1) + ': the prime ' + fmt(p0) + ', next prime ' + fmt(PR[row + 1]) + ', gap ' + gap + ', so ' + len + (len === 1 ? ' pixel' : ' pixels') + '.';
-    if (col >= 0 && col < len) t += ' This pixel is ' + fmt(p0 + 2 * col) + (col ? ' = ' + factor(p0 + 2 * col) + '.' : ' (prime).');
-    out.textContent = t;
-  });
-
-  drawS(); drawA(); drawP(); drawR();
-  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(){ drawS(); drawA(); drawP(); drawR(); });
+  drawS(); drawA(); drawL();
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(){ drawS(); drawA(); drawL(); });
 })();
