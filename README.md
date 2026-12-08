@@ -162,10 +162,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   And about fifty tests for a link between these families and the primes
   (`tools/echo_vs_primes.py`, `tools/echo_bits_primes.py`, `tools/echo_shift_recheck.py`,
   bundled by `tools/echo_secret.py`): none found.
-  Stacking the no-echos (`echo/stack.js`, cross-check `tools/echo_stack.py`): copies of 1010...
-  started at every no-echo number and flipped together run on for ever for one family and cancel
-  for two (the first two stop at column 230), because every family flips down to 1010...1, which is
-  (2^L - 1) / 3 (checked to 1,000 bits, not proved). Nothing for primes.
+- **Stacking the No-Echos** (`noecho-stack/`): every no-echo number of one length, flipped
+  together (XOR), gives 1010...1 = (2^L - 1)/3. The odd ones alone give 9 on repeat, all 1s or a
+  1null1, the even ones the rest; all 1s exactly when L/4 ends in an odd number of 0s, and the odd
+  quarters follow a halving rule (checked to 2,000 bits, found on half of that). Copies of 1010 at
+  every no-echo number: one family runs on, two cancel. On the inner bits map each no-echo number
+  sits over two or three more, four registers down (proved). Nothing for primes. Pictures drawn in
+  the browser; far-out counts in `noecho-stack/data.js` from `tools/noecho_stack.py`.
 - **Every Echo Is Two Numbers** (`echo-fade/`): a census of every family up to 4,095.
   All 3,262 that echo for ever fade by exactly 5 per place once they settle, so each
   echo is fixed by the place where it settles and its lean there. Only 24 starting

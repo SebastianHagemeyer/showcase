@@ -470,10 +470,3 @@ svg.scatter{width:100%;max-width:34rem;height:auto;display:block}
 .klegend i.ksw.flat{border:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem;max-height:13rem;overflow:auto;padding:.2rem 0}
 .cmp.heat tbody th{white-space:nowrap}
-/* stacking the no-echos */
-.stwrap{overflow-x:auto;min-width:0}
-.stwrap canvas{display:block}
-.klegend i.ksw.sev{background:var(--lo)}
-.klegend i.ksw.sod{background:var(--lg)}
-.cmp.stt td{font-family:var(--mono);font-size:.9rem}
-#stPick,#stRowsPick{border-radius:18px}

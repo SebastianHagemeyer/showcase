@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stacking the No-Echos</title>
+<meta name="description" content="Flip every no-echo number of one length together and the strongest signal, 1010...1, comes back. Keep only the odd ones and 9 comes back; only the even ones and 12 does.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Stacking the No-Echos</p>
+  <h1>Stacking the <em>no-echos</em></h1>
+  <p class="lede">Take every no-echo number of one length, write them as rows of bits, and flip them all together. What comes out is the strongest signal there is, 1010...1. Keep only the odd ones and you get 9 back, over and over. Keep only the even ones and you get 12.</p>
+</header>
+
+<section aria-labelledby="h-what">
+  <h2 id="h-what">The no-echo numbers</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>Three rules</h3>
+      <p>A no-echo number has a length in bits that is a multiple of 4, exactly half of its bits are ones, and it isn't a multiple of 5. Sent as bits on repeat, it leaves every decimal digit perfectly level. Why is on <a href="../echo/">The Ones That Don't Echo</a>.</p>
+    </div>
+    <div class="fact">
+      <h3>Families by length</h3>
+      <p>With 4 bits there are just two: 9 (1001) and 12 (1100). 10 (1010) has half ones too, but it's a multiple of 5. With 8 bits there are 26, from 139 to 232. With 12 bits, 362. With 16 bits, 5,114. On this page a family is all the no-echo numbers of one length.</p>
+    </div>
+    <div class="fact">
+      <h3>Flipping</h3>
+      <p>Flipping two rows together means XOR: in each column, two 1s cancel to 0, a 1 and a 0 give 1. Flip a whole pile of rows and a column ends up on exactly when it holds an odd number of 1s.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-flip">
+  <h2 id="h-flip">Flip a whole family together</h2>
+  <div class="tool">
+    <div class="row"><span class="ctl">Family</span><div class="seg" id="rowsL" role="group" aria-label="Which family"></div></div>
+    <div class="row"><span class="ctl">Rows</span><div class="seg" id="rowsWhich" role="group" aria-label="Which numbers"></div></div>
+    <p class="readout" id="rowsOut" aria-live="polite"></p>
+    <div class="stwrap"><canvas id="rows" aria-label="The numbers of one no-echo family as rows of bits, how many ones each column holds, and the result of flipping them all together"></canvas></div>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp stt">
+      <thead><tr><th>Family</th><th>Numbers</th><th>All flipped together</th><th>Odd ones only</th><th>Even ones only</th></tr></thead>
+      <tbody id="flipTbl"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Places four apart can swap</h3>
+      <p>16 leaves 1 when divided by 5, so a 1 four places further left adds the same remainder by 5. Swap two bits four places apart, both below the top bit, and the number keeps its length, its count of ones and its remainder by 5: it's still in the family. So every column holds the same count of 1s as the column four along: 11, 10, 11, 14 over and over for 8 bits.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Every family flips down to 1010...1</h3>
+      <p id="fWhole"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>The 5 is what makes it work</h3>
+      <p id="fFive"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-odd">
+  <h2 id="h-odd">Skip the even ones</h2>
+  <p>Flip only the odd members of a family (the ones ending in 1) and one of three things comes out. Flip only the even ones and you get the rest of 1010...1, because the two halves together make the whole.</p>
+  <div class="tblwrap">
+    <table class="cmp stt">
+      <thead><tr><th>Outcome</th><th>Odd ones only</th><th>Even ones only</th><th>Lengths, to 1,000 bits</th><th>First lengths</th></tr></thead>
+      <tbody id="outTbl"></tbody>
+    </table>
+  </div>
+  <h3>Every length up to 1,000 bits</h3>
+  <p class="muted small">One square per length, 4 bits first, 16 to a row, so each column is a quarter-length leaving the same remainder by 16. Tap a square to read it.</p>
+  <div class="ostrip" id="ostrip"></div>
+  <p class="klegend"><span><i class="ksw o0"></i>9 on repeat</span><span><i class="ksw o1"></i>all 1s</span><span><i class="ksw o2"></i>1null1</span></p>
+  <p class="readout" id="ostripOut" aria-live="polite">Tap a square.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>9 and 12 come back</h3>
+      <p>The first family is 9 and 12. Most of the time, flipping the odd members of a bigger family gives 9 written over and over (1001 1001 1001...), and flipping the even members gives 12 over and over (1100 1100 1100...). They are the families of 9 and 12 on the <a href="../echo/">echo page</a>: both no-echo themselves.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>When it's all 1s</h3>
+      <p id="rAll"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Odd quarters: halve and look back</h3>
+      <p id="rNull"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">held on fresh lengths</span>
+      <h3>Found on one set of lengths, held on the next</h3>
+      <p id="rOpen"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-copies">
+  <h2 id="h-copies">Copies of 1010 at every no-echo number</h2>
+  <p>Now use the numbers the other way: start one copy of 1010... at every no-echo number and lay the copies on top of each other, flipping where they overlap. What's left is the stack.</p>
+  <h3>The first two families, copy by copy</h3>
+  <div class="stwrap"><canvas id="copies" aria-label="Twenty-eight copies of 1010, one starting at each no-echo number up to 232, and the stack they make underneath"></canvas></div>
+  <p class="klegend"><span><i class="ksw sev"></i>starts on an even column</span><span><i class="ksw sod"></i>starts on an odd column</span></p>
+  <p class="muted small" id="copiesNote"></p>
+  <h3>Any families you like, row after row</h3>
+  <div class="tool">
+    <div class="row"><span class="ctl">Stack</span><div class="seg" id="wrapPick" role="group" aria-label="Families in the stack"></div></div>
+    <p class="readout" id="wrapOut" aria-live="polite"></p>
+    <div class="stwrap"><canvas id="wrapCv" aria-label="The stack wrapped into rows, each square a column that is still on"></canvas></div>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>One family runs for ever, two cancel</h3>
+      <p>A copy of 1010 only cancels a copy that started on the same side, even or odd. Flipping a family down to 1010...1 says its last column holds an odd number of 1s, so a family has an odd count of odd numbers. The family as a whole is an even count, so the even numbers are odd in count too. One family leaves 1111 for ever; two families cancel down to nothing; three run for ever again.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Where it stops</h3>
+      <p>With 9 and 12 alone the stack is 0000000001011111..., on for ever from column 11. Add the 8-bit family and the last 1 is at column 230: the copy starting at 232 switches the even columns off, and every column after is 0.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-inner">
+  <h2 id="h-inner">On the inner bits map</h2>
+  <p>The <a href="../inner/">inner bits</a> page lays out the odd numbers by length: register k holds the odd numbers with k + 2 bits, each row stretched to the same width. The odd no-echo numbers live in registers 2, 6, 10, 14 and so on (4, 8, 12, 16 bits). Here they are, with a line from each one to the no-echo numbers directly below it, four registers down.</p>
+  <div class="tool">
+    <p class="readout" id="treeOut" aria-live="polite">Point at a mark, or tap one.</p>
+    <div class="stwrap"><canvas id="tree" aria-label="The odd no-echo numbers in registers 2, 6, 10 and 14 of the inner bits map, joined to the no-echo numbers directly below them"></canvas></div>
+  </div>
+  <p class="klegend"><span><i class="ksw tp"></i>prime</span><span><i class="ksw tn"></i>not prime</span><span><i class="kline"></i>sits directly above</span></p>
+  <div class="tblwrap">
+    <table class="cmp stt">
+      <thead><tr><th>Register</th><th>Odd no-echo numbers</th><th>Prime</th><th>With a no-echo number above</th><th>Middle half of them sits between</th></tr></thead>
+      <tbody id="innerTbl"></tbody>
+    </table>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>Each one sits over two or three more</h3>
+      <p>Directly below a number, four registers down, are the numbers made by changing its last 1 to a 0 and adding four more bits. To stay no-echo those four bits must hold three 1s and end in 1: 0111, 1011 or 1101. The remainder by 5 then decides: a number leaving 1 or 2 by 5 has all three below it, a number leaving 3 or 4 has two. 9 = 1001 leaves 4, and below it are 10001011 = 139 and 10001101 = 141, the first two 8-bit no-echo numbers.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>Most have nothing above them</h3>
+      <p id="iOrphan"></p>
+    </div>
+    <div class="fact">
+      <span class="kind">proved</span>
+      <h3>No column holds two</h3>
+      <p>Lined up on the left, going down a column adds a 0 in front of the inner bits each register: the count of ones stays put while the length grows, so it can be exactly half only once. Lined up on the right, each register adds a 1: the ones grow twice as fast as half the length, so again only once. The straight columns of the inner bits page never line up two no-echo numbers. The lining up happens in the stretched picture, as a tree.</p>
+    </div>
+    <div class="fact">
+      <span class="kind">exact</span>
+      <h3>They lean left</h3>
+      <p id="iLeft"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-primes">
+  <h2 id="h-primes">And the primes?</h2>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>What was tested</th><th>Primes</th><th>Look-alikes</th><th>Verdict</th></tr></thead>
+      <tbody id="primeTbl"></tbody>
+    </table>
+  </div>
+  <p class="muted small">A look-alike is an odd number with no small factor, the same size and with the same top 6 bits as the primes it's compared with. Shares are out of 63. A "spread" is the size of the difference measured against chance; a real effect would need more than 3.</p>
+  <div class="facts">
+    <div class="fact">
+      <span class="kind">measured</span>
+      <h3>The tree passes on small factors, nothing more</h3>
+      <p id="pTree"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not">What this is, and what it isn't</h2>
+  <div class="facts">
+    <div class="fact">
+      <h3>It's counting, done mod 2</h3>
+      <p>Whether a column ends up on depends only on whether a count is odd or even. Counts of ways to choose bits are odd or even by a known rule (Lucas's rule: choosing b things from a is odd exactly when b's binary 1s all sit inside a's). With the remainder by 5 on top, that turns into a rule read off the binary digits of the length, which is why the answers above come down to trailing 0s and halving.</p>
+    </div>
+    <div class="fact">
+      <h3>Checked, not proved</h3>
+      <p>The swap of places four apart, and the two or three below each number, are proved. The 1010...1 result and the three outcomes are counted exactly for every length up to 1,000 bits. The halving rule was read off those lengths and then held on every fresh length from 1,004 to 2,000 bits. None of these has a proof here yet. I couldn't find them written down anywhere.</p>
+    </div>
+    <div class="fact">
+      <h3>It says nothing about primes</h3>
+      <p>Like everything else about echoes, this is about how numbers look in binary and base 10. The stack and the tree don't tell primes from look-alikes.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="muted small">The families up to 16 bits, the pictures and the tables are worked out in your browser. The counts to 1,000 bits, the inner-bits figures to register 22 and the prime checks come from <a href="https://github.com/SebastianHagemeyer/showcase/blob/main/tools/noecho_stack.py">tools/noecho_stack.py</a>, which writes <code>data.js</code>. The no-echo numbers themselves are listed in the echo page's <a href="../echo/b-file.txt">list of terms</a>.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

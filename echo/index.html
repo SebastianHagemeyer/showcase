@@ -290,62 +290,7 @@
 
 <section aria-labelledby="h-stack">
   <h2 id="h-stack">Stacking the no-echos</h2>
-  <p>The strongest signal there is goes 1010..., on, off, on, off, for ever. Start one copy of it at every no-echo number and lay the copies on top of each other. Where two 1s land in the same column they cancel, like flipping a switch twice. What's left is the stack.</p>
-  <h3>The first two families, copy by copy</h3>
-  <div class="stwrap"><canvas id="stCopies" aria-label="Twenty-eight copies of 1010, one starting at each no-echo number up to 232, and the stack they make underneath"></canvas></div>
-  <p class="klegend"><span><i class="ksw sev"></i>starts on an even column</span><span><i class="ksw sod"></i>starts on an odd column</span></p>
-  <p class="muted small" id="stCopiesNote"></p>
-  <h3>Any families you like, row after row</h3>
-  <div class="tool">
-    <div class="row"><span class="ctl">Stack</span><div class="seg" id="stPick" role="group" aria-label="Families in the stack"></div></div>
-    <p class="readout" id="stWrapOut" aria-live="polite"></p>
-    <div class="stwrap"><canvas id="stWrap" aria-label="The stack wrapped into rows, each square a column that is still on"></canvas></div>
-  </div>
-  <h3>Stacking the numbers themselves</h3>
-  <p>Now write the numbers of one family as rows of bits, one under the other, and flip them all together column by column. Each column ends up on if it holds an odd number of 1s.</p>
-  <div class="tool">
-    <div class="row"><span class="ctl">Family</span><div class="seg" id="stRowsPick" role="group" aria-label="Which family"></div></div>
-    <p class="readout" id="stRowsOut" aria-live="polite"></p>
-    <div class="stwrap rows"><canvas id="stRows" aria-label="The numbers of one no-echo family as rows of bits, how many ones each column holds, and the result of flipping them all together"></canvas></div>
-  </div>
-  <div class="tblwrap">
-    <table class="cmp stt">
-      <thead><tr><th>Family</th><th>Numbers</th><th>Even</th><th>Odd</th><th>All flipped together</th><th>In binary</th><th>Its copies of 1010 on their own</th></tr></thead>
-      <tbody id="stRowsTbl"></tbody>
-    </table>
-  </div>
-  <div class="facts">
-    <div class="fact">
-      <span class="kind">proved</span>
-      <h3>Places four apart can swap</h3>
-      <p>16 leaves 1 when divided by 5, so a 1 four places further left adds the same remainder by 5. Swap two bits four places apart, both below the top bit, and the number keeps its length, its count of ones and its remainder by 5: it's still in the family. So every column of the stacked rows holds the same count of 1s as the column four along (11, 10, 11, 14 over and over for 8 bits).</p>
-    </div>
-    <div class="fact">
-      <span class="kind">exact</span>
-      <h3>Every family flips down to 1010...1</h3>
-      <p>Flip a whole family together and you get the strongest signal back: 101 from 4 bits, 1010101 from 8, 10101010101 from 12. That's the run of ones with as many bits as the family, divided by 3. The top column always holds an even count and the rest alternate odd, even. Counted exactly for every family up to 1,000 bits with no exception, but not proved.</p>
-    </div>
-    <div class="fact">
-      <span class="kind">exact</span>
-      <h3>So one family runs for ever, two cancel</h3>
-      <p>The last column holds the odd numbers, so a family has an odd count of odd numbers. The whole family is an even count, so the even numbers are odd in count too. A copy of 1010 only cancels a copy on the same side, so one family leaves 1111 for ever, two families cancel down to nothing, three run for ever again, and so on. With 9 and 12 alone the stack is 0000000001011111..., on for ever from column 11.</p>
-    </div>
-    <div class="fact">
-      <span class="kind">exact</span>
-      <h3>The 5 is what keeps it odd</h3>
-      <p>Without the rule against multiples of 5 it doesn't hold. With 12 bits, half ones, ending in 1, there are 210 numbers, an even count. Taking away the multiples of 5 leaves 165, an odd one. The same 5 that stirs the digits decides how the stack ends.</p>
-    </div>
-    <div class="fact">
-      <span class="kind">measured</span>
-      <h3>The stack knows nothing about primes</h3>
-      <p>Is the stack on in a prime's own column more often than in the column of a look-alike, an odd number with no small factors? For 20-bit numbers it is on for 32.25 of every 63 primes and 32.21 of every 63 look-alikes. For 24-bit numbers, 31.46 against 31.53. Both differences are well inside chance (0.2 and 0.8 spreads, where a real effect would need more than 3).</p>
-    </div>
-    <div class="fact">
-      <span class="kind">open</span>
-      <h3>Why the columns alternate</h3>
-      <p>The swap above explains why the counts repeat every four columns, but not why the four counts come out odd, even, odd, even. That holds for 250 families in a row. A proof would explain the whole section.</p>
-    </div>
-  </div>
+  <p>Write every no-echo number of one length as a row of bits and flip them all together, and the strongest signal comes back: 101, 1010101, 10101010101. Flip only the odd ones and you mostly get 9 written over and over; only the even ones, 12. Start a copy of 1010 at every no-echo number and one family's copies run on for ever while two cancel. On the inner bits map, each no-echo number sits over two or three more. All of it, with pictures, is on its own page: <a href="../noecho-stack/">Stacking the No-Echos</a>.</p>
 </section>
 
 <section aria-labelledby="h-loud">
@@ -519,6 +464,5 @@
 <script src="secret.js"></script>
 <script src="five.js"></script>
 <script src="script.js"></script>
-<script src="stack.js"></script>
 </body>
 </html>
