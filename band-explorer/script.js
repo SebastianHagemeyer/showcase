@@ -34,7 +34,7 @@ let C=null;
 // colours for new and already inside; the first follows the site's own theme
 const PRESETS=[["orange and green",null,null],["black and white","#000000","#ffffff"],["white and black","#ffffff","#000000"],["black and blue","#000000","#2f6fdc"],["navy and cream","#1d2a5b","#f3ead2"],["red and black","#ff1e1e","#000000"]];
 function pal(){const c=getComputedStyle(document.documentElement),g=k=>hex(c.getPropertyValue(k)),P=PRESETS[V.c];
-  C={lo:g("--lo"),lg:g("--lg"),lv:g("--lv"),ly:g("--ly"),edge:g("--edge"),panel:g("--panel"),fg:g("--fg"),ne:g("--ne"),be:g("--bandedge"),fr:g("--fanray"),fb:g("--fanbad")};
+  C={lo:g("--lo"),lg:g("--lg"),lv:g("--lv"),ly:g("--ly"),edge:g("--edge"),panel:g("--panel"),fg:g("--fg"),ne:g("--ne"),be:g("--bandedge"),fr:g("--fanray"),fb:g("--fanbad"),ff:g("--ffrow")};
   C.nw=P[1]?hex(P[1]):C.lo;C.in=P[2]?hex(P[2]):C.lg;
   C.fnP=mix(C.nw,C.panel,0.18);C.foP=mix(C.in,C.panel,0.18);C.fnT=mix(C.lo,C.panel,0.18);
   for(const k in C)C[k]="rgb("+C[k]+")";}
@@ -49,7 +49,7 @@ function colour(n,k){
 const ZOOM=[3,5,8,12,18,26],ZMIN=-20;
 const zpx=z=>z>=0?ZOOM[z]:Math.pow(2,z+2);   // -1 is 2 px a square, -2 is 1 px, down to -20, a whole picture of 90 million rings
 /* ---- overlays: the no-echo numbers, the band edges ring x square = 2^L, the fan lines a/(a+1) ---- */
-const OV={ne:true,edge:true,fan:true,fm:false,org:"left",rot:0,sq:false};   // fm: only the main fan lines   // sq: the whole square, the top half mirrored
+const OV={ne:true,edge:true,fan:true,fm:false,ff:false,org:"left",rot:0,sq:false};   // fm: only the main fan lines   // sq: the whole square, the top half mirrored
 // where the bands start. left: square k shows n x k. corner: n x (n + 1 - k). A line at fraction f of the ring:
 // n x (distance from square floor(f n), plus 1), so the bands open out both ways from that line.
 const ORG={left:[0,"the left edge"],half:[1/2,"the 1/2 line"],two3:[2/3,"the 2/3 line"],corner:[1,"the corner"]};
@@ -60,14 +60,17 @@ const shown=(n,k)=>{const v=n*dOf(n,k);return OV.rot?rotBits(v,OV.rot):v;};
 const pop32=x=>{x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0F0F0F0F)*0x01010101)>>>24;};
 function noEcho(v){const hi=Math.floor(v/4294967296),lo=v>>>0,L=hi?64-Math.clz32(hi):32-Math.clz32(lo);return (L&3)===0&&(pop32(hi)+pop32(lo))*2===L&&v%5!==0;}
 const FANS=[[1,3]];for(let a=1;a<=20;a++)FANS.push([a,a+1]);
+// flip-flop rows: ring 3p, p a prime, flips on and off from square p - 1 to square 2p - 1
+const isFF=n=>n>15&&n%3===0&&isP(n/3);
+function ffList(lo,hi,pos){const out=[];if(!OV.ff)return out;for(let n=Math.max(18,Math.ceil(lo/3)*3);n<=hi;n+=3)if(isP(n/3))out.push([n,pos(n)]);return out;}
 const MAINF=new Set(["1/3","1/2","2/3","3/4"]);   // the main fan lines
 const fanBad=f=>f[0]%5===0||f[1]%5===0;
 let V={n:266,k:150,z:3,mode:"plain",lines:false,c:0},G=null,SEL=null;
 function readHash(){const q=new URLSearchParams(location.hash.slice(1)),n=+q.get("n"),k=+q.get("k"),z=+q.get("z"),m=q.get("m");
-  if(n>=1&&n<=MAXN)V.n=n;if(q.has("z")&&z>=ZMIN&&z<ZOOM.length&&z===Math.floor(z))V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;V.lines=q.get("g")==="1";if(q.has("o")){const o=q.get("o");OV.ne=o.includes("n");OV.edge=o.includes("e");OV.fan=o.includes("f");OV.fm=o.includes("m");OV.sq=o.includes("s");if(o.includes("x"))OV.org="corner";}
+  if(n>=1&&n<=MAXN)V.n=n;if(q.has("z")&&z>=ZMIN&&z<ZOOM.length&&z===Math.floor(z))V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;V.lines=q.get("g")==="1";if(q.has("o")){const o=q.get("o");OV.ne=o.includes("n");OV.edge=o.includes("e");OV.fan=o.includes("f");OV.fm=o.includes("m");OV.ff=o.includes("t");OV.sq=o.includes("s");if(o.includes("x"))OV.org="corner";}
   if(k>=1&&k<=MAXN)V.k=OV.sq?k:Math.min(k,V.n);
   const b=q.get("b");if(b&&ORG[b])OV.org=b;const r=+q.get("r");if(r>=0&&r<=7&&r===Math.floor(r))OV.rot=r;const c=+q.get("c");if(c>=0&&c<PRESETS.length)V.c=c;}
-const hashOf=()=>"#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode+(V.lines?"&g=1":"")+(V.c?"&c="+V.c:"")+"&o="+(OV.ne?"n":"")+(OV.edge?"e":"")+(OV.fan?"f":"")+(OV.fm?"m":"")+(OV.sq?"s":"")+"-"+(OV.org!=="left"?"&b="+OV.org:"")+(OV.rot?"&r="+OV.rot:"");
+const hashOf=()=>"#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode+(V.lines?"&g=1":"")+(V.c?"&c="+V.c:"")+"&o="+(OV.ne?"n":"")+(OV.edge?"e":"")+(OV.fan?"f":"")+(OV.fm?"m":"")+(OV.ff?"t":"")+(OV.sq?"s":"")+"-"+(OV.org!=="left"?"&b="+OV.org:"")+(OV.rot?"&r="+OV.rot:"");
 let ht;function writeHash(){clearTimeout(ht);ht=setTimeout(()=>{history.replaceState(null,"",hashOf());},250);}
 function draw(){
   if(!C)pal();
@@ -87,7 +90,8 @@ function draw(){
       const x0=px(lab+j*cs),x1=px(lab+(j+1)*cs-gap);g.fillStyle=colour(a,k);g.fillRect(x0,y0,x1-x0,y1-y0);
       if(OV.ne&&noEcho(shown(a,k))){g.fillStyle=C.ne;if(cs<8)g.fillRect(x0,y0,x1-x0,y1-y0);else{const m=Math.round((x1-x0)*0.2);g.fillRect(x0+m,y0+m,x1-x0-2*m,y1-y0-2*m);g.strokeStyle=C.fg;g.lineWidth=Math.max(1,r);g.strokeRect(x0+m,y0+m,x1-x0-2*m,y1-y0-2*m);}}}}
   g.setTransform(r,0,0,r,0,0);
-  overlays(g,{sx:k=>lab+(k-k0)*cs,sy:n=>lab+(n-n0+0.5)*cs,nA:n0,nB:n0+rows,kA:k0,kB:k0+cols,x0:lab,y0:lab,Wc,Hc});
+  overlays(g,{sx:k=>lab+(k-k0)*cs,sy:n=>lab+(n-n0+0.5)*cs,ty:n=>lab+(n-n0)*cs,nA:n0,nB:n0+rows,kA:k0,kB:k0+cols,x0:lab,y0:lab,Wc,Hc,cs,
+    ffR:ffList(n0,n0+rows,n=>lab+(n-n0+0.5)*cs),ffC:OV.sq?ffList(k0,k0+cols,k=>lab+(k-k0+0.5)*cs):[]});
   if(lab){g.fillStyle=C.panel;g.fillRect(0,0,Wc,lab);g.fillRect(0,0,lab,Hc);
     g.font="500 10px 'IBM Plex Mono',monospace";g.fillStyle=C.fg;g.textBaseline="middle";
     for(let i=0;i<rows;i++)if(isP(n0+i)){g.textAlign="right";g.fillText(String(n0+i),lab-4,lab+i*cs+cs/2);}
@@ -113,11 +117,15 @@ function drawFar(cv,g,r,Wc,Hc,cs){
   // so a prime ring that shows as a red row also shows as a red column, and the mirror lines meet on the diagonal
   // each block of step numbers is sampled at one spot, picked by a hash of the block, so odd and even both turn up
   const step=cs<1?Math.round(1/cs):1,snap=v=>{if(step<=1)return Math.floor(v);const b=Math.floor(v/step);return b*step+(Math.imul(b,2654435761)>>>0)%step;};
+  // flip-flop rows: below one pixel a square, mark a pixel row when the ring it shows is one
+  let ffR=[],ffC=[];if(OV.ff){if(step<=1){ffR=ffList(nA,nB,n=>Hc/2+(n+0.5-cn)*cs);if(OV.sq)ffC=ffList(kA,kB,k=>Wc/2+(k+0.5-ck)*cs);}
+    else{for(let y=0;y<Hc;y++){const n=snap(cn+(y+0.5-Hc/2)/cs);if(n>=1&&n<=MAXN&&isFF(n))ffR.push([n,y+0.5]);}
+      if(OV.sq)for(let x=0;x<Wc;x++){const k=snap(ck+(x+0.5-Wc/2)/cs);if(k>=1&&k<=MAXN&&isFF(k))ffC.push([k,x+0.5]);}}}
   const px=(x,y,st)=>{const n=snap(cn+(y+st/2-Hc/2)/cs),k=snap(ck+(x+st/2-Wc/2)/cs);
     let c=P;if(n>=1&&n<=MAXN&&k>=1&&(k<=n||(OV.sq&&k<=MAXN))){const [a,b]=k>n?[k,n]:[n,k];c=arr(colour(a,b));if(OV.ne&&noEcho(shown(a,b)))c=NE;}
     for(let yy=y;yy<Math.min(y+st,Hc);yy++)for(let xx=x;xx<Math.min(x+st,Wc);xx++){const o=(yy*Wc+xx)*4;D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255;}};
   const show=()=>{og.putImageData(img,0,0);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(off,0,0,cv.width,cv.height);g.setTransform(r,0,0,r,0,0);
-    overlays(g,{sx:k=>Wc/2+(k-ck)*cs,sy:n=>Hc/2+(n-cn)*cs,nA,nB,kA,kB,x0:0,y0:0,Wc,Hc});
+    overlays(g,{sx:k=>Wc/2+(k-ck)*cs,sy:n=>Hc/2+(n-cn)*cs,ty:n=>Hc/2+(n-cn)*cs,nA,nB,kA,kB,x0:0,y0:0,Wc,Hc,cs,ffR,ffC});
     if(SEL){g.strokeStyle=C.fg;g.lineWidth=2;g.beginPath();g.arc(Wc/2+(SEL[1]+.5-ck)*cs,Hc/2+(SEL[0]+.5-cn)*cs,7,0,7);g.stroke();}};
   for(let y=0;y<Hc;y+=6)for(let x=0;x<Wc;x+=6)px(x,y,6);show();      // a quick rough pass, then every pixel in strips
   let y=0;const strip=()=>{if(my!==FAR.gen)return;const t0=performance.now();
@@ -127,8 +135,13 @@ function drawFar(cv,g,r,Wc,Hc,cs){
   $("where").textContent="Rings "+fmt(Math.max(1,nA))+" to "+fmt(Math.min(MAXN,nB))+", squares "+fmt(Math.max(1,kA))+" to "+fmt(Math.max(1,kB))+". "+(cs>=2?"Two pixels a square.":cs>=1?"One pixel a square.":"Each pixel shows one real square, out of about "+fmt(per)+" it covers.");
   writeHash();}
 function overlays(g,M){
-  if(!(OV.edge||OV.fan))return;
+  if(!(OV.edge||OV.fan||OV.ff))return;
   g.save();g.beginPath();g.rect(M.x0,M.y0,M.Wc-M.x0,M.Hc-M.y0);g.clip();g.lineCap="round";
+  if(OV.ff&&(M.ffR.length||M.ffC.length)){   // a line along each flip-flop run, with a tick at each end
+    const lw=M.cs<1?1:Math.max(2,Math.min(3,M.cs*0.25)),tk=Math.max(5,M.cs*0.8);g.strokeStyle=C.ff;g.lineWidth=lw;g.globalAlpha=M.cs<1?0.85:1;g.beginPath();
+    for(const [n,y] of M.ffR){const p=n/3,xa=M.sx(p-1),xb=M.sx(2*p);g.moveTo(xa,y);g.lineTo(xb,y);if(M.cs>=1){g.moveTo(xa,y-tk/2);g.lineTo(xa,y+tk/2);g.moveTo(xb,y-tk/2);g.lineTo(xb,y+tk/2);}}
+    for(const [k,x] of M.ffC){const p=k/3,ya=M.ty(p-1),yb=M.ty(2*p);g.moveTo(x,ya);g.lineTo(x,yb);if(M.cs>=1){g.moveTo(x-tk/2,ya);g.lineTo(x+tk/2,ya);g.moveTo(x-tk/2,yb);g.lineTo(x+tk/2,yb);}}
+    g.stroke();g.globalAlpha=1;}
   const nLo=Math.max(1,M.nA-1),nHi=M.nB+1;
   if(OV.edge&&!OV.rot){g.strokeStyle=C.be;g.lineWidth=2;
     for(let E=3;E<=53;E++){if(E%4!==0&&E%4!==3)continue;const P2=Math.pow(2,E),kLo=Math.max(1,M.kA-1),kHi=Math.max(kLo+1,M.kB+1);
@@ -187,9 +200,11 @@ function zoom(d){V.z=Math.max(ZMIN,Math.min(ZOOM.length-1,V.z+d));redraw();}
 $("zin").onclick=()=>zoom(1);$("zout").onclick=()=>zoom(-1);
 const syncLines=()=>$("lines").setAttribute("aria-pressed",String(V.lines));
 $("lines").onclick=()=>{V.lines=!V.lines;syncLines();redraw();};
-const syncOv=()=>{$("ov-ne").setAttribute("aria-pressed",String(OV.ne));$("ov-edge").setAttribute("aria-pressed",String(OV.edge));$("ov-fan").setAttribute("aria-pressed",String(OV.fan));$("ov-sq").setAttribute("aria-pressed",String(OV.sq));$("ov-fm").setAttribute("aria-pressed",String(OV.fan&&OV.fm));$("org").value=OV.org;$("rot").value=String(OV.rot);};
+const syncOv=()=>{$("ov-ne").setAttribute("aria-pressed",String(OV.ne));$("ov-edge").setAttribute("aria-pressed",String(OV.edge));$("ov-fan").setAttribute("aria-pressed",String(OV.fan));$("ov-sq").setAttribute("aria-pressed",String(OV.sq));$("ov-fm").setAttribute("aria-pressed",String(OV.fan&&OV.fm));$("ov-ff").setAttribute("aria-pressed",String(OV.ff));$("org").value=OV.org;$("rot").value=String(OV.rot);};
 const ovChanged=()=>{syncOv();legend();redraw();if(SEL)$("say").textContent=tell(SEL[0],SEL[1]);};
-[["ov-ne","ne"],["ov-edge","edge"],["ov-fan","fan"],["ov-sq","sq"]].forEach(([id,key])=>{$(id).onclick=()=>{OV[key]=!OV[key];ovChanged();};});
+[["ov-ne","ne"],["ov-edge","edge"],["ov-fan","fan"],["ov-sq","sq"],["ov-ff","ff"]].forEach(([id,key])=>{$(id).onclick=()=>{OV[key]=!OV[key];ovChanged();};});
+$("ffnext").onclick=()=>{let n=Math.floor(V.n)+1;while(n<=MAXN&&!isFF(n))n++;if(n>MAXN)return;const p=n/3,k=Math.min(Math.max(Math.round(V.k),p-1),2*p-1);
+  if(!OV.ff){OV.ff=true;syncOv();legend();}goTo(n,k,null,[n,k]);};
 $("ov-fm").onclick=()=>{if(OV.fan&&OV.fm)OV.fm=false;else{OV.fan=true;OV.fm=true;}ovChanged();};
 for(const [k,[,t]] of Object.entries(ORG)){const o=h("option",null,t,$("org"));o.value=k;}
 for(let r=0;r<=7;r++){const o=h("option",null,r?r+(r===1?" place":" places"):"none",$("rot"));o.value=String(r);}
@@ -208,6 +223,7 @@ function legend(){if(!C)pal();const L=$("legend");L.textContent="";
   const add=(bg,t,cls)=>{const s=h("span",cls||null,null,L),i=h("i",null,null,s);if(bg)i.style.background=bg;s.append(t);};
   if(OV.ne)add(C.ne,"no echo"+(OV.org!=="left"?", counted from "+ORG[OV.org][1]:"")+(OV.rot?", bits turned "+OV.rot:""));
   if(OV.edge)add(C.be,OV.rot?"band edges hidden while the bits are turned":OV.org==="left"?"band edge: ring × square = a power of 2":"band edge: ring × count from "+ORG[OV.org][1]+" = a power of 2");if(OV.fan){add(C.fr,OV.fm?"the main fan lines 1/3, 1/2, 2/3, 3/4":"fan line a/(a + 1)");if(!OV.fm)add(C.fb,"a fan line that can never hold a no-echo number");}
+  if(OV.ff)add(C.ff,"flip-flop row: ring 3 × a prime p, on and off from square p − 1 to 2p − 1");
   if(V.mode==="plain"){add(C.nw,"new");add(C.in,"already inside");return;}
   if(V.mode==="grid"){add(C.nw,"a prime ring, or a prime square past half-way");add(C.fnP,"everything else, faded");return;}
   LEG.fan.forEach(([c,t])=>add(null,t,c));add(C.fnT,"new");}

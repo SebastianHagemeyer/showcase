@@ -4,7 +4,7 @@
 :root{
   --bg:#13111e; --panel:#1b1829; --line:#322e47; --fg:#ece9f6; --muted:#a8a3bd; --edge:#575173;
   --lg:#2aa58c; --lo:#d9772f; --on-cat:#100e1a;
-  --ne:#f4c86a; --bandedge:#ff6ac8; --fanray:#5cc3f0; --fanbad:#ff7a7a;
+  --ne:#f4c86a; --bandedge:#ff6ac8; --fanray:#5cc3f0; --fanbad:#ff7a7a; --ffrow:#c9a2ff;
   --display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
   --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
@@ -13,12 +13,12 @@
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
     --bg:#f2f0f7; --panel:#ffffff; --line:#d8d4e6; --fg:#1b1830; --muted:#5b5672; --edge:#aea8c6;
-    --lg:#158a73; --lo:#c8621b; --on-cat:#ffffff; --ne:#a87400; --bandedge:#c2187f; --fanray:#1f86b8; --fanbad:#c53030; color-scheme:light;
+    --lg:#158a73; --lo:#c8621b; --on-cat:#ffffff; --ne:#a87400; --bandedge:#c2187f; --fanray:#1f86b8; --fanbad:#c53030; --ffrow:#7a3fd1; color-scheme:light;
   }
 }
 :root[data-theme="light"]{
   --bg:#f2f0f7; --panel:#ffffff; --line:#d8d4e6; --fg:#1b1830; --muted:#5b5672; --edge:#aea8c6;
-  --lg:#158a73; --lo:#c8621b; --on-cat:#ffffff; --ne:#a87400; --bandedge:#c2187f; --fanray:#1f86b8; --fanbad:#c53030; color-scheme:light;
+  --lg:#158a73; --lo:#c8621b; --on-cat:#ffffff; --ne:#a87400; --bandedge:#c2187f; --fanray:#1f86b8; --fanbad:#c53030; --ffrow:#7a3fd1; color-scheme:light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
