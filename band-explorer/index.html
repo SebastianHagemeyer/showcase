@@ -30,7 +30,7 @@
     </div>
     <div class="bar2">
       <div class="grp"><span class="lab">Zoom</span><button type="button" class="act" id="zout" aria-label="Zoom out">&minus;</button><button type="button" class="act" id="zin" aria-label="Zoom in">+</button><button type="button" class="act tog" id="lines" aria-pressed="false">lines between squares</button></div>
-      <div class="grp"><span class="lab">Overlay</span><button type="button" class="act tog" id="ov-ne" aria-pressed="false">no echo</button><button type="button" class="act tog" id="ov-edge" aria-pressed="false">band edges</button><button type="button" class="act tog" id="ov-fan" aria-pressed="false">fan lines</button><button type="button" class="act tog" id="ov-fm" aria-pressed="false">main fans only</button><button type="button" class="act tog" id="ov-sq" aria-pressed="false">the whole square</button><button type="button" class="act tog" id="ov-ff" aria-pressed="false">flip-flop rows</button><button type="button" class="act" id="ffnext">next flip-flop row &darr;</button></div>
+      <div class="grp"><span class="lab">Overlay</span><button type="button" class="act tog" id="ov-ne" aria-pressed="false">no echo</button><button type="button" class="act tog" id="ov-edge" aria-pressed="false">band edges</button><button type="button" class="act tog" id="ov-fan" aria-pressed="false">fan lines</button><button type="button" class="act tog" id="ov-fm" aria-pressed="false">main fans only</button><button type="button" class="act tog" id="ov-sq" aria-pressed="false">the whole square</button><button type="button" class="act tog" id="ov-ff" aria-pressed="false">flip-flops</button><button type="button" class="act" id="ffnext">next flip-flop row &darr;</button></div>
       <div class="grp ins"><label for="org">Bands start at<select id="org"></select></label><label for="rot">Turn the bits<select id="rot"></select></label></div>
       <div class="grp"><span class="lab">Show</span><div class="chips" id="modes" role="group" aria-label="What to show"></div></div>
       <div class="grp ins"><label for="palette">Colours<select id="palette"></select></label></div>
@@ -95,6 +95,11 @@
       <p>A ring that is 3 &times; an odd prime p splits into three parts. Squares 1 to p &minus; 1 are a solid block, already inside, as 3 &times; (p &times; k). Then from square p, on the 1/3 line, to square 2p &minus; 1, just before the 2/3 line, it flips on and off, starting on a new square. An even square k is already inside, as 2p &times; 3k/2 with both below 3p. An odd one is new, because any way to split 3p &times; k needs a factor holding p, and with k odd that factor is either p, which leaves 3k for the other one (too big), or 3p or more (too big again). From 2p on, everything is new. So the run is p squares, (p + 1)/2 of them new: ring 9 has 2 new ones, ring 15 has 3, ring 21 has 4, one more every 6 rings, and ring 51,609 = 3 &times; 17,203 flips across 17,203 squares. The rule behind it: an odd ring divisible by 3 with no divisor between 3 and a third of itself. That leaves 3 &times; a prime and exactly one other ring, 27 = 3 &times; 9. Checked on every ring divisible by 3 up to 6,000: these are the only clean ones. Any other factor breaks the run up: ring 105 = 3 &times; 5 &times; 7 manages only 7 in a row.</p>
     </div>
     <div class="fact">
+      <p class="kind">exact</p>
+      <h3>The columns that flip going down</h3>
+      <p>Every prime square k from 3 up flips on and off down its column, from ring 2k + 1 to ring 3k + 5, k + 5 rings without a break. In a prime column a square is already inside exactly when its ring has a factor smaller than ring &divide; k. From ring 2k to ring 3k that ratio sits between 2 and 3, so only the factor 2 counts: even rings are inside, odd rings are new. Past 3k the factor 3 starts to count, and the first odd multiple of 3 there, ring 3k + 6, breaks the run. So these runs all live between the 1/2 line and the 1/3 line, a wedge opening out from the top corner, each one longer than the last. Each one crosses the flip-flop row of the same prime, ring 3p, right at its first new square: every prime draws an L. Checked on every prime column up to 700. Composite columns only manage short pieces: 13 in a row for column 25, 17 for column 49.</p>
+    </div>
+    <div class="fact">
       <p class="kind">what to look for</p>
       <h3>Windows between primes</h3>
       <p>Solid orange rows are prime rings and solid orange columns past half-way are prime squares, so every window sits in a gap between primes. Tap inside one and the readout names its primes. The shapes are most common just past half-way along each ring, where the fan rules lay their lattices of green.</p>
@@ -106,6 +111,6 @@
   <p class="muted small">Everything on this page is worked out in your browser. Why the lines are primes, the windows and the fan are explained on <a href="../projections/">The Prime Projections</a>. None of this has been reviewed by a mathematician.</p>
 </footer>
 </div>
-<script src="script.js?v=8"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>

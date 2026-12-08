@@ -64,6 +64,9 @@ const FANS=[[1,3]];for(let a=1;a<=20;a++)FANS.push([a,a+1]);
 // It works when the ring has no divisor between 3 and a third of itself, which leaves 3p and one more ring: 27 = 3 x 9.
 const isFF=n=>n===27||(n>=9&&n%3===0&&n%2===1&&isP(n/3));
 function ffList(lo,hi,pos){const out=[];if(!OV.ff)return out;for(let n=Math.max(9,Math.ceil(lo/3)*3);n<=hi;n+=3)if(isFF(n))out.push([n,pos(n)]);return out;}
+// and the columns that flip going down: square k a prime from 3 up, from ring 2k + 1 (the 1/2 line) to ring 3k + 5 (just past the 1/3 line)
+const isPC=k=>k>=3&&isP(k);
+function pcList(lo,hi,pos){const out=[];if(!OV.ff)return out;for(let k=Math.max(3,Math.floor(lo));k<=hi;k++)if(isPC(k))out.push([k,pos(k)]);return out;}
 const MAINF=new Set(["1/3","1/2","2/3","3/4"]);   // the main fan lines
 const fanBad=f=>f[0]%5===0||f[1]%5===0;
 let V={n:266,k:150,z:3,mode:"plain",lines:false,c:0},G=null,SEL=null;
@@ -92,7 +95,8 @@ function draw(){
       if(OV.ne&&noEcho(shown(a,k))){g.fillStyle=C.ne;if(cs<8)g.fillRect(x0,y0,x1-x0,y1-y0);else{const m=Math.round((x1-x0)*0.2);g.fillRect(x0+m,y0+m,x1-x0-2*m,y1-y0-2*m);g.strokeStyle=C.fg;g.lineWidth=Math.max(1,r);g.strokeRect(x0+m,y0+m,x1-x0-2*m,y1-y0-2*m);}}}}
   g.setTransform(r,0,0,r,0,0);
   overlays(g,{sx:k=>lab+(k-k0)*cs,sy:n=>lab+(n-n0+0.5)*cs,ty:n=>lab+(n-n0)*cs,nA:n0,nB:n0+rows,kA:k0,kB:k0+cols,x0:lab,y0:lab,Wc,Hc,cs,
-    ffR:ffList(n0,n0+rows,n=>lab+(n-n0+0.5)*cs),ffC:OV.sq?ffList(k0,k0+cols,k=>lab+(k-k0+0.5)*cs):[]});
+    ffR:ffList(n0,n0+rows,n=>lab+(n-n0+0.5)*cs),ffC:OV.sq?ffList(k0,k0+cols,k=>lab+(k-k0+0.5)*cs):[],
+    pcC:pcList(k0,k0+cols,k=>lab+(k-k0+0.5)*cs),pcR:OV.sq?pcList(n0,n0+rows,n=>lab+(n-n0+0.5)*cs):[]});
   if(lab){g.fillStyle=C.panel;g.fillRect(0,0,Wc,lab);g.fillRect(0,0,lab,Hc);
     g.font="500 10px 'IBM Plex Mono',monospace";g.fillStyle=C.fg;g.textBaseline="middle";
     for(let i=0;i<rows;i++)if(isP(n0+i)){g.textAlign="right";g.fillText(String(n0+i),lab-4,lab+i*cs+cs/2);}
@@ -119,14 +123,15 @@ function drawFar(cv,g,r,Wc,Hc,cs){
   // each block of step numbers is sampled at one spot, picked by a hash of the block, so odd and even both turn up
   const step=cs<1?Math.round(1/cs):1,snap=v=>{if(step<=1)return Math.floor(v);const b=Math.floor(v/step);return b*step+(Math.imul(b,2654435761)>>>0)%step;};
   // flip-flop rows: below one pixel a square, mark a pixel row when the ring it shows is one
-  let ffR=[],ffC=[];if(OV.ff){if(step<=1){ffR=ffList(nA,nB,n=>Hc/2+(n+0.5-cn)*cs);if(OV.sq)ffC=ffList(kA,kB,k=>Wc/2+(k+0.5-ck)*cs);}
-    else{for(let y=0;y<Hc;y++){const n=snap(cn+(y+0.5-Hc/2)/cs);if(n>=1&&n<=MAXN&&isFF(n))ffR.push([n,y+0.5]);}
-      if(OV.sq)for(let x=0;x<Wc;x++){const k=snap(ck+(x+0.5-Wc/2)/cs);if(k>=1&&k<=MAXN&&isFF(k))ffC.push([k,x+0.5]);}}}
+  let ffR=[],ffC=[],pcC=[],pcR=[];if(OV.ff){if(step<=1){ffR=ffList(nA,nB,n=>Hc/2+(n+0.5-cn)*cs);pcC=pcList(kA,kB,k=>Wc/2+(k+0.5-ck)*cs);
+      if(OV.sq){ffC=ffList(kA,kB,k=>Wc/2+(k+0.5-ck)*cs);pcR=pcList(nA,nB,n=>Hc/2+(n+0.5-cn)*cs);}}
+    else{for(let y=0;y<Hc;y++){const n=snap(cn+(y+0.5-Hc/2)/cs);if(n>=1&&n<=MAXN){if(isFF(n))ffR.push([n,y+0.5]);if(OV.sq&&isPC(n))pcR.push([n,y+0.5]);}}
+      for(let x=0;x<Wc;x++){const k=snap(ck+(x+0.5-Wc/2)/cs);if(k>=1&&k<=MAXN){if(isPC(k))pcC.push([k,x+0.5]);if(OV.sq&&isFF(k))ffC.push([k,x+0.5]);}}}}
   const px=(x,y,st)=>{const n=snap(cn+(y+st/2-Hc/2)/cs),k=snap(ck+(x+st/2-Wc/2)/cs);
     let c=P;if(n>=1&&n<=MAXN&&k>=1&&(k<=n||(OV.sq&&k<=MAXN))){const [a,b]=k>n?[k,n]:[n,k];c=arr(colour(a,b));if(OV.ne&&noEcho(shown(a,b)))c=NE;}
     for(let yy=y;yy<Math.min(y+st,Hc);yy++)for(let xx=x;xx<Math.min(x+st,Wc);xx++){const o=(yy*Wc+xx)*4;D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255;}};
   const show=()=>{og.putImageData(img,0,0);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(off,0,0,cv.width,cv.height);g.setTransform(r,0,0,r,0,0);
-    overlays(g,{sx:k=>Wc/2+(k-ck)*cs,sy:n=>Hc/2+(n-cn)*cs,ty:n=>Hc/2+(n-cn)*cs,nA,nB,kA,kB,x0:0,y0:0,Wc,Hc,cs,ffR,ffC});
+    overlays(g,{sx:k=>Wc/2+(k-ck)*cs,sy:n=>Hc/2+(n-cn)*cs,ty:n=>Hc/2+(n-cn)*cs,nA,nB,kA,kB,x0:0,y0:0,Wc,Hc,cs,ffR,ffC,pcC,pcR});
     if(SEL){g.strokeStyle=C.fg;g.lineWidth=2;g.beginPath();g.arc(Wc/2+(SEL[1]+.5-ck)*cs,Hc/2+(SEL[0]+.5-cn)*cs,7,0,7);g.stroke();}};
   for(let y=0;y<Hc;y+=6)for(let x=0;x<Wc;x+=6)px(x,y,6);show();      // a quick rough pass, then every pixel in strips
   let y=0;const strip=()=>{if(my!==FAR.gen)return;const t0=performance.now();
@@ -138,10 +143,13 @@ function drawFar(cv,g,r,Wc,Hc,cs){
 function overlays(g,M){
   if(!(OV.edge||OV.fan||OV.ff))return;
   g.save();g.beginPath();g.rect(M.x0,M.y0,M.Wc-M.x0,M.Hc-M.y0);g.clip();g.lineCap="round";
-  if(OV.ff&&(M.ffR.length||M.ffC.length)){   // a line along each flip-flop run, with a tick at each end
+  if(OV.ff&&(M.ffR.length||M.ffC.length||M.pcC.length||M.pcR.length)){   // a line along each flip-flop run, with a tick at each end
     const lw=M.cs<1?1:Math.max(2,Math.min(3,M.cs*0.25)),tk=Math.max(5,M.cs*0.8);g.strokeStyle=C.ff;g.lineWidth=lw;g.globalAlpha=M.cs<1?0.85:1;g.beginPath();
     for(const [n,y] of M.ffR){const p=n/3,xa=M.sx(p),xb=M.sx(2*p);g.moveTo(xa,y);g.lineTo(xb,y);if(M.cs>=1){g.moveTo(xa,y-tk/2);g.lineTo(xa,y+tk/2);g.moveTo(xb,y-tk/2);g.lineTo(xb,y+tk/2);}}
     for(const [k,x] of M.ffC){const p=k/3,ya=M.ty(p),yb=M.ty(2*p);g.moveTo(x,ya);g.lineTo(x,yb);if(M.cs>=1){g.moveTo(x-tk/2,ya);g.lineTo(x+tk/2,ya);g.moveTo(x-tk/2,yb);g.lineTo(x+tk/2,yb);}}
+    // prime columns, flipping going down from ring 2k + 1 to ring 3k + 5, and their mirror rows above the diagonal
+    for(const [k,x] of M.pcC){const ya=M.ty(2*k+1),yb=M.ty(3*k+6);g.moveTo(x,ya);g.lineTo(x,yb);if(M.cs>=1){g.moveTo(x-tk/2,ya);g.lineTo(x+tk/2,ya);g.moveTo(x-tk/2,yb);g.lineTo(x+tk/2,yb);}}
+    for(const [n,y] of M.pcR){const xa=M.sx(2*n+1),xb=M.sx(3*n+6);g.moveTo(xa,y);g.lineTo(xb,y);if(M.cs>=1){g.moveTo(xa,y-tk/2);g.lineTo(xa,y+tk/2);g.moveTo(xb,y-tk/2);g.lineTo(xb,y+tk/2);}}
     g.stroke();g.globalAlpha=1;}
   const nLo=Math.max(1,M.nA-1),nHi=M.nB+1;
   if(OV.edge&&!OV.rot){g.strokeStyle=C.be;g.lineWidth=2;
@@ -176,6 +184,7 @@ function tell(n,k){
   if(!w){let why="";if(isP(n))why=" A prime ring is new everywhere.";else if(isP(k)&&2*k>n)why=" A prime square past half-way is always new.";else if(k>=n-1)why=" The corner is always new.";s=head+"is new."+why;}
   else{const m=rule(n,k),a=m?n/m*(m-1):w,b=x/a;s=head+"is already inside: it is "+fmt(a)+" × "+fmt(b)+"."+(m?" That is "+RULE[m]+".":"");}
   if(isFF(n)){const p=n/3;if(k>=1&&k<=2*p-1)s+=" Ring "+fmt(n)+" is 3 × "+fmt(p)+(n===27?", the one ring that is not 3 × a prime and still flips cleanly":", and "+fmt(p)+" is prime")+": squares 1 to "+fmt(p-1)+" are a solid block, then from square "+fmt(p)+" on the 1/3 line to square "+fmt(2*p-1)+" just before the 2/3 line it flips on and off, every odd square new and every even one already inside. That is "+fmt(p)+" squares, "+fmt((p+1)/2)+" of them new.";}
+  if(isPC(k)&&n>=2*k+1&&n<=3*k+5)s+=" Square "+fmt(k)+" is prime, so its column flips on and off going down, from ring "+fmt(2*k+1)+" on the 1/2 line to ring "+fmt(3*k+5)+" just past the 1/3 line: even rings already inside, odd rings new. That is "+fmt(k+5)+" rings in a row.";
   if(OV.ne){const y=shown(n,k),b=y.toString(2),L=b.length,w=(b.match(/1/g)||[]).length;const d=dOf(n,k);s+=(OV.org!=="left"?" Counted from "+ORG[OV.org][1]+", this square shows ring "+fmt(n)+" × "+fmt(d)+" = "+fmt(n*d)+".":"")+(OV.rot?" Its bits turned "+OV.rot+" "+(OV.rot===1?"place":"places")+" give "+fmt(y)+".":"")+" In binary "+fmt(y)+" has "+L+" bits and "+w+" ones"+(noEcho(y)?", and is not a multiple of 5: no echo.":(L%4?": echoes, "+L+" is not a multiple of 4.":w*2!==L?": echoes, not half ones.":": echoes, a multiple of 5."));}
   if(!isP(n)&&n>3){const P=primeBelow(n),Q=primeAbove(n);if(!(isP(k)&&2*k>n)){const p=primeBelow(k),q=primeAbove(k);
     if(p>=Q/2&&q<=P)s+=" It sits in the window between rings "+fmt(P)+" and "+fmt(Q)+" and squares "+fmt(p)+" and "+fmt(q)+".";}}
@@ -224,7 +233,7 @@ function legend(){if(!C)pal();const L=$("legend");L.textContent="";
   const add=(bg,t,cls)=>{const s=h("span",cls||null,null,L),i=h("i",null,null,s);if(bg)i.style.background=bg;s.append(t);};
   if(OV.ne)add(C.ne,"no echo"+(OV.org!=="left"?", counted from "+ORG[OV.org][1]:"")+(OV.rot?", bits turned "+OV.rot:""));
   if(OV.edge)add(C.be,OV.rot?"band edges hidden while the bits are turned":OV.org==="left"?"band edge: ring × square = a power of 2":"band edge: ring × count from "+ORG[OV.org][1]+" = a power of 2");if(OV.fan){add(C.fr,OV.fm?"the main fan lines 1/3, 1/2, 2/3, 3/4":"fan line a/(a + 1)");if(!OV.fm)add(C.fb,"a fan line that can never hold a no-echo number");}
-  if(OV.ff)add(C.ff,"flip-flop row: ring 3 × a prime p, on and off from square p (the 1/3 line) to 2p − 1");
+  if(OV.ff){add(C.ff,"flip-flop row: ring 3 × a prime p, on and off from square p (the 1/3 line) to 2p − 1");add(C.ff,"flip-flop column: a prime square k, on and off going down from ring 2k + 1 (the 1/2 line) to 3k + 5");}
   if(V.mode==="plain"){add(C.nw,"new");add(C.in,"already inside");return;}
   if(V.mode==="grid"){add(C.nw,"a prime ring, or a prime square past half-way");add(C.fnP,"everything else, faded");return;}
   LEG.fan.forEach(([c,t])=>add(null,t,c));add(C.fnT,"new");}
