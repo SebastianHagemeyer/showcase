@@ -93,6 +93,34 @@
   </div>
 </section>
 
+<section aria-labelledby="h-v13">
+  <h2 id="h-v13">Places worth 3, 6, 9, 13</h2>
+  <p>Count without the tens (1 to 9, then 11 to 19, then 21 to 29) and take every third number: 3, 6, 9, 13, 16, 19, 23, 26, 29, 33, and on, every number ending in 3, 6 or 9. Use those as the places and add the ordinary way. 3 + 6 is still 9, so the first repeat comes at the same spot, but the 13 breaks the threes: totals are no longer stuck on multiples of 3, and almost every value turns up. The ones that don't are the tens.</p>
+  <div class="tblwrap"><table class="cmp" id="v13tbl"></table></div>
+  <h3>Spellings per value</h3>
+  <p>How many strings spell each value with places 3, 6, 9, 13. A cross under the axis marks a value nothing can spell; the tens are marked in orange. The height scale is stretched (square root) so the small counts show. Move along the chart to read it.</p>
+  <div class="chart" id="v13chart"><svg role="img" aria-label="Number of binary strings that spell each value from 1 to 100 with places worth 3, 6, 9, 13, with the values that can't be made marked"></svg></div>
+  <p class="readout" id="v13out" aria-live="polite">Move along the chart.</p>
+  <div class="facts">
+    <div class="fact">
+      <h3>The tens come last</h3>
+      <p id="v13never"></p>
+    </div>
+    <div class="fact">
+      <h3>Why a ten needs four places</h3>
+      <p>Every place ends in 3, 6 or 9, so the last digits being added are always multiples of 3, and so is their total. To land on a ten that total must end in 0, so it has to be a multiple of 30. Three places give at most 9 + 9 + 9 = 27 on the end, so a ten needs at least four places, and the cheapest ones that work (6 + 9 + 16 + 19, or 3 + 6 + 9 + 13 + 19) add up to 50. Every ten from 50 on has spellings (checked to 600).</p>
+    </div>
+    <div class="fact">
+      <h3>Fewer spellings than 3, 6, 9, 12</h3>
+      <p id="v13cmp"></p>
+    </div>
+    <div class="fact">
+      <h3>Add the no-tens way and it's the same system</h3>
+      <p>3, 6, 9, 13, 16, 19 are exactly the no-tens names of 3, 6, 9, 12, 15, 18. Add them in the no-tens counting instead of the ordinary way and every total is just a 3, 6, 9, 12 total with its name changed: the spelling counts are the same as the table above, and no total ever ends in 0, because no no-tens name does. The tens only show up, last, when you add the ordinary way.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-four">
   <h2 id="h-four">4 is where the repeats start</h2>
   <div class="facts">
@@ -285,7 +313,7 @@
 </div>
 <script src="mersenne.js"></script>
 <script src="gap.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 <script src="order.js"></script>
 <script src="order-view.js"></script>
 </body>

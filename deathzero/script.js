@@ -294,5 +294,42 @@ byW[Wa[2]]++; nP++;
   hit.addEventListener("pointermove",move); hit.addEventListener("pointerdown",move);
 })();
 
+// ---------- places worth 3, 6, 9, 13 (every number ending in 3, 6 or 9) ----------
+(function(){
+  const LIM=600, P=[]; for(let k=1;;k++){ const v=3*k+Math.floor((k-1)/3); if(v>LIM) break; P.push(v); }
+  const c=new Array(LIM+1).fill(0); c[0]=1; for(const v of P) for(let t=LIM;t>=v;t--) c[t]+=c[t-v];
+  const plain=v=>v%3===0&&v/3<=QMAX?q[v/3]:0;
+  const W13=n=>{ let w=0,k=0; while(n>0){ if(n&1) w+=P[k]; n=Math.floor(n/2); k++; } return w; };
+  function spell13(v,cap){ const out=[]; (function rec(i,rem,acc){ if(out.length>=cap) return; if(rem===0){ out.push(acc); return; }
+      for(let j=i;j>=0;j--) if(P[j]<=rem){ rec(j-1,rem-P[j],acc+Math.pow(2,j)); if(out.length>=cap) return; } })(P.findIndex(x=>x>v)<0?P.length-1:P.findIndex(x=>x>v)-1,v,0);
+    return out.sort((a,b)=>a-b); }
+  const tb=$("v13tbl"); tb.innerHTML="<thead><tr><th>Number</th><th>Binary</th><th>Worth in binary</th><th>Worth with 3, 6, 9, 13</th><th>Other strings worth the same</th></tr></thead>";
+  const body=document.createElement("tbody");
+  for(let n=1;n<=16;n++){ const w=W13(n), others=spell13(w,50).filter(v=>v!==n), tr=document.createElement("tr");
+    tr.innerHTML="<th>"+n+"</th><td class='mono'>"+n.toString(2)+"</td><td class='mono'>"+n+"</td><td class='mono'>"+w+"</td><td class='mono'>"+(others.length?others.map(v=>v.toString(2)+" ("+v+")").join(", "):"<span class='muted'>none</span>")+"</td>";
+    body.append(tr); }
+  tb.append(body);
+  const never=[]; for(let t=1;t<=LIM;t++) if(!c[t]) never.push(t);
+  const last=never[never.length-1], tens=never.filter(t=>t%10===0), s50=spell13(50,5).map(b=>{ const ps=[]; for(let k=0;k<P.length;k++) if(Math.floor(b/Math.pow(2,k))%2) ps.push(P[k]); return ps.join(" + "); });
+  $("v13never").textContent="Only "+never.length+" values can't be made at all: "+never.join(", ")+". Among them are "+tens.join(", ")+": every ten up to "+tens[tens.length-1]+", and "+last+" is the last missing value of all. From "+(last+1)+" on every value has a spelling (checked to "+fmt(LIM)+"). The first ten to exist is 50, with "+c[50]+" spellings: "+s50.join(" and ")+".";
+  $("v13cmp").textContent="The places grow a little faster than 3, 6, 9, 12, so each value has fewer ways. 30: "+fmt(plain(30))+" spellings with 3, 6, 9, 12 and "+fmt(c[30])+" here. 120: "+fmt(plain(120))+" against "+fmt(c[120])+". 300: "+fmt(plain(300))+" against "+fmt(c[300])+". But 3, 6, 9, 12 only ever makes multiples of 3, so 100, 200 and 500 have "+fmt(c[100])+", "+fmt(c[200])+" and "+fmt(c[500])+" spellings here and none there.";
+  const svg=$("v13chart").querySelector("svg"), Wd=900,H=290,ml=54,mr=12,mt=14,mb=52, VM=100;
+  svg.setAttribute("viewBox","0 0 "+Wd+" "+H);
+  const maxC=Math.max(...c.slice(1,VM+1)), y=v=>mt+(H-mt-mb)*(1-Math.sqrt(v/maxC)), bw=(Wd-ml-mr)/VM, ax=el("g",{class:"ax"},svg);
+  [0,1,5,20,50,100,200].filter(t=>t<=maxC).forEach(t=>{ el("line",{class:"gridl",x1:ml,x2:Wd-mr,y1:y(t),y2:y(t)},ax); const tx=el("text",{x:ml-6,y:y(t)+4,"text-anchor":"end"},ax); tx.textContent=fmt(t); });
+  const bars=[];
+  for(let t=1;t<=VM;t++){ const x=ml+(t-1)*bw;
+    bars.push(el("rect",{class:"hb",x:x+bw*.15,y:y(c[t]),width:bw*.7,height:c[t]?Math.max(1,y(0)-y(c[t])):0,rx:2},svg));
+    if(!c[t]){ const cx=x+bw/2, cy=y(0)+9, r=3.2, col=t%10===0?"var(--lo)":"var(--muted)";
+      el("line",{x1:cx-r,y1:cy-r,x2:cx+r,y2:cy+r,stroke:col,"stroke-width":t%10===0?2.2:1.4},svg); el("line",{x1:cx-r,y1:cy+r,x2:cx+r,y2:cy-r,stroke:col,"stroke-width":t%10===0?2.2:1.4},svg); }
+    if(t%10===0){ const tx=el("text",{x:x+bw/2,y:H-mb+30,"text-anchor":"middle"},ax); tx.textContent=t; } }
+  const xl=el("text",{x:ml+(Wd-ml-mr)/2,y:H-6,"text-anchor":"middle"},ax); xl.textContent="value";
+  const hit=el("rect",{x:ml,y:mt,width:Wd-ml-mr,height:H-mt-mb+16,fill:"transparent"},svg); let cur=null;
+  const move=e=>{ const r=svg.getBoundingClientRect(), x=(e.clientX-r.left)*Wd/r.width, t=Math.max(1,Math.min(VM,1+Math.floor((x-ml)/bw)));
+    if(cur) cur.classList.remove("hot"); cur=bars[t-1]; cur.classList.add("hot");
+    $("v13out").textContent="Value "+t+": "+(c[t]?fmt(c[t])+(c[t]===1?" spelling":" spellings"):"can't be made")+" with 3, 6, 9, 13; "+(plain(t)?fmt(plain(t))+" with 3, 6, 9, 12.":"none with 3, 6, 9, 12.")+(t%10===0&&!c[t]?" A ten: none of them exist until 50.":""); };
+  hit.addEventListener("pointermove",move); hit.addEventListener("pointerdown",move);
+})();
+
 showMul(); showGroup(); showFactor(); showBin(); showTri();
 })();

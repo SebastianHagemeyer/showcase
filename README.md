@@ -585,7 +585,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   order the remainders come in: one odd number to the next never repeats a remainder and goes
   round 0, 6, 3 with chance 5/7 and 0, 3, 6 with chance 2/7; the change is 6 less 3 for every pair
   of trailing 1s; neighbouring primes follow the same fractions for their gap
-  (`tools/deathzero_order.py`).
+  (`tools/deathzero_order.py`). Places worth 3, 6, 9, 13 (every number ending in 3, 6 or 9) added
+  the ordinary way: only 16 values can't be made (1, 2, 4, 5, 7, 8, 10, 11, 14, 17, 20, 21, 24, 27,
+  30, 40), so the tens are the last numbers to exist and 50 is the first (proved: place endings are
+  multiples of 3, so a ten needs endings summing to 30, at least four places). Added in no-tens
+  counting it is 3, 6, 9, 12 renamed.
 
 - **Reading a Number in Base 3** (`read3/`): any number written in zero-free base 3
   and its remainders read off the digits. The last digit gives mod 3, the alternating
