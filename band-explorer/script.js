@@ -108,7 +108,11 @@ function drawFar(cv,g,r,Wc,Hc,cs){
   const nA=cn-Hc/2/cs,nB=cn+Hc/2/cs,kA=ck-Wc/2/cs,kB=ck+Wc/2/cs;
   G={far:true,cs,Wc,Hc,cn,ck,lab:0,n0:Math.max(1,Math.floor(nA)),rows:Math.ceil(Hc/cs),k0:Math.max(1,Math.floor(kA)),cols:Math.ceil(Wc/cs)};
   const P=arr(C.panel),NE=arr(C.ne);
-  const px=(x,y,st)=>{const n=Math.floor(cn+(y+st/2-Hc/2)/cs),k=Math.floor(ck+(x+st/2-Wc/2)/cs);
+  // below one pixel a square, rings and squares are sampled on the same grid of numbers (every step-th, from 0),
+  // so a prime ring that shows as a red row also shows as a red column, and the mirror lines meet on the diagonal
+  // each block of step numbers is sampled at one spot, picked by a hash of the block, so odd and even both turn up
+  const step=cs<1?Math.round(1/cs):1,snap=v=>{if(step<=1)return Math.floor(v);const b=Math.floor(v/step);return b*step+(Math.imul(b,2654435761)>>>0)%step;};
+  const px=(x,y,st)=>{const n=snap(cn+(y+st/2-Hc/2)/cs),k=snap(ck+(x+st/2-Wc/2)/cs);
     let c=P;if(n>=1&&n<=MAXN&&k>=1&&(k<=n||(OV.sq&&k<=MAXN))){const [a,b]=k>n?[k,n]:[n,k];c=arr(colour(a,b));if(OV.ne&&noEcho(shown(a,b)))c=NE;}
     for(let yy=y;yy<Math.min(y+st,Hc);yy++)for(let xx=x;xx<Math.min(x+st,Wc);xx++){const o=(yy*Wc+xx)*4;D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255;}};
   const show=()=>{og.putImageData(img,0,0);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(off,0,0,cv.width,cv.height);g.setTransform(r,0,0,r,0,0);
