@@ -47,6 +47,23 @@
   </div>
 </section>
 
+<section aria-labelledby="h-closed">
+  <h2 id="h-closed">The bands with the gaps closed</h2>
+  <p>A number has no echo only when its bit length is a multiple of 4, so the gold sits in one band of bit lengths out of every four: products 8 to 15, then 128 to 255, then 2,048 to 4,095, each band starting 8 times further out than the last one ended. Here the three gap lengths are cut out and each band is squashed to the same width, one row per band, smallest at the top. Every pixel is the exact share of no-echo numbers in its stretch of the band, counted bit by bit rather than sampled.</p>
+  <div class="viewer">
+    <div class="ctlrow"><div class="seg" id="cgscale" role="group" aria-label="How to shade each row">
+      <button type="button" data-k="row" aria-pressed="true">shade each row on its own</button>
+      <button type="button" data-k="all" aria-pressed="false">one scale for all rows</button></div></div>
+    <div class="viewbox cgbox"><canvas id="closed" aria-label="Each no-echo band as one row, squashed to the same width, with the gaps between them removed"></canvas></div>
+    <p class="readout2" id="cgsay" aria-live="polite">Move over a row to read it.</p>
+  </div>
+  <div class="facts numbered">
+    <div class="fact"><p class="kind">exact</p><h3>The columns line up</h3><p>A place across a row is fixed by a number's leading bits: the 4-bit row's two gold numbers, 9 (1001) and 12 (1100), sit over the brightest stretches of every row below, because numbers starting 1001 or 1100 already have half their leading bits ones. Whether the rest can balance out is the same question in every row, so the bright and dark columns carry straight down. The exact version: add <span class="mono">0101</span> or <span class="mono">1010</span> to the end of any no-echo number (&times;16 + 5 or &times;16 + 10) and it stays no-echo, at the same place one row down. Four more bits and two more ones keep exactly half the bits ones, and 16 leaves 1 over when divided by 5. Of the 16 possible endings, those two are the only ones that keep every no-echo number.</p></div>
+    <div class="fact"><p class="kind">exact</p><h3>Scaling the picture does the opposite</h3><p>Moving out 4 times along both the ring and the square multiplies the product by 16. That lines the band edges up perfectly, but it adds four bits and no ones, so it sends every gold square to a square with no gold. The bands look alike; the gold in them never carries over by scaling.</p></div>
+    <div class="fact"><p class="kind">counting</p><h3>The bands thin out slowly</h3><p>The share of a band that is gold is close to 4/5 of the share of L-bit numbers with exactly L/2 ones: 25% of the 4-bit band, 20% of the 8-bit band, 18% of the 12-bit band, and falling roughly like one over the square root of the bit length.</p></div>
+  </div>
+</section>
+
 <section aria-labelledby="h-places">
   <h2 id="h-places">Places to start</h2>
   <p>Shapes other people have spotted. Each button jumps there and zooms in.</p>
@@ -84,6 +101,6 @@
   <p class="muted small">Everything on this page is worked out in your browser. Why the lines are primes, the windows and the fan are explained on <a href="../projections/">The Prime Projections</a>. None of this has been reviewed by a mathematician.</p>
 </footer>
 </div>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

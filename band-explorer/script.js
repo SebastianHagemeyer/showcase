@@ -289,3 +289,54 @@ syncModes();syncLines();syncOv();legend();drawFinds();$("gon").value=Math.round(
 let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150);});
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{pal();legend();draw();drawFinds();});
 })();
+
+/* ---- the bands with the gaps closed: one row per no-echo band, every pixel an exact count ---- */
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("en-US");
+const ROWS=[4,8,12,16,20,24,28,32,36,40],cv=$("closed");if(!cv)return;
+// T[r][j][res]: r-bit strings (leading zeros allowed) with j ones whose value leaves res when divided by 5
+const T=[];for(let r=0;r<=40;r++){T.push([]);for(let j=0;j<=40;j++)T[r].push([0,0,0,0,0]);}
+T[0][0][0]=1;
+for(let r=1;r<=40;r++){const p=Math.pow(2,r-1)%5;   // the new top bit is worth 2^(r-1)
+  for(let j=0;j<=r;j++)for(let res=0;res<5;res++){let c=T[r-1][j][res];if(j>0)c+=T[r-1][j-1][(res-p+5)%5];T[r][j][res]=c;}}
+const P5=[];for(let r=0;r<=41;r++)P5.push(Math.pow(2,r)%5);
+// how many v in [0, X) (X at most 2^L, v read as L bits) have exactly L/2 ones and are not multiples of 5.
+// For 2^(L-1) <= a < b <= 2^L, count(b) - count(a) is the no-echo numbers in [a, b): they all have L bits.
+function count(X,L){const w=L/2;let cnt=0,ones=0,pre=0;   // pre: the bits above, mod 5
+  if(X>=Math.pow(2,L)){for(let res=1;res<5;res++)cnt+=T[L][w][res];return cnt;}   // every L-bit string
+  for(let b=L-1;b>=0;b--){
+    if(Math.floor(X/Math.pow(2,b))%2===1){   // put a 0 here, let the b bits below run free
+      const need=w-ones;if(need>=0&&need<=b){const hi=(pre*P5[b+1])%5;for(let res=0;res<5;res++)if((hi+res)%5!==0)cnt+=T[b][need][res];}
+      ones++;pre=(pre*2+1)%5;if(ones>w)break;}
+    else pre=(pre*2)%5;}
+  return cnt;}
+function gold(a,b,L){return count(b,L)-count(a,L);}   // no-echo numbers in [a, b)
+const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+let SC="row",PIX=null;
+function draw(){const C2={ne:css("--ne"),panel:css("--panel"),fg:css("--fg"),muted:css("--muted"),line:css("--line")};
+  const W=Math.max(300,cv.parentElement.clientWidth||800),nar=W<560,lab=nar?62:104,rowH=34,H=ROWS.length*rowH+30,r=Math.min(window.devicePixelRatio||1,2);
+  cv.width=W*r;cv.height=H*r;cv.style.width=W+"px";cv.style.height=H+"px";const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);
+  g.fillStyle=C2.panel;g.fillRect(0,0,W,H);const PW=W-lab-12;PIX=[];let gmax=0;
+  const D=ROWS.map(L=>{const base=Math.pow(2,L-1),row=[];
+    for(let i=0;i<PW;i++){let a=Math.ceil(base+base*i/PW),b=Math.ceil(base+base*(i+1)/PW);if(b<=a){a=Math.floor(base+base*(i+0.5)/PW);b=a+1;}
+      const c=gold(a,b,L),f=c/(b-a);row.push([a,b,c,f]);if(f>gmax)gmax=f;}
+    return row;});
+  const rgb=(css("--ne").match(/[0-9a-f]{2}/gi)||["f4","c8","6a"]).map(x=>parseInt(x,16));
+  D.forEach((row,ri)=>{const L=ROWS[ri],y=ri*rowH+6,mx=SC==="row"?Math.max(...row.map(p=>p[3]))||1:gmax||1;
+    g.fillStyle=C2.fg;g.font="500 12px 'IBM Plex Mono',monospace";g.textAlign="right";g.textBaseline="middle";g.fillText(L+" bits",lab-12,y+rowH/2-2);
+    for(let i=0;i<PW;i++){const f=row[i][3]/mx;g.fillStyle=`rgba(${rgb[0]},${rgb[1]},${rgb[2]},${Math.min(1,f).toFixed(3)})`;g.fillRect(lab+i,y,1.02,rowH-6);}
+    PIX.push({L,y,row,PW,lab,rowH});});
+  g.fillStyle=C2.muted;g.font="12px 'IBM Plex Mono',monospace";g.textAlign="left";g.fillText(nar?"2^(L-1)":"start of the band, 2^(L-1)",lab,H-12);g.textAlign="right";g.fillText(nar?"2^L":"end of the band, 2^L",lab+PW,H-12);}
+function read(ev){if(!PIX)return;const b=cv.getBoundingClientRect(),x=(ev.clientX-b.left),y=(ev.clientY-b.top);
+  const R=PIX.find(p=>y>=p.y&&y<p.y+p.rowH);if(!R){return;}const i=Math.floor(x-R.lab);if(i<0||i>=R.PW)return;const [a,bb,c]=R.row[i];
+  const tot=R.row.reduce((s,p)=>s+p[2],0),band=Math.pow(2,R.L-1);
+  $("cgsay").textContent=`${R.L}-bit band (${fmt(band)} to ${fmt(2*band-1)}): this pixel covers ${fmt(a)} to ${fmt(bb-1)}, ${fmt(c)} of its ${fmt(bb-a)} numbers have no echo (${(100*c/(bb-a)).toFixed(1)}%). The whole band: ${fmt(tot)} of ${fmt(band)} (${(100*tot/band).toFixed(1)}%).`;}
+cv.addEventListener("pointermove",read);cv.addEventListener("pointerdown",read);
+$("cgscale").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{SC=b.dataset.k;$("cgscale").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();}));
+let raf2=0;const again=()=>{cancelAnimationFrame(raf2);raf2=requestAnimationFrame(draw);};
+if("ResizeObserver" in window)new ResizeObserver(again).observe(cv.parentElement);else window.addEventListener("resize",again);
+new MutationObserver(again).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",again);
+draw();
+})();

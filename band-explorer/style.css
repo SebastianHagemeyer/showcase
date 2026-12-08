@@ -574,3 +574,5 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.75r
 .golink b{font:600 1.02rem var(--body);color:var(--lo)}
 .golink span{font:400 .9rem/1.45 var(--body);color:var(--muted)}
 .golink:hover,.golink:focus-visible{border-color:var(--fg);outline:none}
+.cgbox canvas{cursor:crosshair;image-rendering:auto}
+.mono{font-family:var(--mono)}
