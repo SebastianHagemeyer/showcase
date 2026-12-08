@@ -89,7 +89,7 @@ function pyr(){const e=E[SEL],C=col(),cv=$("pyr"),W=900,H=520,g=setup(cv,W,H);g.
   g.fillStyle=C.muted;g.font="12px IBM Plex Mono, monospace";g.textAlign="center";g.fillText("ring 0",cx,top-8);
   g.fillText("ring 10,000,000",cx,Y(DEEP)+4);
   if(e.upto<DEEP){const y=Y(e.upto);g.setLineDash([6,6]);g.strokeStyle=C.fg;g.lineWidth=1.4;g.beginPath();g.moveTo(cx-e.upto*sc-30,y);g.lineTo(cx+e.upto*sc+30,y);g.stroke();g.setLineDash([]);
-    g.fillStyle=C.fg;g.textAlign="left";g.fillText(`searched to ring ${fmt(e.upto)}`,cx+e.upto*sc+36,y+4);}
+    g.fillStyle=C.fg;g.textAlign="center";g.fillText(`searched to ring ${fmt(e.upto)}`,cx,y-7);}
   PTS=[];const P=e.pts;
   for(let j=0;j<P.length;j+=2){const n=P[j],k=P[j+1];for(const s of [1,-1]){const x=X(k,s),y=Y(n);g.beginPath();g.arc(x,y,P.length>60?3:4,0,7);g.fillStyle=C.gold;g.fill();PTS.push([x,y,j/2]);}}
   if(!e.n){g.fillStyle=C.muted;g.font="500 15px Instrument Sans, sans-serif";g.textAlign="center";g.fillText("never found perfect",cx,Y(DEEP*0.45));}
