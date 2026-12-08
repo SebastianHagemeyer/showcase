@@ -33,7 +33,7 @@
    "kind": "found",
    "title": "The 0101 and 1010 families favour different digits",
    "note": "Two families of binary numbers, 0101... and 1010..., and the decimal digits each one ends in. Where it all started.",
-   "page": "holy1010",
+   "page": "1010",
    "commit": "dec5e44",
    "known": false
   },
@@ -42,7 +42,7 @@
    "kind": "found",
    "title": "The first correction",
    "note": "Counting out to 5,000 numbers showed the first last-digit claim was wrong, and it was fixed within the hour.",
-   "page": "holy1010",
+   "page": "1010",
    "commit": "49eeff5",
    "known": false
   },
@@ -67,9 +67,9 @@
   {
    "t": "2026-12-01T12:36",
    "kind": "found",
-   "title": "Holy numbers are the fastest odd numbers to reach 1",
-   "note": "Noted on the Holy page, then drawn as a scatter chart of steps for every number.",
-   "page": "holy1010",
+   "title": "0101 numbers are the fastest odd numbers to reach 1",
+   "note": "Noted on the 1010 page, then drawn as a scatter chart of steps for every number.",
+   "page": "1010",
    "commit": "744df02",
    "known": false
   },
@@ -1197,6 +1197,33 @@
    "page": "sixty",
    "commit": "bd17cfa",
    "known": false
+  },
+  {
+   "t": "2026-12-07T16:31",
+   "kind": "found",
+   "title": "Erd\u0151s's times table problem",
+   "note": "The prime projections picture is an old problem: the orange squares count the different numbers in the N x N times table, which Erd\u0151s asked about in the 1950s and Kevin Ford sized up in 2004. Every green square is a fraction a/b with b dividing the ring and a the square, which is why each dotted pattern repeats every b rings with a dot every a squares. The fractions overlap heavily, and the share of new numbers falls toward zero at a crawl: 11.7 of 63 in a table 33 million wide.",
+   "page": "erdos",
+   "commit": "f02c1c3",
+   "known": true
+  },
+  {
+   "t": "2026-12-08T10:38",
+   "kind": "none",
+   "title": "Avoiding the 10, and the 5",
+   "note": "Count up in threes but step 2 whenever 3 would land on a multiple of 10 (or of 5), and use the numbers as binary places. Its kaleidoscope is the cleanest yet, because the five column places are all multiples of 3, and its endings sit in the plain-threes places. Against look-alikes, 15 readings and 1,162 comparisons to 2^28 found nothing past the sieve; 20 shuffled runs show the real primes were on the quiet side of chance, not past it.",
+   "page": "avoid10",
+   "commit": "8cd8500",
+   "known": false
+  },
+  {
+   "t": "2026-12-08T17:17",
+   "kind": "found",
+   "title": "The inner bits",
+   "note": "Chop the first and last 1 off an odd number in binary and read what is left. Grouped by length into registers, each register runs through every inner value once; lined up, every column is one family 2^n + c or 2^n - c: the Fermat numbers, the 67s, the Mersenne numbers, and 2^n - 7, which holds no prime to register 20, only the Ramanujan-Nagell squares 9, 25, 121 and 32761. A new layout of the odd numbers, not a new test.",
+   "page": "inner",
+   "commit": "ec47f25",
+   "known": true
   }
  ]
 }
