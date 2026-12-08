@@ -16,7 +16,7 @@
 <header class="top">
   <p class="eyebrow"><a href="../">&larr; All projects</a> / The Band Explorer</p>
   <h1>The band <em>explorer</em></h1>
-  <p class="lede">The picture from <a href="../explorer/">The Projection Explorer</a> with three things drawn over the real squares: the numbers with no echo from <a href="../echo/">The Ones That Don't Echo</a> in gold, the edges of their bands (ring &times; square = a power of 2) in pink, and the fan lines a/(a + 1) in blue. Go close up around the vertebrae or zoom all the way out, and start the bands from the left edge, the 1/2 line, the 2/3 line or the corner, or turn each number&rsquo;s bits round before testing it.</p>
+  <p class="lede">The picture from <a href="../explorer/">The Projection Explorer</a> with three things drawn over the real squares: the numbers with no echo from <a href="../echo/">The Ones That Don't Echo</a> in gold, the edges of their bands (ring &times; square = a power of 2) in pink, and the fan lines a/(a + 1) in blue. Go close up around the vertebrae or zoom all the way out, and start the bands from the left edge, the 1/2 line, the 2/3 line or the corner, or turn each number&rsquo;s bits round before testing it. Switch on the whole square to fill in the empty half: the table is symmetric, so it is the mirror image, and the bands carry on across the diagonal.</p>
   <a class="golink" href="../echo/"><b>What makes a number have no echo &rarr;</b><span>Its bit length is a multiple of 4, exactly half its bits are ones, and it is not a multiple of 5. That is why the gold lives in bands.</span></a>
 </header>
 
@@ -30,7 +30,7 @@
     </div>
     <div class="bar2">
       <div class="grp"><span class="lab">Zoom</span><button type="button" class="act" id="zout" aria-label="Zoom out">&minus;</button><button type="button" class="act" id="zin" aria-label="Zoom in">+</button><button type="button" class="act tog" id="lines" aria-pressed="false">lines between squares</button></div>
-      <div class="grp"><span class="lab">Overlay</span><button type="button" class="act tog" id="ov-ne" aria-pressed="false">no echo</button><button type="button" class="act tog" id="ov-edge" aria-pressed="false">band edges</button><button type="button" class="act tog" id="ov-fan" aria-pressed="false">fan lines</button></div>
+      <div class="grp"><span class="lab">Overlay</span><button type="button" class="act tog" id="ov-ne" aria-pressed="false">no echo</button><button type="button" class="act tog" id="ov-edge" aria-pressed="false">band edges</button><button type="button" class="act tog" id="ov-fan" aria-pressed="false">fan lines</button><button type="button" class="act tog" id="ov-sq" aria-pressed="false">the whole square</button></div>
       <div class="grp ins"><label for="org">Bands start at<select id="org"></select></label><label for="rot">Turn the bits<select id="rot"></select></label></div>
       <div class="grp"><span class="lab">Show</span><div class="chips" id="modes" role="group" aria-label="What to show"></div></div>
       <div class="grp ins"><label for="palette">Colours<select id="palette"></select></label></div>
@@ -84,6 +84,6 @@
   <p class="muted small">Everything on this page is worked out in your browser. Why the lines are primes, the windows and the fan are explained on <a href="../projections/">The Prime Projections</a>. None of this has been reviewed by a mathematician.</p>
 </footer>
 </div>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

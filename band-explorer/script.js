@@ -49,7 +49,7 @@ function colour(n,k){
 const ZOOM=[3,5,8,12,18,26],ZMIN=-20;
 const zpx=z=>z>=0?ZOOM[z]:Math.pow(2,z+2);   // -1 is 2 px a square, -2 is 1 px, down to -20, a whole picture of 90 million rings
 /* ---- overlays: the no-echo numbers, the band edges ring x square = 2^L, the fan lines a/(a+1) ---- */
-const OV={ne:true,edge:true,fan:true,org:"left",rot:0};
+const OV={ne:true,edge:true,fan:true,org:"left",rot:0,sq:false};   // sq: the whole square, the top half mirrored
 // where the bands start. left: square k shows n x k. corner: n x (n + 1 - k). A line at fraction f of the ring:
 // n x (distance from square floor(f n), plus 1), so the bands open out both ways from that line.
 const ORG={left:[0,"the left edge"],half:[1/2,"the 1/2 line"],two3:[2/3,"the 2/3 line"],corner:[1,"the corner"]};
@@ -63,9 +63,10 @@ const FANS=[[1,3]];for(let a=1;a<=20;a++)FANS.push([a,a+1]);
 const fanBad=f=>f[0]%5===0||f[1]%5===0;
 let V={n:266,k:150,z:3,mode:"plain",lines:false,c:0},G=null,SEL=null;
 function readHash(){const q=new URLSearchParams(location.hash.slice(1)),n=+q.get("n"),k=+q.get("k"),z=+q.get("z"),m=q.get("m");
-  if(n>=1&&n<=MAXN)V.n=n;if(k>=1&&k<=MAXN)V.k=Math.min(k,V.n);if(q.has("z")&&z>=ZMIN&&z<ZOOM.length&&z===Math.floor(z))V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;V.lines=q.get("g")==="1";if(q.has("o")){const o=q.get("o");OV.ne=o.includes("n");OV.edge=o.includes("e");OV.fan=o.includes("f");if(o.includes("x"))OV.org="corner";}
+  if(n>=1&&n<=MAXN)V.n=n;if(q.has("z")&&z>=ZMIN&&z<ZOOM.length&&z===Math.floor(z))V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;V.lines=q.get("g")==="1";if(q.has("o")){const o=q.get("o");OV.ne=o.includes("n");OV.edge=o.includes("e");OV.fan=o.includes("f");OV.sq=o.includes("s");if(o.includes("x"))OV.org="corner";}
+  if(k>=1&&k<=MAXN)V.k=OV.sq?k:Math.min(k,V.n);
   const b=q.get("b");if(b&&ORG[b])OV.org=b;const r=+q.get("r");if(r>=0&&r<=7&&r===Math.floor(r))OV.rot=r;const c=+q.get("c");if(c>=0&&c<PRESETS.length)V.c=c;}
-const hashOf=()=>"#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode+(V.lines?"&g=1":"")+(V.c?"&c="+V.c:"")+"&o="+(OV.ne?"n":"")+(OV.edge?"e":"")+(OV.fan?"f":"")+"-"+(OV.org!=="left"?"&b="+OV.org:"")+(OV.rot?"&r="+OV.rot:"");
+const hashOf=()=>"#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode+(V.lines?"&g=1":"")+(V.c?"&c="+V.c:"")+"&o="+(OV.ne?"n":"")+(OV.edge?"e":"")+(OV.fan?"f":"")+(OV.sq?"s":"")+"-"+(OV.org!=="left"?"&b="+OV.org:"")+(OV.rot?"&r="+OV.rot:"");
 let ht;function writeHash(){clearTimeout(ht);ht=setTimeout(()=>{history.replaceState(null,"",hashOf());},250);}
 function draw(){
   if(!C)pal();
@@ -81,8 +82,9 @@ function draw(){
   // squares are placed on whole device pixels, so with the lines off neighbours meet with no seam
   const px=v=>Math.round(v*r);
   for(let i=0;i<rows;i++){const n=n0+i,y0=px(lab+i*cs),y1=px(lab+(i+1)*cs-gap);
-    for(let j=0;j<cols;j++){const k=k0+j;if(k>n)break;const x0=px(lab+j*cs),x1=px(lab+(j+1)*cs-gap);g.fillStyle=colour(n,k);g.fillRect(x0,y0,x1-x0,y1-y0);
-      if(OV.ne&&noEcho(shown(n,k))){g.fillStyle=C.ne;if(cs<8)g.fillRect(x0,y0,x1-x0,y1-y0);else{const m=Math.round((x1-x0)*0.2);g.fillRect(x0+m,y0+m,x1-x0-2*m,y1-y0-2*m);g.strokeStyle=C.fg;g.lineWidth=Math.max(1,r);g.strokeRect(x0+m,y0+m,x1-x0-2*m,y1-y0-2*m);}}}}
+    for(let j=0;j<cols;j++){const kj=k0+j;if(kj>n&&(!OV.sq||kj>MAXN))break;const [a,k]=kj>n?[kj,n]:[n,kj];   // above the diagonal, the mirror
+      const x0=px(lab+j*cs),x1=px(lab+(j+1)*cs-gap);g.fillStyle=colour(a,k);g.fillRect(x0,y0,x1-x0,y1-y0);
+      if(OV.ne&&noEcho(shown(a,k))){g.fillStyle=C.ne;if(cs<8)g.fillRect(x0,y0,x1-x0,y1-y0);else{const m=Math.round((x1-x0)*0.2);g.fillRect(x0+m,y0+m,x1-x0-2*m,y1-y0-2*m);g.strokeStyle=C.fg;g.lineWidth=Math.max(1,r);g.strokeRect(x0+m,y0+m,x1-x0-2*m,y1-y0-2*m);}}}}
   g.setTransform(r,0,0,r,0,0);
   overlays(g,{sx:k=>lab+(k-k0)*cs,sy:n=>lab+(n-n0+0.5)*cs,nA:n0,nB:n0+rows,kA:k0,kB:k0+cols,x0:lab,y0:lab,Wc,Hc});
   if(lab){g.fillStyle=C.panel;g.fillRect(0,0,Wc,lab);g.fillRect(0,0,lab,Hc);
@@ -107,7 +109,7 @@ function drawFar(cv,g,r,Wc,Hc,cs){
   G={far:true,cs,Wc,Hc,cn,ck,lab:0,n0:Math.max(1,Math.floor(nA)),rows:Math.ceil(Hc/cs),k0:Math.max(1,Math.floor(kA)),cols:Math.ceil(Wc/cs)};
   const P=arr(C.panel),NE=arr(C.ne);
   const px=(x,y,st)=>{const n=Math.floor(cn+(y+st/2-Hc/2)/cs),k=Math.floor(ck+(x+st/2-Wc/2)/cs);
-    let c=P;if(n>=1&&n<=MAXN&&k>=1&&k<=n){c=arr(colour(n,k));if(OV.ne&&noEcho(shown(n,k)))c=NE;}
+    let c=P;if(n>=1&&n<=MAXN&&k>=1&&(k<=n||(OV.sq&&k<=MAXN))){const [a,b]=k>n?[k,n]:[n,k];c=arr(colour(a,b));if(OV.ne&&noEcho(shown(a,b)))c=NE;}
     for(let yy=y;yy<Math.min(y+st,Hc);yy++)for(let xx=x;xx<Math.min(x+st,Wc);xx++){const o=(yy*Wc+xx)*4;D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255;}};
   const show=()=>{og.putImageData(img,0,0);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(off,0,0,cv.width,cv.height);g.setTransform(r,0,0,r,0,0);
     overlays(g,{sx:k=>Wc/2+(k-ck)*cs,sy:n=>Hc/2+(n-cn)*cs,nA,nB,kA,kB,x0:0,y0:0,Wc,Hc});
@@ -130,12 +132,17 @@ function overlays(g,M){
       if(OV.org==="left")br=[[Math.max(P2/kHi,Math.sqrt(P2)),n=>P2/n,P2/kLo]];
       else if(OV.org==="corner")br=[[Math.sqrt(P2),n=>n+2-P2/n,Infinity]];   // square = ring + 1 - 2^E / ring
       else br=[[Math.sqrt(P2/(1-f)),n=>f*n-1+P2/n,P2],[Math.sqrt(P2/f),n=>f*n+2-P2/n,P2]];   // past ring 2^E the count would be below 1
-      for(const [lo,kk,hi] of br){const a=Math.max(nLo,lo),b=Math.min(nHi,hi);if(!(b>a))continue;
-        const ks=[kk(a),kk(b)];if(Math.max(...ks)<kLo&&(OV.org==="left"||OV.org==="corner"))continue;
-        g.beginPath();const S=200,q=Math.pow(b/a,1/S);for(let i=0,n=a;i<=S;i++,n*=q){const X=M.sx(kk(n)),Y=M.sy(n);i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();}}}
+      if(OV.sq&&OV.org==="left")br=[[P2/kHi,n=>P2/n,P2/kLo]];   // the whole hyperbola: it crosses the diagonal by itself
+      for(const [lo,kk,hi] of br){
+        const a=Math.max(nLo,lo),b=Math.min(nHi,hi);
+        if(b>a&&!(Math.max(kk(a),kk(b))<kLo&&(OV.org==="left"||OV.org==="corner"))){
+          g.beginPath();const S=200,q=Math.pow(b/a,1/S);for(let i=0,n=a;i<=S;i++,n*=q){const X=M.sx(kk(n)),Y=M.sy(n);i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();}
+        if(OV.sq&&OV.org!=="left"){const a2=Math.max(kLo,lo),b2=Math.min(kHi,hi);if(b2>a2){   // its mirror above the diagonal
+          g.beginPath();const S=200,q=Math.pow(b2/a2,1/S);for(let i=0,n=a2;i<=S;i++,n*=q){const X=M.sx(n),Y=M.sy(kk(n)-0.5);i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();}}}}}
   if(OV.fan){const labs=[];g.font="500 11px 'IBM Plex Mono',monospace";g.textAlign="center";
     for(const f of FANS){const fr=f[0]/f[1],n1=Math.max(0,nLo),n2=nHi;g.strokeStyle=fanBad(f)?C.fb:C.fr;g.lineWidth=1.6;
       g.beginPath();g.moveTo(M.sx(fr*n1),M.sy(n1));g.lineTo(M.sx(fr*n2),M.sy(n2));g.stroke();
+      if(OV.sq){const c1=Math.max(0,M.kA-1),c2=M.kB+1;g.beginPath();g.moveTo(M.sx(c1),M.sy(fr*c1-0.5));g.lineTo(M.sx(c2),M.sy(fr*c2-0.5));g.stroke();}
       const xb=M.sx(fr*(M.nB-0.5));if(xb>M.x0+12&&xb<M.Wc-12&&!labs.some(v=>Math.abs(v-xb)<30)){labs.push(xb);g.fillStyle=g.strokeStyle;g.fillText(f[0]+"/"+f[1],xb,M.Hc-8);}}}
   g.restore();}
 
@@ -144,7 +151,7 @@ function primeBelow(x){while(x>=2&&!isP(x))x--;return x;}
 function primeAbove(x){while(!isP(x))x++;return x;}
 function tell(n,k){
   if(n<1||k<1)return "";
-  if(k>n)return "Ring "+fmt(n)+" has only "+fmt(n)+" squares.";
+  if(k>n)return OV.sq?"Above the diagonal the picture is mirrored: ring "+fmt(n)+", square "+fmt(k)+" shows ring "+fmt(k)+", square "+fmt(n)+", the same product. "+tell(k,n):"Ring "+fmt(n)+" has only "+fmt(n)+" squares.";
   const x=n*k,w=cell(n,k),head="Ring "+fmt(n)+(isP(n)?" (prime)":"")+", square "+fmt(k)+(isP(k)?" (prime)":"")+": "+fmt(n)+" × "+fmt(k)+" = "+fmt(x)+" ";
   let s;
   if(!w){let why="";if(isP(n))why=" A prime ring is new everywhere.";else if(isP(k)&&2*k>n)why=" A prime square past half-way is always new.";else if(k>=n-1)why=" The corner is always new.";s=head+"is new."+why;}
@@ -165,7 +172,7 @@ cv.addEventListener("pointermove",ev=>{
     if(drag.moved){V.n=Math.max(1,Math.min(MAXN,drag.n-dy/G.cs));V.k=Math.max(1,Math.min(MAXN,drag.k-dx/G.cs));redraw();}return;}
   if(ev.pointerType==="mouse"&&G){const [n,k]=at(ev);$("say").textContent=tell(n,k);}
 });
-const end=ev=>{if(!drag)return;cv.classList.remove("drag");if(!drag.moved&&G){const [n,k]=at(ev);if(n>=1&&k>=1&&k<=n){SEL=[n,k];$("say").textContent=tell(n,k);redraw();}}drag=null;};
+const end=ev=>{if(!drag)return;cv.classList.remove("drag");if(!drag.moved&&G){const [n,k]=at(ev);if(n>=1&&k>=1&&(k<=n||OV.sq)){SEL=[n,k];$("say").textContent=tell(n,k);redraw();}}drag=null;};
 cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",()=>{drag=null;cv.classList.remove("drag");});
 cv.addEventListener("keydown",ev=>{const st=ev.shiftKey?10:1,mv={ArrowUp:[-st,0],ArrowDown:[st,0],ArrowLeft:[0,-st],ArrowRight:[0,st]}[ev.key];
   if(mv){ev.preventDefault();V.n=Math.max(1,Math.min(MAXN,V.n+mv[0]));V.k=Math.max(1,V.k+mv[1]);redraw();}
@@ -174,17 +181,17 @@ function zoom(d){V.z=Math.max(ZMIN,Math.min(ZOOM.length-1,V.z+d));redraw();}
 $("zin").onclick=()=>zoom(1);$("zout").onclick=()=>zoom(-1);
 const syncLines=()=>$("lines").setAttribute("aria-pressed",String(V.lines));
 $("lines").onclick=()=>{V.lines=!V.lines;syncLines();redraw();};
-const syncOv=()=>{$("ov-ne").setAttribute("aria-pressed",String(OV.ne));$("ov-edge").setAttribute("aria-pressed",String(OV.edge));$("ov-fan").setAttribute("aria-pressed",String(OV.fan));$("org").value=OV.org;$("rot").value=String(OV.rot);};
+const syncOv=()=>{$("ov-ne").setAttribute("aria-pressed",String(OV.ne));$("ov-edge").setAttribute("aria-pressed",String(OV.edge));$("ov-fan").setAttribute("aria-pressed",String(OV.fan));$("ov-sq").setAttribute("aria-pressed",String(OV.sq));$("org").value=OV.org;$("rot").value=String(OV.rot);};
 const ovChanged=()=>{syncOv();legend();redraw();if(SEL)$("say").textContent=tell(SEL[0],SEL[1]);};
-[["ov-ne","ne"],["ov-edge","edge"],["ov-fan","fan"]].forEach(([id,key])=>{$(id).onclick=()=>{OV[key]=!OV[key];ovChanged();};});
+[["ov-ne","ne"],["ov-edge","edge"],["ov-fan","fan"],["ov-sq","sq"]].forEach(([id,key])=>{$(id).onclick=()=>{OV[key]=!OV[key];ovChanged();};});
 for(const [k,[,t]] of Object.entries(ORG)){const o=h("option",null,t,$("org"));o.value=k;}
 for(let r=0;r<=7;r++){const o=h("option",null,r?r+(r===1?" place":" places"):"none",$("rot"));o.value=String(r);}
 $("org").onchange=()=>{OV.org=$("org").value;ovChanged();};$("rot").onchange=()=>{OV.rot=+$("rot").value;ovChanged();};
-function goTo(n,k,z,sel){V.n=Math.max(1,Math.min(MAXN,n));V.k=Math.max(1,Math.min(V.n,k));if(z!=null)V.z=z;SEL=sel||null;$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);redraw();
+function goTo(n,k,z,sel){V.n=Math.max(1,Math.min(MAXN,n));V.k=Math.max(1,Math.min(OV.sq?MAXN:V.n,k));if(z!=null)V.z=z;SEL=sel||null;$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);redraw();
   if(sel)$("say").textContent=tell(sel[0],sel[1]);}
 $("go").onclick=()=>{const n=Math.floor(+String($("gon").value).replace(/[^\d]/g,"")),k=Math.floor(+String($("gok").value).replace(/[^\d]/g,""));
   if(!(n>=1&&n<=MAXN)){$("status").textContent="Pick a ring from 1 to 90,000,000.";return;}
-  $("status").textContent="";goTo(n,k>=1?Math.min(k,n):Math.ceil(n*0.6),null,[n,k>=1?Math.min(k,n):Math.ceil(n*0.6)]);};
+  $("status").textContent="";{const kk=k>=1?(OV.sq?Math.min(k,MAXN):Math.min(k,n)):Math.ceil(n*0.6);goTo(n,kk,null,[n,kk]);}};
 ["gon","gok"].forEach(id=>$(id).addEventListener("keydown",ev=>{if(ev.key==="Enter")$("go").click();}));
 
 /* ---- modes ---- */
