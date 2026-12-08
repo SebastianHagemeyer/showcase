@@ -92,7 +92,7 @@
     <div class="fact">
       <p class="kind">exact</p>
       <h3>The rows that flip on and off</h3>
-      <p>A ring that is 3 &times; a prime p flips on and off, one square at a time, from square p &minus; 1 to square 2p &minus; 1, the 1/3 line to the 2/3 line. An even square k is already inside, as 2p &times; 3k/2 with both below 3p. An odd one is new, because any way to split 3p &times; k needs a factor holding p, and with k odd that factor is either p, which leaves 3k for the other one (too big), or 3p or more (too big again). So the run is p + 1 squares, a third of the ring, and it gets longer the further down you go: ring 51,609 = 3 &times; 17,203 flips 17,204 times in a row. Checked on every such ring up to 6,000 (299 rings, all exact). Any other factor breaks the run up: ring 105 = 3 &times; 5 &times; 7 manages only 7 in a row.</p>
+      <p>A ring that is 3 &times; an odd prime p splits into three parts. Squares 1 to p &minus; 1 are a solid block, already inside, as 3 &times; (p &times; k). Then from square p, on the 1/3 line, to square 2p &minus; 1, just before the 2/3 line, it flips on and off, starting on a new square. An even square k is already inside, as 2p &times; 3k/2 with both below 3p. An odd one is new, because any way to split 3p &times; k needs a factor holding p, and with k odd that factor is either p, which leaves 3k for the other one (too big), or 3p or more (too big again). From 2p on, everything is new. So the run is p squares, (p + 1)/2 of them new: ring 9 has 2 new ones, ring 15 has 3, ring 21 has 4, one more every 6 rings, and ring 51,609 = 3 &times; 17,203 flips across 17,203 squares. The rule behind it: an odd ring divisible by 3 with no divisor between 3 and a third of itself. That leaves 3 &times; a prime and exactly one other ring, 27 = 3 &times; 9. Checked on every ring divisible by 3 up to 6,000: these are the only clean ones. Any other factor breaks the run up: ring 105 = 3 &times; 5 &times; 7 manages only 7 in a row.</p>
     </div>
     <div class="fact">
       <p class="kind">what to look for</p>
@@ -106,6 +106,6 @@
   <p class="muted small">Everything on this page is worked out in your browser. Why the lines are primes, the windows and the fan are explained on <a href="../projections/">The Prime Projections</a>. None of this has been reviewed by a mathematician.</p>
 </footer>
 </div>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

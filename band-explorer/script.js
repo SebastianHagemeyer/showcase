@@ -60,9 +60,10 @@ const shown=(n,k)=>{const v=n*dOf(n,k);return OV.rot?rotBits(v,OV.rot):v;};
 const pop32=x=>{x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0F0F0F0F)*0x01010101)>>>24;};
 function noEcho(v){const hi=Math.floor(v/4294967296),lo=v>>>0,L=hi?64-Math.clz32(hi):32-Math.clz32(lo);return (L&3)===0&&(pop32(hi)+pop32(lo))*2===L&&v%5!==0;}
 const FANS=[[1,3]];for(let a=1;a<=20;a++)FANS.push([a,a+1]);
-// flip-flop rows: ring 3p, p a prime, flips on and off from square p - 1 to square 2p - 1
-const isFF=n=>n>15&&n%3===0&&isP(n/3);
-function ffList(lo,hi,pos){const out=[];if(!OV.ff)return out;for(let n=Math.max(18,Math.ceil(lo/3)*3);n<=hi;n+=3)if(isP(n/3))out.push([n,pos(n)]);return out;}
+// flip-flop rows: after a solid block up to the 1/3 line, ring 3p (p an odd prime) flips on and off from square p to square 2p - 1.
+// It works when the ring has no divisor between 3 and a third of itself, which leaves 3p and one more ring: 27 = 3 x 9.
+const isFF=n=>n===27||(n>=9&&n%3===0&&n%2===1&&isP(n/3));
+function ffList(lo,hi,pos){const out=[];if(!OV.ff)return out;for(let n=Math.max(9,Math.ceil(lo/3)*3);n<=hi;n+=3)if(isFF(n))out.push([n,pos(n)]);return out;}
 const MAINF=new Set(["1/3","1/2","2/3","3/4"]);   // the main fan lines
 const fanBad=f=>f[0]%5===0||f[1]%5===0;
 let V={n:266,k:150,z:3,mode:"plain",lines:false,c:0},G=null,SEL=null;
@@ -139,8 +140,8 @@ function overlays(g,M){
   g.save();g.beginPath();g.rect(M.x0,M.y0,M.Wc-M.x0,M.Hc-M.y0);g.clip();g.lineCap="round";
   if(OV.ff&&(M.ffR.length||M.ffC.length)){   // a line along each flip-flop run, with a tick at each end
     const lw=M.cs<1?1:Math.max(2,Math.min(3,M.cs*0.25)),tk=Math.max(5,M.cs*0.8);g.strokeStyle=C.ff;g.lineWidth=lw;g.globalAlpha=M.cs<1?0.85:1;g.beginPath();
-    for(const [n,y] of M.ffR){const p=n/3,xa=M.sx(p-1),xb=M.sx(2*p);g.moveTo(xa,y);g.lineTo(xb,y);if(M.cs>=1){g.moveTo(xa,y-tk/2);g.lineTo(xa,y+tk/2);g.moveTo(xb,y-tk/2);g.lineTo(xb,y+tk/2);}}
-    for(const [k,x] of M.ffC){const p=k/3,ya=M.ty(p-1),yb=M.ty(2*p);g.moveTo(x,ya);g.lineTo(x,yb);if(M.cs>=1){g.moveTo(x-tk/2,ya);g.lineTo(x+tk/2,ya);g.moveTo(x-tk/2,yb);g.lineTo(x+tk/2,yb);}}
+    for(const [n,y] of M.ffR){const p=n/3,xa=M.sx(p),xb=M.sx(2*p);g.moveTo(xa,y);g.lineTo(xb,y);if(M.cs>=1){g.moveTo(xa,y-tk/2);g.lineTo(xa,y+tk/2);g.moveTo(xb,y-tk/2);g.lineTo(xb,y+tk/2);}}
+    for(const [k,x] of M.ffC){const p=k/3,ya=M.ty(p),yb=M.ty(2*p);g.moveTo(x,ya);g.lineTo(x,yb);if(M.cs>=1){g.moveTo(x-tk/2,ya);g.lineTo(x+tk/2,ya);g.moveTo(x-tk/2,yb);g.lineTo(x+tk/2,yb);}}
     g.stroke();g.globalAlpha=1;}
   const nLo=Math.max(1,M.nA-1),nHi=M.nB+1;
   if(OV.edge&&!OV.rot){g.strokeStyle=C.be;g.lineWidth=2;
@@ -174,7 +175,7 @@ function tell(n,k){
   let s;
   if(!w){let why="";if(isP(n))why=" A prime ring is new everywhere.";else if(isP(k)&&2*k>n)why=" A prime square past half-way is always new.";else if(k>=n-1)why=" The corner is always new.";s=head+"is new."+why;}
   else{const m=rule(n,k),a=m?n/m*(m-1):w,b=x/a;s=head+"is already inside: it is "+fmt(a)+" × "+fmt(b)+"."+(m?" That is "+RULE[m]+".":"");}
-  if(n%3===0&&n>15&&isP(n/3)){const p=n/3;if(k>=p-1&&k<=2*p-1)s+=" Ring "+fmt(n)+" is 3 × "+fmt(p)+", and "+fmt(p)+" is prime, so from square "+fmt(p-1)+" to square "+fmt(2*p-1)+" (the 1/3 line to the 2/3 line) it flips on and off: every even square is already inside and every odd one is new. That is "+fmt(p+1)+" squares in a row.";}
+  if(isFF(n)){const p=n/3;if(k>=1&&k<=2*p-1)s+=" Ring "+fmt(n)+" is 3 × "+fmt(p)+(n===27?", the one ring that is not 3 × a prime and still flips cleanly":", and "+fmt(p)+" is prime")+": squares 1 to "+fmt(p-1)+" are a solid block, then from square "+fmt(p)+" on the 1/3 line to square "+fmt(2*p-1)+" just before the 2/3 line it flips on and off, every odd square new and every even one already inside. That is "+fmt(p)+" squares, "+fmt((p+1)/2)+" of them new.";}
   if(OV.ne){const y=shown(n,k),b=y.toString(2),L=b.length,w=(b.match(/1/g)||[]).length;const d=dOf(n,k);s+=(OV.org!=="left"?" Counted from "+ORG[OV.org][1]+", this square shows ring "+fmt(n)+" × "+fmt(d)+" = "+fmt(n*d)+".":"")+(OV.rot?" Its bits turned "+OV.rot+" "+(OV.rot===1?"place":"places")+" give "+fmt(y)+".":"")+" In binary "+fmt(y)+" has "+L+" bits and "+w+" ones"+(noEcho(y)?", and is not a multiple of 5: no echo.":(L%4?": echoes, "+L+" is not a multiple of 4.":w*2!==L?": echoes, not half ones.":": echoes, a multiple of 5."));}
   if(!isP(n)&&n>3){const P=primeBelow(n),Q=primeAbove(n);if(!(isP(k)&&2*k>n)){const p=primeBelow(k),q=primeAbove(k);
     if(p>=Q/2&&q<=P)s+=" It sits in the window between rings "+fmt(P)+" and "+fmt(Q)+" and squares "+fmt(p)+" and "+fmt(q)+".";}}
@@ -203,7 +204,7 @@ $("lines").onclick=()=>{V.lines=!V.lines;syncLines();redraw();};
 const syncOv=()=>{$("ov-ne").setAttribute("aria-pressed",String(OV.ne));$("ov-edge").setAttribute("aria-pressed",String(OV.edge));$("ov-fan").setAttribute("aria-pressed",String(OV.fan));$("ov-sq").setAttribute("aria-pressed",String(OV.sq));$("ov-fm").setAttribute("aria-pressed",String(OV.fan&&OV.fm));$("ov-ff").setAttribute("aria-pressed",String(OV.ff));$("org").value=OV.org;$("rot").value=String(OV.rot);};
 const ovChanged=()=>{syncOv();legend();redraw();if(SEL)$("say").textContent=tell(SEL[0],SEL[1]);};
 [["ov-ne","ne"],["ov-edge","edge"],["ov-fan","fan"],["ov-sq","sq"],["ov-ff","ff"]].forEach(([id,key])=>{$(id).onclick=()=>{OV[key]=!OV[key];ovChanged();};});
-$("ffnext").onclick=()=>{let n=Math.floor(V.n)+1;while(n<=MAXN&&!isFF(n))n++;if(n>MAXN)return;const p=n/3,k=Math.min(Math.max(Math.round(V.k),p-1),2*p-1);
+$("ffnext").onclick=()=>{let n=Math.floor(V.n)+1;while(n<=MAXN&&!isFF(n))n++;if(n>MAXN)return;const p=n/3,k=Math.min(Math.max(Math.round(V.k),p),2*p-1);
   if(!OV.ff){OV.ff=true;syncOv();legend();}goTo(n,k,null,[n,k]);};
 $("ov-fm").onclick=()=>{if(OV.fan&&OV.fm)OV.fm=false;else{OV.fan=true;OV.fm=true;}ovChanged();};
 for(const [k,[,t]] of Object.entries(ORG)){const o=h("option",null,t,$("org"));o.value=k;}
@@ -223,7 +224,7 @@ function legend(){if(!C)pal();const L=$("legend");L.textContent="";
   const add=(bg,t,cls)=>{const s=h("span",cls||null,null,L),i=h("i",null,null,s);if(bg)i.style.background=bg;s.append(t);};
   if(OV.ne)add(C.ne,"no echo"+(OV.org!=="left"?", counted from "+ORG[OV.org][1]:"")+(OV.rot?", bits turned "+OV.rot:""));
   if(OV.edge)add(C.be,OV.rot?"band edges hidden while the bits are turned":OV.org==="left"?"band edge: ring × square = a power of 2":"band edge: ring × count from "+ORG[OV.org][1]+" = a power of 2");if(OV.fan){add(C.fr,OV.fm?"the main fan lines 1/3, 1/2, 2/3, 3/4":"fan line a/(a + 1)");if(!OV.fm)add(C.fb,"a fan line that can never hold a no-echo number");}
-  if(OV.ff)add(C.ff,"flip-flop row: ring 3 × a prime p, on and off from square p − 1 to 2p − 1");
+  if(OV.ff)add(C.ff,"flip-flop row: ring 3 × a prime p, on and off from square p (the 1/3 line) to 2p − 1");
   if(V.mode==="plain"){add(C.nw,"new");add(C.in,"already inside");return;}
   if(V.mode==="grid"){add(C.nw,"a prime ring, or a prime square past half-way");add(C.fnP,"everything else, faded");return;}
   LEG.fan.forEach(([c,t])=>add(null,t,c));add(C.fnT,"new");}
