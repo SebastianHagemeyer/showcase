@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numbers on the Pyramid</title>
+<meta name="description" content="Every perfect copy of the 3 by 5 digits 0 to 9 in the prime projections, at its real ring and square. Half a million of them to ring 1,000,000, and every digit stops at a wall it can never pass: 1/2, 3/5, 2/3 or 3/4, each one proved, each one set by a single small rule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Numbers on the Pyramid</p>
+  <h1>Numbers on the <em>pyramid</em></h1>
+  <p class="lede">The digits 0 to 9, three squares wide and five tall, found in <a href="../projections/">The Prime Projections</a> with a perfect border: every square of the digit right and every square round it the other colour. A square there is green when its product is already in a smaller times table and orange when it is new, so a digit can be green on orange or orange on green. Unlike the <a href="../alphabet/">letters</a>, the digits are everywhere, and each one stops dead at a line it can never pass.</p>
+  <div class="hero369">
+    <div><b id="h-tot">&hellip;</b><small>perfect digit copies to ring 1,000,000</small></div>
+    <div><b>1/2 &middot; 3/5 &middot; 2/3 &middot; 3/4</b><small>the four walls, every one proved and every one reached</small></div>
+    <div><b>6 &middot; 8 &middot; 9</b><small>go past the 2/3 line that stops every green letter</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-pyr">
+  <h2 id="h-pyr">Every digit on the pyramid</h2>
+  <p>The times table folded so the apex is ring 0 and every copy sits at its real ring and square, mirrored both sides; the slope of a line from the apex is its angle. Slide "Rings to" or press "Reveal downwards" to go down to ring 250,000, and pick a digit to see only that one. With all ten at once the walls show up as sharp edges.</p>
+  <div class="viewer">
+    <div class="chips letterchips" id="dchips" role="group" aria-label="Which digit"></div>
+    <div class="ctlrow">
+      <div class="seg" id="inks" role="group" aria-label="Which way round">
+        <button type="button" data-k="both" aria-pressed="true">both</button>
+        <button type="button" data-k="g" aria-pressed="false">green on orange</button>
+        <button type="button" data-k="o" aria-pressed="false">orange on green</button>
+      </div>
+    </div>
+    <div class="ctlrow depthrow">
+      <label class="lab" for="pdepth">Rings to</label>
+      <input id="pdepth" type="range" min="0" max="1000" step="1" value="1000">
+      <span class="dval" id="pdepthv"></span>
+      <div class="chips"><button type="button" id="preveal" aria-pressed="false">Reveal downwards</button></div>
+    </div>
+    <div class="klegend"><span><i class="gl"></i>green digit on orange</span><span><i class="ol"></i>orange digit on green</span></div>
+    <div class="pyrwrap"><canvas id="pyr" aria-label="Every perfect digit copy to ring 250,000 on the pyramid, with the 1/2, 3/5, 2/3 and 3/4 lines"></canvas></div>
+    <p class="readout2" id="pyrsay" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-strip">
+  <h2 id="h-strip">Where each digit falls</h2>
+  <p>Two rows per digit, green on orange above and orange on green below, out to ring 1,000,000. Each row is shaded by how many perfect copies sit at that angle from the apex, 45&deg; along the side up to 63.43&deg; on the 1/2 line; the bright tick is the digit's proved wall. Tap a row to show that digit on the pyramid.</p>
+  <div class="viewer">
+    <div class="pyrwrap"><canvas id="strip" aria-label="For each digit and colour way, how many perfect copies sit at each angle, with the proved wall marked"></canvas></div>
+    <p class="readout2" id="stripsay"></p>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Digit</th><th>Green on orange</th><th>Wall</th><th>First perfect (centre ring, square)</th><th>Orange on green</th><th>Wall</th></tr></thead>
+      <tbody id="wtbl"></tbody>
+    </table>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Every wall is proved, and every wall is reached</h3>
+      <p id="f-walls"></p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Nothing passes 1/2</h3>
+      <p>Steeper than 1/2, every even ring is green all the way along: the half rule. A bordered digit has the background colour in all seven of its rows (the border columns at least), and an orange digit has orange in all five of its own rows. Seven rings in a row include three even ones, five include two, so neither colour way can get past 1/2.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">measured</p>
+      <h3>Green wins by miles</h3>
+      <p id="f-ratio"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">One small rule per wall</h2>
+  <p>Steeper than a line a/b, a ring that is a multiple of b is green on every square that is a multiple of a: the product splits into two numbers that are both smaller than the ring, so a smaller times table already has it. Each wall comes from the single rule on its own line. Below, each green digit is drawn with its border, and the marks on the left show the two ways the multiples of 3 can fall on its rows.</p>
+  <div class="viewer">
+    <div class="pyrwrap"><canvas id="why" aria-label="Each green digit with its border; rows 2 and 5, or rows 3 and 6, must be solid at both ends for the digit to pass the 2/3 line"></canvas></div>
+  </div>
+  <div class="facts numbered">
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>2/3: on every third ring, even squares are green</h3>
+      <p>Steeper than 2/3, a ring that is a multiple of 3 is green on every even square. A green digit's top and bottom border rows are all orange and six rings apart, so neither can be a multiple of 3: the multiples of 3 land on rows 2 and 5 of the window, or rows 3 and 6. On those rows every even square must be green, and the two border squares are orange, so the even squares are the digit's two outer columns: both rows must read 1?1. 8 has them everywhere, 6 has them on its top and fourth rows, 9 on its second and fifth. 1, 2, 3, 4, 5 and 7 have no such pair, so they stop at 2/3.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>3/5: why 0 gets less far than 8</h3>
+      <p>Steeper than 3/5, a ring that is a multiple of 5 is green on every square that is a multiple of 3. Five squares in a row always hold one or two multiples of 3, so the border rows can't be multiples of 5, and the one multiple of 5 in the window lands on the digit's second, third or fourth row. For 0 those rows are all 101, and no spacing of every third square fits the two green squares without touching the border or the hole. 6, 8 and 9 each have a 111 there, which takes the middle square, so they go on to 1/2.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>3/4: the 7's thin stem</h3>
+      <p>Steeper than 3/4, a ring that is a multiple of 4 is green on every square that is a multiple of 3. Seven rings hold one or two multiples of 4, never on a border row, so they fall on the 7's top bar and bottom stem (rows 2 and 6 of the window) or on its middle (row 4). The bar only fits a multiple of 3 on its middle square. The stem, one square wide on the right, can't fit every third square at all: one always lands on the border or the empty middle. Either way one of those rows is stem. So a green 7 never gets steeper than 3/4.</p>
+    </div>
+    <div class="fact">
+      <p class="kind">proved</p>
+      <h3>Orange digits: no solid bar on every third ring</h3>
+      <p>For an orange digit on green, the rings that are multiples of 3 can only carry orange on odd squares, so their part of the digit must skip every other square: 101, 100, 001 or 010, never 111 or 110. 2, 3, 5, 6, 8 and 9 have a full bar on every row a multiple of 3 could take, so they stop at 2/3. 1 (010 in the middle), 4, 7 and 0 can dodge it, and go to 1/2.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ratio">
+  <h2 id="h-ratio">Which way round</h2>
+  <p>For each digit, how many perfect copies are green on orange against orange on green, to ring 1,000,000.</p>
+  <div class="viewer">
+    <div class="pyrwrap"><canvas id="ratio" aria-label="For each digit, green copies divided by orange copies"></canvas></div>
+  </div>
+</section>
+
+<p class="muted small" id="foot"></p>
+
+</div>
+<script src="data.js?v=1"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>

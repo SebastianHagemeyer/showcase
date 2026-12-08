@@ -321,6 +321,13 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
   all five rows). M and W are found orange on green 65 and 74 times as often: in about 90% of them 3/2 paints three
   rows three apart and 4/3 one more, and both strokes start on squares that leave 1 after dividing by 6. A fraction map
   shows what paints each square (`tools/alphabet.py`).
+- **Numbers on the Pyramid** (`digits/`): the 3 x 5 digits 0 to 9 with a perfect border, from a GPU search of every
+  ring to 1,000,000 across the whole ring (511,724 copies; the pyramid shows the 34,994 to ring 250,000, the angle
+  strips use all of them). Every digit has a proved wall in each colour way and reaches it: green 1-5 at 2/3, green
+  6, 8, 9 at 1/2, green 0 at 3/5, green 7 at 3/4; orange 1, 4, 7, 0 at 1/2, the rest at 2/3. Each wall is set by one
+  rule: half rule (1/2), 3/2 (2/3: the digit needs two 1?1 rows three apart), 5/3 (3/5), 4/3 (3/4). Proved by the
+  exhaustive alignment check used for the letter walls (`tools/digits.py`; search and proofs in the glyph search
+  folder, `gpudigits.py`, `digitwalls.py`).
 - **The Band Explorer** (`band-explorer/`): a copy of the Projection Explorer with overlays on the real squares: the
   no-echo numbers in gold, the band edges ring x square = 2^E (E = 3 or 0 mod 4) in pink, and the fan lines a/(a + 1)
   to 20/21 (red where a 5 sits above or below). Zooms out past one square per pixel to the whole picture by sampling
