@@ -49,17 +49,23 @@ function colour(n,k){
 const ZOOM=[3,5,8,12,18,26],ZMIN=-20;
 const zpx=z=>z>=0?ZOOM[z]:Math.pow(2,z+2);   // -1 is 2 px a square, -2 is 1 px, down to -20, a whole picture of 90 million rings
 /* ---- overlays: the no-echo numbers, the band edges ring x square = 2^L, the fan lines a/(a+1) ---- */
-const OV={ne:true,edge:true,fan:true,flip:false};
-// flipped, square k shows the number at square n + 1 - k, so the bands start from the corner side of each ring
-const shown=(n,k)=>OV.flip?n*(n+1-k):n*k;
+const OV={ne:true,edge:true,fan:true,org:"left",rot:0};
+// where the bands start. left: square k shows n x k. corner: n x (n + 1 - k). A line at fraction f of the ring:
+// n x (distance from square floor(f n), plus 1), so the bands open out both ways from that line.
+const ORG={left:[0,"the left edge"],half:[1/2,"the 1/2 line"],two3:[2/3,"the 2/3 line"],corner:[1,"the corner"]};
+function dOf(n,k){if(OV.org==="left")return k;if(OV.org==="corner")return n+1-k;return Math.abs(k-Math.floor(n*ORG[OV.org][0]))+1;}
+// rotate the bits of v by r places within its own length (the top bits come round to the bottom)
+function rotBits(v,r){const L=v.toString(2).length,R=r%L;if(!R)return v;const b=BigInt(v),l=BigInt(L),q=BigInt(R);return Number(((b<<q)|(b>>(l-q)))&((1n<<l)-1n));}
+const shown=(n,k)=>{const v=n*dOf(n,k);return OV.rot?rotBits(v,OV.rot):v;};
 const pop32=x=>{x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0F0F0F0F)*0x01010101)>>>24;};
 function noEcho(v){const hi=Math.floor(v/4294967296),lo=v>>>0,L=hi?64-Math.clz32(hi):32-Math.clz32(lo);return (L&3)===0&&(pop32(hi)+pop32(lo))*2===L&&v%5!==0;}
 const FANS=[[1,3]];for(let a=1;a<=20;a++)FANS.push([a,a+1]);
 const fanBad=f=>f[0]%5===0||f[1]%5===0;
 let V={n:266,k:150,z:3,mode:"plain",lines:false,c:0},G=null,SEL=null;
 function readHash(){const q=new URLSearchParams(location.hash.slice(1)),n=+q.get("n"),k=+q.get("k"),z=+q.get("z"),m=q.get("m");
-  if(n>=1&&n<=MAXN)V.n=n;if(k>=1&&k<=MAXN)V.k=Math.min(k,V.n);if(q.has("z")&&z>=ZMIN&&z<ZOOM.length&&z===Math.floor(z))V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;V.lines=q.get("g")==="1";if(q.has("o")){const o=q.get("o");OV.ne=o.includes("n");OV.edge=o.includes("e");OV.fan=o.includes("f");OV.flip=o.includes("x");}const c=+q.get("c");if(c>=0&&c<PRESETS.length)V.c=c;}
-const hashOf=()=>"#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode+(V.lines?"&g=1":"")+(V.c?"&c="+V.c:"")+"&o="+(OV.ne?"n":"")+(OV.edge?"e":"")+(OV.fan?"f":"")+(OV.flip?"x":"")+"-";
+  if(n>=1&&n<=MAXN)V.n=n;if(k>=1&&k<=MAXN)V.k=Math.min(k,V.n);if(q.has("z")&&z>=ZMIN&&z<ZOOM.length&&z===Math.floor(z))V.z=z;if(["plain","grid","fan"].includes(m))V.mode=m;V.lines=q.get("g")==="1";if(q.has("o")){const o=q.get("o");OV.ne=o.includes("n");OV.edge=o.includes("e");OV.fan=o.includes("f");if(o.includes("x"))OV.org="corner";}
+  const b=q.get("b");if(b&&ORG[b])OV.org=b;const r=+q.get("r");if(r>=0&&r<=7&&r===Math.floor(r))OV.rot=r;const c=+q.get("c");if(c>=0&&c<PRESETS.length)V.c=c;}
+const hashOf=()=>"#n="+Math.round(V.n)+"&k="+Math.round(V.k)+"&z="+V.z+"&m="+V.mode+(V.lines?"&g=1":"")+(V.c?"&c="+V.c:"")+"&o="+(OV.ne?"n":"")+(OV.edge?"e":"")+(OV.fan?"f":"")+"-"+(OV.org!=="left"?"&b="+OV.org:"")+(OV.rot?"&r="+OV.rot:"");
 let ht;function writeHash(){clearTimeout(ht);ht=setTimeout(()=>{history.replaceState(null,"",hashOf());},250);}
 function draw(){
   if(!C)pal();
@@ -117,12 +123,16 @@ function overlays(g,M){
   if(!(OV.edge||OV.fan))return;
   g.save();g.beginPath();g.rect(M.x0,M.y0,M.Wc-M.x0,M.Hc-M.y0);g.clip();g.lineCap="round";
   const nLo=Math.max(1,M.nA-1),nHi=M.nB+1;
-  if(OV.edge){g.strokeStyle=C.be;g.lineWidth=2;
+  if(OV.edge&&!OV.rot){g.strokeStyle=C.be;g.lineWidth=2;
     for(let E=3;E<=53;E++){if(E%4!==0&&E%4!==3)continue;const P2=Math.pow(2,E),kLo=Math.max(1,M.kA-1),kHi=Math.max(kLo+1,M.kB+1);
-      let a,b;
-      if(OV.flip){a=Math.max(nLo,Math.sqrt(P2));b=nHi;const kk=n=>n+1-P2/n;if(!(b>a)||kk(b)<kLo||kk(a)>kHi)continue;}   // flipped edge: square = ring + 1 - 2^E / ring
-      else{a=Math.max(nLo,P2/kHi,Math.sqrt(P2));b=Math.min(nHi,P2/kLo);if(!(b>a))continue;}
-      g.beginPath();const S=200,q=Math.pow(b/a,1/S);for(let i=0,n=a;i<=S;i++,n*=q){const X=M.sx(OV.flip?n+2-P2/n:P2/n),Y=M.sy(n);i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();}}
+      // each edge as [first ring it can reach, square at ring n]; a line in the middle has one edge either side
+      let br;const f=ORG[OV.org][0];
+      if(OV.org==="left")br=[[Math.max(P2/kHi,Math.sqrt(P2)),n=>P2/n,P2/kLo]];
+      else if(OV.org==="corner")br=[[Math.sqrt(P2),n=>n+2-P2/n,Infinity]];   // square = ring + 1 - 2^E / ring
+      else br=[[Math.sqrt(P2/(1-f)),n=>f*n-1+P2/n,P2],[Math.sqrt(P2/f),n=>f*n+2-P2/n,P2]];   // past ring 2^E the count would be below 1
+      for(const [lo,kk,hi] of br){const a=Math.max(nLo,lo),b=Math.min(nHi,hi);if(!(b>a))continue;
+        const ks=[kk(a),kk(b)];if(Math.max(...ks)<kLo&&(OV.org==="left"||OV.org==="corner"))continue;
+        g.beginPath();const S=200,q=Math.pow(b/a,1/S);for(let i=0,n=a;i<=S;i++,n*=q){const X=M.sx(kk(n)),Y=M.sy(n);i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();}}}
   if(OV.fan){const labs=[];g.font="500 11px 'IBM Plex Mono',monospace";g.textAlign="center";
     for(const f of FANS){const fr=f[0]/f[1],n1=Math.max(0,nLo),n2=nHi;g.strokeStyle=fanBad(f)?C.fb:C.fr;g.lineWidth=1.6;
       g.beginPath();g.moveTo(M.sx(fr*n1),M.sy(n1));g.lineTo(M.sx(fr*n2),M.sy(n2));g.stroke();
@@ -139,7 +149,7 @@ function tell(n,k){
   let s;
   if(!w){let why="";if(isP(n))why=" A prime ring is new everywhere.";else if(isP(k)&&2*k>n)why=" A prime square past half-way is always new.";else if(k>=n-1)why=" The corner is always new.";s=head+"is new."+why;}
   else{const m=rule(n,k),a=m?n/m*(m-1):w,b=x/a;s=head+"is already inside: it is "+fmt(a)+" × "+fmt(b)+"."+(m?" That is "+RULE[m]+".":"");}
-  if(OV.ne){const y=shown(n,k),b=y.toString(2),L=b.length,w=(b.match(/1/g)||[]).length;s+=(OV.flip?" Flipped, this square shows ring "+fmt(n)+" × square "+fmt(n+1-k)+" = "+fmt(y)+".":"")+" In binary "+fmt(y)+" has "+L+" bits and "+w+" ones"+(noEcho(y)?", and is not a multiple of 5: no echo.":(L%4?": echoes, "+L+" is not a multiple of 4.":w*2!==L?": echoes, not half ones.":": echoes, a multiple of 5."));}
+  if(OV.ne){const y=shown(n,k),b=y.toString(2),L=b.length,w=(b.match(/1/g)||[]).length;const d=dOf(n,k);s+=(OV.org!=="left"?" Counted from "+ORG[OV.org][1]+", this square shows ring "+fmt(n)+" × "+fmt(d)+" = "+fmt(n*d)+".":"")+(OV.rot?" Its bits turned "+OV.rot+" "+(OV.rot===1?"place":"places")+" give "+fmt(y)+".":"")+" In binary "+fmt(y)+" has "+L+" bits and "+w+" ones"+(noEcho(y)?", and is not a multiple of 5: no echo.":(L%4?": echoes, "+L+" is not a multiple of 4.":w*2!==L?": echoes, not half ones.":": echoes, a multiple of 5."));}
   if(!isP(n)&&n>3){const P=primeBelow(n),Q=primeAbove(n);if(!(isP(k)&&2*k>n)){const p=primeBelow(k),q=primeAbove(k);
     if(p>=Q/2&&q<=P)s+=" It sits in the window between rings "+fmt(P)+" and "+fmt(Q)+" and squares "+fmt(p)+" and "+fmt(q)+".";}}
   return s;
@@ -164,8 +174,12 @@ function zoom(d){V.z=Math.max(ZMIN,Math.min(ZOOM.length-1,V.z+d));redraw();}
 $("zin").onclick=()=>zoom(1);$("zout").onclick=()=>zoom(-1);
 const syncLines=()=>$("lines").setAttribute("aria-pressed",String(V.lines));
 $("lines").onclick=()=>{V.lines=!V.lines;syncLines();redraw();};
-const syncOv=()=>{$("ov-ne").setAttribute("aria-pressed",String(OV.ne));$("ov-edge").setAttribute("aria-pressed",String(OV.edge));$("ov-fan").setAttribute("aria-pressed",String(OV.fan));$("ov-flip").setAttribute("aria-pressed",String(OV.flip));};
-[["ov-ne","ne"],["ov-edge","edge"],["ov-fan","fan"],["ov-flip","flip"]].forEach(([id,key])=>{$(id).onclick=()=>{OV[key]=!OV[key];syncOv();legend();redraw();if(SEL)$("say").textContent=tell(SEL[0],SEL[1]);};});
+const syncOv=()=>{$("ov-ne").setAttribute("aria-pressed",String(OV.ne));$("ov-edge").setAttribute("aria-pressed",String(OV.edge));$("ov-fan").setAttribute("aria-pressed",String(OV.fan));$("org").value=OV.org;$("rot").value=String(OV.rot);};
+const ovChanged=()=>{syncOv();legend();redraw();if(SEL)$("say").textContent=tell(SEL[0],SEL[1]);};
+[["ov-ne","ne"],["ov-edge","edge"],["ov-fan","fan"]].forEach(([id,key])=>{$(id).onclick=()=>{OV[key]=!OV[key];ovChanged();};});
+for(const [k,[,t]] of Object.entries(ORG)){const o=h("option",null,t,$("org"));o.value=k;}
+for(let r=0;r<=7;r++){const o=h("option",null,r?r+(r===1?" place":" places"):"none",$("rot"));o.value=String(r);}
+$("org").onchange=()=>{OV.org=$("org").value;ovChanged();};$("rot").onchange=()=>{OV.rot=+$("rot").value;ovChanged();};
 function goTo(n,k,z,sel){V.n=Math.max(1,Math.min(MAXN,n));V.k=Math.max(1,Math.min(V.n,k));if(z!=null)V.z=z;SEL=sel||null;$("gon").value=Math.round(V.n);$("gok").value=Math.round(V.k);redraw();
   if(sel)$("say").textContent=tell(sel[0],sel[1]);}
 $("go").onclick=()=>{const n=Math.floor(+String($("gon").value).replace(/[^\d]/g,"")),k=Math.floor(+String($("gok").value).replace(/[^\d]/g,""));
@@ -178,7 +192,8 @@ const LEG={plain:[["e1","new"],["e7","already inside"]],grid:[["e1","a prime rin
   fan:[["e7","even ring, to 1/2"],["ev","ring /3, even square, to 2/3"],["ey","3/4 to 6/7"],["eg","other green"]]};
 function legend(){if(!C)pal();const L=$("legend");L.textContent="";
   const add=(bg,t,cls)=>{const s=h("span",cls||null,null,L),i=h("i",null,null,s);if(bg)i.style.background=bg;s.append(t);};
-  if(OV.ne)add(C.ne,OV.flip?"no echo, flipped":"no echo");if(OV.edge)add(C.be,"band edge: ring × square = a power of 2");if(OV.fan){add(C.fr,"fan line a/(a + 1)");add(C.fb,"a fan line that can never hold a no-echo number");}
+  if(OV.ne)add(C.ne,"no echo"+(OV.org!=="left"?", counted from "+ORG[OV.org][1]:"")+(OV.rot?", bits turned "+OV.rot:""));
+  if(OV.edge)add(C.be,OV.rot?"band edges hidden while the bits are turned":OV.org==="left"?"band edge: ring × square = a power of 2":"band edge: ring × count from "+ORG[OV.org][1]+" = a power of 2");if(OV.fan){add(C.fr,"fan line a/(a + 1)");add(C.fb,"a fan line that can never hold a no-echo number");}
   if(V.mode==="plain"){add(C.nw,"new");add(C.in,"already inside");return;}
   if(V.mode==="grid"){add(C.nw,"a prime ring, or a prime square past half-way");add(C.fnP,"everything else, faded");return;}
   LEG.fan.forEach(([c,t])=>add(null,t,c));add(C.fnT,"new");}
