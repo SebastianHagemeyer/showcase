@@ -30,7 +30,7 @@ function built(){
   var out=[], k=0;
   S.rows.forEach(function(r,i){
     if(!r.on) return;
-    var extra=k*S.stag, f=r.f+(S.align==="left"?extra:0), b=r.k+(S.align==="right"?extra:0);
+    var extra=k*S.stag, f=r.f+(S.align!=="right"?extra:0), b=r.k+(S.align==="right"?extra:0);
     out.push({i:i,s:rep("p",Math.min(f,MAXLEN))+core(r)+rep("p",Math.min(b,MAXLEN))});
     k++;
   });
@@ -43,7 +43,7 @@ function compute(){
   var rows=built(), W=0;
   rows.forEach(function(r){ if(r.s.length>W) W=r.s.length; });
   /* cell at column c of a row (in a W-wide frame): "1","0","p" or "" (outside the row) */
-  rows.forEach(function(r){ r.off=S.align==="left"?0:W-r.s.length; });
+  rows.forEach(function(r){ r.off=S.align==="left"?0:S.align==="right"?W-r.s.length:Math.floor((W-r.s.length)/2); });
   function own(r,c){ var j=c-r.off; return j>=0&&j<r.s.length?r.s[j]:""; }
   /* mirror fill: a cell outside every row takes the cell the picture turned round or mirrored puts there
      ("A" a filled 1, "B" a filled 0); padding is copied as a 0 */
@@ -240,7 +240,7 @@ function seg(el,items,key){
     el.appendChild(b);
   });
 }
-seg($("cAlign"),[["left","Left"],["right","Right"]],"align");
+seg($("cAlign"),[["left","Left"],["centre","Centre"],["right","Right"]],"align");
 seg($("cOp"),OPS,"op");
 seg($("cFill"),[["none","Off"],["rot","Turn round"],["side","Sideways"],["updown","Up and down"]],"fill");
 $("cPale").addEventListener("change",function(){ S.pale=this.checked; render(); });
@@ -251,7 +251,7 @@ function syncCtl(){
   });
   $("cStag").value=S.stag; $("cPx").value=S.px; $("cCnt").checked=S.cnt;
   $("opNote").textContent=OPNOTE[S.op];
-  $("alignNote").textContent=S.align==="left"?"like words: front zeros slide a row right":"like numbers: back zeros slide a row left (each one doubles it)";
+  $("alignNote").textContent=S.align==="left"?"like words: front zeros slide a row right":S.align==="centre"?"every row sits in the middle (a row with an odd gap goes half a cell left)":"like numbers: back zeros slide a row left (each one doubles it)";
 }
 $("cStag").addEventListener("input",function(){ S.stag=num(this.value,0,64); render(); });
 $("cPx").addEventListener("input",function(){ S.px=num(this.value,2,40); render(); });
@@ -304,7 +304,7 @@ function load(){
   if(location.hash.length<2) return false;
   try{
     var p=new URLSearchParams(location.hash.slice(1));
-    S.align=p.get("a")==="r"?"right":"left";
+    S.align=p.get("a")==="r"?"right":p.get("a")==="c"?"centre":"left";
     S.op=OPS.some(function(o){ return o[0]===p.get("o"); })?p.get("o"):"xor";
     S.stag=num(p.get("s")||0,0,64);
     S.fill=["rot","side","updown"].indexOf(p.get("m"))>=0?p.get("m"):"none"; S.pale=p.get("pl")==="1";
