@@ -16,7 +16,7 @@
 <header class="top">
   <p class="eyebrow"><a href="../">&larr; All projects</a> / Tools / Odd, Even, Odd</p>
   <h1>Odd, even, <em>odd</em></h1>
-  <p class="lede">Flip the odd members of a no-echo family together and you get 9 on repeat, all 1s, or a 1null1. Flip the even members and you get 12 on repeat, 1010...10, or 11 0101...0100. Here every length gets its row, one under the next, as far as you like. Pick which rows, line them up, combine them, and look for the mirrors.</p>
+  <p class="lede">Flip the odd members of a no-echo family together and you get 9 on repeat, all 1s, or a 1null1. Flip the even members and you get 12 on repeat, 1010...10, or 11 0101...0100. Here every length gets its row, one under the next, as far as you like. Pick which rows, line them up, combine them, and look for the mirrors. (<a href="#h-start">What started it</a>.)</p>
 </header>
 
 <section aria-labelledby="h-pick">
@@ -79,6 +79,23 @@
   <h2 id="h-try">Things to try</h2>
   <div class="chips" id="presets"></div>
   <p class="note" id="presetNote"></p>
+</section>
+
+<section aria-labelledby="h-start">
+  <h2 id="h-start">What started it</h2>
+  <p>It began in the <a href="../binary/">Binary Playground</a>. The two right-hand columns of the table on <a href="../noecho-stack/">Stacking the No-Echos</a>, what the odd members and the even members of each no-echo family flip to, were typed in one row at a time for 4 to 24 bits, lined up on the left and stacked.</p>
+  <div class="startgrid">
+    <figure class="startfig"><img src="start/table.png" width="534" height="311" alt="Two columns of bits: odd ones only (1001, 11111111, 100110011001 and so on) and even ones only (1100, 10101010, 110011001100 and so on)" loading="lazy">
+      <figcaption>The starting list: odd ones only and even ones only, 4 to 24 bits.</figcaption></figure>
+    <figure class="startfig"><img src="start/odds-xor.png" width="958" height="330" alt="The six odd rows stacked as a staircase, XORed into one row" loading="lazy">
+      <figcaption>Just the odds, flipped together (XOR). <a class="live" href="#L=24&amp;w=odd&amp;a=left&amp;o=up&amp;c=plain&amp;op=xor&amp;px=16">See it live</a></figcaption></figure>
+    <figure class="startfig"><img src="start/both-add.png" width="966" height="456" alt="Twelve rows, odd and even in turn, stacked as a staircase and added" loading="lazy">
+      <figcaption>Both, odd and even in turn, added up (ADD). <a class="live" href="#L=24&amp;w=both&amp;a=left&amp;o=up&amp;c=plain&amp;op=add&amp;px=16">See it live</a></figcaption></figure>
+    <figure class="startfig"><img src="start/evens-add.png" width="1094" height="287" alt="The six even rows stacked as a staircase and added" loading="lazy">
+      <figcaption>Just the evens, added up (ADD). <a class="live" href="#L=24&amp;w=even&amp;a=left&amp;o=up&amp;c=plain&amp;op=add&amp;px=16">See it live</a></figcaption></figure>
+  </div>
+  <blockquote class="ask"><p>"These look beautiful, can I have like a odd even odd, symmetries page, where you can choose the bits and see these patterns?"</p></blockquote>
+  <p>So this page builds the same rows for every length up to 1,000 bits, straight from the proved rule, and adds the centre line-up where the mirrors show. The even-odd-even order, the adding-up question and the mirror fill all came from looking at these pictures.</p>
 </section>
 
 <section aria-labelledby="h-know">

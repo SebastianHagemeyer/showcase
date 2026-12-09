@@ -109,3 +109,9 @@ code{font-family:var(--mono);font-size:.92em}
 .sym b{color:var(--fg)}
 .fact .kind{font:500 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 #cLn{width:5.6rem}
+.startgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr));gap:1rem;align-items:start}
+.startfig{margin:0;display:grid;gap:.5rem;padding:.8rem;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.startfig img{width:100%;height:auto;display:block;border-radius:8px}
+.startfig figcaption{font-size:.9rem;color:var(--muted)}
+.ask{margin:0;padding:.9rem 1.1rem;border-left:3px solid var(--one);background:var(--panel);border-radius:0 12px 12px 0}
+.ask p{font:italic 500 1.15rem/1.4 var(--display)}

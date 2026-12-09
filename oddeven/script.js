@@ -326,4 +326,5 @@ function render(){
 load(); sync(); render();
 window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",render);
 window.addEventListener("hashchange",function(){ load(); sync(); render(); });
+[].forEach.call(document.querySelectorAll("a.live"),function(a){ a.addEventListener("click",function(){ setTimeout(function(){ $("h-pic").scrollIntoView({behavior:"smooth",block:"start"}); },0); }); });
 })();
