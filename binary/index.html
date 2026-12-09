@@ -50,11 +50,14 @@
     <div class="row"><span class="ctl">Combine</span><div class="seg" id="cOp" role="group" aria-label="How each column is combined"></div></div>
     <div class="row"><span class="ctl">Stagger</span>
       <label class="tog">each next row slides <input type="number" id="cStag" min="0" max="64" value="0" aria-label="Extra slide per row"> more</label></div>
+    <div class="row"><span class="ctl">Mirror fill</span><div class="seg" id="cFill" role="group" aria-label="Fill the empty cells with the picture turned round or mirrored"></div>
+      <label class="tog"><input type="checkbox" id="cPale"> show the fill paler</label></div>
     <div class="row"><span class="ctl">Cell</span><input type="range" id="cPx" min="4" max="28" value="18" aria-label="Cell size">
       <label class="tog"><input type="checkbox" id="cCnt" checked> count the 1s in each column</label></div>
     <p class="note" id="opNote"></p>
     <div class="stwrap"><canvas id="cv" aria-label="The rows stacked as cells, with the combined row underneath"></canvas></div>
     <div class="key"><span><i class="sw" style="background:var(--one)"></i>a 1</span><span><i class="sw" style="background:var(--zero)"></i>a 0</span><span><i class="sw" style="background:transparent;border-color:var(--edge)"></i>padding</span><span><i class="sw" style="background:var(--res)"></i>combined</span></div>
+    <p class="note">Mirror fill copies the picture into the empty cells, turned half way round or mirrored, and the counts and the combined row then use the finished picture.</p>
     <p class="readout" id="hover" aria-live="polite">Point at a column.</p>
   </div>
 </section>

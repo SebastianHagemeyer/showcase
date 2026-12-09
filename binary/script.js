@@ -9,7 +9,7 @@ var OPNOTE={
   and:"AND: a column is on only when every row has a 1 there. A gap counts as a 0.",
   add:"ADD: ordinary adding with carries, each row read as a number with the rightmost column worth 1. Extra columns appear on the left if the carries run past the top."
 };
-var S={align:"left",op:"xor",stag:0,px:18,cnt:true,rows:[]};
+var S={align:"left",op:"xor",stag:0,px:18,cnt:true,fill:"none",pale:false,rows:[]};
 function R(b,o){ o=o||{}; return {b:b,r:o.r||1,f:o.f||0,k:o.k||0,n:!!o.n,v:!!o.v,on:o.on!==false}; }
 
 var $=function(id){ return document.getElementById(id); };
@@ -36,6 +36,7 @@ function built(){
   });
   return out;
 }
+function one(v){ return v==="1"||v==="A"; }
 function bigOf(bits){ return bits.length?BigInt("0b"+bits):0n; }
 
 function compute(){
@@ -43,11 +44,20 @@ function compute(){
   rows.forEach(function(r){ if(r.s.length>W) W=r.s.length; });
   /* cell at column c of a row (in a W-wide frame): "1","0","p" or "" (outside the row) */
   rows.forEach(function(r){ r.off=S.align==="left"?0:W-r.s.length; });
-  function cell(r,c){ var j=c-r.off; return j>=0&&j<r.s.length?r.s[j]:""; }
+  function own(r,c){ var j=c-r.off; return j>=0&&j<r.s.length?r.s[j]:""; }
+  /* mirror fill: a cell outside every row takes the cell the picture turned round or mirrored puts there
+     ("A" a filled 1, "B" a filled 0); padding is copied as a 0 */
+  var n=rows.length;
+  rows.forEach(function(r,q){ r.q=q; });
+  function cell(r,c){
+    var v=own(r,c); if(v||S.fill==="none") return v;
+    var src=S.fill==="rot"?own(rows[n-1-r.q],W-1-c):S.fill==="side"?own(r,W-1-c):own(rows[n-1-r.q],c);
+    return src==="1"?"A":src==="0"||src==="p"?"B":"";
+  }
   var counts=new Array(W), res="";
   for(var c=0;c<W;c++){
-    var n=0; for(var q=0;q<rows.length;q++) if(cell(rows[q],c)==="1") n++;
-    counts[c]=n;
+    var k=0; for(var q=0;q<rows.length;q++) if(one(cell(rows[q],c))) k++;
+    counts[c]=k;
   }
   var xorBits=counts.map(function(n){ return n&1?"1":"0"; }).join("");
   if(S.op==="xor") res=xorBits;
@@ -56,7 +66,7 @@ function compute(){
   else {
     var sum=0n;
     rows.forEach(function(r){
-      var t=""; for(var c=0;c<W;c++) t+=cell(r,c)==="1"?"1":"0";
+      var t=""; for(var c=0;c<W;c++) t+=one(cell(r,c))?"1":"0";
       sum+=bigOf(t);
     });
     res=W?sum.toString(2):"";
@@ -113,8 +123,9 @@ function draw(m){
       var v=m.cell(r,c); if(!v) continue;
       var x0=gut+(c+m.lead)*(px+gap);
       if(v==="p"){ ctx.strokeStyle=C["--edge"]; ctx.lineWidth=1; ctx.strokeRect(x0+1.5,y+1.5,px-3,rh-3); continue; }
-      ctx.fillStyle=v==="1"?C["--one"]:C["--zero"];
-      ctx.fillRect(x0,y,px,rh);
+      ctx.fillStyle=one(v)?C["--one"]:C["--zero"];
+      if(S.pale&&(v==="A"||v==="B")) ctx.globalAlpha=0.45;
+      ctx.fillRect(x0,y,px,rh); ctx.globalAlpha=1;
     }
   });
   ctx.textAlign="center";
@@ -143,7 +154,7 @@ cv.addEventListener("mousemove",function(e){
   var col=Math.floor((x-geo.gut)/(geo.px+geo.gap));
   if(col<0||col>=last.T){ $("hover").textContent="Point at a column."; return; }
   var c=col-last.lead, pl=last.T-1-col, who=[];
-  if(c>=0&&c<last.W) last.rows.forEach(function(r){ if(last.cell(r,c)==="1") who.push(r.i+1); });
+  if(c>=0&&c<last.W) last.rows.forEach(function(r){ if(one(last.cell(r,c))) who.push(r.i+1); });
   var n=c>=0&&c<last.W?last.counts[c]:0;
   $("hover").textContent="Column "+(col+1)+" of "+last.T+" from the left, worth 2^"+pl+" from the right. "+
     (n?n+(n===1?" one":" ones")+" (row"+(who.length>1?"s ":" ")+who.join(", ")+")":"No 1s")+". "+
@@ -168,7 +179,7 @@ function stats(m){
     add("Against XOR",d+" columns differ","that is what the carries changed");
   }
   if(S.op==="xor"||S.op==="or"||S.op==="and"){
-    var t=m.rows.map(function(r){ var z=""; for(var c=0;c<m.W;c++) z+=m.cell(r,c)==="1"?"1":"0"; return bigOf(z); });
+    var t=m.rows.map(function(r){ var z=""; for(var c=0;c<m.W;c++) z+=one(m.cell(r,c))?"1":"0"; return bigOf(z); });
     var sum=t.reduce(function(a,b){ return a+b; },0n);
     add("Added instead",fmtBig(sum),sum===v?"same: no column held two 1s":"the carries make the difference");
   }
@@ -231,8 +242,11 @@ function seg(el,items,key){
 }
 seg($("cAlign"),[["left","Left"],["right","Right"]],"align");
 seg($("cOp"),OPS,"op");
+seg($("cFill"),[["none","Off"],["rot","Turn round"],["side","Sideways"],["updown","Up and down"]],"fill");
+$("cPale").addEventListener("change",function(){ S.pale=this.checked; render(); });
 function syncCtl(){
-  [["cAlign","align"],["cOp","op"]].forEach(function(p){
+  $("cPale").checked=S.pale;
+  [["cAlign","align"],["cOp","op"],["cFill","fill"]].forEach(function(p){
     [].forEach.call($(p[0]).children,function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===S[p[1]])); });
   });
   $("cStag").value=S.stag; $("cPx").value=S.px; $("cCnt").checked=S.cnt;
@@ -273,7 +287,7 @@ function copy(t,msg){
 $("copyRes").addEventListener("click",function(){ if(last) copy(last.res,"Copied the bits."); });
 $("copyAll").addEventListener("click",function(){
   if(!last) return;
-  var lines=last.rows.map(function(r){ var z=rep(" ",last.lead); for(var c=0;c<last.W;c++){ var v=last.cell(r,c); z+=v==="p"?"0":v||" "; } return z.replace(/\s+$/,""); });
+  var lines=last.rows.map(function(r){ var z=rep(" ",last.lead); for(var c=0;c<last.W;c++){ var v=last.cell(r,c); z+=v==="p"||v==="B"?"0":v==="A"?"1":v||" "; } return z.replace(/\s+$/,""); });
   lines.push(rep("-",last.T)); lines.push(last.res+"   "+S.op.toUpperCase());
   copy(lines.join("\n"),"Copied the stack as text.");
 });
@@ -282,7 +296,7 @@ $("copyLink").addEventListener("click",function(){ copy(location.href,"Copied a 
 /* ---------- link state ---------- */
 function save(){
   var p=new URLSearchParams();
-  p.set("a",S.align[0]); p.set("o",S.op); if(S.stag) p.set("s",S.stag);
+  p.set("a",S.align[0]); p.set("o",S.op); if(S.stag) p.set("s",S.stag); if(S.fill!=="none") p.set("m",S.fill); if(S.pale) p.set("pl",1);
   p.set("r",S.rows.map(function(r){ return [r.b||"",r.r,r.f,r.k,(r.n?"n":"")+(r.v?"v":"")+(r.on?"":"x")].join("."); }).join(","));
   history.replaceState(null,"","#"+p.toString());
 }
@@ -293,6 +307,7 @@ function load(){
     S.align=p.get("a")==="r"?"right":"left";
     S.op=OPS.some(function(o){ return o[0]===p.get("o"); })?p.get("o"):"xor";
     S.stag=num(p.get("s")||0,0,64);
+    S.fill=["rot","side","updown"].indexOf(p.get("m"))>=0?p.get("m"):"none"; S.pale=p.get("pl")==="1";
     S.rows=(p.get("r")||"").split(",").filter(Boolean).map(function(t){
       var q=t.split("."), fl=q[4]||"";
       return R(clean(q[0]),{r:num(q[1],1,999),f:num(q[2],0,999),k:num(q[3],0,999),n:fl.indexOf("n")>=0,v:fl.indexOf("v")>=0,on:fl.indexOf("x")<0});
@@ -331,7 +346,7 @@ var PRESETS=[
   PRESETS.forEach(function(p){
     var b=document.createElement("button"); b.className="btn"; b.type="button"; b.textContent=p[0];
     b.addEventListener("click",function(){
-      var st=p[1](); S.align=st.align; S.op=st.op; S.stag=st.stag; S.rows=st.rows;
+      var st=p[1](); S.align=st.align; S.op=st.op; S.stag=st.stag; S.rows=st.rows; S.fill=st.fill||"none";
       $("presetNote").textContent=p[2];
       syncCtl(); buildRows(); render();
       document.getElementById("h-stack").scrollIntoView({behavior:"smooth",block:"start"});

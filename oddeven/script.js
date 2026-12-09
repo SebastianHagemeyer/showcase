@@ -5,7 +5,7 @@ var $=function(id){ return document.getElementById(id); };
 /* long-run average of one length's rows read as a fraction (shares 7/15, 1/3, 1/5, proved on noecho-stack) */
 var AVG={odd:[107,150,"107/150"],even:[343,450,"343/450"],both:[664,450,"664/450"],evenodd:[664,450,"664/450"],whole:[1,3,"1/3"]};
 var OUTNAME=["9 on repeat","all 1s","1null1"], EVNAME=["12 on repeat","1010...10","11 0101...0100"];
-var S={L:24,w:"odd",a:"left",o:"up",b:false,f:false,c:"plain",op:"xor",px:16,cnt:true};
+var S={L:24,w:"odd",a:"left",o:"up",b:false,f:false,c:"plain",op:"xor",px:16,cnt:true,m:"none",pale:false};
 var cv=$("cv"), ctx=cv.getContext("2d"), last=null, geo=null;
 
 /* ---------- the halving rule (proved on noecho-stack) ---------- */
@@ -47,18 +47,50 @@ function build(){
   if(S.o==="down") rows.reverse();
   var W=S.L;
   rows.forEach(function(r){ r.off=S.a==="left"?0:S.a==="right"?W-r.s.length:(W-r.s.length)/2; });
+  fill(rows,W,S.m);
   var counts=new Array(W).fill(0);
-  rows.forEach(function(r){ for(var i=0;i<r.s.length;i++) if(r.s[i]==="1") counts[r.off+i]++; });
+  rows.forEach(function(r){ for(var c=0;c<W;c++) if(r.full[c]==="1"||r.full[c]==="A") counts[c]++; });
   var res;
   if(S.op==="xor") res=counts.map(function(n){ return n&1?"1":"0"; }).join("");
   else if(S.op==="or") res=counts.map(function(n){ return n?"1":"0"; }).join("");
   else if(S.op==="and") res=counts.map(function(n){ return n===rows.length?"1":"0"; }).join("");
   else {
     var sum=0n;
-    rows.forEach(function(r){ sum+=BigInt("0b"+r.s)<<BigInt(W-r.off-r.s.length); });
+    rows.forEach(function(r){ sum+=BigInt("0b"+bitsOf(r.full)); });
     res=sum.toString(2); if(res.length<W) res=rep("0",W-res.length)+res;
   }
   return {rows:rows,W:W,counts:counts,res:res,lead:res.length-W,T:res.length};
+}
+
+/* ---------- mirror fill: empty cells take the picture turned round or mirrored ----------
+   full[c]: "1"/"0" the row's own bits, "A"/"B" a filled 1/0, "." still empty */
+function fill(rows,W,mode){
+  var n=rows.length;
+  function own(q,c){ var r=rows[q], j=c-r.off; return j>=0&&j<r.s.length?r.s[j]:""; }
+  rows.forEach(function(r,i){
+    var f=new Array(W);
+    for(var c=0;c<W;c++){
+      var v=own(i,c);
+      if(v){ f[c]=v; continue; }
+      var src=mode==="rot"?own(n-1-i,W-1-c):mode==="side"?own(i,W-1-c):mode==="updown"?own(n-1-i,c):"";
+      f[c]=src==="1"?"A":src==="0"?"B":".";
+    }
+    r.full=f.join("");
+  });
+}
+function bitsOf(full){ return full.replace(/A/g,"1").replace(/[B.]/g,"0"); }
+function gridSym(m){
+  var n=m.rows.length, W=m.W, g=m.rows.map(function(r){ return r.full.replace(/A/g,"1").replace(/B/g,"0"); });
+  var rot=true, lr=true, ud=true, gaps=0;
+  for(var i=0;i<n;i++) for(var c=0;c<W;c++){
+    var v=g[i][c]; if(v===".") gaps++;
+    if(rot&&v!==g[n-1-i][W-1-c]) rot=false;
+    if(lr&&v!==g[i][W-1-c]) lr=false;
+    if(ud&&v!==g[n-1-i][c]) ud=false;
+  }
+  var has=[]; if(rot) has.push("turned half way round"); if(lr) has.push("mirrored sideways"); if(ud) has.push("mirrored up and down");
+  var lead=gaps?"<b>Filled in, "+gaps+" cells still empty.</b> ":"<b>Picture complete.</b> ";
+  return lead+(has.length?"The finished picture matches itself "+has.join(", and ")+".":"The finished picture doesn't match itself turned round or mirrored: where the copy overlaps the rows, the rows win.");
 }
 
 /* ---------- symmetry of the picture ---------- */
@@ -100,9 +132,12 @@ function draw(m){
     var y=q*(rh+gap);
     if(gut>6){ ctx.textAlign="right"; ctx.fillStyle=C["--muted"]; ctx.fillText(r.L+(S.w==="both"||S.w==="evenodd"?(r.k==="odd"?" o":" e"):""),gut-6,y+rh/2+1); }
     var oneC=S.c==="outcome"?C["--o"+r.o]:S.c==="kind"?(r.k==="even"?C["--o0"]:C["--one"]):C["--one"];
-    for(var i=0;i<r.s.length;i++){
-      ctx.fillStyle=r.s[i]==="1"?oneC:C["--zero"];
-      ctx.fillRect(gut+(r.off+i+m.lead)*(px+gap),y,px,rh);
+    for(var c=0;c<m.W;c++){
+      var v=r.full[c]; if(v===".") continue;
+      ctx.fillStyle=v==="1"||v==="A"?oneC:C["--zero"];
+      if(S.pale&&(v==="A"||v==="B")) ctx.globalAlpha=0.45;
+      ctx.fillRect(gut+(c+m.lead)*(px+gap),y,px,rh);
+      ctx.globalAlpha=1;
     }
   });
   if(S.cnt){
@@ -193,6 +228,10 @@ function playLink(m){
   var el=$("toPlay");
   if(total>60000||!m.rows.length){ el.setAttribute("href","../binary/"); el.textContent="Open the playground (too many bits to carry over)"; return; }
   var a=S.a==="right"?"r":"l";
+  if(S.m!=="none"){
+    el.setAttribute("href","../binary/#a=l&o="+S.op+"&r="+encodeURIComponent(m.rows.map(function(r){ return bitsOf(r.full)+".1.0.0."; }).join(",")));
+    el.textContent="Open the filled rows in the playground"; return;
+  }
   var rows=m.rows.map(function(r){
     var front=S.a==="centre"?r.off:0;
     return r.s+".1."+front+".0.";
@@ -215,8 +254,11 @@ seg($("cA"),[["left","Left"],["centre","Centre"],["right","Right"]],"a");
 seg($("cO"),[["up","Short first"],["down","Long first"]],"o");
 seg($("cC"),[["plain","Plain"],["outcome","By outcome"],["kind","Odd and even"]],"c");
 seg($("cOp"),[["xor","XOR"],["or","OR"],["and","AND"],["add","ADD"]],"op");
+seg($("cM"),[["none","Off"],["rot","Turn round"],["side","Sideways"],["updown","Up and down"]],"m");
+$("cPale").addEventListener("change",function(){ S.pale=this.checked; render(); });
 function sync(){
-  [["cW","w"],["cA","a"],["cO","o"],["cC","c"],["cOp","op"]].forEach(function(p){
+  $("cPale").checked=S.pale;
+  [["cW","w"],["cA","a"],["cO","o"],["cC","c"],["cOp","op"],["cM","m"]].forEach(function(p){
     [].forEach.call($(p[0]).children,function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===S[p[1]])); });
   });
   $("cL").value=S.L; $("cLn").value=S.L; $("cB").checked=S.b; $("cF").checked=S.f; $("cPx").value=S.px; $("cCnt").checked=S.cnt;
@@ -234,20 +276,20 @@ $("copyLink").addEventListener("click",function(){
 });
 
 /* ---------- link state ---------- */
-var KEYS=["L","w","a","o","c","op","px"];
+var KEYS=["L","w","a","o","c","op","px","m"];
 function save(){
   var p=new URLSearchParams();
   KEYS.forEach(function(k){ p.set(k,S[k]); });
-  if(S.b) p.set("b",1); if(S.f) p.set("f",1); if(!S.cnt) p.set("n",1);
+  if(S.b) p.set("b",1); if(S.f) p.set("f",1); if(!S.cnt) p.set("n",1); if(S.pale) p.set("pl",1);
   history.replaceState(null,"","#"+p.toString());
 }
 function load(){
   if(location.hash.length<2) return;
-  var p=new URLSearchParams(location.hash.slice(1)), ok={w:["odd","even","both","evenodd","whole"],a:["left","centre","right"],o:["up","down"],c:["plain","outcome","kind"],op:["xor","or","and","add"]};
+  var p=new URLSearchParams(location.hash.slice(1)), ok={w:["odd","even","both","evenodd","whole"],a:["left","centre","right"],o:["up","down"],c:["plain","outcome","kind"],op:["xor","or","and","add"],m:["none","rot","side","updown"]};
   Object.keys(ok).forEach(function(k){ if(ok[k].indexOf(p.get(k))>=0) S[k]=p.get(k); });
   var L=parseInt(p.get("L"),10); if(L>=4&&L<=1000) S.L=Math.round(L/4)*4;
   var px=parseInt(p.get("px"),10); if(px>=1&&px<=24) S.px=px;
-  S.b=p.get("b")==="1"; S.f=p.get("f")==="1"; S.cnt=p.get("n")!=="1";
+  S.b=p.get("b")==="1"; S.f=p.get("f")==="1"; S.cnt=p.get("n")!=="1"; S.pale=p.get("pl")==="1"; if(!p.get("m")) S.m="none";
 }
 
 /* ---------- things to try ---------- */
@@ -258,13 +300,15 @@ var PRESETS=[
   ["Odd mirror",{L:64,w:"odd",a:"centre",o:"up",op:"xor",c:"outcome",px:10},"The odd rows centred: a mirror picture. Coloured by which of the three answers each length gives. The XOR underneath reads the same backwards."],
   ["Even mirror swap",{L:64,w:"even",a:"centre",o:"up",op:"xor",c:"outcome",px:10},"The even rows centred: fold it down the middle and every 1 lands on a 0."],
   ["Outcomes to 400 bits",{L:400,w:"odd",a:"right",o:"up",op:"xor",c:"outcome",px:2},"A hundred lengths, one pixel per bit, coloured by outcome. Blue is 9 on repeat, gold all 1s, red 1null1."],
+  ["Complete the picture",{L:96,w:"odd",a:"left",o:"up",op:"xor",c:"plain",px:8,m:"rot"},"The odd staircase with its empty corner filled by the same picture turned half way round, so the stack becomes a full rectangle. Tick \"show the fill paler\" to see which cells are the copy, and try Sideways and Up and down."],
+  ["Mirror the evens",{L:96,w:"even",a:"left",o:"up",op:"xor",c:"plain",px:8,m:"side"},"Each even row copied backwards into its own empty space. An even row read backwards is its own flip, so the copy is the row with every bit swapped."],
   ["The steady beat",{L:96,w:"both",a:"left",o:"up",op:"xor",c:"kind",px:8},"Odd and even of the same length flip to 0101...01, so the whole pile flips to 0000 0101 0000 0101 ..."]
 ];
 (function(){
   PRESETS.forEach(function(p){
     var b=document.createElement("button"); b.className="btn"; b.type="button"; b.textContent=p[0];
     b.addEventListener("click",function(){
-      Object.keys(p[1]).forEach(function(k){ S[k]=p[1][k]; }); S.b=false; S.f=false;
+      S.m="none"; Object.keys(p[1]).forEach(function(k){ S[k]=p[1][k]; }); S.b=false; S.f=false;
       $("presetNote").textContent=p[2]; sync(); render();
       $("h-pic").scrollIntoView({behavior:"smooth",block:"start"});
     });
@@ -275,7 +319,7 @@ var PRESETS=[
 function render(){
   var m=build(); last=m;
   draw(m); key(); stats(m); playLink(m);
-  $("sym").innerHTML=symmetry(m);
+  $("sym").innerHTML=S.m==="none"?symmetry(m):gridSym(m);
   var s=m.res; $("resBits").textContent=s.length>2000?s.slice(0,2000)+"... ("+s.length+" bits)":s;
   save();
 }
