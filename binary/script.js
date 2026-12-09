@@ -338,6 +338,14 @@ var PRESETS=[
     "255 plus 1. Every column carries into the next and the answer is 1 followed by eight 0s. XOR only changes the last column."],
   ["67 and its mirror",function(){ return {align:"left",op:"xor",stag:0,rows:[R("1000011"),R("1000011",{v:true})]}; },
     "67 is 1000011 and read backwards it is 97 (1100001). XOR keeps only the places where the two disagree."],
+  ["The sieve to 120",function(){
+      /* column c stands for the number c; row p puts a 1 on p*p, p*p+p, ... */
+      return {align:"left",op:"or",stag:0,rows:[2,3,5,7].map(function(p){
+        var reps=Math.floor((120-p*p)/p)+1, f=p*p-(p-1), len=f+reps*p;
+        return R(rep("0",p-1)+"1",{r:reps,f:f,k:121-len});
+      })};
+    },
+    "Each row is one signal: a 1 every p places, slid along to start at p x p, for p = 2, 3, 5 and 7. Column c stands for the number c. OR them and every number with a small factor lights up; the 0s left after column 1 are exactly the primes up to 120. That's the sieve of Eratosthenes. To go further you need a new row for every prime up to the square root, so the layers have to keep growing."],
   ["The 8-bit no-echo family",function(){ return {align:"left",op:"xor",stag:0,rows:noecho(8)}; },
     "Every 8-bit number with four 1s that isn't a multiple of 5: the no-echo family from Stacking the No-Echos. XOR them all and you get 01010101."]
 ];
