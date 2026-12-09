@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Binary Playground</title>
+<meta name="description" content="Type in binary strings, pad them, repeat them, flip them, slide them along and stack them. Combine the stack with XOR, OR, AND or ordinary adding and see what comes out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Tools / The Binary Playground</p>
+  <h1>The binary <em>playground</em></h1>
+  <p class="lede">Type in some strings of 1s and 0s. Pad them with zeros, repeat them, flip them, read them backwards, slide each one along, then stack the lot and combine every column with XOR, OR, AND or plain adding.</p>
+</header>
+
+<section aria-labelledby="h-rows">
+  <h2 id="h-rows">The rows</h2>
+  <div class="tool">
+    <div class="rows" id="rows"></div>
+    <div class="add">
+      <div class="row"><span class="ctl">Add bits</span>
+        <input type="text" id="aBits" value="1010" aria-label="Bits to add" inputmode="numeric" spellcheck="false">
+        <label class="tog">repeated <input type="number" id="aRep" min="1" max="999" value="1" aria-label="Times to repeat"></label>
+        <button class="btn" type="button" id="aBitsGo">Add row</button></div>
+      <div class="row"><span class="ctl">Add a number</span>
+        <input type="text" id="aNum" value="67" aria-label="A whole number in ordinary decimal" inputmode="numeric" spellcheck="false">
+        <button class="btn" type="button" id="aNumGo">Add it in binary</button></div>
+      <div class="row"><span class="ctl">Times</span>
+        <input type="text" id="aMa" value="1011" aria-label="Bits to copy" inputmode="numeric" spellcheck="false">
+        <span class="note">copied at each 1 of</span>
+        <input type="text" id="aMb" value="1101" aria-label="Where to put the copies" inputmode="numeric" spellcheck="false">
+        <button class="btn" type="button" id="aMulGo">Add the copies</button></div>
+      <div class="row"><span class="ctl">Clear</span>
+        <button class="btn" type="button" id="clr">Remove every row</button></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-stack">
+  <h2 id="h-stack">The stack</h2>
+  <div class="tool">
+    <div class="row"><span class="ctl">Line up</span><div class="seg" id="cAlign" role="group" aria-label="Which edge the rows line up on"></div>
+      <span class="note" id="alignNote"></span></div>
+    <div class="row"><span class="ctl">Combine</span><div class="seg" id="cOp" role="group" aria-label="How each column is combined"></div></div>
+    <div class="row"><span class="ctl">Stagger</span>
+      <label class="tog">each next row slides <input type="number" id="cStag" min="0" max="64" value="0" aria-label="Extra slide per row"> more</label></div>
+    <div class="row"><span class="ctl">Cell</span><input type="range" id="cPx" min="4" max="28" value="18" aria-label="Cell size">
+      <label class="tog"><input type="checkbox" id="cCnt" checked> count the 1s in each column</label></div>
+    <p class="note" id="opNote"></p>
+    <div class="stwrap"><canvas id="cv" aria-label="The rows stacked as cells, with the combined row underneath"></canvas></div>
+    <div class="key"><span><i class="sw" style="background:var(--one)"></i>a 1</span><span><i class="sw" style="background:var(--zero)"></i>a 0</span><span><i class="sw" style="background:transparent;border-color:var(--edge)"></i>padding</span><span><i class="sw" style="background:var(--res)"></i>combined</span></div>
+    <p class="readout" id="hover" aria-live="polite">Point at a column.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-res">
+  <h2 id="h-res">What comes out</h2>
+  <div class="res">
+    <p class="resbits" id="resBits"></p>
+    <div class="stats" id="stats"></div>
+    <div class="chips">
+      <button class="btn" type="button" id="useAdd">Add it as a new row</button>
+      <button class="btn" type="button" id="useOnly">Keep only this</button>
+      <button class="btn" type="button" id="copyRes">Copy the bits</button>
+      <button class="btn" type="button" id="copyAll">Copy the whole stack as text</button>
+      <button class="btn" type="button" id="copyLink">Copy a link to this stack</button>
+    </div>
+    <p class="readout" id="copied" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Things to try</h2>
+  <div class="chips" id="presets"></div>
+  <p class="note" id="presetNote"></p>
+</section>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">How the buttons work</h2>
+  <div class="facts">
+    <div class="fact"><h3>Pad</h3><p><b>Front</b> puts zeros before a row and <b>back</b> puts zeros after it. Lined up on the left, front zeros slide the row to the right. Lined up on the right (the way numbers are added), back zeros slide it to the left, which doubles it once for every zero.</p></div>
+    <div class="fact"><h3>Repeat, flip, backwards</h3><p><b>Repeat</b> writes the bits again and again. <b>Flip</b> swaps every 1 and 0 (not the padding). <b>Backwards</b> reads the bits from the other end. They happen in that order, then the padding goes on.</p></div>
+    <div class="fact"><h3>XOR, OR, AND</h3><p><b>XOR</b> keeps a column on when it holds an odd number of 1s, so two 1s cancel. <b>OR</b> keeps it on when it holds any 1. <b>AND</b> only when every row has a 1 there. A gap with no row in it counts as a 0.</p></div>
+    <div class="fact"><h3>ADD</h3><p>Ordinary adding, carries and all, reading each row as a number with the rightmost column worth 1. XOR is the same adding with the carries thrown away, so the gap between the two is exactly what the carries did.</p></div>
+    <div class="fact"><h3>Times without carries</h3><p>Copy a row to every place where another one has a 1 and the stack is multiplication. Added it is the ordinary product. XORed it is the carryless product, the one used on <a href="../carryless10/">Carryless Ten</a> and <a href="../noecho-stack/">Stacking the No-Echos</a>.</p></div>
+    <div class="fact"><h3>Repeats every</h3><p>The shortest step after which the combined row copies itself to the end, allowing a different start in front. It only counts if the copy runs for at least two full laps.</p></div>
+  </div>
+</section>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

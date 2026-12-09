@@ -4,6 +4,10 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 
 ## Projects
 
+- **The Binary Playground** (`binary/`): a tool. Type in binary strings, pad
+  them with zeros, repeat, flip and reverse them, slide each one along, and
+  stack them. Combine the columns with XOR, OR, AND or ordinary adding, with
+  the column counts, the value, where it repeats, and a shareable link.
 - **The 1010 Families** (`1010/`): two families of binary numbers
   (0101... and 1010...), the decimal digits each one favours, and why 4 2 1,
   3 6 9 and 8 behave so differently.
