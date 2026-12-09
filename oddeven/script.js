@@ -35,8 +35,11 @@ function build(){
   var rows=[];
   for(var L=4;L<=S.L;L+=4){
     var t=strings(L);
-    if(S.w!=="even"&&S.w!=="whole") rows.push({L:L,k:"odd",o:t[2],s:turn(t[0])});
-    if(S.w!=="odd"&&S.w!=="whole") rows.push({L:L,k:"even",o:t[2],s:turn(t[1])});
+    var od={L:L,k:"odd",o:t[2],s:turn(t[0])}, ev={L:L,k:"even",o:t[2],s:turn(t[1])};
+    if(S.w==="odd") rows.push(od);
+    else if(S.w==="even") rows.push(ev);
+    else if(S.w==="both") rows.push(od,ev);
+    else if(S.w==="evenodd") rows.push(ev,od);
     if(S.w==="whole") rows.push({L:L,k:"whole",o:t[2],s:turn(rep("01",L/2))});
   }
   if(S.o==="down") rows.reverse();
@@ -93,7 +96,7 @@ function draw(m){
   ctx.font="500 "+fs+"px "+mono; ctx.textBaseline="middle";
   m.rows.forEach(function(r,q){
     var y=q*(rh+gap);
-    if(gut>6){ ctx.textAlign="right"; ctx.fillStyle=C["--muted"]; ctx.fillText(r.L+(S.w==="both"?(r.k==="odd"?" o":" e"):""),gut-6,y+rh/2+1); }
+    if(gut>6){ ctx.textAlign="right"; ctx.fillStyle=C["--muted"]; ctx.fillText(r.L+(S.w==="both"||S.w==="evenodd"?(r.k==="odd"?" o":" e"):""),gut-6,y+rh/2+1); }
     var oneC=S.c==="outcome"?C["--o"+r.o]:S.c==="kind"?(r.k==="even"?C["--o0"]:C["--one"]):C["--one"];
     for(var i=0;i<r.s.length;i++){
       ctx.fillStyle=r.s[i]==="1"?oneC:C["--zero"];
@@ -190,7 +193,7 @@ function seg(el,items,key){
     el.appendChild(b);
   });
 }
-seg($("cW"),[["odd","Odd only"],["even","Even only"],["both","Odd, even, odd..."],["whole","Whole family"]],"w");
+seg($("cW"),[["odd","Odd only"],["even","Even only"],["both","Odd, even, odd..."],["evenodd","Even, odd, even..."],["whole","Whole family"]],"w");
 seg($("cA"),[["left","Left"],["centre","Centre"],["right","Right"]],"a");
 seg($("cO"),[["up","Short first"],["down","Long first"]],"o");
 seg($("cC"),[["plain","Plain"],["outcome","By outcome"],["kind","Odd and even"]],"c");
@@ -223,7 +226,7 @@ function save(){
 }
 function load(){
   if(location.hash.length<2) return;
-  var p=new URLSearchParams(location.hash.slice(1)), ok={w:["odd","even","both","whole"],a:["left","centre","right"],o:["up","down"],c:["plain","outcome","kind"],op:["xor","or","and","add"]};
+  var p=new URLSearchParams(location.hash.slice(1)), ok={w:["odd","even","both","evenodd","whole"],a:["left","centre","right"],o:["up","down"],c:["plain","outcome","kind"],op:["xor","or","and","add"]};
   Object.keys(ok).forEach(function(k){ if(ok[k].indexOf(p.get(k))>=0) S[k]=p.get(k); });
   var L=parseInt(p.get("L"),10); if(L>=4&&L<=1000) S.L=Math.round(L/4)*4;
   var px=parseInt(p.get("px"),10); if(px>=1&&px<=24) S.px=px;

@@ -108,3 +108,4 @@ code{font-family:var(--mono);font-size:.92em}
 .sym{font:500 .95rem var(--mono);padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .sym b{color:var(--fg)}
 .fact .kind{font:500 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#cLn{width:5.6rem}
