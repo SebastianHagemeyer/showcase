@@ -62,6 +62,17 @@
   </div>
 </section>
 
+<section aria-labelledby="h-settle">
+  <h2 id="h-settle">Adding up: does it settle?</h2>
+  <p>Pick ADD and slide the length up. The answer keeps changing at both ends, whichever way you line the rows up. Here's why.</p>
+  <div class="facts">
+    <div class="fact"><span class="kind">exact</span><h3>From the left, the top is a count</h3><p>Lined up on the left, each row counts as a fraction just under 1: 9 on repeat is 0.6, all 1s is 1, a 1null1 is 0.5. The top of the sum is how many lengths there are times the average row. The three answers come up 7 in 15, 1 in 3 and 1 in 5 of the time (proved on <a href="../noecho-stack/">Stacking the No-Echos</a>), so the odd rows average 107/150, about 0.713. At 1,000 bits: 250 &times; 0.713 = 178, which is 10110010 in binary, the first 8 bits of the sum. Every extra length adds about 0.71, so the top ticks over like a counter and never settles. The average does settle: counted out to 16 million bits it is 107/150 to five places.</p></div>
+    <div class="fact"><span class="kind">counted</span><h3>From the right, the newest rows decide</h3><p>Lined up on the right, the longest row is worth the most and each shorter one is 4 bits smaller, so the top of the sum is the last few lengths' answers, about 4 bits per row. The longest 8 rows alone fix the first 30 or so bits. Every new length takes over the top.</p></div>
+    <div class="fact"><span class="kind">exact</span><h3>The end is a count too</h3><p>Every odd row ends in 1, so adding them the last bit flips at every length. Every even row ends in 0, so the even rows always add up to something ending in 0. Further in, the last few bits are just how many rows of each kind there are, counted round and round, so they never settle either.</p></div>
+    <div class="fact"><span class="kind">counted</span><h3>It isn't like prime bits</h3><p>The added-up rows can look like the inner bits of a prime: about half 1s and lots of switching. Measured at 1,008 bits they are much tidier. They squeeze to 99 to 157 bytes where prime bits and coin flips need 203 to 212, their longest run of one bit is 4 to 6 where primes and coins reach 8 to 13, and slid along by 8 or 48 places they match themselves 38 to 41 times in 63, where prime bits and coins manage about 34. Prime bits look like coin flips. These don't.</p></div>
+  </div>
+</section>
+
 <section aria-labelledby="h-try">
   <h2 id="h-try">Things to try</h2>
   <div class="chips" id="presets"></div>

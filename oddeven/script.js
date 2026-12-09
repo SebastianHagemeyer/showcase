@@ -2,6 +2,8 @@
 (function(){
 "use strict";
 var $=function(id){ return document.getElementById(id); };
+/* long-run average of one length's rows read as a fraction (shares 7/15, 1/3, 1/5, proved on noecho-stack) */
+var AVG={odd:[107,150,"107/150"],even:[343,450,"343/450"],both:[664,450,"664/450"],evenodd:[664,450,"664/450"],whole:[1,3,"1/3"]};
 var OUTNAME=["9 on repeat","all 1s","1null1"], EVNAME=["12 on repeat","1010...10","11 0101...0100"];
 var S={L:24,w:"odd",a:"left",o:"up",b:false,f:false,c:"plain",op:"xor",px:16,cnt:true};
 var cv=$("cv"), ctx=cv.getContext("2d"), last=null, geo=null;
@@ -169,6 +171,21 @@ function stats(m){
   add("Repeats every",p?p.p+(p.p===1?" bit":" bits"):"no repeat",p?(p.f?"after a front of "+p.f+": ":"from the start: ")+cut(s.slice(p.f,p.f+p.p)):"");
   var b=s.split("").reverse().join(""), fl=b.replace(/[01]/g,function(c){ return c==="1"?"0":"1"; });
   add("Reads backwards",b===s?"the same":fl===s?"flipped":"different",b===s?"a palindrome":fl===s?"backwards it is the same row with every bit swapped":"neither a mirror nor a mirror swap");
+  if(S.op==="add"&&!S.b&&!S.f&&m.rows.length){
+    if(S.a==="left"){
+      /* the top of the sum is (number of lengths) x (long-run average of one length's rows), in binary */
+      var A=AVG[S.w], n=S.L/4, pred=n*A[0]/A[1], ip=Math.floor(pred), fr=pred-ip, pb=ip.toString(2);
+      for(var i=0;i<s.length&&pb.length<s.length;i++){ fr*=2; var bt=fr>=1?1:0; pb+=bt; fr-=bt; }
+      var lead=s.length-m.W, k=0;
+      if(ip.toString(2).length===lead||(ip===0&&lead===0)) while(k<s.length&&s[k]===pb[k]) k++;
+      add("Lengths x average",n+" x "+A[2]+" = "+(Math.round(pred*100)/100),"binary "+ip.toString(2)+"."+pb.slice(ip.toString(2).length,ip.toString(2).length+6)+"... matches the first "+k+" bits");
+    } else if(S.a==="right"){
+      var top=0n, keep=m.rows.slice().sort(function(a,b){ return b.s.length-a.s.length; }).slice(0,S.w==="odd"||S.w==="even"||S.w==="whole"?4:8);
+      keep.forEach(function(r){ top+=BigInt("0b"+r.s); });
+      var ts=top.toString(2), j=0, s1=s.replace(/^0+/,""); if(ts.length===s1.length) while(j<s1.length&&s1[j]===ts[j]) j++;
+      add("Longest rows decide the top","the longest "+(keep.length===8?"4 lengths":"4 rows")+" alone","give the first "+j+" bits of "+s1.length);
+    }
+  }
   $("stats").innerHTML=out.join("");
 }
 function playLink(m){
