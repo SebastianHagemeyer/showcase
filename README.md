@@ -4,6 +4,11 @@ Small interactive projects. Plain HTML, CSS and JS, with no build step.
 
 ## Projects
 
+- **Odd, Even, Odd** (`oddeven/`): a tool. The odd-only and even-only
+  no-echo stacks for every length from 4 bits up to your choice, one row per
+  length, lined up left, right or centre and combined with XOR, OR, AND or ADD.
+  Shows the mirror symmetries: odd rows are palindromes, even rows read
+  backwards are their own flip.
 - **The Binary Playground** (`binary/`): a tool. Type in binary strings, pad
   them with zeros, repeat, flip and reverse them, slide each one along, and
   stack them. Combine the columns with XOR, OR, AND or ordinary adding, with

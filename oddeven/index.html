@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Odd, Even, Odd</title>
+<meta name="description" content="The odd and even no-echo stacks for every length, piled up as one picture. Choose how far to go, line them up left, right or centre, combine them, and see the mirror symmetries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="../">&larr; All projects</a> / Tools / Odd, Even, Odd</p>
+  <h1>Odd, even, <em>odd</em></h1>
+  <p class="lede">Flip the odd members of a no-echo family together and you get 9 on repeat, all 1s, or a 1null1. Flip the even members and you get 12 on repeat, 1010...10, or 11 0101...0100. Here every length gets its row, one under the next, as far as you like. Pick which rows, line them up, combine them, and look for the mirrors.</p>
+</header>
+
+<section aria-labelledby="h-pick">
+  <h2 id="h-pick">Choose the rows</h2>
+  <div class="tool">
+    <div class="lenrow"><span class="ctl">Up to</span>
+      <input type="range" id="cL" min="4" max="1000" step="4" value="24" aria-label="Longest length in bits">
+      <input type="number" id="cLn" min="4" max="1000" step="4" value="24" aria-label="Longest length, typed">
+      <span class="note" id="cLv"></span></div>
+    <div class="row"><span class="ctl">Rows</span><div class="seg" id="cW" role="group" aria-label="Which rows"></div></div>
+    <div class="row"><span class="ctl">Line up</span><div class="seg" id="cA" role="group" aria-label="Which edge the rows line up on"></div></div>
+    <div class="row"><span class="ctl">Order</span><div class="seg" id="cO" role="group" aria-label="Order of rows"></div></div>
+    <div class="row"><span class="ctl">Turn</span>
+      <label class="tog"><input type="checkbox" id="cB"> read every row backwards</label>
+      <label class="tog"><input type="checkbox" id="cF"> flip every bit</label></div>
+    <div class="row"><span class="ctl">Colour</span><div class="seg" id="cC" role="group" aria-label="How the 1s are coloured"></div></div>
+    <div class="row"><span class="ctl">Combine</span><div class="seg" id="cOp" role="group" aria-label="How each column is combined"></div></div>
+    <div class="row"><span class="ctl">Cell</span><input type="range" id="cPx" min="1" max="24" value="16" aria-label="Cell size">
+      <label class="tog"><input type="checkbox" id="cCnt" checked> count the 1s in each column</label></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pic">
+  <h2 id="h-pic">The stack</h2>
+  <p class="sym" id="sym" aria-live="polite"></p>
+  <div class="tool">
+    <div class="stwrap"><canvas id="cv" aria-label="One row per length, the odd or even stack of that length, with the combined row underneath"></canvas></div>
+    <div class="key" id="key"></div>
+    <p class="readout" id="hover" aria-live="polite">Point at the picture.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-res">
+  <h2 id="h-res">What comes out</h2>
+  <div class="res">
+    <p class="resbits" id="resBits"></p>
+    <div class="stats" id="stats"></div>
+    <div class="chips">
+      <a class="btn" id="toPlay" href="../binary/">Open these rows in the playground</a>
+      <button class="btn" type="button" id="copyLink">Copy a link to this view</button>
+    </div>
+    <p class="readout" id="copied" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Things to try</h2>
+  <div class="chips" id="presets"></div>
+  <p class="note" id="presetNote"></p>
+</section>
+
+<section aria-labelledby="h-know">
+  <h2 id="h-know">What's going on</h2>
+  <div class="facts">
+    <div class="fact"><span class="kind">proved</span><h3>What each row is</h3><p>A row of length L is every L-bit number with half its bits on that isn't a multiple of 5 (a no-echo family), keeping only the odd ones or only the even ones, flipped together. Which of the three answers you get follows the halving rule proved on <a href="../noecho-stack/">Stacking the No-Echos</a>. This page builds each row from that rule, and it matches the full count for every length up to 1,000 bits.</p></div>
+    <div class="fact"><span class="kind">proved</span><h3>Odd rows are mirrors</h3><p>1001 1001 ... 1001, all 1s and 1000...0001 all read the same backwards. So every odd row is a palindrome, and the odd stack lined up in the centre is a mirror picture, left half and right half the same. Its XOR always reads the same backwards too.</p></div>
+    <div class="fact"><span class="kind">proved</span><h3>Even rows are mirror swaps</h3><p>Read an even row backwards and you get the same row with every bit flipped: 1100 1100 turns into 0011 0011. The odd and even rows of one length make 0101...01, which backwards is its own flip, and the odd half is a mirror, so the even half has to be a flipped mirror. Centre the even stack and the left half is the right half in swapped colours.</p></div>
+    <div class="fact"><span class="kind">proved</span><h3>Both together is a steady beat</h3><p>Odd and even of the same length XOR to 0101...01 every time. So the "both" stack, flipped together, is only counting how many rows reach each column: lined up on the left it comes out 0000 0101 0000 0101 ..., a block of 4 on wherever an odd number of rows still reach.</p></div>
+    <div class="fact"><span class="kind">counted</span><h3>Adding them up</h3><p>ADD reads each row as a number, so the same picture gives a very different answer. Centre the odd rows and XOR is a palindrome every time, but ADD never is, for any length from 8 to 1,000 bits: the carries run one way only, right to left, and break the mirror. Compare "Reads backwards" for the two.</p></div>
+  </div>
+</section>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
